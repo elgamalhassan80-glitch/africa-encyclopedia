@@ -372,7 +372,7 @@ function Slavery() {
         <EntryList items={abolition} />
         <Heading sub="First and last">أول دولة وآخر دولة: يعتمد على التعريف</Heading>
         <Callout title="لماذا لا توجد إجابة واحدة" tone="warning">{firstLastNote}</Callout>
-        {firstLast.map(x => <Paragraph key={x.head}><strong>{x.head}: </strong>{x.body} {x.srcs.map(s => <TextLink key={s.href} href={s.href}><bdi dir="ltr">{s.label}</bdi></TextLink>)}</Paragraph>)}
+        {firstLast.map(x => <Paragraph key={x.head}><strong>{x.head}: </strong>{x.body} <span className="fl-src">المصادر: {x.srcs.map((s, i) => <span key={s.href}>{i > 0 ? ' · ' : ''}<TextLink href={s.href}><bdi dir="ltr">{s.label}</bdi></TextLink></span>)}</span></Paragraph>)}
     </Group>;
 }
 
