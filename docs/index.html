@@ -15,4 +15,118 @@ b.onclick=function(e){e.stopPropagation();var o=p.hidden;p.hidden=!o;b.setAttrib
 document.addEventListener("click",function(e){if(!document.getElementById("lang-menu").contains(e.target))close()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
 render(cur());
-window.googleTranslateElementInit=function(){new google.translate.TranslateElement({pageLanguage:"ar",includedLanguages:"en,fr,es,de,pt,it,tr,ru,zh-CN,sw,ha,am"},"google_translate_element")};})()</script><script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script></body></html>
+window.googleTranslateElementInit=function(){new google.translate.TranslateElement({pageLanguage:"ar",includedLanguages:"en,fr,es,de,pt,it,tr,ru,zh-CN,sw,ha,am"},"google_translate_element")};})()</script><script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script><script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(){})})}</script><script>
+/* موسوعة أفريقيا — حالة الحفظ على الجهاز والتحديثات.
+   - يعرض آخر تحديث ناجح داخل التطبيق.
+   - يخبر المستخدم عند تحديث المحتوى أو فشل التحديث (النسخة المحفوظة تفضل شغالة).
+   - زر تحميل الصور للاستخدام بدون إنترنت (اختياري، داخل التطبيق فقط). */
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  var KEY = 'africa_offline_state';
+  var inApp = /AfricaEncyclopediaApp/.test(navigator.userAgent);
+  var state = read();
+  var bar, toastEl, toastTimer;
+
+  function read() {
+    try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function save(s) {
+    state = s;
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+    render();
+  }
+  function fmt(ts) {
+    try {
+      return new Date(ts).toLocaleString('ar-EG', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+    } catch (e) { return ''; }
+  }
+  function mb(bytes) { return Math.round((bytes || 0) / 1048576); }
+
+  function toast(text, ms) {
+    if (!document.body) return;
+    if (!toastEl) {
+      toastEl = document.createElement('div');
+      toastEl.setAttribute('dir', 'rtl');
+      toastEl.style.cssText = 'position:fixed;left:12px;right:12px;bottom:64px;z-index:2147483001;background:#0b2b1d;color:#f3e2b6;border:1px solid #c9a227;border-radius:10px;padding:10px 12px;font:14px/1.5 system-ui,"Segoe UI",Tahoma,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.35);text-align:center;transition:opacity .3s;opacity:0;pointer-events:none';
+      document.body.appendChild(toastEl);
+    }
+    toastEl.textContent = text;
+    toastEl.style.opacity = '1';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.style.opacity = '0'; }, ms || 5000);
+  }
+
+  function el(tag, css, text) {
+    var e = document.createElement(tag);
+    e.style.cssText = css;
+    if (text) e.textContent = text;
+    return e;
+  }
+
+  function render() {
+    if (!document.body) return;
+    if (!inApp) return; /* على المتصفح: التوست فقط، بدون شريط ثابت */
+    if (!bar) {
+      bar = el('div', 'position:fixed;left:8px;bottom:8px;z-index:2147483000;display:flex;gap:6px;align-items:center;flex-direction:row-reverse;font:12px/1.4 system-ui,"Segoe UI",Tahoma,sans-serif;direction:rtl', '');
+      document.body.appendChild(bar);
+    }
+    bar.innerHTML = '';
+    var upd = el('span', 'background:rgba(11,43,29,.92);color:#c9a227;border:1px solid rgba(201,162,39,.55);border-radius:999px;padding:4px 10px;white-space:nowrap', '');
+    upd.textContent = state.updatedAt ? 'آخر تحديث ناجح: ' + fmt(state.updatedAt) : 'جاري تجهيز النسخة بدون إنترنت…';
+    bar.appendChild(upd);
+    if (!state.photosAt) {
+      var b = el('button', 'background:rgba(11,43,29,.92);color:#f3e2b6;border:1px solid rgba(201,162,39,.55);border-radius:999px;padding:4px 10px;font:12px system-ui,Tahoma,sans-serif;white-space:nowrap', '');
+      b.type = 'button';
+      b.textContent = 'تحميل الصور بدون إنترنت';
+      b.onclick = function () {
+        b.disabled = true;
+        b.textContent = 'جاري تحميل الصور…';
+        var w = navigator.serviceWorker.controller;
+        if (w) w.postMessage({ type: 'AFRICA_CACHE_PHOTOS' });
+      };
+      bar.appendChild(b);
+    } else {
+      var done = el('span', 'background:rgba(11,43,29,.92);color:#8fd6a8;border:1px solid rgba(143,214,168,.5);border-radius:999px;padding:4px 10px;white-space:nowrap', '');
+      done.textContent = 'الصور محفوظة (' + (state.photoStored || 0) + ' صورة)';
+      bar.appendChild(done);
+    }
+  }
+
+  navigator.serviceWorker.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.type === 'AFRICA_STATE') {
+      if (d.updatedAt) save(Object.assign({}, state, { updatedAt: d.updatedAt }));
+      else render();
+    } else if (d.type === 'AFRICA_UPDATED') {
+      save(Object.assign({}, state, { updatedAt: d.at }));
+      toast(d.first ? 'تم حفظ الموسوعة على جهازك — تقدر تقراها من غير إنترنت' : 'تم تحديث المحتوى على جهازك');
+    } else if (d.type === 'AFRICA_UPDATE_FAILED') {
+      toast('تعذّر تنزيل التحديث — النسخة المحفوظة شغالة زي ما هي', 7000);
+    } else if (d.type === 'AFRICA_PHOTO_PROGRESS') {
+      save(Object.assign({}, state, { photoTotal: d.total }));
+      if (bar) {
+        var btn = bar.querySelector('button');
+        if (btn) btn.textContent = 'جاري تحميل الصور… ' + d.done + '/' + d.total;
+      }
+    } else if (d.type === 'AFRICA_PHOTO_DONE') {
+      save(Object.assign({}, state, { photosAt: Date.now(), photoStored: d.stored || 0, photoTotal: d.total || 0, photoBytes: d.bytes || 0 }));
+      toast('الصور اتحفظت على الجهاز (' + (d.stored || 0) + ' صورة، ' + mb(d.bytes) + ' ميجا)');
+    }
+  });
+
+  function boot() {
+    render();
+    navigator.serviceWorker.ready.then(function () {
+      var w = navigator.serviceWorker.controller;
+      if (w) w.postMessage({ type: 'AFRICA_REFRESH' });
+      else navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (navigator.serviceWorker.controller) navigator.serviceWorker.controller.postMessage({ type: 'AFRICA_REFRESH' });
+      });
+    }).catch(function () {});
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+
+</body></html>
