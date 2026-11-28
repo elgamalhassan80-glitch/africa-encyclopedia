@@ -43,12 +43,14 @@ export function Kente({ width = 200 }: { width?: number }) {
     </svg>;
 }
 import bgImg from './photos/bg.jpg';
+import maskImg from './photos/mask_real.png';
+import knifeImg from './photos/knife_real.png';
 export function Hero() {
     return <>
         <div className="bg-fixed" aria-hidden="true"><img src={bgImg} alt="" /><div className="bg-scrim" /></div>
-        <p className="bg-credit">صورة الخلفية: شروق على شجرة أكاسيا في سيرينجيتي، تنزانيا، Daniel Zaas (ملكية عامة، ويكيميديا كومنز).</p>
+        <p className="bg-credit">صورة الخلفية: شروق على شجرة أكاسيا في سيرينجيتي، تنزانيا، Daniel Zaas (ملكية عامة، ويكيميديا كومنز). القناع الخلفي: قناع الماكوندي (موزمبيق)، المتحف البريطاني، صورة Ji-Elle (CC BY-SA 4.0). سكين الرمي الأزندي، متحف هونولولو للفنون، صورة Hiart (CC0).</p>
     </>;
 }
 export function Watermark() {
-    return <div className="fauna-wm" aria-hidden="true"><Mask size={260} /></div>;
+    return <div className="fauna-wm" aria-hidden="true"><img className="wm-mask" src={maskImg} alt="" /><img className="wm-knife" src={knifeImg} alt="" /></div>;
 }

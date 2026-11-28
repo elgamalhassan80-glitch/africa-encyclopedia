@@ -55,7 +55,10 @@ body { background: transparent; }
 body { background-image: linear-gradient(45deg, rgba(232,181,64,.05) 25%, transparent 25%), linear-gradient(-45deg, rgba(232,181,64,.05) 25%, transparent 25%); background-size: 48px 48px; }
 .fauna-hero { display: flex; justify-content: center; align-items: flex-end; gap: 18px; margin: 0 0 18px; opacity: .9; }
 .fauna-hero svg:nth-child(1), .fauna-hero svg:nth-child(5) { opacity: .75; }
-.fauna-wm { position: fixed; inset-inline-start: -40px; bottom: -40px; opacity: .06; pointer-events: none; z-index: 0; transform: rotate(-12deg); }
+.fauna-wm { display: none; }
+@media (min-width: 1240px) { .fauna-wm { display: block; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .22; }
+.fauna-wm .wm-mask { position: absolute; left: 12px; bottom: 16px; width: 120px; height: auto; transform: rotate(-6deg); }
+.fauna-wm .wm-knife { position: absolute; right: 12px; bottom: 24px; width: 120px; height: auto; transform: rotate(14deg); } }
 @media (max-width: 600px) { .fauna-hero { gap: 10px; } .fauna-hero svg { max-height: 80px; width: auto; } .fauna-wm { display: none; } }
 
 .fauna-portrait { margin: 8px 0 12px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
