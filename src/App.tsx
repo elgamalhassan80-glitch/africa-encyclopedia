@@ -27,7 +27,7 @@ import loc1914 from './photos/loc1914.jpg';
 import berlin1884 from './photos/berlin1884.jpg';
 import * as H from './hunting';
 import { trIntro, trNote, trRefs, straits, ports, rails, railNote, orgs } from './transport';
-import { slaveryIntro, slaveryNote, slaveryRefs, slaveryFacts, routeKeys, routes, timelineS, regionsS, resist, abolition } from './slavery';
+import { slaveryIntro, slaveryNote, slaveryRefs, slaveryFacts, routeKeys, routes, timelineS, regionsS, resist, abolition, firstLast, firstLastNote } from './slavery';
 import ColonialMap from './colmap';
 import { countryPhotos } from './countryphotos';
 import { naturePhotos } from './naturephotos';
@@ -370,6 +370,9 @@ function Slavery() {
         <EntryList items={resist} />
         <Heading sub="Abolition">الإلغاء</Heading>
         <EntryList items={abolition} />
+        <Heading sub="First and last">أول دولة وآخر دولة: يعتمد على التعريف</Heading>
+        <Callout title="لماذا لا توجد إجابة واحدة" tone="warning">{firstLastNote}</Callout>
+        {firstLast.map(x => <Paragraph key={x.head}><strong>{x.head}: </strong>{x.body} {x.srcs.map(s => <TextLink key={s.href} href={s.href}><bdi dir="ltr">{s.label}</bdi></TextLink>)}</Paragraph>)}
     </Group>;
 }
 
