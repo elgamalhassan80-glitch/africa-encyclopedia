@@ -144,7 +144,7 @@ const raw: Animal2[] = [
  },
  {
   "iucn": "LC",
-  "cites": "",
+  "cites": "II",
   "n": 285,
   "g": "birds",
   "ar": "بومة سكوبس الأفريقية",
@@ -264,7 +264,7 @@ const raw: Animal2[] = [
  },
  {
   "iucn": "NT",
-  "cites": "",
+  "cites": "II",
   "n": 291,
   "g": "reptiles",
   "ar": "ضب الصحراء الكبرى (أوروماستيكس غيري)",
@@ -344,7 +344,7 @@ const raw: Animal2[] = [
  },
  {
   "iucn": "CR",
-  "cites": "",
+  "cites": "II",
   "n": 295,
   "g": "birds",
   "ar": "نسر أبيض الظهر",
