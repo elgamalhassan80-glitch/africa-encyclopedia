@@ -433,10 +433,17 @@ function SearchPage() {
     const loaded = useAnimals();
     const index = React.useMemo<Hit[]>(() => [...(loaded ?? []).map(a => ({ sec: 'الحيوانات', to: '/animals', title: a.ar, sub: a.en + ' · ' + a.lat, text: [a.hab, a.reg, a.note, a.diet].join(' ') })), ...baseIndex], [loaded]);
     const [q, setQ] = React.useState('');
+    const [afr, setAfr] = React.useState(true);
     const qq = q.trim().toLowerCase();
     const res = qq ? index.filter(h => [h.title, h.sub, h.text].join(' ').toLowerCase().includes(qq)) : [];
     return <Group label={`${index.length} مادة في كل الأقسام`} heading="بحث في الموسوعة كلها">
         <input className="fauna-search" type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="ابحث عن أي شيء: حيوان، دولة، نهر، شعب، مستكشف..." aria-label="بحث في كل الموسوعة" />
+        <div className="fauna-filter" role="group" aria-label="بحث خارج الموسوعة">
+            <label className="fauna-chip" style={{ cursor: 'pointer' }}><input type="checkbox" checked={afr} onChange={e => setAfr(e.target.checked)} /> أضف كلمة Africa للبحث</label>
+            {[['بحث جوجل', 'https://www.google.com/search?q='], ['كتب جوجل', 'https://www.google.com/search?tbm=bks&q='], ['أبحاث جوجل سكولار', 'https://scholar.google.com/scholar?q='], ['أخبار جوجل', 'https://www.google.com/search?tbm=nws&q='], ['صور جوجل', 'https://www.google.com/search?tbm=isch&q=']].map(([label, base]) =>
+                <a key={label} className="fauna-chip" style={{ textDecoration: 'none', opacity: qq ? 1 : 0.5, pointerEvents: qq ? 'auto' : 'none' }} href={base + encodeURIComponent((afr ? 'Africa ' : '') + q.trim())} target="_blank" rel="noopener noreferrer">{label}</a>)}
+        </div>
+        <Caption>الأزرار تفتح نتائج جوجل في صفحة جديدة لأي كتاب أو مقال أو بحث عن أفريقيا، وليست جزءًا من محتوى الموسوعة ولا مراجعة من الموسوعة لما يظهر فيها.</Caption>
         {qq && <Paragraph>{res.length} نتيجة</Paragraph>}
         {res.slice(0, 60).map((h, i) => <div className="fauna-order" key={i}>
             <Heading sub={`${h.sec} · ${h.sub}`}>{h.title}</Heading>
