@@ -43,6 +43,9 @@ export function Kente({ width = 200 }: { width?: number }) {
     </svg>;
 }
 import bgImg from './photos/bg.jpg';
+import pyramidsImg from './photos/all-gizah-pyramids.jpg';
+import abuSimbelImg from './photos/abu-simbel.jpg';
+import tutImg from './photos/tutanchamun-maske.jpg';
 import maskImg from './photos/mask_real.png';
 import knifeImg from './photos/knife_real.png';
 import gandaImg from './photos/shield_ganda.png';
@@ -51,7 +54,7 @@ import pairImg from './photos/maasai_pair.jpg';
 export function Hero() {
     return <>
         <div className="bg-fixed" aria-hidden="true"><img src={bgImg} alt="" /><div className="bg-scrim" /></div>
-        <p className="bg-credit">صورة الخلفية: شروق على شجرة أكاسيا في سيرينجيتي، تنزانيا، Daniel Zaas (ملكية عامة، ويكيميديا كومنز). صور الهوية من ويكيميديا كومنز برخص حرة: قناع الماكوندي (موزمبيق)، المتحف البريطاني، Ji-Elle (CC BY-SA 4.0)؛ درع غاندا (أوغندا)، المتحف البريطاني، Ji-Elle (CC BY-SA 4.0)؛ سكين رمي أزندي، متحف هونولولو للفنون، Hiart (CC0)؛ درع ماساي، المتحف الأمريكي للتاريخ الطبيعي، Daderot (CC0)؛ صورتان منفصلتان من كينيا: رجل من الماساي، Nagarjun (CC BY 2.0)؛ وامرأة من الماساي، Ondřej Havelka (CC BY 4.0).</p>
+        <p className="bg-credit">صورة الخلفية: شروق على شجرة أكاسيا في سيرينجيتي، تنزانيا، Daniel Zaas (ملكية عامة، ويكيميديا كومنز). صور الهوية من ويكيميديا كومنز برخص حرة: أهرامات الجيزة، Ricardo Liberato (CC BY-SA 2.0)؛ معبد أبو سمبل الكبير، Arian Zwegers (CC BY 2.0)؛ قناع توت عنخ آمون، MykReeve (CC BY-SA 3.0)؛ قناع الماكوندي (موزمبيق)، المتحف البريطاني، Ji-Elle (CC BY-SA 4.0)؛ درع غاندا (أوغندا)، المتحف البريطاني، Ji-Elle (CC BY-SA 4.0)؛ سكين رمي أزندي، متحف هونولولو للفنون، Hiart (CC0)؛ درع ماساي، المتحف الأمريكي للتاريخ الطبيعي، Daderot (CC0)؛ صورتان منفصلتان من كينيا: رجل من الماساي، Nagarjun (CC BY 2.0)؛ وامرأة من الماساي، Ondřej Havelka (CC BY 4.0).</p>
     </>;
 }
 export function Watermark() {
@@ -63,6 +66,9 @@ export function Watermark() {
 }
 
 const plates = [
+    { src: pyramidsImg, alt: 'أهرامات الجيزة الثلاثة في مصر', cap: 'أهرامات الجيزة، مصر', kind: 'photo' },
+    { src: abuSimbelImg, alt: 'واجهة المعبد الكبير في أبو سمبل جنوب مصر', cap: 'معبد أبو سمبل، مصر', kind: 'photo' },
+    { src: tutImg, alt: 'قناع توت عنخ آمون الذهبي في المتحف المصري بالقاهرة', cap: 'قناع توت عنخ آمون، مصر', kind: 'photo' },
     { src: maskImg, alt: 'قناع الماكوندي خشبي من موزمبيق في المتحف البريطاني', cap: 'قناع الماكوندي، موزمبيق', kind: 'cut' },
     { src: shieldImg, alt: 'درع ماساي جلدي في المتحف الأمريكي للتاريخ الطبيعي', cap: 'درع ماساي', kind: 'photo' },
     { src: pairImg, alt: 'صورتان منفصلتان: رجل من الماساي وامرأة من الماساي في كينيا بملابس تقليدية', cap: 'صورتان: رجل من الماساي وامرأة من الماساي', kind: 'pair' },
@@ -72,7 +78,7 @@ const plates = [
 
 export function IdentityStrip() {
     return <section className="identity-strip" aria-label="صور الهوية الأفريقية">
-        <p className="identity-label">الهوية البصرية: قناع ودرع وسلاح، وصورتان منفصلتان لرجل وامرأة من الماساي. صور حقيقية موثقة</p>
+        <p className="identity-label">الهوية البصرية: الأهرامات وأبو سمبل وقناع توت عنخ آمون، ثم قناع ودرع وسلاح، وصورتان منفصلتان لرجل وامرأة من الماساي. صور حقيقية موثقة</p>
         <div className="identity-scroll">
             {plates.map(p => <figure className={'plate-' + p.kind} key={p.cap}>
                 <div className="plate"><img src={p.src} alt={p.alt} loading="lazy" /></div>
