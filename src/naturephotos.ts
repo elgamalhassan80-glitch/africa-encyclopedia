@@ -1,3 +1,18 @@
+import n_Baobab from './photos/n_Baobab.jpg';
+import n_Umbrella_thorn from './photos/n_Umbrella_thorn.jpg';
+import n_Argan from './photos/n_Argan.jpg';
+import n_Welwitschia from './photos/n_Welwitschia.jpg';
+import n_Quiver_tree from './photos/n_Quiver_tree.jpg';
+import n_King_protea from './photos/n_King_protea.jpg';
+import n_Date_palm from './photos/n_Date_palm.jpg';
+import n_Enset from './photos/n_Enset.jpg';
+import n_Teff from './photos/n_Teff.jpg';
+import n_Coffee from './photos/n_Coffee.jpg';
+import n_Sorghum from './photos/n_Sorghum.jpg';
+import n_Yams from './photos/n_Yams.jpg';
+import n_Cocoa from './photos/n_Cocoa.jpg';
+import n_Cassava from './photos/n_Cassava.jpg';
+import n_Oil_palm from './photos/n_Oil_palm.jpg';
 import n_Afromontane from './photos/n_Afromontane.jpg';
 import n_Atlantic_Ocean from './photos/n_Atlantic_Ocean.jpg';
 import n_Congo_River from './photos/n_Congo_River.jpg';
@@ -91,4 +106,19 @@ export const naturePhotos: Record<string, { img: string; note: string; credit: s
   'Augrabies Falls': { img: n_Augrabies_Falls, note: 'على نهر أورانج، جنوب أفريقيا', credit: 'Zaian · ملكية عامة', file: 'Augrabies_Falls,_March_2008.jpg' },
   'Kalandula Falls': { img: n_Kalandula_Falls, note: 'على نهر لوكالا، أنغولا', credit: 'Paulo César Santos · CC0', file: 'Kalandula_waterfalls_of_the_Lucala-River_in_Malange,_Angola.JPG' },
   'Zambezi': { img: n_Zambezi, note: '', credit: 'Brian McMorrow · CC BY-SA 2.5', file: 'Zambezi_River_at_junction_of_Namibia,_Zambia,_Zimbabwe_&_Botswana.jpg' },
+  'Baobab': { img: n_Baobab, note: 'باوباب في محمية ماكغاديغادي، بوتسوانا', credit: 'Diego Delso · CC BY-SA 4.0', file: 'Baobab (Adansonia digitata), parque nacional Makgadikgadi Pans, Botsuana, 2018-07-30, DD 03-08 PAN.jpg' },
+  'Umbrella thorn': { img: n_Umbrella_thorn, note: 'سنط مظلي في منتزه أمبوسيلي، كينيا', credit: 'Diego Delso · CC BY-SA 4.0', file: 'Acacia (Vachellia tortilis), parque nacional de Amboseli, Kenia, 2024-05-22, DD 98.jpg' },
+  'Argan': { img: n_Argan, note: 'عينة محفوظة من ثمار وأوراق الأرغان', credit: 'Roger Culos · CC BY-SA 3.0', file: 'Argania spinosa MHNT.BOT.2010.12.2.jpg' },
+  'Welwitschia': { img: n_Welwitschia, note: '', credit: 'Lidine Mia · CC BY-SA 4.0', file: '' },
+  'Quiver tree': { img: n_Quiver_tree, note: 'قرب كيتمانشوب، ناميبيا', credit: 'Le Grand Portage · CC BY 2.0', file: 'Aloe dichotoma -Keetmanshoop, Namibia-21Aug2009-2.jpg' },
+  'King protea': { img: n_King_protea, note: 'في ستيلنبوش، جنوب أفريقيا', credit: 'Pierre André · CC BY-SA 4.0', file: 'Protéa royale à Stellenbosch (Afrique du Sud).jpg' },
+  'Date palm': { img: n_Date_palm, note: '', credit: 'Noblevmy · CC BY 3.0', file: '' },
+  'Enset': { img: n_Enset, note: '', credit: 'H. Zell · CC BY-SA 3.0', file: '' },
+  'Teff': { img: n_Teff, note: 'حقل تيف في إثيوبيا', credit: 'Bernard Gagnon · CC BY-SA 3.0', file: 'Tef in Ethiopia 01.jpg' },
+  'Coffee': { img: n_Coffee, note: '', credit: 'Kızıldeniz · CC BY-SA 4.0', file: 'Coffea arabica 2.jpg' },
+  'Sorghum': { img: n_Sorghum, note: '', credit: 'Evelyn Simak · CC BY-SA 2.0', file: '' },
+  'Yams': { img: n_Yams, note: 'يام مشوي على الطريقة النيجيرية (بولي)', credit: 'Alagbakomi · CC BY-SA 4.0', file: '' },
+  'Cocoa': { img: n_Cocoa, note: 'قرنة كاكاو مجففة', credit: 'Siarhei Besarab · CC BY-SA 4.0', file: '' },
+  'Cassava': { img: n_Cassava, note: 'حقل كسافا', credit: 'Asikironalio · CC BY-SA 4.0', file: 'Cassava field.jpg' },
+  'Oil palm': { img: n_Oil_palm, note: '', credit: 'Cayambe · CC BY-SA 3.0', file: '' },
 };

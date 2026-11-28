@@ -18,6 +18,7 @@ import { ethnicGroups, ethnicNote } from './ethnic';
 import { peopleIntro, peopleRefs, peoples, civs, relIntro, rels, Entry } from './culture';
 import { Hero, IdentityStrip, Watermark } from './motifs';
 import { rivers, lakes, seas, waterfalls, habIntro, habitats } from './nature';
+import { plantsIntro, plantsNote, wildPlants, crops, fertileLands, fertileNote, Plant } from './plants';
 import { conflictsIntro, conflictsNote, conflictRefs, ongoing, civilWars, interstate, revolts, revoltsNote } from './conflicts';
 import { portraits } from './portraits';
 import { explorers, modern, hunters, huntersNote, colonialIntro, colonial, colonialMaps } from './history';
@@ -330,6 +331,24 @@ function Habitats() {
         <EntryList items={habitats} />
     </Group>;
 }
+function PlantList({ items }: { items: Plant[] }) {
+    return <>{items.map(e => <div className="fauna-order" key={e.en}>
+        <Heading sub={e.when ? `${e.en} · ${e.when}` : e.en}>{e.ar}</Heading>
+        {naturePhotos[e.en] && <figure className="fauna-portrait cp-nat"><img src={naturePhotos[e.en].img} alt={e.ar + (naturePhotos[e.en].note ? '، ' + naturePhotos[e.en].note : '')} loading="lazy" /><figcaption>{naturePhotos[e.en].note ? naturePhotos[e.en].note + '. ' : ''}صورة: {naturePhotos[e.en].credit}.{naturePhotos[e.en].file ? <> <TextLink href={'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(naturePhotos[e.en].file)}>صفحة الملف</TextLink></> : null}</figcaption></figure>}
+        <Paragraph>{e.body}</Paragraph>
+        <p className="fauna-refs">{e.refs.map((r, i) => <span key={i}>{i > 0 && ' · '}<TextLink href={r.url}>{r.label}</TextLink></span>)}</p>
+    </div>)}</>;
+}
+function PlantsPage() {
+    return <Group label="نباتات ومحاصيل وأراضٍ خصبة" heading="النباتات والزراعة">
+        <Paragraph>{plantsIntro}</Paragraph>
+        <Callout title="تنبيه على المراجعة" tone="warning">{plantsNote}</Callout>
+        <Heading sub="Wild and iconic plants">نباتات وأشجار بارزة</Heading><PlantList items={wildPlants} />
+        <Heading sub="Crops">محاصيل أساسية</Heading><PlantList items={crops} />
+        <Heading sub="Fertile lands">من أخصب الأراضي</Heading><PlantList items={fertileLands} />
+        <Callout title="ملاحظة منهجية" tone="warning">{fertileNote}</Callout>
+    </Group>;
+}
 
 
 const mapImg: Record<string, string> = { map1913, map1914, berlin1884, loc1914 };
@@ -551,6 +570,7 @@ export function App() {
             <NavLink to="/reptiles">زواحف وبرمائيات</NavLink>
             <NavLink to="/fish">الأسماك</NavLink>
             <NavLink to="/invertebrates">اللافقاريات</NavLink>
+            <NavLink to="/plants">النباتات والزراعة</NavLink>
             <NavLink to="/regions">المناطق</NavLink>
         </nav>
         <Routes>
@@ -584,6 +604,7 @@ export function App() {
                 <List label="العنكبوتيات وباقي اللافقاريات" intro="العقارب والعناكب والقراد، ثم الألفيات والقشريات والرخويات والديدان." orders={others} />
             </>} />
             <Route path="/regions" element={<Regions />} />
+            <Route path="/plants" element={<PlantsPage />} />
         </Routes>
         <div className="fauna-band" aria-hidden="true" />
         <Closing>أنواع كل مجموعة تقديرية وغير حصرية. بطاقات الحيوانات مراجعة على ويكيبيديا، وصورها من ويكيميديا كومنز بتراخيصها، وحدود الدول من Natural Earth. درجة الخطر تقدير عام وليست تصنيفًا رسميًا. راجع قوائم الاتحاد الدولي لحماية الطبيعة (IUCN) لحالة كل نوع، ومصادر أكاديمية أخرى ستُضاف في الدفعات التالية.</Closing>

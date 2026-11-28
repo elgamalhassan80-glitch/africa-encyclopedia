@@ -344,7 +344,7 @@ const raw: Animal2[] = [
  },
  {
   "iucn": "CR",
-  "cites": "II",
+  "cites": "I",
   "n": 295,
   "g": "birds",
   "ar": "نسر أبيض الظهر",
