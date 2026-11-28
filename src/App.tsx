@@ -64,6 +64,25 @@ const scale = [
     { label: 'الحشرات', value: 'عشرات الآلاف، والعدد الكامل غير معروف' },
 ];
 
+const continentStats = [
+    { label: 'عدد السكان', value: 'أكثر من 1.5 مليار نسمة سنة 2024، نحو 18.7% من سكان العالم، ومتوقع أن يصلوا إلى 2.5 مليار سنة 2050' },
+    { label: 'العمر الوسيط', value: '19.0 سنة سنة 2023: أفريقيا أصغر قارات العالم سنًا' },
+    { label: 'الشباب', value: 'نحو 70% من سكان أفريقيا جنوب الصحراء تحت سن الثلاثين' },
+    { label: 'الناتج المحلي الإجمالي', value: 'نحو 2.97 تريليون دولار بالأسعار الجارية سنة 2024، منها نحو 2.02 تريليون لأفريقيا جنوب الصحراء' },
+    { label: 'اللغات', value: 'من 800 إلى 1,000 لغة، تُصنف في أربع أسرة لغوية كبرى' },
+    { label: 'الجماعات العرقية', value: 'عدة آلاف من المجتمعات والجماعات العرقية المختلفة' },
+    { label: 'المساحة', value: 'نحو 30.07 مليون كيلومتر مربع، أي 20.2% من يابسة العالم' },
+];
+const continentStatSources = [
+    { label: 'UNECA - Africa population crosses 1.5 billion (2024)', href: 'https://akmh.uneca.org/node/1835' },
+    { label: 'UN World Population Prospects 2024 - median age (2023)', href: 'https://population.un.org/dataportal/data/indicators/67/locations/903,935,908,904,905,909/start/2023/end/2023/table/pivotbylocation' },
+    { label: 'UNECA policy brief - 70% of sub-Saharan Africa under 30', href: 'https://knowledgehub-sro-na.uneca.org/wp-content/uploads/2025/06/Policy-brief-on-Demographic-dividend-and-migration-in-Africa-challenges-and-policy-options-En.pdf' },
+    { label: 'IMF World Economic Outlook - Africa GDP (2024)', href: 'https://www.imf.org/external/datamapper/NGDPD@WEO/AFQ' },
+    { label: 'Britannica - African languages', href: 'https://kids.britannica.com/students/article/African-languages/272746' },
+    { label: 'Britannica - Africa: people', href: 'https://kids.britannica.com/kids/assembly/view/219559' },
+    { label: 'UNECA - Africa land area 30,065,000 km2 (2024)', href: 'https://archive.uneca.org/archive2/eca-events/sites/default/files/resources/documents/acs/un-ggm/tenth-meeting_2024/en_overarching_geospatial_information_governance_for_africa.pdf' },
+];
+
 function Overview() {
     return <>
         <Photos label="أسد في سيرينجيتي" items={[{ src: lion, alt: 'أسد ذكر مستلقٍ على صخرة وسط السافانا' }]} />
@@ -75,6 +94,10 @@ function Overview() {
         <Callout title="ما المقصود بالشمول هنا" tone="warning">قائمة فيها كل نوع حرفيًا غير ممكنة: الحشرات وحدها عشرات الآلاف من الأنواع، ويُكتشف منها الجديد كل سنة. هذا التصنيف يغطي كل المجموعات الكبرى دون استثناء، ويذكر لكل رتبة فصائلها وأشهر أنواعها. الأرقام تقديرات تقريبية وتختلف حسب المصدر وحسب هل تحسب مدغشقر.</Callout>
         <Group label="الحجم التقريبي" heading="كم نوع في أفريقيا">
             <Facts items={scale} />
+        </Group>
+        <Group label="القارة في أرقام موثقة" heading="سكان القارة واقتصادها وتنوعها">
+            <Facts items={continentStats} />
+            <p className="fauna-refs"><strong>المصادر: </strong>{continentStatSources.map((r, i) => <React.Fragment key={r.href}>{i > 0 && '، '}<TextLink href={r.href}><bdi dir="ltr">{r.label}</bdi></TextLink></React.Fragment>)}</p>
         </Group>
         <Group label="كيف تقرأ الصفحات" heading="ترتيب التصنيف">
             <Paragraph>كل صفحة تتبع الترتيب العلمي: الصنف ثم الرتبة ثم الفصيلة ثم الأنواع. الأسماء اللاتينية بين قوسين مضبوطة بالحرف، والأسماء العربية هي الشائعة أو الأقرب للشائعة، وبعضها ليس له اسم عربي متفق عليه.</Paragraph>
