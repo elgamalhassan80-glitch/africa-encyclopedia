@@ -5,6 +5,13 @@ import n_Congolian_rainforests from './photos/n_Congolian_rainforests.jpg';
 import n_Ethiopian_Highlands from './photos/n_Ethiopian_Highlands.jpg';
 import n_Fynbos from './photos/n_Fynbos.jpg';
 import n_Great_Rift_Valley from './photos/n_Great_Rift_Valley.jpg';
+import n_Tugela_Falls from './photos/n_Tugela_Falls.jpg';
+import n_Maletsunyane_Falls from './photos/n_Maletsunyane_Falls.jpg';
+import n_Ouzoud_Falls from './photos/n_Ouzoud_Falls.jpg';
+import n_Blue_Nile_Falls from './photos/n_Blue_Nile_Falls.jpg';
+import n_Murchison_Falls from './photos/n_Murchison_Falls.jpg';
+import n_Augrabies_Falls from './photos/n_Augrabies_Falls.jpg';
+import n_Kalandula_Falls from './photos/n_Kalandula_Falls.jpg';
 import n_Gulf_of_Guinea from './photos/n_Gulf_of_Guinea.jpg';
 import n_Indian_Ocean from './photos/n_Indian_Ocean.jpg';
 import n_Kalahari_Desert from './photos/n_Kalahari_Desert.jpg';
@@ -75,6 +82,13 @@ export const naturePhotos: Record<string, { img: string; note: string; credit: s
   'Senegal River': { img: n_Senegal_River, note: '', credit: 'WILLAV-FR · CC BY-SA 4.0', file: 'WL-Sénégal-Rosso-Traversée_du_fleuve_Sénégal.jpg' },
   'Serengeti': { img: n_Serengeti, note: 'هجرة حيوانات الغنو في سيرينغيتي', credit: 'Wolves201 · CC BY-SA 4.0', file: 'Serengeti_wildebeest_migration_JF.jpg' },
   'Succulent Karoo': { img: n_Succulent_Karoo, note: '', credit: 'LBM1948 · CC BY-SA 4.0', file: 'Suráfrica,_Goegap_01.jpg' },
-  'Victoria Falls': { img: n_Victoria_Falls, note: '', credit: 'Diego Delso · CC BY-SA 4.0', file: 'Cataratas_Victoria,_Zambia-Zimbabue,_2018-07-27,_DD_04.jpg' },
+  'Victoria Falls': { img: n_Victoria_Falls, note: '', credit: 'Diego Delso · CC BY-SA 4.0', file: 'Cataratas_Victoria,_Zambia-Zimbabue,_2018-07-27,_DD_30-34_PAN.jpg' },
+  'Tugela Falls': { img: n_Tugela_Falls, note: 'جبال دراكنزبرغ، جنوب أفريقيا', credit: 'Juniper339 · CC BY-SA 4.0', file: 'Tugela_falls.jpg' },
+  'Maletsunyane Falls': { img: n_Maletsunyane_Falls, note: 'قرب سيمونكونغ، ليسوتو', credit: 'BagelBelt · ملكية عامة', file: 'Maletsunyanefalls.JPG' },
+  'Ouzoud Falls': { img: n_Ouzoud_Falls, note: 'الأطلس المتوسط، المغرب', credit: 'Jakub Hałun · CC BY 4.0', file: 'Ouzoud_Falls,_Morocco,_20250126_1355_7465.jpg' },
+  'Blue Nile Falls': { img: n_Blue_Nile_Falls, note: 'على النيل الأزرق، إثيوبيا', credit: 'Radosław Botev · CC BY 3.0 PL', file: 'Blue_Nile_Falls_(8).jpg' },
+  'Murchison Falls': { img: n_Murchison_Falls, note: 'على نيل فيكتوريا، أوغندا', credit: 'NANTUMBWEJ · CC BY-SA 4.0', file: 'Murchison_Falls,_Uganda_01.jpg' },
+  'Augrabies Falls': { img: n_Augrabies_Falls, note: 'على نهر أورانج، جنوب أفريقيا', credit: 'Zaian · ملكية عامة', file: 'Augrabies_Falls,_March_2008.jpg' },
+  'Kalandula Falls': { img: n_Kalandula_Falls, note: 'على نهر لوكالا، أنغولا', credit: 'Paulo César Santos · CC0', file: 'Kalandula_waterfalls_of_the_Lucala-River_in_Malange,_Angola.JPG' },
   'Zambezi': { img: n_Zambezi, note: '', credit: 'Brian McMorrow · CC BY-SA 2.5', file: 'Zambezi_River_at_junction_of_Namibia,_Zambia,_Zimbabwe_&_Botswana.jpg' },
 };

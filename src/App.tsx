@@ -17,7 +17,7 @@ import { countries } from './mapdata';
 import { ethnicGroups, ethnicNote } from './ethnic';
 import { peopleIntro, peopleRefs, peoples, civs, relIntro, rels, Entry } from './culture';
 import { Hero, IdentityStrip, Watermark } from './motifs';
-import { rivers, lakes, seas, habIntro, habitats } from './nature';
+import { rivers, lakes, seas, waterfalls, habIntro, habitats } from './nature';
 import { conflictsIntro, conflictsNote, conflictRefs, ongoing, civilWars, interstate, revolts, revoltsNote } from './conflicts';
 import { portraits } from './portraits';
 import { explorers, modern, hunters, huntersNote, colonialIntro, colonial, colonialMaps } from './history';
@@ -319,7 +319,8 @@ function Waters() {
     return <Group label="أنهار وبحيرات وبحار" heading="المسطحات المائية">
         <Paragraph>أرقام الأطوال والمساحات من مقدمات المقالات المذكورة، وقد تختلف بين المراجع حسب طريقة القياس.</Paragraph>
         <Heading sub="Rivers">الأنهار</Heading><EntryList items={rivers} />
-        <Heading sub="Lakes, falls and the Rift">البحيرات والشلالات والصدع</Heading><EntryList items={lakes} />
+        <Heading sub="Lakes and the Rift">البحيرات والصدع</Heading><EntryList items={lakes} />
+        <Heading sub="Famous waterfalls">أشهر الشلالات</Heading><EntryList items={waterfalls} />
         <Heading sub="Seas and oceans">البحار والمحيطات</Heading><EntryList items={seas} />
     </Group>;
 }
