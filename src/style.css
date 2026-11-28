@@ -99,7 +99,7 @@ body { background-color: #0c3322; }
 
 .fauna-wm .wm-shield { position: absolute; right: 26px; bottom: 148px; width: 88px; height: auto; transform: rotate(-5deg); }
 .identity-strip { display: block; margin: 2px 0 18px; }
-.identity-strip .identity-scroll { display: flex; gap: 10px; overflow-x: auto; padding: 2px 2px 8px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+.identity-strip .identity-scroll { display: flex; flex-wrap: wrap; gap: 10px 12px; padding: 2px 2px 8px; }
 .identity-strip figure { margin: 0; flex: 0 0 auto; }
 .identity-strip .plate { display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 10px; border: 1px solid rgba(232,181,64,.28); background: #0a2a1c; }
 .identity-strip img { display: block; }
@@ -112,4 +112,4 @@ body { background-color: #0c3322; }
 .identity-strip figcaption { margin-top: 5px; font-size: 11px; line-height: 1.35; color: rgba(251,240,214,.82); max-width: 236px; }
 .identity-strip .identity-label { margin: 0 0 8px; font-size: 11.5px; color: #e8b540; }
 .identity-strip .identity-credit { margin: 6px 0 0; font-size: 10px; line-height: 1.5; color: rgba(251,240,214,.55); }
-@media (min-width: 1240px) { .identity-strip { display: none; } }
+@media (max-width: 900px) { .identity-strip .identity-scroll { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; -webkit-overflow-scrolling: touch; } }
