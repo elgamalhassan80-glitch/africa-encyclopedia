@@ -96,3 +96,20 @@ html, body, #root { background: transparent; }
 body { background-color: #0c3322; }
 .bg-credit { font-size: 11px; opacity: .65; margin: 0 0 10px; }
 :root, body, #root { --ds-page: rgba(10,40,26,.38); --ds-background-2: rgba(10,40,26,.38); }
+
+.fauna-wm .wm-shield { position: absolute; right: 26px; bottom: 148px; width: 88px; height: auto; transform: rotate(-5deg); }
+.identity-strip { display: block; margin: 2px 0 18px; }
+.identity-strip .identity-scroll { display: flex; gap: 10px; overflow-x: auto; padding: 2px 2px 8px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+.identity-strip figure { margin: 0; flex: 0 0 auto; }
+.identity-strip .plate { display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 10px; border: 1px solid rgba(232,181,64,.28); background: #0a2a1c; }
+.identity-strip img { display: block; }
+.identity-strip .plate-cut .plate { width: 104px; height: 148px; }
+.identity-strip .plate-cut img { width: 100%; height: 100%; object-fit: contain; padding: 8px; box-sizing: border-box; }
+.identity-strip .plate-photo .plate { width: 148px; height: 148px; }
+.identity-strip .plate-photo img { width: 100%; height: 100%; object-fit: contain; padding: 6px; box-sizing: border-box; }
+.identity-strip .plate-pair .plate { width: 236px; height: 148px; }
+.identity-strip .plate-pair img { width: 100%; height: 100%; object-fit: cover; }
+.identity-strip figcaption { margin-top: 5px; font-size: 11px; line-height: 1.35; color: rgba(251,240,214,.82); max-width: 236px; }
+.identity-strip .identity-label { margin: 0 0 8px; font-size: 11.5px; color: #e8b540; }
+.identity-strip .identity-credit { margin: 6px 0 0; font-size: 10px; line-height: 1.5; color: rgba(251,240,214,.55); }
+@media (min-width: 1240px) { .identity-strip { display: none; } }

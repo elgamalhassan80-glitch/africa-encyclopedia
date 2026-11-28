@@ -16,7 +16,7 @@ function useAnimals(): Animal[] | null {
 import { countries } from './mapdata';
 import { ethnicGroups, ethnicNote } from './ethnic';
 import { peopleIntro, peopleRefs, peoples, civs, relIntro, rels, Entry } from './culture';
-import { Hero, Watermark } from './motifs';
+import { Hero, IdentityStrip, Watermark } from './motifs';
 import { rivers, lakes, seas, habIntro, habitats } from './nature';
 import { conflictsIntro, conflictsNote, conflictRefs, ongoing, civilWars, interstate } from './conflicts';
 import { portraits } from './portraits';
@@ -495,6 +495,7 @@ export function App() {
         <div className="fauna-band" aria-hidden="true" />
         <Hero />
         <Header title="موسوعة أفريقيا" fact="حيوانات وشعوب وجغرافيا وتاريخ" intro="موسوعة عن القارة: تصنيف علمي لحيوانات القارة: ثدييات وطيور وزواحف وبرمائيات وأسماك وحشرات وكل اللافقاريات، مرتب بالرتب والفصائل، مع أبرز الأنواع وتوزيعها على مناطق القارة." />
+        <IdentityStrip />
         <nav className="file-nav" aria-label="الأقسام">
             <NavLink to="/" end>الملخص</NavLink>
             <NavLink to="/search">بحث</NavLink>

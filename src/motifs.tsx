@@ -45,12 +45,40 @@ export function Kente({ width = 200 }: { width?: number }) {
 import bgImg from './photos/bg.jpg';
 import maskImg from './photos/mask_real.png';
 import knifeImg from './photos/knife_real.png';
+import gandaImg from './photos/shield_ganda.png';
+import shieldImg from './photos/shield_maasai.jpg';
+import pairImg from './photos/maasai_pair.jpg';
 export function Hero() {
     return <>
         <div className="bg-fixed" aria-hidden="true"><img src={bgImg} alt="" /><div className="bg-scrim" /></div>
-        <p className="bg-credit">صورة الخلفية: شروق على شجرة أكاسيا في سيرينجيتي، تنزانيا، Daniel Zaas (ملكية عامة، ويكيميديا كومنز). القناع الخلفي: قناع الماكوندي (موزمبيق)، المتحف البريطاني، صورة Ji-Elle (CC BY-SA 4.0). سكين الرمي الأزندي، متحف هونولولو للفنون، صورة Hiart (CC0).</p>
+        <p className="bg-credit">صورة الخلفية: شروق على شجرة أكاسيا في سيرينجيتي، تنزانيا، Daniel Zaas (ملكية عامة، ويكيميديا كومنز). صور الهوية من ويكيميديا كومنز برخص حرة: قناع الماكوندي (موزمبيق)، المتحف البريطاني، Ji-Elle (CC BY-SA 4.0)؛ درع غاندا (أوغندا)، المتحف البريطاني، Ji-Elle (CC BY-SA 4.0)؛ سكين رمي أزندي، متحف هونولولو للفنون، Hiart (CC0)؛ درع ماساي، المتحف الأمريكي للتاريخ الطبيعي، Daderot (CC0)؛ رجل وامرأة من الماساي في كينيا: Nagarjun (CC BY 2.0) وOndřej Havelka (CC BY 4.0).</p>
     </>;
 }
 export function Watermark() {
-    return <div className="fauna-wm" aria-hidden="true"><img className="wm-mask" src={maskImg} alt="" /><img className="wm-knife" src={knifeImg} alt="" /></div>;
+    return <div className="fauna-wm" aria-hidden="true">
+        <img className="wm-mask" src={maskImg} alt="" />
+        <img className="wm-shield" src={gandaImg} alt="" />
+        <img className="wm-knife" src={knifeImg} alt="" />
+    </div>;
+}
+
+const plates = [
+    { src: maskImg, alt: 'قناع الماكوندي خشبي من موزمبيق في المتحف البريطاني', cap: 'قناع الماكوندي، موزمبيق', kind: 'cut' },
+    { src: shieldImg, alt: 'درع ماساي جلدي في المتحف الأمريكي للتاريخ الطبيعي', cap: 'درع ماساي', kind: 'photo' },
+    { src: pairImg, alt: 'رجل وامرأة من الماساي في كينيا بملابس تقليدية', cap: 'رجل وامرأة من الماساي', kind: 'pair' },
+    { src: knifeImg, alt: 'سكين رمي حديدي لشعب الأزندي في متحف هونولولو للفنون', cap: 'سكين رمي أزندي', kind: 'cut' },
+    { src: gandaImg, alt: 'درع غاندا من القصب والجلد في المتحف البريطاني', cap: 'درع غاندا، أوغندا', kind: 'cut' },
+];
+
+export function IdentityStrip() {
+    return <section className="identity-strip" aria-label="صور الهوية الأفريقية">
+        <p className="identity-label">الهوية البصرية: قناع ودرع وسلاح وصورة من الماساي، صور حقيقية موثقة</p>
+        <div className="identity-scroll">
+            {plates.map(p => <figure className={'plate-' + p.kind} key={p.cap}>
+                <div className="plate"><img src={p.src} alt={p.alt} loading="lazy" /></div>
+                <figcaption>{p.cap}</figcaption>
+            </figure>)}
+        </div>
+        <p className="identity-credit">الصور من ويكيميديا كومنز برخص حرة. الحقوق الكاملة في سطر الحقوق أعلى الصفحة.</p>
+    </section>;
 }
