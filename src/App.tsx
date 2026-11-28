@@ -403,7 +403,7 @@ function Conflicts() {
         <Heading sub="Wars between states">حروب بين دول</Heading><EntryList items={interstate} />
         <Heading sub="Revolutions against regimes">الثورات والانتفاضات ضد أنظمة الحكم</Heading>
         <Callout title="نطاق هذه الدفعة" tone="warning">{revoltsNote}</Callout>
-        {revolts.map(r => <Paragraph key={r.ar}><strong>{r.when} - {r.ar}: </strong>{r.body} <bdi dir="ltr"><TextLink href={r.src.href}>{r.src.label}</TextLink></bdi></Paragraph>)}
+        {revolts.map(r => <Paragraph key={r.ar}><strong>{r.when} - {r.ar}</strong> <span className="rv-cat">[{r.cat}]</span>: {r.body} <bdi dir="ltr"><TextLink href={r.src.href}>{r.src.label}</TextLink></bdi></Paragraph>)}
     </Group>;
 }
 function Explorers() {
