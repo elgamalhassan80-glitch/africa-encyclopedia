@@ -18,7 +18,7 @@ import { ethnicGroups, ethnicNote } from './ethnic';
 import { peopleIntro, peopleRefs, peoples, civs, relIntro, rels, Entry } from './culture';
 import { Hero, IdentityStrip, Watermark } from './motifs';
 import { rivers, lakes, seas, habIntro, habitats } from './nature';
-import { conflictsIntro, conflictsNote, conflictRefs, ongoing, civilWars, interstate } from './conflicts';
+import { conflictsIntro, conflictsNote, conflictRefs, ongoing, civilWars, interstate, revolts, revoltsNote } from './conflicts';
 import { portraits } from './portraits';
 import { explorers, modern, hunters, huntersNote, colonialIntro, colonial, colonialMaps } from './history';
 import map1913 from './photos/map1913.png';
@@ -401,6 +401,9 @@ function Conflicts() {
         <Heading sub="Ongoing conflicts">صراعات جارية حسب المراجع</Heading><EntryList items={ongoing} />
         <Heading sub="Civil wars and insurgencies">حروب أهلية وتمردات انتهت</Heading><EntryList items={civilWars} />
         <Heading sub="Wars between states">حروب بين دول</Heading><EntryList items={interstate} />
+        <Heading sub="Revolutions against regimes">الثورات والانتفاضات ضد أنظمة الحكم</Heading>
+        <Callout title="نطاق هذه الدفعة" tone="warning">{revoltsNote}</Callout>
+        {revolts.map(r => <Paragraph key={r.ar}><strong>{r.when} - {r.ar}: </strong>{r.body} <bdi dir="ltr"><TextLink href={r.src.href}>{r.src.label}</TextLink></bdi></Paragraph>)}
     </Group>;
 }
 function Explorers() {
