@@ -1,0 +1,54 @@
+import React from 'react';
+const INK = '#2b1a10', TERRA = '#c0603b', OCHRE = '#d9ab52', GREEN = '#2e6a46', SAND = '#f3e4c9';
+
+export function Mask({ size = 120 }: { size?: number }) {
+    return <svg width={size} height={size * 1.5} viewBox="0 0 80 120" aria-hidden="true">
+        <path d="M40 4 C62 4 72 24 70 52 C68 84 54 112 40 116 C26 112 12 84 10 52 C8 24 18 4 40 4Z" fill={TERRA} stroke={INK} strokeWidth="3" />
+        <path d="M40 4 L40 30 M30 14 L40 30 L50 14" fill="none" stroke={OCHRE} strokeWidth="3" />
+        <path d="M18 44 Q28 36 36 46 Q28 52 18 44Z M62 44 Q52 36 44 46 Q52 52 62 44Z" fill={INK} />
+        <path d="M40 48 L34 76 L46 76Z" fill={OCHRE} stroke={INK} strokeWidth="2" />
+        <rect x="28" y="88" width="24" height="8" rx="4" fill={INK} />
+        <path d="M30 92 H50 M35 88 V96 M40 88 V96 M45 88 V96" stroke={SAND} strokeWidth="1.5" />
+        <path d="M14 62 L24 66 M14 72 L24 74 M66 62 L56 66 M66 72 L56 74" stroke={GREEN} strokeWidth="3" strokeLinecap="round" />
+        <path d="M32 106 L40 116 L48 106" fill="none" stroke={OCHRE} strokeWidth="3" />
+    </svg>;
+}
+export function Shield({ size = 120 }: { size?: number }) {
+    return <svg width={size * 0.8} height={size * 1.5} viewBox="0 0 64 120" aria-hidden="true">
+        <path d="M32 0 L36 8 L32 112 L28 8Z" fill={INK} />
+        <path d="M32 0 L26 14 L32 10 L38 14Z" fill={INK} />
+        <ellipse cx="32" cy="62" rx="26" ry="52" fill={OCHRE} stroke={INK} strokeWidth="3" />
+        <path d="M32 10 V114" stroke={INK} strokeWidth="3" />
+        <path d="M10 40 Q32 52 54 40 M8 62 Q32 74 56 62 M10 84 Q32 96 54 84" fill="none" stroke={TERRA} strokeWidth="4" />
+        <circle cx="32" cy="62" r="5" fill={GREEN} stroke={INK} strokeWidth="2" />
+    </svg>;
+}
+export function Spears({ size = 120 }: { size?: number }) {
+    return <svg width={size * 0.7} height={size * 1.5} viewBox="0 0 56 120" aria-hidden="true">
+        <g stroke={INK} strokeWidth="3" strokeLinecap="round">
+            <path d="M14 20 V116" /><path d="M42 12 V116" />
+        </g>
+        <path d="M14 2 L22 22 L14 18 L6 22Z" fill={TERRA} stroke={INK} strokeWidth="2" />
+        <path d="M42 0 L50 18 L42 14 L34 18Z" fill={GREEN} stroke={INK} strokeWidth="2" />
+        <path d="M10 60 H18 M38 60 H46 M10 66 H18 M38 66 H46" stroke={OCHRE} strokeWidth="3" />
+    </svg>;
+}
+export function Kente({ width = 200 }: { width?: number }) {
+    return <svg width={width} height="40" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true">
+        {Array.from({ length: 10 }).map((_, i) => <g key={i} transform={`translate(${i * 20} 0)`}>
+            <rect width="20" height="40" fill={i % 2 ? INK : TERRA} />
+            <path d="M10 4 L18 20 L10 36 L2 20Z" fill={i % 2 ? OCHRE : GREEN} />
+            <circle cx="10" cy="20" r="3" fill={INK} />
+        </g>)}
+    </svg>;
+}
+import bgImg from './photos/bg.jpg';
+export function Hero() {
+    return <>
+        <div className="bg-fixed" aria-hidden="true"><img src={bgImg} alt="" /><div className="bg-scrim" /></div>
+        <p className="bg-credit">صورة الخلفية: شروق على شجرة أكاسيا في سيرينجيتي، تنزانيا، Daniel Zaas (ملكية عامة، ويكيميديا كومنز).</p>
+    </>;
+}
+export function Watermark() {
+    return <div className="fauna-wm" aria-hidden="true"><Mask size={260} /></div>;
+}

@@ -1,0 +1,483 @@
+import React from 'react';
+import { Callout, Caption, Closing, Facts, FileCard, Group, Header, NavLink, Paragraph, Photos, Route, Routes, Row, Rows, Heading, TextLink, RecommendationCard, RecommendationGrid } from '@instinct/files';
+import lion from './photos/lion.jpg';
+import type { Animal } from './animals';
+let animalsCache: Animal[] | null = null;
+function useAnimals(): Animal[] | null {
+    const [list, setList] = React.useState<Animal[] | null>(animalsCache);
+    React.useEffect(() => {
+        if (animalsCache) { setList(animalsCache); return; }
+        let live = true;
+        import('./animals').then(m => { animalsCache = m.animals; if (live) setList(m.animals); });
+        return () => { live = false; };
+    }, []);
+    return list;
+}
+import { countries } from './mapdata';
+import { ethnicGroups, ethnicNote } from './ethnic';
+import { peopleIntro, peopleRefs, peoples, civs, relIntro, rels, Entry } from './culture';
+import { Hero, Watermark } from './motifs';
+import { rivers, lakes, seas, habIntro, habitats } from './nature';
+import { conflictsIntro, conflictsNote, conflictRefs, ongoing, civilWars, interstate } from './conflicts';
+import { portraits } from './portraits';
+import { explorers, modern, hunters, huntersNote, colonialIntro, colonial, colonialMaps } from './history';
+import map1913 from './photos/map1913.png';
+import map1914 from './photos/map1914.jpg';
+import loc1914 from './photos/loc1914.jpg';
+import berlin1884 from './photos/berlin1884.jpg';
+import * as H from './hunting';
+import ColonialMap from './colmap';
+import { countryPhotos } from './countryphotos';
+import { naturePhotos } from './naturephotos';
+import { huntPhotos } from './huntphotos';
+import { riversIntro, riversNote, riverLinks, gerdFacts, sides, timeline, scenarios, basins } from './rivers';
+import { amphibians, birds, fish, insects, mammals, others, regions, reptiles, Order } from './data';
+
+function Mixed({ text }: { text: string }) {
+    return <>{text.split(/(\{[^}]+\})/).map((part, i) => part.startsWith('{') ? <bdi key={i} dir="ltr"><em>{part.slice(1, -1)}</em></bdi> : <React.Fragment key={i}>{part}</React.Fragment>)}</>;
+}
+
+function OrderBlock({ o, n }: { o: Order; n: number }) {
+    return <div className="fauna-order">
+        <Heading sub={o.lat}>{n}. {o.ar}</Heading>
+        <Paragraph><strong>الفصائل: </strong><Mixed text={o.fam.replace(/\.$/, '')} /></Paragraph>
+        <p className="fauna-label">أبرز الأنواع</p>
+        <ul className="fauna-sp">{o.sp.split('، ').map((t, i) => <li key={i}><Mixed text={t.replace(/\.$/, '')} /></li>)}</ul>
+    </div>;
+}
+
+function List({ label, intro, orders }: { label: string; intro: string; orders: Order[] }) {
+    return <Group label={`${orders.length} مجموعات`} heading={label}>
+        <Paragraph><Mixed text={intro} /></Paragraph>
+        {orders.map((o, i) => <OrderBlock key={o.lat} o={o} n={i + 1} />)}
+    </Group>;
+}
+
+const scale = [
+    { label: 'الثدييات', value: 'أكثر من 1,100 نوع في القارة، وأكثر من ذلك مع مدغشقر' },
+    { label: 'الطيور', value: 'نحو 2,300 إلى 2,600 نوع' },
+    { label: 'الزواحف', value: 'نحو 2,000 نوع' },
+    { label: 'البرمائيات', value: 'نحو 1,000 نوع أو أكثر' },
+    { label: 'أسماك المياه العذبة', value: 'أكثر من 3,000 نوع' },
+    { label: 'الحشرات', value: 'عشرات الآلاف، والعدد الكامل غير معروف' },
+];
+
+function Overview() {
+    return <>
+        <Photos label="أسد في سيرينجيتي" items={[{ src: lion, alt: 'أسد ذكر مستلقٍ على صخرة وسط السافانا' }]} />
+        <Caption>صورة: Giles Laurent، ترخيص CC BY-SA 4.0، عبر ويكيميديا كومنز.</Caption>
+        <Callout title="ما المقصود بالشمول هنا" tone="warning">قائمة فيها كل نوع حرفيًا غير ممكنة: الحشرات وحدها عشرات الآلاف من الأنواع، ويُكتشف منها الجديد كل سنة. هذا التصنيف يغطي كل المجموعات الكبرى دون استثناء، ويذكر لكل رتبة فصائلها وأشهر أنواعها. الأرقام تقديرات تقريبية وتختلف حسب المصدر وحسب هل تحسب مدغشقر.</Callout>
+        <Group label="الحجم التقريبي" heading="كم نوع في أفريقيا">
+            <Facts items={scale} />
+        </Group>
+        <Group label="كيف تقرأ الصفحات" heading="ترتيب التصنيف">
+            <Paragraph>كل صفحة تتبع الترتيب العلمي: الصنف ثم الرتبة ثم الفصيلة ثم الأنواع. الأسماء اللاتينية بين قوسين مضبوطة بالحرف، والأسماء العربية هي الشائعة أو الأقرب للشائعة، وبعضها ليس له اسم عربي متفق عليه.</Paragraph>
+        </Group>
+    </>;
+}
+
+
+const groups = [
+    { id: 'all', label: 'الكل' },
+    { id: 'mammals', label: 'الثدييات' },
+    { id: 'birds', label: 'الطيور' },
+    { id: 'reptiles', label: 'الزواحف' },
+    { id: 'amphibians', label: 'البرمائيات' },
+    { id: 'fish', label: 'الأسماك' },
+    { id: 'invertebrates', label: 'اللافقاريات' },
+];
+const dangerLabels = ['غير خطر على الإنسان', 'خطر منخفض', 'خطر متوسط', 'خطر عالٍ', 'شديد الخطورة'];
+const regionInfo: Record<string, { ar: string; color: string }> = {
+    N: { ar: 'شمال أفريقيا', color: '#d9ab52' },
+    W: { ar: 'غرب أفريقيا', color: '#c0603b' },
+    C: { ar: 'وسط أفريقيا', color: '#2e6a46' },
+    E: { ar: 'شرق أفريقيا', color: '#d98a2b' },
+    S: { ar: 'جنوب أفريقيا', color: '#7d8f3c' },
+    M: { ar: 'مدغشقر', color: '#9c4f5a' },
+};
+const iucnLabels: Record<string, string> = { CR: 'حرج الانقراض', EN: 'مهدد بالانقراض', VU: 'معرض للخطر', NT: 'قريب من التهديد', LC: 'أقل اهتمامًا', DD: 'بيانات غير كافية', EW: 'منقرض في البرية', EX: 'منقرض' };
+const wikiUrl = (w: string) => 'https://en.wikipedia.org/wiki/' + encodeURIComponent(w).replace(/%3A/g, ':').replace(/%2C/g, ',').replace(/%28/g, '(').replace(/%29/g, ')');
+
+function AnimalCard({ a }: { a: Animal }) {
+    return <RecommendationCard number={a.n} title={a.ar} eyebrow={groups.find(x => x.id === a.g)?.label}
+        photos={[{ src: a.photo, alt: `${a.ar}، ${a.en}`, fit: 'cover' }]}
+        photoCredit={`صورة: ${a.artist}، ${a.lic}`}
+        links={[{ label: 'مصدر الصورة', href: 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(a.file.replace(/ /g, '_')) }, { label: 'المرجع العلمي', href: wikiUrl(a.wiki) }]}>
+        <p className="fauna-lat"><bdi dir="ltr">{a.en}</bdi> · <bdi dir="ltr"><em>{a.lat}</em></bdi></p>
+        <div className="fauna-danger" data-level={a.dg}><span className="fauna-dots" aria-hidden="true">{[0, 1, 2, 3].map(i => <i key={i} className={i < a.dg ? 'on' : ''} />)}</span>{dangerLabels[a.dg]}</div>
+        <div className="fauna-status"><span className="fauna-iucn" data-s={a.iucn || 'NA'}>{a.iucn ? <>IUCN <bdi dir="ltr">{a.iucn}</bdi> · {iucnLabels[a.iucn] || a.iucn}</> : 'IUCN: غير متوفر في المرجع'}</span>{a.cites && <span className="fauna-cites">CITES <bdi dir="ltr">{a.cites}</bdi></span>}</div>
+        <div className="fauna-regs">{a.codes.split('').map(c => <span key={c} style={{ background: regionInfo[c]?.color }}>{regionInfo[c]?.ar}</span>)}</div>
+        <Facts items={[{ label: 'الانتشار', value: a.reg }, { label: 'البيئة', value: a.hab }, { label: 'الحجم', value: a.size }, { label: 'الغذاء', value: a.diet }]} />
+        <Paragraph>{a.note}</Paragraph>
+        {a.n >= 250 && <p className="fauna-refs">تنبيه: الانتشار والبيئة والحجم والغذاء في هذه البطاقة ملخص عام لم يُدقَّق بعد على مصدر لكل نوع، واسم الصورة وترخيصها وحالة IUCN من ويكيبيديا وكومنز.</p>}
+    </RecommendationCard>;
+}
+
+function Gallery() {
+    const loaded = useAnimals();
+    const animals = loaded ?? [];
+    const [g, setG] = React.useState('all');
+    const [q, setQ] = React.useState('');
+    const [lim, setLim] = React.useState(12);
+    React.useEffect(() => setLim(12), [g, q]);
+    const qq = q.trim().toLowerCase();
+    const list = animals.filter(a => (g === 'all' || a.g === g) && (!qq || [a.ar, a.en, a.lat, a.hab, a.reg, a.note, a.diet].join(' ').toLowerCase().includes(qq)));
+    return <Group label={loaded ? `${animals.length} حيوانًا حتى الآن` : 'جارٍ تحميل البطاقات…'} heading="بطاقات الحيوانات">
+        <Paragraph>بطاقة لكل حيوان: صورة، الاسم بالعربية والإنجليزية واللاتينية، درجة الخطر على الإنسان، مناطق الانتشار، البيئة، الحجم، الغذاء، ومرجع علمي. حالة IUCN وملحق CITES منقولة من صندوق المعلومات في ويكيبيديا وقد تتأخر عن آخر تحديث رسمي، وغيابها يعني أن المرجع لم يذكرها. الدفعات التالية تضيف أنواعًا أخرى.</Paragraph>
+        <input className="fauna-search" type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="ابحث باسم الحيوان أو بيئته أو الاسم الإنجليزي أو اللاتيني" aria-label="بحث في الحيوانات" />
+        <div className="fauna-filter" role="group" aria-label="تصفية حسب المجموعة">
+            {groups.map(x => <button type="button" key={x.id} className="fauna-chip" aria-pressed={g === x.id} onClick={() => setG(x.id)}>{x.label}<span>{x.id === 'all' ? animals.length : animals.filter(a => a.g === x.id).length}</span></button>)}
+        </div>
+        {list.length === 0 && <Paragraph>لا توجد نتائج. جرّب كلمة أخرى.</Paragraph>}
+        <RecommendationGrid>{list.slice(0, lim).map(a => <AnimalCard key={a.n} a={a} />)}</RecommendationGrid>
+        {list.length > lim && <button type="button" className="fauna-chip" onClick={() => setLim(lim + 12)}>عرض المزيد ({list.length - lim} متبقية)</button>}
+    </Group>;
+}
+
+const fmtLat = (v: number) => `${Math.abs(v).toFixed(1)}° ${v >= 0 ? 'شمالًا' : 'جنوبًا'}`;
+const fmtLon = (v: number) => `${Math.abs(v).toFixed(1)}° ${v >= 0 ? 'شرقًا' : 'غربًا'}`;
+const lines = [
+    { lat: 23.44, label: 'مدار السرطان 23.4° شمالًا' },
+    { lat: 0, label: 'خط الاستواء 0°' },
+    { lat: -23.44, label: 'مدار الجدي 23.4° جنوبًا' },
+];
+
+const shortName: Record<string, string> = { CAF: 'أفريقيا الوسطى', COG: 'الكونغو', COD: 'الكونغو الديمقراطية', BFA: 'بوركينا', ESH: 'الصحراء الغربية' };
+
+
+function CountryCredit({ iso }: { iso: string }) {
+    const p = countryPhotos[iso];
+    if (!p) return null;
+    return <Caption>{p.what}. تصوير: {p.credit} · {p.lic} · <TextLink href={'https://commons.wikimedia.org/wiki/File:' + p.file}>صفحة الصورة</TextLink></Caption>;
+}
+function CountryGallery() {
+    const order = Object.keys(regionInfo);
+    return <Group label="54 دولة وإقليم" heading="صور الدول">
+        <Paragraph>صورة واحدة لكل دولة، من معلم أو منظر أو مدينة تعرّف بها، وكلها بترخيص حر (CC أو ملكية عامة) مع اسم المصور. اختيار الصورة تمثيلي لا يلخص البلد. وصف كل صورة من كتابتنا.</Paragraph>
+        {order.map(r => <div key={r} className="fauna-order">
+            <Heading sub={countries.filter(c => c.reg === r && countryPhotos[c.iso]).length + " دولة"}>{regionInfo[r].ar}</Heading>
+            <div className="cp-grid">{countries.filter(c => c.reg === r && countryPhotos[c.iso]).map(c => <figure className="cp-fig" key={c.iso}>
+                <img src={countryPhotos[c.iso].src} alt={c.ar + '، ' + countryPhotos[c.iso].what} loading="lazy" />
+                <figcaption><b>{c.ar}</b><span>{countryPhotos[c.iso].what}</span><small>{countryPhotos[c.iso].credit} · {countryPhotos[c.iso].lic} · <TextLink href={'https://commons.wikimedia.org/wiki/File:' + countryPhotos[c.iso].file}>المصدر</TextLink></small></figcaption>
+            </figure>)}</div>
+        </div>)}
+    </Group>;
+}
+
+function MapView() {
+    const animals = useAnimals() ?? [];
+    const [region, setRegion] = React.useState<string>('all');
+    const [iso, setIso] = React.useState<string | null>(null);
+    const sel = countries.find(c => c.iso === iso);
+    const inRegion = (c: { reg: string }) => region === 'all' || c.reg === region;
+    const regAnimals = animals.filter(a => region !== 'all' && a.codes.includes(region));
+    const x = (lon: number) => (lon + 20) * 10, y = (lat: number) => (38 - lat) * 10;
+    return <Group label="54 دولة وجزيرة مدغشقر" heading="خريطة أفريقيا">
+        <Paragraph>اضغط على أي دولة لترى عاصمتها وإحداثياتها وحدودها. اختر منطقة لتظهر الحيوانات التي تعيش فيها. التقسيم الإقليمي هنا حسب تقسيم الأمم المتحدة الجغرافي مع إفراد مدغشقر، والحدود من بيانات Natural Earth.</Paragraph>
+        <div className="fauna-filter" role="group" aria-label="المنطقة">
+            <button type="button" className="fauna-chip" aria-pressed={region === 'all'} onClick={() => { setRegion('all'); setIso(null); }}>كل القارة</button>
+            {Object.entries(regionInfo).map(([k, v]) => <button type="button" key={k} className="fauna-chip" aria-pressed={region === k} onClick={() => { setRegion(k); setIso(null); }}><i className="fauna-swatch" style={{ background: v.color }} />{v.ar}</button>)}
+        </div>
+        <div className="fauna-map-wrap">
+            <svg className="fauna-map" viewBox="0 0 750 740" role="img" aria-label="خريطة أفريقيا بالدول وخطوط العرض" dir="ltr">
+                <rect width="750" height="740" fill="#f1e2c4" />
+                {[-30, -20, -10, 10, 20, 30].map(l => <line key={l} x1="0" x2="750" y1={y(l)} y2={y(l)} className="fauna-grid" />)}
+                {[-10, 10, 20, 30, 40, 50].map(l => <line key={l} y1="0" y2="740" x1={x(l)} x2={x(l)} className="fauna-grid" />)}
+                <line y1="0" y2="740" x1={x(0)} x2={x(0)} className="fauna-prime" />
+                {lines.map(l => <g key={l.lat}><line x1="0" x2="750" y1={y(l.lat)} y2={y(l.lat)} className="fauna-trop" /><text x="742" y={y(l.lat) - 5} textAnchor="end" className="fauna-maplabel">{l.label}</text></g>)}
+                {[-30, -20, -10, 10, 20, 30].map(l => <text key={'t' + l} x="6" y={y(l) - 3} className="fauna-tick">{Math.abs(l)}°{l > 0 ? 'N' : 'S'}</text>)}
+                {[-10, 10, 20, 30, 40, 50].map(l => <text key={'g' + l} x={x(l) + 3} y="730" className="fauna-tick">{Math.abs(l)}°{l > 0 ? 'E' : 'W'}</text>)}
+                <text x={x(0) + 3} y="12" className="fauna-tick">0° غرينتش</text>
+                {countries.map(c => <path key={c.iso} d={c.d} className={'fauna-country' + (iso === c.iso ? ' is-on' : '')} style={{ fill: regionInfo[c.reg].color, opacity: inRegion(c) ? 1 : 0.22 }} onClick={() => setIso(c.iso)} tabIndex={0} role="button" aria-label={c.ar} onKeyDown={e => { if (e.key === 'Enter') setIso(c.iso); }} />)}
+                {countries.filter(c => inRegion(c) && (c.b[2] - c.b[0]) * (c.b[3] - c.b[1]) > 40).map(c => <text key={'l' + c.iso} x={c.c[0]} y={c.c[1]} className="fauna-clabel" textAnchor="middle" dir="rtl">{shortName[c.iso] || c.ar}</text>)}
+            </svg>
+        </div>
+        {sel ? <div className="fauna-order">
+            <Heading sub={sel.en}>{sel.ar}</Heading>
+            {countryPhotos[sel.iso] && <img className="cp-one" src={countryPhotos[sel.iso].src} alt={sel.ar + '، ' + countryPhotos[sel.iso].what} loading="lazy" />}
+            <CountryCredit iso={sel.iso} />
+            <Facts items={[
+                { label: 'المنطقة', value: regionInfo[sel.reg].ar },
+                { label: 'العاصمة', value: sel.cap },
+                { label: 'خطوط العرض', value: `من ${fmtLat(sel.b[1])} إلى ${fmtLat(sel.b[3])}` },
+                { label: 'خطوط الطول', value: `من ${fmtLon(sel.b[0])} إلى ${fmtLon(sel.b[2])}` },
+                { label: 'الحيوانات في هذه الدولة', value: 'يُضاف الربط بالدول في الدفعات التالية' },
+            ]} />
+        </div> : <Callout title="اختر دولة">اضغط على أي دولة في الخريطة لتظهر تفاصيلها هنا.</Callout>}
+        {region !== 'all' && <div className="fauna-order">
+            <Heading sub={`${regAnimals.length} حيوانًا`}>{regionInfo[region].ar}</Heading>
+            <p className="fauna-names">{regAnimals.map(a => a.ar).join('، ')}</p>
+            <Paragraph>الدول: {countries.filter(c => c.reg === region).map(c => c.ar).join('، ')}.</Paragraph>
+        </div>}
+        <Caption>بيانات الحدود: Natural Earth (ملكية عامة). الإحداثيات تقريبية من حدود الرسم المبسطة، ومدارا السرطان والجدي عند 23.44 درجة.</Caption>
+    </Group>;
+}
+
+
+function Refs({ items }: { items: { label: string; href: string }[] }) {
+    return <p className="fauna-refs"><strong>المراجع: </strong>{items.map((r, i) => <React.Fragment key={r.href}>{i > 0 && '، '}<TextLink href={r.href}><bdi dir="ltr">{r.label}</bdi></TextLink></React.Fragment>)}</p>;
+}
+function EntryList({ items }: { items: Entry[] }) {
+    return <>{items.map(e => <div className="fauna-order" key={e.en}>
+        <Heading sub={e.when ? `${e.en} · ${e.when}` : e.en}>{e.ar}</Heading>
+        {portraits[e.en] && <figure className="fauna-portrait"><img src={portraits[e.en].img} alt={`${e.ar}، ${e.en}`} loading="lazy" /><figcaption>{portraits[e.en].note}. صورة: {portraits[e.en].credit}. <TextLink href={'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(portraits[e.en].file.replace(/ /g, '_'))}>صفحة الملف</TextLink></figcaption></figure>}
+        {naturePhotos[e.en] && <figure className="fauna-portrait cp-nat"><img src={naturePhotos[e.en].img} alt={e.ar + (naturePhotos[e.en].note ? '، ' + naturePhotos[e.en].note : '')} loading="lazy" /><figcaption>{naturePhotos[e.en].note ? naturePhotos[e.en].note + '. ' : ''}صورة: {naturePhotos[e.en].credit}. <TextLink href={'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(naturePhotos[e.en].file)}>صفحة الملف</TextLink></figcaption></figure>}
+        <Paragraph>{e.body}</Paragraph>
+        <p className="fauna-refs"><TextLink href={e.ref}>المرجع: <bdi dir="ltr">{e.en}</bdi> (ويكيبيديا)</TextLink></p>
+    </div>)}</>;
+}
+function Peoples() {
+    return <Group label="لغات وشعوب" heading="الشعوب واللغات">
+        <Paragraph>{peopleIntro}</Paragraph>
+        <Refs items={peopleRefs} />
+        <EntryList items={peoples} />
+        <Paragraph>{ethnicNote}</Paragraph>
+        {ethnicGroups.map(g => <Group key={g.family} label={g.items.length + ' جماعة'} heading={'عائلة ' + g.family}><EntryList items={g.items} /></Group>)}
+        <Callout title="ملاحظة منهجية" tone="warning">هذه أمثلة من مئات الجماعات وليست قائمة كاملة. تصنيف الجماعات العرقية موضع نقاش بين الباحثين، والأرقام تقديرية.</Callout>
+    </Group>;
+}
+function Civs() {
+    return <Group label="من النيل إلى زيمبابوي" heading="الحضارات والممالك">
+        <Paragraph>أمثلة بارزة مرتبة تقريبًا حسب القدم. التواريخ تقريبية وتختلف بين المراجع.</Paragraph>
+        <EntryList items={civs} />
+    </Group>;
+}
+function Religions() {
+    return <Group label="أديان القارة" heading="الأديان">
+        <Paragraph>{relIntro}</Paragraph>
+        <EntryList items={rels} />
+    </Group>;
+}
+
+
+function Hunting() {
+    return <Group label="سفاري الصيد المرخّص" heading="الصيد والسفاري">
+        <Callout title="نطاق هذا القسم" tone="warning">{H.huntIntro}</Callout>
+        <Paragraph>{H.huntNote}</Paragraph>
+        <Heading sub="Safari and equipment photos">صور من السفاري والعتاد</Heading>
+        <div className="cp-grid">{huntPhotos.map(p => <figure className="cp-fig" key={p.file}>
+            <img src={p.img} alt={p.note} loading="lazy" />
+            <figcaption><span>{p.note}</span><small>صورة: {p.credit} · <TextLink href={'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(p.file)}>المصدر</TextLink></small></figcaption>
+        </figure>)}</div>
+        <Caption>الصور لمناظر ومركبات ومخيمات وأدوات فقط، بلا صور لحيوانات مصطادة، وكلها بترخيص حر مع اسم المصور.</Caption>
+        <Heading sub="Big Five">الخمسة الكبار</Heading>
+        <Paragraph>{H.big5}</Paragraph>
+        <Refs items={[H.big5Ref, H.cites]} />
+        {H.countries.map(c => <div className="fauna-order" key={c.en}>
+            <Heading sub={c.en}>{c.ar}</Heading>
+            <ul className="fauna-sp">{c.points.map((p, i) => <li key={i}>{p}</li>)}</ul>
+            <Refs items={c.refs} />
+        </div>)}
+        <Heading sub="Minimum calibres">الحد الأدنى للأعيرة</Heading>
+        <ul className="fauna-sp">{H.calibers.map((p, i) => <li key={i}>{p}</li>)}</ul>
+        <Callout title="تنبيه على المصدر" tone="warning">{H.caliberNote}</Callout>
+        <Refs items={H.caliberRefs} />
+        <Heading sub="Famous safari areas">أشهر مناطق السفاري</Heading>
+        {H.areas.map(a => <div className="fauna-order" key={a.en}>
+            <Heading sub={a.en}>{a.ar}</Heading>
+            <Paragraph>{a.body}</Paragraph>
+            <p className="fauna-refs"><TextLink href={a.ref}>المرجع (ويكيبيديا)</TextLink></p>
+        </div>)}
+        <Heading sub="Debate">الجدل حول الصيد</Heading>
+        <ul className="fauna-sp">{H.debate.map((p, i) => <li key={i}>{p}</li>)}</ul>
+        <Refs items={[H.debateRef]} />
+    </Group>;
+}
+
+
+function Waters() {
+    return <Group label="أنهار وبحيرات وبحار" heading="المسطحات المائية">
+        <Paragraph>أرقام الأطوال والمساحات من مقدمات المقالات المذكورة، وقد تختلف بين المراجع حسب طريقة القياس.</Paragraph>
+        <Heading sub="Rivers">الأنهار</Heading><EntryList items={rivers} />
+        <Heading sub="Lakes, falls and the Rift">البحيرات والشلالات والصدع</Heading><EntryList items={lakes} />
+        <Heading sub="Seas and oceans">البحار والمحيطات</Heading><EntryList items={seas} />
+    </Group>;
+}
+function Habitats() {
+    return <Group label="تنوع البيئات" heading="البيئات الأفريقية">
+        <Paragraph>{habIntro}</Paragraph>
+        <EntryList items={habitats} />
+    </Group>;
+}
+
+
+const mapImg: Record<string, string> = { map1913, map1914, berlin1884, loc1914 };
+function RiverConflicts() {
+    return <Group label="المياه المشتركة" heading="صراعات الأنهار بين المنبع والمصب">
+        <Paragraph>{riversIntro}</Paragraph>
+        <Callout title="تنبيه على التحديث والحياد" tone="warning">{riversNote}</Callout>
+        <Refs items={riverLinks} />
+        <Heading sub="Grand Ethiopian Renaissance Dam">سد النهضة الإثيوبي والنيل</Heading>
+        {gerdFacts.map(f => <Paragraph key={f}>{f}</Paragraph>)}
+        {sides.map(s => <div className="fauna-order" key={s.en}>
+            <Heading sub={s.en}>{s.who}</Heading>
+            {s.points.map(p => <Paragraph key={p}>{p}</Paragraph>)}
+            <p className="fauna-refs"><strong>المصادر: </strong>{s.src.map((r, i) => <React.Fragment key={r.href}>{i > 0 && '، '}<TextLink href={r.href}><bdi dir="ltr">{r.label}</bdi></TextLink></React.Fragment>)}</p>
+        </div>)}
+        <Heading sub="Timeline">أهم المحطات</Heading>
+        {timeline.map(t => <Paragraph key={t.when}><strong>{t.when}: </strong>{t.text}</Paragraph>)}
+        <Heading sub="Analysis and scenarios">مستقبل العلاقات: تحليلات وسيناريوهات</Heading>
+        <Callout title="هذا تحليل وليس تنبؤًا" tone="warning">ما يلي ملخص لسيناريوهات نشرتها مراكز بحثية. هي احتمالات يناقشها خبراء، لا وقائع ولا وعودًا ولا رأيًا لهذا الموقع. كل سيناريو منسوب لمصدره.</Callout>
+        {scenarios.map(s => <div className="fauna-order" key={s.t}>
+            <Heading>{s.t}</Heading>
+            <Paragraph>{s.body}</Paragraph>
+            <p className="fauna-refs"><TextLink href={s.src.href}>المصدر: <bdi dir="ltr">{s.src.label}</bdi></TextLink></p>
+        </div>)}
+        <Heading sub="Other basins">أحواض أخرى: تعاون وتوتر</Heading>
+        <EntryList items={basins} />
+    </Group>;
+}
+function Conflicts() {
+    return <Group label="حروب وصراعات القارة" heading="بؤر الصراع والحروب">
+        <Paragraph>{conflictsIntro}</Paragraph>
+        <Callout title="تنبيه على التحديث" tone="warning">{conflictsNote}</Callout>
+        <Refs items={conflictRefs} />
+        <Heading sub="Ongoing conflicts">صراعات جارية حسب المراجع</Heading><EntryList items={ongoing} />
+        <Heading sub="Civil wars and insurgencies">حروب أهلية وتمردات انتهت</Heading><EntryList items={civilWars} />
+        <Heading sub="Wars between states">حروب بين دول</Heading><EntryList items={interstate} />
+    </Group>;
+}
+function Explorers() {
+    return <Group label="من الملاحين الأوائل إلى علماء اليوم" heading="المستكشفون">
+        <Paragraph>أبرز من استكشفوا أفريقيا ودرسوها، مرتبين تقريبًا زمنيًا. ملاحظة: كثير من هؤلاء عملوا في ظل الاستعمار، وسبقهم سكان القارة أنفسهم إلى كل مكان وصلوا إليه.</Paragraph>
+        <EntryList items={explorers} />
+        <Heading sub="Modern researchers">علماء ميدانيون في العصر الحديث</Heading>
+        <EntryList items={modern} />
+    </Group>;
+}
+function HuntersHistory() {
+    return <Group label="سياق تاريخي" heading="أشهر الصيادين في أفريقيا">
+        <Callout title="ملاحظة" tone="warning">{huntersNote}</Callout>
+        <EntryList items={hunters} />
+    </Group>;
+}
+function Colonial() {
+    return <Group label="التدافع على أفريقيا" heading="الخرائط الاستعمارية">
+        <Paragraph>{colonialIntro}</Paragraph>
+        <ColonialMap />
+        <EntryList items={colonial} />
+        <Heading sub="Historical maps">خرائط وصور تاريخية</Heading>
+        {colonialMaps.map(m => <div className="fauna-order" key={m.slug}>
+            <Photos label={m.ar} items={[{ src: mapImg[m.slug], alt: m.alt }]} />
+            <Caption>{m.ar}. المصدر: {m.credit}. <TextLink href={m.url || 'https://commons.wikimedia.org/wiki/File:' + m.file}>{m.url ? 'صفحة الخريطة في مكتبة الكونغرس' : 'صفحة الملف'}</TextLink></Caption>
+        </div>)}
+        <Callout title="كيف رُسمت الحدود" tone="warning">رُسمت معظم الحدود في أوروبا بين القوى المتنافسة وبالاتفاقات بينها، لا بحسب الشعوب واللغات، فقسمت جماعات واحدة بين دول، وجمعت جماعات متباينة في دولة واحدة. هذا التفسير عام ومبني على مقالات التدافع ومؤتمر برلين المذكورة، لا على دراسة لكل حدود على حدة.</Callout>
+    </Group>;
+}
+
+
+type Hit = { sec: string; to: string; title: string; sub: string; text: string; ref?: string };
+const baseIndex: Hit[] = [
+    ...peoples.map(e => ({ sec: 'الشعوب', to: '/peoples', title: e.ar, sub: e.en, text: e.body, ref: e.ref })),
+    ...ethnicGroups.flatMap(g => g.items.map(e => ({ sec: 'الشعوب', to: '/peoples', title: e.ar, sub: e.en, text: e.body, ref: e.ref }))),
+    ...civs.map(e => ({ sec: 'الحضارات', to: '/civilizations', title: e.ar, sub: e.en, text: e.body, ref: e.ref })),
+    ...rels.map(e => ({ sec: 'الأديان', to: '/religions', title: e.ar, sub: e.en, text: e.body, ref: e.ref })),
+    ...rivers.map(e => ({ sec: 'المسطحات المائية', to: '/waters', title: e.ar, sub: e.en, text: e.body, ref: e.ref })),
+    ...lakes.map(e => ({ sec: 'المسطحات المائية', to: '/waters', title: e.ar, sub: e.en, text: e.body, ref: e.ref })),
+    ...seas.map(e => ({ sec: 'المسطحات المائية', to: '/waters', title: e.ar, sub: e.en, text: e.body, ref: e.ref })),
+    ...habitats.map(e => ({ sec: 'البيئات', to: '/habitats', title: e.ar, sub: e.en, text: e.body, ref: e.ref })),
+    ...explorers.map(e => ({ sec: 'المستكشفون', to: '/explorers', title: e.ar, sub: e.en, text: e.body, ref: e.ref })),
+    ...modern.map(e => ({ sec: 'المستكشفون', to: '/explorers', title: e.ar, sub: e.en, text: e.body, ref: e.ref })),
+    ...[...ongoing, ...civilWars, ...interstate].map(e => ({ sec: 'الصراعات', to: '/conflicts', title: e.ar, sub: e.en, text: e.body, ref: e.ref })),
+    ...basins.map(e => ({ sec: 'صراعات الأنهار', to: '/rivers', title: e.ar, sub: e.en, text: e.body, ref: e.ref })),
+    ...sides.map(s => ({ sec: 'صراعات الأنهار', to: '/rivers', title: s.who + ' (سد النهضة)', sub: s.en, text: s.points.join(' ') })),
+    ...hunters.map(e => ({ sec: 'الصيادون', to: '/hunters', title: e.ar, sub: e.en, text: e.body, ref: e.ref })),
+    ...colonial.map(e => ({ sec: 'الخرائط الاستعمارية', to: '/colonial', title: e.ar, sub: e.en, text: e.body, ref: e.ref })),
+    ...H.countries.map(c => ({ sec: 'الصيد والسفاري', to: '/hunting', title: c.ar, sub: c.en, text: c.points.join(' ') })),
+    ...H.areas.map(a => ({ sec: 'الصيد والسفاري', to: '/hunting', title: a.ar, sub: a.en, text: a.body, ref: a.ref })),
+    ...countries.map(c => ({ sec: 'الدول', to: '/map', title: c.ar, sub: c.en, text: 'العاصمة: ' + c.cap })),
+];
+function SearchPage() {
+    const loaded = useAnimals();
+    const index = React.useMemo<Hit[]>(() => [...(loaded ?? []).map(a => ({ sec: 'الحيوانات', to: '/animals', title: a.ar, sub: a.en + ' · ' + a.lat, text: [a.hab, a.reg, a.note, a.diet].join(' ') })), ...baseIndex], [loaded]);
+    const [q, setQ] = React.useState('');
+    const qq = q.trim().toLowerCase();
+    const res = qq ? index.filter(h => [h.title, h.sub, h.text].join(' ').toLowerCase().includes(qq)) : [];
+    return <Group label={`${index.length} مادة في كل الأقسام`} heading="بحث في الموسوعة كلها">
+        <input className="fauna-search" type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="ابحث عن أي شيء: حيوان، دولة، نهر، شعب، مستكشف..." aria-label="بحث في كل الموسوعة" />
+        {qq && <Paragraph>{res.length} نتيجة</Paragraph>}
+        {res.slice(0, 60).map((h, i) => <div className="fauna-order" key={i}>
+            <Heading sub={`${h.sec} · ${h.sub}`}>{h.title}</Heading>
+            <Paragraph>{h.text.length > 220 ? h.text.slice(0, 220) + '...' : h.text}</Paragraph>
+            <p className="fauna-refs"><NavLink to={h.to}>فتح القسم: {h.sec}</NavLink></p>
+        </div>)}
+        {res.length > 60 && <Paragraph>تظهر أول 60 نتيجة. اكتب كلمة أدق.</Paragraph>}
+    </Group>;
+}
+
+function Regions() {
+    return <Group label="شمال وغرب ووسط وشرق وجنوب" heading="حسب المنطقة">
+        <Paragraph>أمثلة بارزة من كل منطقة، وبعض الأنواع تعيش في أكثر من منطقة.</Paragraph>
+        {regions.map(r => <div className="fauna-order" key={r.n}>
+            <Heading sub={r.lat}>{r.n}. {r.ar}</Heading>
+            <Paragraph><strong>البيئات: </strong>{r.habitat}.</Paragraph>
+            <p className="fauna-label">أمثلة</p>
+            <ul className="fauna-sp">{r.sp.split('، ').map((t, i) => <li key={i}><Mixed text={t.replace(/\.$/, '')} /></li>)}</ul>
+        </div>)}
+    </Group>;
+}
+
+export function App() {
+    return <FileCard lang="ar" dir="rtl">
+        <Watermark />
+        <div className="fauna-band" aria-hidden="true" />
+        <Hero />
+        <Header title="موسوعة أفريقيا" fact="حيوانات وشعوب وجغرافيا وتاريخ" intro="موسوعة عن القارة: تصنيف علمي لحيوانات القارة: ثدييات وطيور وزواحف وبرمائيات وأسماك وحشرات وكل اللافقاريات، مرتب بالرتب والفصائل، مع أبرز الأنواع وتوزيعها على مناطق القارة." />
+        <nav className="file-nav" aria-label="الأقسام">
+            <NavLink to="/" end>الملخص</NavLink>
+            <NavLink to="/search">بحث</NavLink>
+            <NavLink to="/animals">البطاقات</NavLink>
+            <NavLink to="/map">الخريطة</NavLink>
+            <NavLink to="/countries">صور الدول</NavLink>
+            <NavLink to="/peoples">الشعوب</NavLink>
+            <NavLink to="/civilizations">الحضارات</NavLink>
+            <NavLink to="/religions">الأديان</NavLink>
+            <NavLink to="/waters">المسطحات المائية</NavLink>
+            <NavLink to="/habitats">البيئات</NavLink>
+            <NavLink to="/hunting">الصيد والسفاري</NavLink>
+            <NavLink to="/explorers">المستكشفون</NavLink>
+            <NavLink to="/hunters">الصيادون</NavLink>
+            <NavLink to="/conflicts">الصراعات</NavLink>
+            <NavLink to="/rivers">صراعات الأنهار</NavLink>
+            <NavLink to="/colonial">الخرائط الاستعمارية</NavLink>
+            <NavLink to="/mammals">الثدييات</NavLink>
+            <NavLink to="/birds">الطيور</NavLink>
+            <NavLink to="/reptiles">زواحف وبرمائيات</NavLink>
+            <NavLink to="/fish">الأسماك</NavLink>
+            <NavLink to="/invertebrates">اللافقاريات</NavLink>
+            <NavLink to="/regions">المناطق</NavLink>
+        </nav>
+        <Routes>
+            <Route path="/" element={<Overview />} />
+            <Route path="/animals" element={<Gallery />} />
+            <Route path="/map" element={<MapView />} />
+            <Route path="/countries" element={<CountryGallery />} />
+            <Route path="/peoples" element={<Peoples />} />
+            <Route path="/civilizations" element={<Civs />} />
+            <Route path="/religions" element={<Religions />} />
+            <Route path="/hunting" element={<Hunting />} />
+            <Route path="/search" element={<SearchPage />} />
+            <Route path="/waters" element={<Waters />} />
+            <Route path="/explorers" element={<Explorers />} />
+            <Route path="/hunters" element={<HuntersHistory />} />
+            <Route path="/conflicts" element={<Conflicts />} />
+            <Route path="/rivers" element={<RiverConflicts />} />
+            <Route path="/colonial" element={<Colonial />} />
+            <Route path="/habitats" element={<Habitats />} />
+            <Route path="/mammals" element={<List label="الثدييات" intro="صنف الثدييات {Mammalia}. رتب موجودة في أفريقيا وبعض الرتب البحرية على سواحلها." orders={mammals} />} />
+            <Route path="/birds" element={<List label="الطيور" intro="صنف الطيور {Aves}. أفريقيا بها نحو خُمس طيور العالم تقريبًا." orders={birds} />} />
+            <Route path="/reptiles" element={<>
+                <List label="الزواحف" intro="صنف الزواحف {Reptilia}." orders={reptiles} />
+                <List label="البرمائيات" intro="صنف البرمائيات {Amphibia}." orders={amphibians} />
+            </>} />
+            <Route path="/fish" element={<List label="الأسماك" intro="أسماك المياه العذبة والبحر. القارة فيها أحواض وبحيرات من أغنى ما في العالم بالأسماك." orders={fish} />} />
+            <Route path="/invertebrates" element={<>
+                <List label="الحشرات" intro="صنف الحشرات {Insecta}. أكبر مجموعة حيوانية في القارة، وهذه الرتب الرئيسية فقط مع أمثلة." orders={insects} />
+                <List label="العنكبوتيات وباقي اللافقاريات" intro="العقارب والعناكب والقراد، ثم الألفيات والقشريات والرخويات والديدان." orders={others} />
+            </>} />
+            <Route path="/regions" element={<Regions />} />
+        </Routes>
+        <div className="fauna-band" aria-hidden="true" />
+        <Closing>أنواع كل مجموعة تقديرية وغير حصرية. بطاقات الحيوانات مراجعة على ويكيبيديا، وصورها من ويكيميديا كومنز بتراخيصها، وحدود الدول من Natural Earth. درجة الخطر تقدير عام وليست تصنيفًا رسميًا. راجع قوائم الاتحاد الدولي لحماية الطبيعة (IUCN) لحالة كل نوع، ومصادر أكاديمية أخرى ستُضاف في الدفعات التالية.</Closing>
+    </FileCard>;
+}

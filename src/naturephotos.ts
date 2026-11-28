@@ -1,0 +1,80 @@
+import n_Afromontane from './photos/n_Afromontane.jpg';
+import n_Atlantic_Ocean from './photos/n_Atlantic_Ocean.jpg';
+import n_Congo_River from './photos/n_Congo_River.jpg';
+import n_Congolian_rainforests from './photos/n_Congolian_rainforests.jpg';
+import n_Ethiopian_Highlands from './photos/n_Ethiopian_Highlands.jpg';
+import n_Fynbos from './photos/n_Fynbos.jpg';
+import n_Great_Rift_Valley from './photos/n_Great_Rift_Valley.jpg';
+import n_Gulf_of_Guinea from './photos/n_Gulf_of_Guinea.jpg';
+import n_Indian_Ocean from './photos/n_Indian_Ocean.jpg';
+import n_Kalahari_Desert from './photos/n_Kalahari_Desert.jpg';
+import n_Lake_Chad from './photos/n_Lake_Chad.jpg';
+import n_Lake_Kivu from './photos/n_Lake_Kivu.jpg';
+import n_Lake_Malawi from './photos/n_Lake_Malawi.jpg';
+import n_Lake_Nasser from './photos/n_Lake_Nasser.jpg';
+import n_Lake_Tanganyika from './photos/n_Lake_Tanganyika.jpg';
+import n_Lake_Turkana from './photos/n_Lake_Turkana.jpg';
+import n_Lake_Victoria from './photos/n_Lake_Victoria.jpg';
+import n_Limpopo_River from './photos/n_Limpopo_River.jpg';
+import n_Madagascar_spiny_forests from './photos/n_Madagascar_spiny_forests.jpg';
+import n_Mangrove from './photos/n_Mangrove.jpg';
+import n_Mediterranean_Sea from './photos/n_Mediterranean_Sea.jpg';
+import n_Miombo from './photos/n_Miombo.jpg';
+import n_Mount_Kilimanjaro from './photos/n_Mount_Kilimanjaro.jpg';
+import n_Mozambique_Channel from './photos/n_Mozambique_Channel.jpg';
+import n_Namib from './photos/n_Namib.jpg';
+import n_Niger_River from './photos/n_Niger_River.jpg';
+import n_Nile from './photos/n_Nile.jpg';
+import n_Nile_Delta from './photos/n_Nile_Delta.jpg';
+import n_Okavango_Delta from './photos/n_Okavango_Delta.jpg';
+import n_Orange_River from './photos/n_Orange_River.jpg';
+import n_Red_Sea from './photos/n_Red_Sea.jpg';
+import n_Sahara from './photos/n_Sahara.jpg';
+import n_Sahel from './photos/n_Sahel.jpg';
+import n_Savanna from './photos/n_Savanna.jpg';
+import n_Senegal_River from './photos/n_Senegal_River.jpg';
+import n_Serengeti from './photos/n_Serengeti.jpg';
+import n_Succulent_Karoo from './photos/n_Succulent_Karoo.jpg';
+import n_Victoria_Falls from './photos/n_Victoria_Falls.jpg';
+import n_Zambezi from './photos/n_Zambezi.jpg';
+export const naturePhotos: Record<string, { img: string; note: string; credit: string; file: string }> = {
+  'Afromontane': { img: n_Afromontane, note: 'غابة جبل إلغون', credit: 'Kristina Just, Copenhagen (https://www.flickr.com/photos/kristinajust/) · CC BY-SA 2.0', file: 'Mount_Elgon_Forest.jpg' },
+  'Atlantic Ocean': { img: n_Atlantic_Ocean, note: 'ساحل المحيط الأطلسي قرب كيب تاون', credit: 'Dietmar Rabich · CC BY-SA 4.0', file: 'Cape_Town_(ZA),_Sea_Point_Promenade,_Küste_--_2024_--_3632.jpg' },
+  'Congo River': { img: n_Congo_River, note: '', credit: 'MONUSCO/Myriam Asmani · CC BY-SA 2.0', file: 'Aerial_view_of_the_Congo_River_near_Kisangani.jpg' },
+  'Congolian rainforests': { img: n_Congolian_rainforests, note: '', credit: 'MONUSCO Photos · CC BY-SA 2.0', file: 'Photo_of_the_day_11.10.2015_(21868921339).jpg' },
+  'Ethiopian Highlands': { img: n_Ethiopian_Highlands, note: '', credit: 'Hulivili · CC BY 2.0', file: 'Semien_Mountains_13.jpg' },
+  'Fynbos': { img: n_Fynbos, note: '', credit: 'S Molteno · Public domain', file: 'Peninsula_Sandstone_Fynbos_-_Cape_Town_8.JPG' },
+  'Great Rift Valley': { img: n_Great_Rift_Valley, note: 'وادي الصدع الجنوبي في كينيا', credit: 'Tony0991 · CC BY-SA 4.0', file: 'Southern_Rift_Valley.jpg' },
+  'Gulf of Guinea': { img: n_Gulf_of_Guinea, note: 'قوارب الصيد في إيدينو بالكاميرون على خليج غينيا', credit: 'Blaizo 237 · CC BY-SA 4.0', file: 'Fishing_boats_Idenau_cameroon.jpg' },
+  'Indian Ocean': { img: n_Indian_Ocean, note: 'شاطئ باجي في زنجبار', credit: 'Matt Kieffer from London, United Kingdom · CC BY-SA 2.0', file: 'Paje_beach_at_low_tide.jpg' },
+  'Kalahari Desert': { img: n_Kalahari_Desert, note: 'حوض ماكغاديكغادي الملحي في بوتسوانا ضمن حوض الكالاهاري', credit: 'Diego Delso · CC BY-SA 4.0', file: 'Salar_del_parque_nacional_Makgadikgadi_Pans,_Botsuana,_2018-07-30,_DD_37.jpg' },
+  'Lake Chad': { img: n_Lake_Chad, note: 'صورة التقطتها محطة الفضاء الدولية', credit: 'NASA · Public domain', file: 'ISS-42_Lake_Chad_and_arid_landscapes_of_the_Sahara.jpg' },
+  'Lake Kivu': { img: n_Lake_Kivu, note: 'بحيرة كيفو عند غيسيني، رواندا', credit: 'Arafat Abdallah · CC BY-SA 4.0', file: 'Lake_Kivu_at_Gisenyi,_Rwanda.jpg' },
+  'Lake Malawi': { img: n_Lake_Malawi, note: 'كيب ماكلير على بحيرة ملاوي', credit: 'Hans Hillewaert · CC BY-SA 4.0', file: 'Otter_Point,_Cape_Maclear_(Malawi).jpg' },
+  'Lake Nasser': { img: n_Lake_Nasser, note: '', credit: ' · CC BY-SA 3.0', file: 'Lake_Nasser_Vista.jpg' },
+  'Lake Tanganyika': { img: n_Lake_Tanganyika, note: 'ميناء كيغوما على الشاطئ التنزاني', credit: 'Erasmus Kamugisha · CC BY-SA 4.0', file: 'Lake_Tanganyika_,Kigoma_port.jpg' },
+  'Lake Turkana': { img: n_Lake_Turkana, note: '', credit: 'AdamPG · CC BY-SA 3.0', file: 'Lake_turkana.jpg' },
+  'Lake Victoria': { img: n_Lake_Victoria, note: 'ضفاف بحيرة فيكتوريا عند جزر سيسي', credit: 'Jiame Josh · CC BY-SA 4.0', file: 'Shores_of_Lake_Victoria_at_Ssese_Islands.jpg' },
+  'Limpopo River': { img: n_Limpopo_River, note: '', credit: 'Department of Defense. American Forces Information Service. Defense Visual Infor · Public domain', file: 'Limpopo.jpg' },
+  'Madagascar spiny forests': { img: n_Madagascar_spiny_forests, note: '', credit: 'JialiangGao www.peace-on-earth.org · CC BY-SA 4.0', file: 'Spiny_Forest_Ifaty_Madagascar.jpg' },
+  'Mangrove': { img: n_Mangrove, note: 'غابات المانغروف في غامبيا', credit: 'Katim Seringe Touray · CC BY-SA 4.0', file: 'Sun_setting_over_the_mangrove_swamps_along_Bintang_Bolong,_The_Gambia.jpg' },
+  'Mediterranean Sea': { img: n_Mediterranean_Sea, note: 'الساحل التونسي', credit: 'Beeman.17 · CC BY-SA 4.0', file: 'Tunisian_Coast.jpg' },
+  'Miombo': { img: n_Miombo, note: '', credit: 'Dr. Thomas Wagner, Environmental and Agricultural Consulting and Research · CC BY-SA 3.0', file: 'Nyika_miombo.jpg' },
+  'Mount Kilimanjaro': { img: n_Mount_Kilimanjaro, note: '', credit: 'Sergey Pesterev · CC BY-SA 4.0', file: 'Kilimanjaro_from_Amboseli.jpg' },
+  'Mozambique Channel': { img: n_Mozambique_Channel, note: 'أرخبيل مايوت في القناة، من محطة الفضاء الدولية', credit: 'NASA Johnson Space Center · Public domain', file: 'The_Mayotte_archipelago,_a_French_overseas_department_and_region_(iss071e345427).jpg' },
+  'Namib': { img: n_Namib, note: 'الكثيب 45 في سوسوسفلاي', credit: 'Giles Laurent · CC BY-SA 4.0', file: '006_Dune_45_in_Sossusvlei_at_sunrise_Photo_by_Giles_Laurent.jpg' },
+  'Niger River': { img: n_Niger_River, note: '', credit: 'NigerTZai · CC BY-SA 4.0', file: 'Niger,_Niamey,_Pont_Kennedy_(1).jpg' },
+  'Nile': { img: n_Nile, note: '', credit: 'Fiktube · CC BY-SA 4.0', file: 'Beautiful_nature_along_Nile_River_01.jpg' },
+  'Nile Delta': { img: n_Nile_Delta, note: 'صورة أقمار صناعية (لاندسات) بألوان زائفة', credit: 'NASA · Public domain', file: 'Nile_delta_landsat_false_color.jpg' },
+  'Okavango Delta': { img: n_Okavango_Delta, note: '', credit: 'Joachim Huber · CC BY-SA 2.0', file: 'Okavango_Delta,_Botswana1.jpg' },
+  'Orange River': { img: n_Orange_River, note: '', credit: 'paffy · CC BY-SA 2.0', file: 'OrangeRiverUpington.jpg' },
+  'Red Sea': { img: n_Red_Sea, note: 'مياه البحر الأحمر', credit: 'kallerna · CC BY-SA 3.0', file: 'Coral_reefs_in_the_Red_Sea.jpg' },
+  'Sahara': { img: n_Sahara, note: 'كثبان إرغ الشبي في المغرب', credit: 'Thomas Fuhrmann · CC BY-SA 4.0', file: 'Erg_Chebbi_sunset.jpg' },
+  'Sahel': { img: n_Sahel, note: 'مسجد في بوركينا فاسو', credit: 'Adam Jones, Ph.D. · CC BY-SA 3.0', file: 'Mud_Mosque_-_Bani_-_Sahel_Region_-_Burkina_Faso_-_02.jpg' },
+  'Savanna': { img: n_Savanna, note: 'سافانا منتزه تارانغيري', credit: 'ProfessorX · Public domain', file: 'Tarangire-Natpark800600.jpg' },
+  'Senegal River': { img: n_Senegal_River, note: '', credit: 'WILLAV-FR · CC BY-SA 4.0', file: 'WL-Sénégal-Rosso-Traversée_du_fleuve_Sénégal.jpg' },
+  'Serengeti': { img: n_Serengeti, note: 'هجرة حيوانات الغنو في سيرينغيتي', credit: 'Wolves201 · CC BY-SA 4.0', file: 'Serengeti_wildebeest_migration_JF.jpg' },
+  'Succulent Karoo': { img: n_Succulent_Karoo, note: '', credit: 'LBM1948 · CC BY-SA 4.0', file: 'Suráfrica,_Goegap_01.jpg' },
+  'Victoria Falls': { img: n_Victoria_Falls, note: '', credit: 'Diego Delso · CC BY-SA 4.0', file: 'Cataratas_Victoria,_Zambia-Zimbabue,_2018-07-27,_DD_04.jpg' },
+  'Zambezi': { img: n_Zambezi, note: '', credit: 'Brian McMorrow · CC BY-SA 2.5', file: 'Zambezi_River_at_junction_of_Namibia,_Zambia,_Zimbabwe_&_Botswana.jpg' },
+};
