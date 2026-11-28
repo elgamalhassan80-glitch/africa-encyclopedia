@@ -69,7 +69,7 @@ const continentStats = [
     { label: 'العمر الوسيط', value: '19.0 سنة سنة 2023: أفريقيا أصغر قارات العالم سنًا' },
     { label: 'الشباب', value: 'نحو 70% من سكان أفريقيا جنوب الصحراء تحت سن الثلاثين' },
     { label: 'الناتج المحلي الإجمالي', value: 'نحو 2.97 تريليون دولار بالأسعار الجارية سنة 2024، منها نحو 2.02 تريليون لأفريقيا جنوب الصحراء' },
-    { label: 'اللغات', value: 'من 800 إلى 1,000 لغة، تُصنف في أربع أسرة لغوية كبرى' },
+    { label: 'اللغات', value: 'نحو ثلث لغات العالم: تقدرها اليونسكو بين 1,500 و3,000 لغة، وسجلّ إثنولوج 2,193 لغة حية سنة 2025؛ يتسع الفرق حسب التمييز بين اللغة واللهجة، وتُصنف في أسر لغوية كبرى منها النيجر-كونغو والأفروآسيوية' },
     { label: 'الجماعات العرقية', value: 'عدة آلاف من المجتمعات والجماعات العرقية المختلفة' },
     { label: 'المساحة', value: 'نحو 30.07 مليون كيلومتر مربع، أي 20.2% من يابسة العالم' },
 ];
@@ -78,7 +78,8 @@ const continentStatSources = [
     { label: 'UN World Population Prospects 2024 - median age (2023)', href: 'https://population.un.org/dataportal/data/indicators/67/locations/903,935,908,904,905,909/start/2023/end/2023/table/pivotbylocation' },
     { label: 'UNECA policy brief - 70% of sub-Saharan Africa under 30', href: 'https://knowledgehub-sro-na.uneca.org/wp-content/uploads/2025/06/Policy-brief-on-Demographic-dividend-and-migration-in-Africa-challenges-and-policy-options-En.pdf' },
     { label: 'IMF World Economic Outlook - Africa GDP (2024)', href: 'https://www.imf.org/external/datamapper/NGDPD@WEO/AFQ' },
-    { label: 'Britannica - African languages', href: 'https://kids.britannica.com/students/article/African-languages/272746' },
+    { label: 'UNESCO - languages in Africa (2025): a third of world languages, est. 1,500-3,000', href: 'https://www.unesco.org/en/articles/unesco-and-promotion-languages-africa-cultural-diversity-and-multilingualism' },
+    { label: 'Our World in Data / Ethnologue - living languages in Africa: 2,193 (2025)', href: 'https://ourworldindata.org/grapher/living-languages?country=&tab=table' },
     { label: 'Britannica - Africa: people', href: 'https://kids.britannica.com/kids/assembly/view/219559' },
     { label: 'UNECA - Africa land area 30,065,000 km2 (2024)', href: 'https://archive.uneca.org/archive2/eca-events/sites/default/files/resources/documents/acs/un-ggm/tenth-meeting_2024/en_overarching_geospatial_information_governance_for_africa.pdf' },
 ];
