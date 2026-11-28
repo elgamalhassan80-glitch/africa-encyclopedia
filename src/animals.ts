@@ -229,7 +229,7 @@ import p228 from './photos/rainbow-agama.jpg';
 import p229 from './photos/egyptian-mastigure.jpg';
 import p230 from './photos/mozambique-spitting-cobra.jpg';
 import p231 from './photos/kihansi-spray-toad.jpg';
-import p232 from './photos/african-lungfish.jpg';
+import p232 from './photos/marbled-lungfish.jpg';
 import p233 from './photos/mormyridae.jpg';
 import p234 from './photos/cichlid.jpg';
 import p235 from './photos/african-sharptooth-catfish.jpg';
@@ -4870,24 +4870,24 @@ const raw:Omit<Animal,'photo'>[]=[
 "wiki": "Kihansi_spray_toad"
 },
 {
-"iucn": "",
+"iucn": "LC",
 "cites": "",
 "n": 232,
 "g": "fish",
-"ar": "السمكة الرئوية الأفريقية",
-"en": "African lungfish",
-"lat": "Protopterus annectens",
-"codes": "W",
+"ar": "السمكة الرئوية الرخامية",
+"en": "Marbled lungfish",
+"lat": "Protopterus aethiopicus",
+"codes": "WCES",
 "dg": 0,
-"reg": "أفريقيا",
-"hab": "مستنقعات موسمية",
-"size": "حتى نحو 1 م",
-"diet": "رخويات وأسماك",
-"note": "ينام في جحر طيني أشهرًا خلال الجفاف.",
+"reg": "واسعة الانتشار في أفريقيا: حوض النيل والكونغو وغرب وشرق القارة",
+"hab": "أنهار وبحيرات ومستنقعات موسمية",
+"size": "حتى نحو مترين، من أكبر الأسماك الرئوية",
+"diet": "رخويات وقشريات وأسماك صغيرة",
+"note": "تتنفس الهواء، وتدخل في سبات داخل شرنقة طينية أشهرًا خلال الجفاف.",
 "lic": "CC BY 2.5",
-"artist": "Gőtehal.jpg: Mathae",
-"file": "Gőtehal-2.jpg",
-"wiki": "Protopterus"
+"artist": "OpenCage",
+"file": "Marbled lungfish 1.jpg",
+"wiki": "Marbled_lungfish"
 },
 {
 "iucn": "",
