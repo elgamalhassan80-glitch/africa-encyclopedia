@@ -531,7 +531,7 @@ function SearchPage() {
 }
 
 function Regions() {
-    return <Group label="شمال وغرب ووسط وشرق وجنوب" heading="حسب المنطقة">
+    return <Group label="شمال وغرب ووسط وشرق وجنوب" heading="مناطق توزيع الحيوانات">
         <Paragraph>أمثلة بارزة من كل منطقة، وبعض الأنواع تعيش في أكثر من منطقة.</Paragraph>
         {regions.map(r => <div className="fauna-order" key={r.n}>
             <Heading sub={r.lat}>{r.n}. {r.ar}</Heading>
@@ -574,7 +574,7 @@ export function App() {
             <NavLink to="/fish">الأسماك</NavLink>
             <NavLink to="/invertebrates">اللافقاريات</NavLink>
             <NavLink to="/plants">النباتات والزراعة</NavLink>
-            <NavLink to="/regions">المناطق</NavLink>
+            <NavLink to="/regions">مناطق توزيع الحيوانات</NavLink>
         </nav>
         <Routes>
             <Route path="/" element={<Overview />} />
