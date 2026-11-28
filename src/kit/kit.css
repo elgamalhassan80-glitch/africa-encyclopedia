@@ -24,4 +24,15 @@ body { margin: 0; color: var(--ds-ink); font: 17px/1.7 "Noto Naskh Arabic", "Seg
 .kit-eyebrow { margin: 0; color: var(--ds-ink-2); font-size: .85em; display: flex; gap: 8px; align-items: center; } .kit-eyebrow span { background: #e8b540; color: #1b1b1b; border-radius: 6px; padding: 0 8px; font-weight: 700; }
 .kit-links { display: flex; gap: 16px; flex-wrap: wrap; margin: 10px 0 0; font-size: .9em; }
 .kit-closing { margin-top: 24px; font-size: .85em; color: var(--ds-ink-2); }
-.gt-box{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:60;width:34px;height:34px;padding:0;border-radius:0 10px 10px 0;background:rgba(10,40,26,.92);border:1px solid rgba(251,240,214,.3);border-left:0;overflow:hidden;cursor:pointer;text-align:left;font-size:0}.gt-box::before{content:'A/ع';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fbf0d6;font-family:sans-serif;pointer-events:none}.gt-box:focus-within{width:170px;height:auto;padding:5px 6px}.gt-box:focus-within::before{display:none}.gt-box .goog-te-gadget{font-size:0!important;opacity:0}.gt-box:focus-within .goog-te-gadget{opacity:1}.gt-box .goog-te-gadget .goog-te-combo{font-size:12px;max-width:150px}.VIpgJd-ZVi9od-ORHb-OEVmcd,iframe.goog-te-banner-frame,.goog-te-banner-frame.skiptranslate{display:none!important}body{top:0!important}.gt-box .goog-te-gadget{color:#fbf0d6}
+.gt-hidden{position:fixed;left:0;bottom:0;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}.VIpgJd-ZVi9od-ORHb-OEVmcd,iframe.goog-te-banner-frame,.goog-te-banner-frame.skiptranslate{display:none!important}body{top:0!important}
+.lang-menu{position:fixed;top:8px;left:8px;z-index:80;font-family:inherit}
+#lang-btn{display:flex;align-items:center;gap:6px;height:34px;padding:0 10px;border-radius:10px;background:rgba(8,28,19,.94);color:#fbf0d6;border:1px solid rgba(240,200,90,.5);font:600 13px/1 inherit;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.5)}
+#lang-btn:hover,#lang-btn[aria-expanded=true]{border-color:#e9b84a}
+.lang-ico{font:700 12px/1 sans-serif;color:#e9b84a}
+#lang-panel{list-style:none;margin:6px 0 0;padding:4px;width:210px;max-height:min(75vh,480px);overflow:auto;background:rgba(8,28,19,.98);border:1px solid rgba(240,200,90,.4);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.6)}
+#lang-panel[hidden]{display:none}
+#lang-panel button{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;padding:9px 10px;background:none;border:0;border-radius:8px;color:#fbf0d6;font:500 14px/1.2 inherit;cursor:pointer;text-align:start}
+#lang-panel button i{font-style:normal;font-size:11px;opacity:.65}
+#lang-panel button:hover,#lang-panel button:focus-visible{background:rgba(240,200,90,.15)}
+#lang-panel button.on{background:rgba(240,200,90,.25);color:#f5cf6a}
+#lang-panel button.on::after{content:'✓';margin-inline-start:4px}.gt-box .goog-te-gadget{color:#fbf0d6}
