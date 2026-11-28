@@ -12,6 +12,14 @@ import r289 from './photos/sandfish-skink.jpg';
 import r290 from './photos/shield-nosed-cobra.jpg';
 import r291 from './photos/saharan-spiny-tailed-lizard.jpg';
 import r292 from './photos/african-giant-shrew.jpg';
+import r293 from './photos/nubian-ibex.jpg';
+import r294 from './photos/bushbuck.jpg';
+import r295 from './photos/white-backed-vulture.jpg';
+import r296 from './photos/spur-winged-goose.jpg';
+import r297 from './photos/ball-python.jpg';
+import r298 from './photos/rinkhals.jpg';
+import r299 from './photos/termite.jpg';
+import r300 from './photos/honey-bee.jpg';
 import type { Animal2 } from './animals2';
 const raw: Animal2[] = [
  {
@@ -293,7 +301,167 @@ const raw: Animal2[] = [
   "artist": "Henry Fairfield Osborn (Congo Expedition of the American Museum)",
   "file": "The Congo Expedition of the American Museum of Natural History (1919) (20680539435).jpg",
   "wiki": "Crocidura_olivieri"
+ },
+ {
+  "iucn": "VU",
+  "cites": "",
+  "n": 293,
+  "g": "mammals",
+  "ar": "وعل نوبي",
+  "en": "Nubian ibex",
+  "lat": "Capra nubiana",
+  "codes": "NE",
+  "dg": 0,
+  "reg": "شرق أفريقيا وشبه الجزيرة العربية؛ في أفريقيا: مصر والسودان وإريتريا وإثيوبيا",
+  "hab": "جبال ومنحدرات صخرية صحراوية",
+  "size": "الرأس والجسم نحو 105 إلى 125 سم، والوزن 25 إلى 70 كجم، وقرون الذكر حتى نحو متر",
+  "diet": "أعشاب وشجيرات وأوراق",
+  "note": "يقفز بثقة على الحواف شبه العمودية، وتتقاتل الذكور بالقرون في موسم التزاوج.",
+  "lic": "CC BY 2.5",
+  "artist": "netzach farbiash (PikiWiki Israel)",
+  "file": "PikiWiki Israel 38769 Male Ibex.jpg",
+  "wiki": "Nubian_ibex"
+ },
+ {
+  "iucn": "LC",
+  "cites": "",
+  "n": 294,
+  "g": "mammals",
+  "ar": "ظبي الأحراش",
+  "en": "Bushbuck",
+  "lat": "Tragelaphus scriptus",
+  "codes": "WCES",
+  "dg": 0,
+  "reg": "واسع الانتشار في أفريقيا جنوب الصحراء",
+  "hab": "أحراش وأطراف الغابات والمناطق النهرية",
+  "size": "الرأس والجسم 100 إلى 150 سم، والوزن 40 إلى 80 كجم",
+  "diet": "أوراق وشجيرات وأعشاب وفواكه",
+  "note": "من أكثر الظباء انتشارًا، ويُرى عادة منفردًا قرب الغطاء الكثيف.",
+  "lic": "CC BY-SA 4.0",
+  "artist": "Hans Hillewaert",
+  "file": "Tragelaphus scriptus (male).jpg",
+  "wiki": "Bushbuck"
+ },
+ {
+  "iucn": "CR",
+  "cites": "",
+  "n": 295,
+  "g": "birds",
+  "ar": "نسر أبيض الظهر",
+  "en": "White-backed vulture",
+  "lat": "Gyps africanus",
+  "codes": "WCES",
+  "dg": 0,
+  "reg": "من الساحل غربًا إلى إثيوبيا وشرق أفريقيا وجنوبها",
+  "hab": "سافانا وأراضٍ مفتوحة",
+  "size": "الرأس والجسم 78 إلى 99 سم، وباع الجناحين 1.8 إلى 2.2 م، والوزن 4 إلى 7.2 كجم",
+  "diet": "جيف الحيوانات الكبيرة",
+  "note": "أوسع نسور أفريقيا انتشارًا لكنه يتراجع بسرعة بسبب التسمم وفقدان الموائل؛ وبالتهامه الجيف يحد من انتشار الأمراض.",
+  "lic": "CC BY-SA 3.0",
+  "artist": "Yathin S Krishnappa",
+  "file": "2012-white-backed-vulture.jpg",
+  "wiki": "White-backed_vulture"
+ },
+ {
+  "iucn": "LC",
+  "cites": "",
+  "n": 296,
+  "g": "birds",
+  "ar": "إوزة وترية",
+  "en": "Spur-winged goose",
+  "lat": "Plectropterus gambensis",
+  "codes": "WCES",
+  "dg": 0,
+  "reg": "واسع الانتشار في الأراضي الرطبة بأفريقيا جنوب الصحراء",
+  "hab": "أراضٍ رطبة وبحيرات وأنهار",
+  "size": "75 إلى 115 سم، والوزن 4 إلى 6.8 كجم",
+  "diet": "نباتات مائية وبذور، ومحاصيل أحيانًا",
+  "note": "أكبر أوزّات أفريقيا؛ قد يصبح لحمها سامًا موسميًا لأنها تتغذى أحيانًا على خنافس تحمل سم الكنثاريدين.",
+  "lic": "CC BY-SA 4.0",
+  "artist": "Charles J. Sharp",
+  "file": "Spur-winged goose (Plectropterus gambensis).jpg",
+  "wiki": "Spur-winged_goose"
+ },
+ {
+  "iucn": "NT",
+  "cites": "II",
+  "n": 297,
+  "g": "reptiles",
+  "ar": "بايثون الكرة",
+  "en": "Ball python",
+  "lat": "Python regius",
+  "codes": "WC",
+  "dg": 1,
+  "reg": "غرب ووسط أفريقيا من السنغال إلى أوغندا وجنوب السودان",
+  "hab": "سافانا وغابات خفيفة وأراضٍ عشبية",
+  "size": "90 إلى 137 سم عادة، وأقصاه نحو 1.8 م",
+  "diet": "قوارض صغيرة وطيور",
+  "note": "يلتف على نفسه كالكرة عند الخوف؛ أشهر ثعبان في تجارة الحيوانات الأليفة العالمية، والصيد الجائر يهدد تجمعاته البرية.",
+  "lic": "CC BY-SA 3.0",
+  "artist": "HCA",
+  "file": "Ball python lucy.JPG",
+  "wiki": "Ball_python"
+ },
+ {
+  "iucn": "LC",
+  "cites": "",
+  "n": 298,
+  "g": "reptiles",
+  "ar": "رينخالس",
+  "en": "Rinkhals",
+  "lat": "Hemachatus haemachatus",
+  "codes": "S",
+  "dg": 3,
+  "reg": "جنوب أفريقيا وليسوتو وإسواتيني وأجزاء من زيمبابوي وموزمبيق",
+  "hab": "أراضٍ عشبية وجبال منخفضة قرب المياه",
+  "size": "نحو 90 إلى 110 سم",
+  "diet": "ضفادع وقوارض وثعابين أخرى",
+  "note": "يبصق سمه نحو عيني المهاجم وقد يتظاهر بالموت؛ سمه خطر لكن الوفيات البشرية به نادرة.",
+  "lic": "CC BY-SA 3.0",
+  "artist": "Profberger / Lee R. Berger",
+  "file": "Rinkhals2.jpg",
+  "wiki": "Rinkhals"
+ },
+ {
+  "iucn": "",
+  "cites": "",
+  "n": 299,
+  "g": "invertebrates",
+  "ar": "نمل أبيض مزارع للفطر",
+  "en": "Macrotermes bellicosus",
+  "lat": "Macrotermes bellicosus",
+  "codes": "WCES",
+  "dg": 0,
+  "reg": "واسع الانتشار في أفريقيا جنوب الصحراء",
+  "hab": "سافانا وغابات، ويبني تلالًا ضخمة فوق الأرض",
+  "size": "العاملات مليمترات قليلة، وقد تتجاوز الملكة 10 سم",
+  "diet": "يزرع فطرًا داخل العش على بقايا النباتات",
+  "note": "من أكبر أنواع النمل الأبيض؛ تلاله تعيد تدوير المغذيات وتُستخدم تربتها الغنية في الزراعة.",
+  "lic": "CC BY-SA 4.0",
+  "artist": "ETF89",
+  "file": "Macrotermes bellicosus minor soldier.jpg",
+  "wiki": "Macrotermes_bellicosus"
+ },
+ {
+  "iucn": "",
+  "cites": "",
+  "n": 300,
+  "g": "invertebrates",
+  "ar": "نحل العسل الغربي",
+  "en": "Western honey bee",
+  "lat": "Apis mellifera",
+  "codes": "NWCESM",
+  "dg": 2,
+  "reg": "موطنه الأصلي أفريقيا وأوروبا وغرب آسيا، وينتشر اليوم عالميًا؛ وله سلالات أفريقية عديدة",
+  "hab": "كل البيئات تقريبًا حيث توجد أزهار",
+  "size": "العاملة 12 إلى 15 مم",
+  "diet": "رحيق وحبوب لقاح",
+  "note": "أهم ملقّح للمحاصيل والنباتات البرية؛ سلالاته الأفريقية أشد دفاعًا عن العش من الأوروبية.",
+  "lic": "CC BY-SA 2.5",
+  "artist": "Andreas Trepte",
+  "file": "Apis mellifera Western honey bee.jpg",
+  "wiki": "Western_honey_bee"
  }
 ];
-const photos=[r279,r280,r281,r282,r283,r284,r285,r286,r287,r288,r289,r290,r291,r292];
+const photos=[r279,r280,r281,r282,r283,r284,r285,r286,r287,r288,r289,r290,r291,r292,r293,r294,r295,r296,r297,r298,r299,r300];
 export const animals3=raw.map((o,i)=>({...o,photo:photos[i]}));
