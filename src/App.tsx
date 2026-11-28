@@ -26,6 +26,7 @@ import map1914 from './photos/map1914.jpg';
 import loc1914 from './photos/loc1914.jpg';
 import berlin1884 from './photos/berlin1884.jpg';
 import * as H from './hunting';
+import { trIntro, trNote, trRefs, straits, ports, rails, railNote, orgs } from './transport';
 import { slaveryIntro, slaveryNote, slaveryRefs, slaveryFacts, routeKeys, routes, timelineS, regionsS, resist, abolition } from './slavery';
 import ColonialMap from './colmap';
 import { countryPhotos } from './countryphotos';
@@ -368,6 +369,23 @@ function Slavery() {
     </Group>;
 }
 
+function Transport() {
+    return <Group label="ممرات وسكك ومنظمات" heading="المضايق والموانئ والسكك والمنظمات">
+        <Paragraph>{trIntro}</Paragraph>
+        <Callout title="تنبيه على الدقة" tone="warning">{trNote}</Callout>
+        <Refs items={trRefs} />
+        <Heading sub="Straits and sea lanes">المضايق والممرات البحرية</Heading>
+        <EntryList items={straits} />
+        <Heading sub="Ports">موانئ</Heading>
+        <EntryList items={ports} />
+        <Heading sub="Railways">السكك الحديدية</Heading>
+        <Callout title="كيف صُنّفت الخطوط" tone="warning">{railNote}</Callout>
+        {rails.map(r => <div key={r.e.en}><p className="fauna-label">{r.kind}</p><EntryList items={[r.e]} /></div>)}
+        <Heading sub="Organizations">المنظمات الأفريقية</Heading>
+        <EntryList items={orgs} />
+    </Group>;
+}
+
 function Conflicts() {
     return <Group label="حروب وصراعات القارة" heading="بؤر الصراع والحروب">
         <Paragraph>{conflictsIntro}</Paragraph>
@@ -421,6 +439,7 @@ const baseIndex: Hit[] = [
     ...modern.map(e => ({ sec: 'المستكشفون', to: '/explorers', title: e.ar, sub: e.en, text: e.body, ref: e.ref })),
     ...[...ongoing, ...civilWars, ...interstate].map(e => ({ sec: 'الصراعات', to: '/conflicts', title: e.ar, sub: e.en, text: e.body, ref: e.ref })),
     ...[...regionsS, ...resist, ...abolition].map(e => ({ sec: 'عصر الرق', to: '/slavery', title: e.ar, sub: e.en, text: e.body, ref: e.ref })),
+    ...[...straits, ...ports, ...rails.map(r => r.e), ...orgs].map(e => ({ sec: 'الممرات والمنظمات', to: '/transport', title: e.ar, sub: e.en, text: e.body, ref: e.ref })),
     ...basins.map(e => ({ sec: 'صراعات الأنهار', to: '/rivers', title: e.ar, sub: e.en, text: e.body, ref: e.ref })),
     ...sides.map(s => ({ sec: 'صراعات الأنهار', to: '/rivers', title: s.who + ' (سد النهضة)', sub: s.en, text: s.points.join(' ') })),
     ...hunters.map(e => ({ sec: 'الصيادون', to: '/hunters', title: e.ar, sub: e.en, text: e.body, ref: e.ref })),
@@ -489,6 +508,7 @@ export function App() {
             <NavLink to="/conflicts">الصراعات</NavLink>
             <NavLink to="/rivers">صراعات الأنهار</NavLink>
             <NavLink to="/slavery">عصر الرق</NavLink>
+            <NavLink to="/transport">الممرات والسكك والمنظمات</NavLink>
             <NavLink to="/colonial">الخرائط الاستعمارية</NavLink>
             <NavLink to="/mammals">الثدييات</NavLink>
             <NavLink to="/birds">الطيور</NavLink>
@@ -513,6 +533,7 @@ export function App() {
             <Route path="/conflicts" element={<Conflicts />} />
             <Route path="/rivers" element={<RiverConflicts />} />
             <Route path="/slavery" element={<Slavery />} />
+            <Route path="/transport" element={<Transport />} />
             <Route path="/colonial" element={<Colonial />} />
             <Route path="/habitats" element={<Habitats />} />
             <Route path="/mammals" element={<List label="الثدييات" intro="صنف الثدييات {Mammalia}. رتب موجودة في أفريقيا وبعض الرتب البحرية على سواحلها." orders={mammals} />} />
