@@ -18,7 +18,7 @@ import r295 from './photos/white-backed-vulture.jpg';
 import r296 from './photos/spur-winged-goose.jpg';
 import r297 from './photos/ball-python.jpg';
 import r298 from './photos/rinkhals.jpg';
-import r299 from './photos/termite.jpg';
+import r299 from './photos/giant-african-mantis.jpg';
 import r300 from './photos/honey-bee.jpg';
 import type { Animal2 } from './animals2';
 const raw: Animal2[] = [
@@ -427,20 +427,20 @@ const raw: Animal2[] = [
   "cites": "",
   "n": 299,
   "g": "invertebrates",
-  "ar": "نمل أبيض مزارع للفطر",
-  "en": "Macrotermes bellicosus",
-  "lat": "Macrotermes bellicosus",
-  "codes": "WCES",
+  "ar": "فرس النبي الأفريقي العملاق",
+  "en": "Giant African mantis",
+  "lat": "Sphodromantis viridis",
+  "codes": "NWCES",
   "dg": 0,
-  "reg": "واسع الانتشار في أفريقيا جنوب الصحراء",
-  "hab": "سافانا وغابات، ويبني تلالًا ضخمة فوق الأرض",
-  "size": "العاملات مليمترات قليلة، وقد تتجاوز الملكة 10 سم",
-  "diet": "يزرع فطرًا داخل العش على بقايا النباتات",
-  "note": "من أكبر أنواع النمل الأبيض؛ تلاله تعيد تدوير المغذيات وتُستخدم تربتها الغنية في الزراعة.",
-  "lic": "CC BY-SA 4.0",
-  "artist": "ETF89",
-  "file": "Macrotermes bellicosus minor soldier.jpg",
-  "wiki": "Macrotermes_bellicosus"
+  "reg": "واسع الانتشار في أفريقيا شمال الصحراء وجنوبها، وامتد إلى جنوب أوروبا",
+  "hab": "أحراش وحدائق وأراضٍ عشبية",
+  "size": "نحو 6 إلى 10 سم",
+  "diet": "حشرات أخرى يصطادها بأرجله الأمامية",
+  "note": "من أكبر حشرات فرس النبي في أفريقيا؛ مفترس كمين يعتمد على التمويه، ولا يضر الإنسان.",
+  "lic": "CC0",
+  "artist": "Ilovethistlemantises",
+  "file": "Giant African Mantis (Sphrodromantis viridis).jpg",
+  "wiki": "Sphodromantis_viridis"
  },
  {
   "iucn": "",
