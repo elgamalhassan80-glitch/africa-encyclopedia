@@ -350,7 +350,8 @@ const raw:Omit<Animal,'photo'>[]=[
 "lic": "GFDL 1.2",
 "artist": "Muhammad Mahdi Karim Facebook",
 "file": "Giraffe_Mikumi_National_Park.jpg",
-"wiki": "Giraffe"
+"wiki": "Giraffe",
+"hunt": { "v": "_a5IFgrpYug", "y": "2024", "c": "THE Hunting Channel" }
 },
 {
 "iucn": "VU",
