@@ -19,6 +19,12 @@ import sp298 from './photos/sp-298.jpg';
 import sp299 from './photos/sp-299.jpg';
 import sp300 from './photos/sp-300.jpg';
 import sp301 from './photos/sp-301.jpg';
+import sp302 from './photos/sp-302.jpg';
+import sp303 from './photos/sp-303.jpg';
+import sp304 from './photos/sp-304.jpg';
+import sp305 from './photos/sp-305.jpg';
+import sp306 from './photos/sp-306.jpg';
+import sp307 from './photos/sp-307.jpg';
 import sp272 from './photos/sp-272.jpg';
 import sp273 from './photos/sp-273.jpg';
 import sp274 from './photos/sp-274.jpg';
@@ -323,7 +329,10 @@ export const sectionPhotos: Record<string, { heading: string; items: SectionPhot
     { id: 284, img: sp284, note: "صخور غرانيت على ساحل جزيرة كوريز بسيشل", credit: "NorbertNagel · CC BY-SA 4.0", file: "Granite rocks on the coast of Curieuse Island - Seychelles - 03.jpg" },
     { id: 285, img: sp285, note: "جبل لو مورن برابان من البحر في موريشيوس", credit: "Benoît Prieur · CC0", file: "Le Morne Brabant depuis l'océan.jpg" },
     { id: 286, img: sp286, note: "خليج مينديلو ومدينته من حصن فورتيم في جزيرة ساو فيسنتي بالرأس الأخضر", credit: "Manuel de Sousa · CC BY-SA 3.0", file: "Mindelo (S Vicente, Cabo Verde).JPG" },
-    { id: 287, img: sp287, note: "ميناء ستون تاون في زنجبار بتنزانيا", credit: "Diego Delso · CC BY-SA 4.0", file: "Puerto de Stone Town, Zanzíbar, Tanzania, 2024-05-31, DD 01.jpg" }
+    { id: 287, img: sp287, note: "ميناء ستون تاون في زنجبار بتنزانيا", credit: "Diego Delso · CC BY-SA 4.0", file: "Puerto de Stone Town, Zanzíbar, Tanzania, 2024-05-31, DD 01.jpg" },
+    { id: 302, img: sp302, note: "ساحل رأس الرجاء الصالح في جنوب أفريقيا", credit: "Dietmar Rabich · CC BY-SA 4.0", file: "Cape Town (ZA), Cape Peninsula National Park, Cape of Good Hope -- 2024 -- 3276.jpg" },
+    { id: 303, img: sp303, note: "القرن الأفريقي من الفضاء (موديس، 25 سبتمبر 2025، ملكية عامة)", credit: "MODIS Land Rapid Response Team, NASA GSFC · Public domain", file: "Horn of Africa (MODIS 2025-09-26).jpg" },
+    { id: 304, img: sp304, note: "ساحل ناميبيا عند متنزه سكيلتون كوست", credit: "Joachim Huber from Switzerland · CC BY-SA 2.0", file: "Namib Skeleton Coast Park, Namibia (3046182890).jpg" }
   ] },
   climate: { heading: "صور المناخ وإزالة الغابات والجفاف", items: [
     { id: 134, img: sp134, note: "تدمير الغابة الشوكية في مدغشقر", credit: "Maky (Alex Dunkel) · CC BY-SA 3.0", file: "Madagascar spiny forest destruction 001.jpg" },
@@ -337,7 +346,9 @@ export const sectionPhotos: Record<string, { heading: string; items: SectionPhot
     { id: 142, img: sp142, note: "بحيرة تشاد وسط الغبار 2021 (مودس)", credit: "MODIS Land Rapid Response Team, NASA GSF · Public domain", file: "Lake Chad surrounded by Dust (MODIS 2021-12-05).jpg", contain: true },
     { id: 143, img: sp143, note: "عواصف الغبار من منخفض بودلي (مودس)", credit: "Jeff Schmaltz, MODIS Land Rapid Response · Public domain", file: "Dust storms from Bodélé Depression, Chad (MODIS 2017-12-29).jpg", contain: true },
     { id: 300, img: sp300, note: "نهر فورتڤانگلر الجليدي قرب قمة كليمنجارو", credit: "User:Chris 73 · CC BY-SA 3.0", file: "Furtwanler Glacier Mt. Kilimanjaro.JPG" },
-    { id: 301, img: sp301, note: "الإعصار إيداي فوق قناة موزمبيق (صورة موديس، 11 مارس 2019)", credit: "MODIS Land Rapid Response Team, NASA GSFC · Public domain", file: "Tropical Cyclone Idai (MODIS 2019-03-13).jpg", contain: true }
+    { id: 301, img: sp301, note: "الإعصار إيداي فوق قناة موزمبيق (صورة موديس، 11 مارس 2019)", credit: "MODIS Land Rapid Response Team, NASA GSFC · Public domain", file: "Tropical Cyclone Idai (MODIS 2019-03-13).jpg", contain: true },
+    { id: 305, img: sp305, note: "خريطة توقعات انعدام الأمن الغذائي الحاد (تصنيف IPC) في القرن الأفريقي لفترة أكتوبر 2022 إلى يناير 2023 (FEWS NET). وسيلة الإيضاح بالإنجليزية، وهي ليست خريطة قياس للجفاف نفسه", credit: "FEWS · Public domain", file: "October 2022 - January 2023 Map of Drought.png", contain: true },
+    { id: 306, img: sp306, note: "شارع مغمور بالمياه في السنغال. وصف الملف يربط الفيضان بأمطار غزيرة وارتفاع منسوب البحر، وهذا ما يكتبه رافع الصورة والصورة وحدها لا تثبت السبب", credit: "Patrick Schumacher · Public domain", file: "Children in a flooded street in Senegal (1588).jpg" }
   ] },
   plants: { heading: "صور النباتات والمحاصيل", items: [
     { id: 16, img: sp16, note: "زهرة الباوباب", credit: "Marco Schmidt · CC BY-SA 3.0", file: "Adansonia digitata MS 6682.JPG" },
@@ -653,6 +664,7 @@ export const sectionPhotos: Record<string, { heading: string; items: SectionPhot
     { id: 293, img: sp293, note: "كهنة يحملون التابوت في احتفال التمكات بغوندار بإثيوبيا", credit: "Jialiang Gao www.peace-on-earth.org · CC BY-SA 3.0", file: "Timket Ceremony Gondar Ethio.jpg" },
     { id: 294, img: sp294, note: "الجامع الكبير في كانو بنيجيريا", credit: "Usmanmaifada · CC0", file: "The Kano Central Mosque.jpg" },
     { id: 295, img: sp295, note: "أتباع إله النار «زو» في مهرجان الفودون بأوييدا ببنين، يناير 2022", credit: "Justin ABADJAYE · CC BY-SA 4.0", file: "ZO Vodun.jpg" },
-    { id: 296, img: sp296, note: "صلاة في المغال الكبير بالطوبة بالسنغال (2020)", credit: "Malickdieye38 · CC BY-SA 4.0", file: "Magal touba.jpg" }
+    { id: 296, img: sp296, note: "صلاة في المغال الكبير بالطوبة بالسنغال (2020)", credit: "Malickdieye38 · CC BY-SA 4.0", file: "Magal touba.jpg" },
+    { id: 307, img: sp307, note: "كاتدرائية سيدة كابغاي الكاثوليكية في رواندا", credit: "Ivan Mucyo · CC BY-SA 4.0", file: "The Catholic Cathedral in Kabgayi.jpg" }
   ] },
 };
