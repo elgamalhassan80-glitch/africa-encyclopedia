@@ -943,13 +943,14 @@ function CountryMap({ c }: { c: AtlasCountry }) {
     const bar = [100, 200, 250, 500, 1000, 2000].filter(k => k / m.kmpp < m.w * 0.3).pop() || 100;
     const barPx = bar / m.kmpp;
     const mx = mapCountries.find(x => x.iso === c.iso);
-    const iw = (m.mode === 'islands' ? 128 : 96), ih = (m.mode === 'islands' ? 108 : 92), ix = m.w - iw - 10, iy = m.h - ih - 8;
+    const iw = (m.mode === 'islands' ? 216 : 96), ih = (m.mode === 'islands' ? 150 : 92), ix = m.w - iw - 10, iy = m.h - ih - 8;
     const isl = m.mode === 'islands' && m.ext && m.extu ? (() => {
         const [ex0, ey0, ex1, ey1] = m.extu!;
         const ew = Math.max(ex1 - ex0, 1e-6), eh = Math.max(ey1 - ey0, 1e-6);
-        const sc = Math.min((iw - 10) / ew, (ih - 10) / eh);
-        const tx = ix + 5 + ((iw - 10) - ew * sc) / 2 - ex0 * sc;
-        const ty = iy + 5 + ((ih - 10) - eh * sc) / 2 - ey0 * sc;
+        const LC = 92; // عمود التسمية على اليسار
+        const sc = Math.min((iw - 10 - LC) / ew, (ih - 28) / eh);
+        const tx = ix + LC + 5 + ((iw - 10 - LC) - ew * sc) / 2 - ex0 * sc;
+        const ty = iy + 5 + ((ih - 28) - eh * sc) / 2 - ey0 * sc;
         const [wx0, wy0, wx1, wy1] = m.mainu || [0, 0, 0, 0];
         return { sc, tx, ty, win: [wx0 * sc + tx, wy0 * sc + ty, (wx1 - wx0) * sc, (wy1 - wy0) * sc] as [number, number, number, number] };
     })() : null;
@@ -979,14 +980,16 @@ function CountryMap({ c }: { c: AtlasCountry }) {
                 </g>
                 {(() => {
                     const mx2 = isl.tx + cx * isl.sc, my2 = isl.ty + cy * isl.sc;
-                    const right = mx2 < ix + iw / 2;
+                    const lw = Math.max(capLabel.length * 10 + 16, 60), lh = 26, lx2 = ix + 6, ly2 = iy + 10;
                     return <g>
-                        <circle cx={mx2} cy={my2} r="3.6" fill="#c8312b" stroke="#fbf0d6" strokeWidth="1.3" />
-                        <text x={mx2 + (right ? 7 : -7)} y={my2 + 4} textAnchor={right ? 'start' : 'end'} fontFamily="inherit" fontSize="12" fill="#fbf0d6" stroke="#08251a" strokeWidth="3" paintOrder="stroke">{capLabel}</text>
+                        <line x1={lx2 + lw} y1={ly2 + lh / 2} x2={mx2} y2={my2} stroke="#fbf0d6" strokeWidth="1" strokeDasharray="3 2" opacity=".85" />
+                        <circle cx={mx2} cy={my2} r="4.2" fill="#c8312b" stroke="#fbf0d6" strokeWidth="1.5" />
+                        <rect x={lx2} y={ly2} width={lw} height={lh} rx="13" fill="#08251a" stroke="#e8b540" strokeWidth="1.2" />
+                        <text x={lx2 + lw / 2} y={ly2 + 18} textAnchor="middle" fontFamily="inherit" fontSize="16" fill="#fbf0d6">{capLabel}</text>
                     </g>;
                 })()}
                 {m.mainu ? <rect x={isl.win[0]} y={isl.win[1]} width={Math.max(isl.win[2], 2)} height={Math.max(isl.win[3], 2)} fill="none" stroke="#e8b540" strokeWidth="1.2" strokeDasharray="3 2" /> : null}
-                <text x={ix + iw / 2} y={iy + ih - 4} textAnchor="middle" fontFamily="inherit" fontSize="12" fill="rgba(251,240,214,.75)">{m.insetLabel || 'كامل الأرخبيل'}</text>
+                <text x={ix + iw / 2} y={iy + ih - 4} textAnchor="middle" fontFamily="inherit" fontSize="14" fill="rgba(251,240,214,.8)">{m.insetLabel || 'كامل الأرخبيل'}</text>
             </g> : mx && <g>
                 <rect x={ix} y={iy} width={iw} height={ih} rx="8" fill="rgba(10,40,26,.85)" stroke="rgba(232,181,64,.35)" />
                 <g transform={`translate(${ix + 4},${iy + 2}) scale(${(iw - 8) / 750},${(ih - 4) / 740})`}>
