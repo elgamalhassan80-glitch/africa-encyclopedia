@@ -76,6 +76,33 @@ const plates = [
     { src: gandaImg, alt: 'درع غاندا من القصب والجلد في المتحف البريطاني', cap: 'درع غاندا، أوغندا', kind: 'cut' },
 ];
 
+import lionImg from './photos/lion.jpg';
+import leopardImg from './photos/leopard.jpg';
+import elephantImg from './photos/african-bush-elephant.jpg';
+import buffaloImg from './photos/african-buffalo.jpg';
+import rhinoImg from './photos/black-rhinoceros.jpg';
+
+const bigFivePlates = [
+    { src: lionImg, alt: 'أسد ذكر مستلقٍ على صخرة في سيرينجيتي', cap: 'الأسد', kind: 'photo' },
+    { src: leopardImg, alt: 'نمر أفريقي ذكر', cap: 'النمر الأفريقي', kind: 'photo' },
+    { src: elephantImg, alt: 'فيل أفريقي ذكر في حديقة إيتوشا الوطنية', cap: 'فيل السافانا', kind: 'photo' },
+    { src: buffaloImg, alt: 'جاموس الكاب ذكر مع أبو قردان', cap: 'جاموس الكاب', kind: 'photo' },
+    { src: rhinoImg, alt: 'وحيد القرن الأسود', cap: 'وحيد القرن الأسود', kind: 'photo' },
+];
+
+export function BigFiveStrip() {
+    return <section className="identity-strip" aria-label="صور الخمسة الكبار">
+        <p className="identity-label">الخمسة الكبار: الأسد والنمر الأفريقي وفيل السافانا وجاموس الكاب ووحيد القرن الأسود. صور حقيقية موثقة</p>
+        <div className="identity-scroll">
+            {bigFivePlates.map(p => <figure className={'plate-' + p.kind} key={p.cap}>
+                <div className="plate"><img src={p.src} alt={p.alt} loading="lazy" /></div>
+                <figcaption>{p.cap}</figcaption>
+            </figure>)}
+        </div>
+        <p className="identity-credit">الصور: Giles Laurent (الأسد وفيل السافانا)، Sumeet Moghe (النمر)، Charles J. Sharp (الجاموس)، AfricanConservation (وحيد القرن)؛ جميعها CC BY-SA 4.0 عبر ويكيميديا كومنز. الحقوق الكاملة في سطر الحقوق أعلى الصفحة.</p>
+    </section>;
+}
+
 export function IdentityStrip() {
     return <section className="identity-strip" aria-label="صور الهوية الأفريقية">
         <p className="identity-label">الهوية البصرية: الأهرامات وأبو سمبل وقناع توت عنخ آمون، ثم قناع ودرع وسلاح، وصورتان منفصلتان لرجل وامرأة من الماساي. صور حقيقية موثقة</p>

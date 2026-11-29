@@ -1,6 +1,6 @@
 import React from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Callout, Caption, Closing, Facts, FileCard, Group, Header, NavLink, Paragraph, Photos, Route, Routes, Row, Rows, Heading, TextLink, RecommendationCard, RecommendationGrid } from '@instinct/files';
-import lion from './photos/lion.jpg';
 import type { Animal } from './animals';
 let animalsCache: Animal[] | null = null;
 function useAnimals(): Animal[] | null {
@@ -16,9 +16,11 @@ function useAnimals(): Animal[] | null {
 import { countries } from './mapdata';
 import { ethnicGroups, ethnicNote } from './ethnic';
 import { peopleIntro, peopleRefs, peoples, civs, relIntro, rels, Entry } from './culture';
-import { Hero, IdentityStrip, Watermark } from './motifs';
+import { BigFiveStrip, Hero, IdentityStrip, Watermark } from './motifs';
 import { rivers, lakes, seas, waterfalls, habIntro, habitats } from './nature';
 import { plantsIntro, plantsNote, wildPlants, crops, fertileLands, fertileNote, Plant } from './plants';
+import { medIntro, medNote, meds, medSafety, medSources } from './medicine';
+import { langIntro, langNote, langFamilies, langMajor, langRows, langSources } from './languages';
 import { conflictsIntro, conflictsNote, conflictRefs, ongoing, civilWars, interstate, revolts, revoltsNote } from './conflicts';
 import { portraits } from './portraits';
 import { explorers, modern, hunters, huntersNote, colonialIntro, colonial, colonialMaps } from './history';
@@ -87,8 +89,7 @@ const continentStatSources = [
 
 function Overview() {
     return <>
-        <Photos label="أسد في سيرينجيتي" items={[{ src: lion, alt: 'أسد ذكر مستلقٍ على صخرة وسط السافانا' }]} />
-        <Caption>صورة: Giles Laurent، ترخيص CC BY-SA 4.0، عبر ويكيميديا كومنز.</Caption>
+        <BigFiveStrip />
         <Group label="فيديو" heading="ملخص مصور للموسوعة">
             <video controls preload="metadata" style={{ width: '100%', borderRadius: 8 }} src="./africa_summary.mp4" />
             <Caption>فيديو من نحو دقيقتين: 30 صورة بتراخيص حرة مع اسم المصور على كل صورة وفي الشاشة الأخيرة. التعليق الصوتي مولّد آليًا من نص كتبته الموسوعة، وبدون أرقام أو تواريخ.</Caption>
@@ -350,6 +351,46 @@ function PlantsPage() {
     </Group>;
 }
 
+function LanguagesPage() {
+    return <Group label="ثلث لغات العالم" heading="لغات أفريقيا">
+        <Paragraph>{langIntro}</Paragraph>
+        <Callout title="تنبيه على الأرقام" tone="warning">{langNote}</Callout>
+        <Heading sub="Language families">الأسر اللغوية الكبرى</Heading>
+        {langFamilies.map(e => <div className="fauna-order" key={e.ar}>
+            <Heading sub={e.en}>{e.ar}</Heading>
+            <Paragraph>{e.body}</Paragraph>
+            <p className="fauna-refs">{e.refs.map((r, i) => <span key={i}>{i > 0 && ' · '}<TextLink href={r.url}>{r.label}</TextLink></span>)}</p>
+        </div>)}
+        <Heading sub="Major languages">لغات كبرى</Heading>
+        {langMajor.map(e => <div className="fauna-order" key={e.ar}>
+            <Heading sub={e.en}>{e.ar}</Heading>
+            <Paragraph>{e.body}</Paragraph>
+            <p className="fauna-refs">{e.refs.map((r, i) => <span key={i}>{i > 0 && ' · '}<TextLink href={r.url}>{r.label}</TextLink></span>)}</p>
+        </div>)}
+        <Heading sub="Education, endangerment and scripts">التعليم والخطر والكتابة</Heading>
+        {langRows.map(s => <Row key={s.title} title={s.title}><Paragraph>{s.body}</Paragraph></Row>)}
+        <Refs items={langSources} />
+    </Group>;
+}
+
+function MedicinePage() {
+    return <Group label="استخدام تقليدي ودليل علمي وتنبيهات سلامة" heading="الطب التقليدي">
+        <Paragraph>{medIntro}</Paragraph>
+        <Callout title="ليست نصيحة طبية" tone="warning">{medNote}</Callout>
+        <Heading sub="Medicinal plants: tradition vs evidence">نباتات طبية بارزة</Heading>
+        {meds.map(e => <div className="fauna-order" key={e.ar}>
+            <Heading sub={e.lat}>{e.ar}</Heading>
+            <Paragraph><strong>الاستخدام التقليدي: </strong>{e.trad}</Paragraph>
+            <Paragraph><strong>الدليل العلمي: </strong>{e.evid}</Paragraph>
+            <Paragraph><strong>تنبيه: </strong>{e.caution}</Paragraph>
+            <p className="fauna-refs">{e.refs.map((r, i) => <span key={i}>{i > 0 && ' · '}<TextLink href={r.url}>{r.label}</TextLink></span>)}</p>
+        </div>)}
+        <Heading sub="Safety and regulation">السلامة والتنظيم</Heading>
+        {medSafety.map(s => <Row key={s.title} title={s.title}><Paragraph>{s.body}</Paragraph></Row>)}
+        <Refs items={medSources} />
+    </Group>;
+}
+
 
 const mapImg: Record<string, string> = { map1913, map1914, berlin1884, loc1914 };
 function RiverConflicts() {
@@ -495,6 +536,8 @@ const baseIndex: Hit[] = [
     ...revolts.map(e => ({ sec: 'الصراعات', to: '/conflicts', title: e.ar, sub: e.en + ' · ' + e.when, text: e.cat + ' ' + e.body, ref: e.src.href })),
     ...waterfalls.map(e => ({ sec: 'المسطحات المائية', to: '/waters', title: e.ar, sub: e.en, text: e.body, ref: e.ref })),
     ...[...wildPlants, ...crops, ...fertileLands].map(e => ({ sec: 'النباتات والزراعة', to: '/plants', title: e.ar, sub: e.en, text: e.body, ref: e.refs[e.refs.length - 1].url })),
+    ...meds.map(e => ({ sec: 'الطب التقليدي', to: '/medicine', title: e.ar, sub: e.lat, text: e.trad + ' ' + e.evid, ref: e.refs[0].url })),
+    ...[...langFamilies, ...langMajor].map(e => ({ sec: 'اللغات', to: '/languages', title: e.ar, sub: e.en, text: e.body, ref: e.refs[0].url })),
     ...[...regionsS, ...resist, ...abolition].map(e => ({ sec: 'عصر الرق', to: '/slavery', title: e.ar, sub: e.en, text: e.body, ref: e.ref })),
     ...[...straits, ...ports, ...rails.map(r => r.e), ...orgs].map(e => ({ sec: 'الممرات والمنظمات', to: '/transport', title: e.ar, sub: e.en, text: e.body, ref: e.ref })),
     ...basins.map(e => ({ sec: 'صراعات الأنهار', to: '/rivers', title: e.ar, sub: e.en, text: e.body, ref: e.ref })),
@@ -542,6 +585,69 @@ function Regions() {
     </Group>;
 }
 
+const sections: { to: string; label: string; end?: boolean }[] = [
+    { to: '/', label: 'الملخص', end: true },
+    { to: '/search', label: 'بحث' },
+    { to: '/animals', label: 'بطاقات تعريف الحيوانات' },
+    { to: '/map', label: 'الخريطة' },
+    { to: '/countries', label: 'صور الدول' },
+    { to: '/peoples', label: 'الشعوب' },
+    { to: '/civilizations', label: 'الحضارات' },
+    { to: '/religions', label: 'الأديان' },
+    { to: '/waters', label: 'المسطحات المائية' },
+    { to: '/habitats', label: 'البيئات' },
+    { to: '/hunting', label: 'الصيد والسفاري' },
+    { to: '/explorers', label: 'المستكشفون' },
+    { to: '/hunters', label: 'الصيادون' },
+    { to: '/conflicts', label: 'الصراعات' },
+    { to: '/rivers', label: 'صراعات الأنهار' },
+    { to: '/slavery', label: 'عصر الرق' },
+    { to: '/transport', label: 'الممرات والسكك والمنظمات' },
+    { to: '/colonial', label: 'الخرائط الاستعمارية' },
+    { to: '/mammals', label: 'الثدييات' },
+    { to: '/birds', label: 'الطيور' },
+    { to: '/reptiles', label: 'زواحف وبرمائيات' },
+    { to: '/fish', label: 'الأسماك' },
+    { to: '/invertebrates', label: 'اللافقاريات' },
+    { to: '/plants', label: 'النباتات والزراعة' },
+    { to: '/medicine', label: 'الطب التقليدي' },
+    { to: '/languages', label: 'اللغات' },
+    { to: '/regions', label: 'مناطق توزيع الحيوانات' },
+];
+
+function BottomNav() {
+    const [open, setOpen] = React.useState(false);
+    return <>
+        <nav className="bottom-nav" aria-label="شريط الأقسام السريع">
+            <NavLink to="/" end>الرئيسية</NavLink>
+            <NavLink to="/animals">الحيوانات</NavLink>
+            <NavLink to="/search">البحث</NavLink>
+            <button type="button" aria-expanded={open} onClick={() => setOpen(v => !v)}>المزيد</button>
+        </nav>
+        {open && <div className="more-sheet" role="dialog" aria-modal="false" aria-label="كل الأقسام">
+            <div className="more-head">
+                <span>كل الأقسام</span>
+                <button type="button" autoFocus onClick={() => setOpen(false)} aria-label="إغلاق القائمة">✕</button>
+            </div>
+            <div className="more-links">
+                {sections.map(s => <div key={s.to + s.label} onClick={() => setOpen(false)}>
+                    <NavLink to={s.to} end={s.end}>{s.label}</NavLink>
+                </div>)}
+            </div>
+        </div>}
+    </>;
+}
+
+function HomeLink() {
+    const nav = useNavigate();
+    const loc = useLocation();
+    return <a href="#/" onClick={e => {
+        e.preventDefault();
+        if (loc.pathname !== '/') nav('/');
+        setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 60);
+    }}>الرئيسية</a>;
+}
+
 export function App() {
     return <FileCard lang="ar" dir="rtl">
         <Watermark />
@@ -550,32 +656,12 @@ export function App() {
         <Header title="موسوعة أفريقيا" fact="حيوانات وشعوب وجغرافيا وتاريخ" intro="موسوعة عن القارة: تصنيف علمي لحيوانات القارة: ثدييات وطيور وزواحف وبرمائيات وأسماك وحشرات وكل اللافقاريات، مرتب بالرتب والفصائل، مع أبرز الأنواع وتوزيعها على مناطق القارة." />
         <IdentityStrip />
         <nav className="file-nav" aria-label="الأقسام">
-            <NavLink to="/" end>الملخص</NavLink>
-            <NavLink to="/search">بحث</NavLink>
-            <NavLink to="/animals">بطاقات تعريف الحيوانات</NavLink>
-            <NavLink to="/map">الخريطة</NavLink>
-            <NavLink to="/countries">صور الدول</NavLink>
-            <NavLink to="/peoples">الشعوب</NavLink>
-            <NavLink to="/civilizations">الحضارات</NavLink>
-            <NavLink to="/religions">الأديان</NavLink>
-            <NavLink to="/waters">المسطحات المائية</NavLink>
-            <NavLink to="/habitats">البيئات</NavLink>
-            <NavLink to="/hunting">الصيد والسفاري</NavLink>
-            <NavLink to="/explorers">المستكشفون</NavLink>
-            <NavLink to="/hunters">الصيادون</NavLink>
-            <NavLink to="/conflicts">الصراعات</NavLink>
-            <NavLink to="/rivers">صراعات الأنهار</NavLink>
-            <NavLink to="/slavery">عصر الرق</NavLink>
-            <NavLink to="/transport">الممرات والسكك والمنظمات</NavLink>
-            <NavLink to="/colonial">الخرائط الاستعمارية</NavLink>
-            <NavLink to="/mammals">الثدييات</NavLink>
-            <NavLink to="/birds">الطيور</NavLink>
-            <NavLink to="/reptiles">زواحف وبرمائيات</NavLink>
-            <NavLink to="/fish">الأسماك</NavLink>
-            <NavLink to="/invertebrates">اللافقاريات</NavLink>
-            <NavLink to="/plants">النباتات والزراعة</NavLink>
-            <NavLink to="/regions">مناطق توزيع الحيوانات</NavLink>
+            <HomeLink />
+            {sections.map(s => s.to === '/'
+                ? <div key={s.to + s.label} onClick={() => setTimeout(() => document.getElementById('overview-content')?.scrollIntoView({ behavior: 'smooth' }), 60)}><NavLink to={s.to} end={s.end}>{s.label}</NavLink></div>
+                : <NavLink key={s.to + s.label} to={s.to} end={s.end}>{s.label}</NavLink>)}
         </nav>
+        <div id="overview-content" aria-hidden="true" />
         <Routes>
             <Route path="/" element={<Overview />} />
             <Route path="/animals" element={<Gallery />} />
@@ -608,7 +694,10 @@ export function App() {
             </>} />
             <Route path="/regions" element={<Regions />} />
             <Route path="/plants" element={<PlantsPage />} />
+            <Route path="/medicine" element={<MedicinePage />} />
+            <Route path="/languages" element={<LanguagesPage />} />
         </Routes>
+        <BottomNav />
         <div className="fauna-band" aria-hidden="true" />
         <Closing>أنواع كل مجموعة تقديرية وغير حصرية. بطاقات الحيوانات مراجعة على ويكيبيديا، وصورها من ويكيميديا كومنز بتراخيصها، وحدود الدول من Natural Earth. درجة الخطر تقدير عام وليست تصنيفًا رسميًا. راجع قوائم الاتحاد الدولي لحماية الطبيعة (IUCN) لحالة كل نوع، ومصادر أكاديمية أخرى ستُضاف في الدفعات التالية.</Closing>
     </FileCard>;

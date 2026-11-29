@@ -114,3 +114,17 @@ body { background-color: #0c3322; }
 .identity-strip .identity-credit { margin: 6px 0 0; font-size: 10px; line-height: 1.5; color: rgba(251,240,214,.55); }
 @media (max-width: 900px) { .identity-strip .identity-scroll { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; -webkit-overflow-scrolling: touch; } }
 .rv-cat { color: #e8b540; font-size: 0.92em; }
+
+/* Bottom quick-nav bar (additive; top nav stays as-is) */
+.bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 80; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)); background: #0c3322; border-top: 2px solid #e8b540; }
+.bottom-nav a, .bottom-nav button { display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 10px; border: 1px solid var(--ds-hairline); background: var(--ds-background-1); color: var(--ds-ink); font: inherit; text-decoration: none; cursor: pointer; }
+.bottom-nav a[aria-current="page"] { color: #e8b540; border-color: #e8b540; box-shadow: inset 0 0 0 1px #e8b540; }
+.bottom-nav button[aria-expanded="true"] { color: #e8b540; border-color: #e8b540; }
+.more-sheet { position: fixed; bottom: 66px; left: 8px; right: 8px; z-index: 79; max-height: 60vh; overflow-y: auto; border: 1px solid var(--ds-hairline); border-radius: 14px; background: var(--ds-background-1); box-shadow: 0 10px 32px rgba(0,0,0,.5); }
+.more-head { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-bottom: 1px solid var(--ds-hairline); color: #e8b540; font-weight: 600; position: sticky; top: 0; background: var(--ds-background-1); }
+.more-head button { border: 1px solid var(--ds-hairline); border-radius: 8px; background: transparent; color: var(--ds-ink); font: inherit; min-width: 40px; min-height: 36px; cursor: pointer; }
+.more-links { display: grid; grid-template-columns: 1fr 1fr; }
+.more-links a { display: flex; align-items: center; min-height: 44px; padding: 6px 14px; color: var(--ds-ink); text-decoration: none; border-bottom: 1px solid var(--ds-hairline); }
+.more-links a[aria-current="page"] { color: #e8b540; }
+body { padding-bottom: 76px; }
+.file-nav > div > a { display: inline-block; }
