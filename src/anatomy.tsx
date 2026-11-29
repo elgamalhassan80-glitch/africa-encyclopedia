@@ -70,6 +70,12 @@ import ostrichLung from './photos/anatomy/ostrich-lung-makanya.jpg';
 import wildDogMedial from './photos/anatomy/wilddog-forelimb-medial-smith.jpg';
 import wildDogLateral from './photos/anatomy/wilddog-forelimb-lateral-smith.jpg';
 
+import ostrichScapulo from './photos/anatomy/ostrich-scapulocoracoid-kassem.jpg';
+import ostrichWing from './photos/anatomy/ostrich-wing-kassem.jpg';
+import ostrichPelvis from './photos/anatomy/ostrich-pelvis-kassem.jpg';
+import ostrichTarso from './photos/anatomy/ostrich-tarsometatarsus-kassem.jpg';
+import ostrichPedal from './photos/anatomy/ostrich-pedal-digits-kassem.jpg';
+
 export type AnatLabel = { x: number; y: number; ar: string; la: string; tx?: number; ty?: number };
 export type AnatFigure = { img: string; cap: string; credit: string; lic: string; src: string; labels?: AnatLabel[] };
 export type AnatState = 'ok' | 'partial' | 'pending';
@@ -913,6 +919,36 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
         credit: 'Makanya A, Djonov V (2024), Animals 14(2):316, Fig. 1', lic: 'CC BY 4.0',
         src: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10812698/',
       },
+      {
+        img: ostrichScapulo,
+        cap: 'الحزام الصدري (Scapulocoracoid) للنعام، الشكل 2 من Kassem وآخرون (2023): (A) الوجه الإنسي للعظم الأيسر، (B) منظر ذيلي للأيمن، (C) الوجه الوحشي للأيمن، (D) منظر جمجمي للحزامين مع القص. دليل المؤلفين: 1 Scapula، 2 Coracoid (2a الجناح القصي، 2b الجناح اللوحي)، 3 Sternum، 4 الحد الجمجمي للوح، 5 الحد الذيلي، 6 النهاية الذيلية (6a نصل اللوح)، 7 النهاية القريبة، 8 النتوء الأخرمي (Acromion)، 9 النتوء الحقاني للوح، 10 الحُق الحقاني (Glenoid cavity)، 11 الثقب الهوائي، 12 النتوء الغرابي العلوي، 13 الميزاب فوق الغرابي، 14 نافذة الغرابي (Coracoid fenestra)، 15 الزاوية الوحشية، 16 الزاوية الإنسية، 17 السطح المفصلي القصي، 18 النتوء الحقاني للغرابي. الأرقام الوردية مطبوعة في الصورة الأصلية من المؤلفين وليست إضافتنا، وهي من هيكل ذكر نعام (Struthio camelus) المذكور في الدراسة.',
+        credit: 'Kassem MAM, Tahon RR, Khalil KM, El-Ayat MA (2023), BMC Vet Res, Fig. 2', lic: 'CC BY 4.0',
+        src: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10401756/',
+      },
+      {
+        img: ostrichWing,
+        cap: 'عظام الجناح الأيمن للنعام، الشكل 3 من الدراسة نفسها: (A) منظر وحشي، (B) العضد من الجهة الإنسية، (C) الكعبرة والزند، (D) الزند منظر جمجمي، (E) العظم المشطي الرسغي (Carpometacarpus). من دليل المؤلفين: 1 Humerus، 2 Ulna، 3 Radius، 4 العظم الرسغي الزندي، 5 العظم الرسغي الكعبري، 6 العظم المشطي الأول، 7 الثاني، 8 الثالث، 9 الإصبع الأول (الأولي)، 10 الإصبع الثاني (الرئيسي)، 11 الإصبع الثالث (الصغير)، 12 رأس العضد، 17 العرف الدالي (Deltoid crest)، 18 العرف ذو الرأسين (Bicipital crest)، 35 النتوء المرفقي (Olecranon). بقية الأرقام حتى 44 في دليل المؤلفين بالدراسة. الأرقام الوردية مطبوعة في الصورة الأصلية من المؤلفين وليست إضافتنا، وهي من هيكل ذكر نعام (Struthio camelus) المذكور في الدراسة.',
+        credit: 'Kassem MAM, Tahon RR, Khalil KM, El-Ayat MA (2023), BMC Vet Res, Fig. 3', lic: 'CC BY 4.0',
+        src: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10401756/',
+      },
+      {
+        img: ostrichPelvis,
+        cap: 'الحزام الحوضي للنعام، الشكل 4 من الدراسة نفسها: (A) منظر وحشي، (B) منظر ظهري. دليل المؤلفين: 1 الجزء قبل الحُقي من الحرقفة (Preacetabular ilium)، 2 الجزء الحُقي، 3 الجزء بعد الحُقي، 4 الإسك (Ischium)، 5 العانة (Pubis)، 6 العجز المندمج (Synsacrum)، 7 الحفرة الحرقفية الظهرية، 8 الحُق (Acetabulum)، 9 Antitrochanter، 10 الحد الجمجمي للحرقفة، 11 الخطوط العضلية، 16 الثقب السدادي (Obturator foramen)، 17 النافذة الإسكية العانية، 20 الثلمة الحرقفية الإسكية، 21 النتوء المشطي، 22 الارتفاق العاني. بقية الأرقام حتى 25 في دليل المؤلفين. الأرقام الوردية مطبوعة في الصورة الأصلية من المؤلفين وليست إضافتنا، وهي من هيكل ذكر نعام (Struthio camelus) المذكور في الدراسة.',
+        credit: 'Kassem MAM, Tahon RR, Khalil KM, El-Ayat MA (2023), BMC Vet Res, Fig. 4', lic: 'CC BY 4.0',
+        src: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10401756/',
+      },
+      {
+        img: ostrichTarso,
+        cap: 'الظنبوبي المشطي (Tarsometatarsus) الأيسر للنعام، الشكل 11 من الدراسة نفسها: (A) السطح الظهري، (B) السطح الأخمصي، (C) السطح المفصلي القريب، (D) السطح المفصلي البعيد. دليل المؤلفين: 1 النهاية القريبة، 2 الجسم، 3 النهاية البعيدة، 4 الحُق الوحشي، 5 الحُق الإنسي، 6 الناتئ بين الحُقين، 7 الميزاب الرباطي، 8 Hypotarsus، 12 Crista tibialis cranialis، 13 Crista medianoplantaris، 18 المفصل الوحشي (للإصبع الرابع)، 19 المفصل الإنسي (للإصبع الثالث)، 20 الثلمة بين المفصلين، 21 القناة بين العظمية البعيدة. بقية الأرقام في دليل المؤلفين. الأرقام الوردية مطبوعة في الصورة الأصلية من المؤلفين وليست إضافتنا، وهي من هيكل ذكر نعام (Struthio camelus) المذكور في الدراسة.',
+        credit: 'Kassem MAM, Tahon RR, Khalil KM, El-Ayat MA (2023), BMC Vet Res, Fig. 11', lic: 'CC BY 4.0',
+        src: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10401756/',
+      },
+      {
+        img: ostrichPedal,
+        cap: 'أصابع قدم النعام اليمنى، الشكل 12 من الدراسة نفسها: (A) و(B) منظر وحشي وظهري، (C) و(D) السطح الأخمصي للسلامى الأولى. بحسب المؤلفين: DIII الإصبع الثالث، DIV الإصبع الرابع؛ أرقام الإصبع الثالث 1-4 هي سلامياته الأربع (الرمز 4 مع علامة الشرطة هو السلامى الرابعة مغطاة بمخلبها)، وأرقام الإصبع الرابع 5-9 هي سلامياته الخمس؛ 10 النهاية القريبة، 11 النهاية البعيدة. هذه عظام الأصابع وليست صورة أثر القدم، ولا يدل الشكل وحده على شكل الأثر. الأرقام الوردية مطبوعة في الصورة الأصلية من المؤلفين وليست إضافتنا، وهي من هيكل ذكر نعام (Struthio camelus) المذكور في الدراسة.',
+        credit: 'Kassem MAM, Tahon RR, Khalil KM, El-Ayat MA (2023), BMC Vet Res, Fig. 12', lic: 'CC BY 4.0',
+        src: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10401756/',
+      },
     ],
     signs: [],
     refs: [
@@ -1132,7 +1168,7 @@ export function AnatomySection({ a }: { a: Animal }) {
       {anat.figures.map((f, i) => (
         <figure key={i} className="anat-fig">
           <div className="anat-imgwrap">
-            <img src={f.img} alt={f.cap} loading="lazy" />
+            <a href={f.img} target="_blank" rel="noopener noreferrer" aria-label="فتح الصورة بالحجم الكامل"><img src={f.img} alt={f.cap} loading="lazy" /></a>
             {f.labels?.some((l) => l.tx !== undefined && l.ty !== undefined) && (
               <svg className="anat-leaders" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
                 {f.labels.filter((l) => l.tx !== undefined && l.ty !== undefined).map((l, j) => (
@@ -1156,7 +1192,7 @@ export function AnatomySection({ a }: { a: Animal }) {
               ))}
             </ol>
           )}
-          <figcaption>{f.cap} <span className="anat-credit">{f.credit} · {f.lic} · <a className="kit-link" href={f.src} target="_blank" rel="noopener noreferrer">المصدر</a></span></figcaption>
+          <figcaption>{f.cap} <span className="anat-credit">{f.credit} · {f.lic} · <a className="kit-link" href={f.src} target="_blank" rel="noopener noreferrer">المصدر</a> · <a className="kit-link" href={f.img} target="_blank" rel="noopener noreferrer">فتح الصورة بالحجم الكامل</a></span></figcaption>
         </figure>
       ))}
       <div className="anat-signs">
