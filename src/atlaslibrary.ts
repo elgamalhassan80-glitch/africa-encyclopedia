@@ -1,0 +1,370 @@
+/* مكتبة أطلس أفريقيا: خرائط وأرشيفات وكتب متخصصة في القارة.
+   كل مصدر هنا فُتح وقُرئت صفحته فعليًا قبل إدراجه. الأرقام مأخوذة من صفحات المصادر نفسها. */
+
+export type LibGroup = 'maps' | 'archives' | 'books' | 'general';
+export type LibAccess = 'open' | 'view' | 'registration' | 'catalogue' | 'mixed';
+
+export type AtlasLibraryEntry = {
+    id: string;
+    ar: string;
+    en: string;
+    group: LibGroup;
+    org: string;
+    scope: string;
+    period?: string;
+    lang?: string;
+    access: LibAccess;
+    accessNote?: string;
+    context?: string;
+    countries?: string[];
+    url: string;
+};
+
+export const GROUP_LABEL: Record<LibGroup, { ar: string; intro: string }> = {
+    maps: {
+        ar: 'الخرائط',
+        intro: 'مجموعات خرائط تاريخية متخصصة في أفريقيا أو ذات قسم أفريقي واسع، مع معاينة عالية الدقة.',
+    },
+    archives: {
+        ar: 'الأرشيفات والمخطوطات',
+        intro: 'أرشيفات رقمية: وثائق وصور وصحف ومخطوطات، مع تنبيه سياقي على المواد المنتَجة في الحقب الاستعمارية.',
+    },
+    books: {
+        ar: 'الكتب والدوريات',
+        intro: 'كتب ودوريات علمية متخصصة في الدراسات الأفريقية: ما يُحمّل مجانًا، وما يُقرأ على الموقع، وما هو فهرس فقط.',
+    },
+    general: {
+        ar: 'مكتبات ومجموعات عامة',
+        intro: 'مكتبات كبرى ذات أقسام أفريقية متخصصة تجمع خرائط وكتبًا وصورًا معًا.',
+    },
+};
+
+export const ACCESS_LABEL: Record<LibAccess, string> = {
+    open: 'اطلاع وتحميل مجاني',
+    view: 'اطلاع مجاني على الموقع',
+    registration: 'تسجيل مجاني',
+    catalogue: 'فهرس أو اطلاع جزئي',
+    mixed: 'مختلط: جزء مجاني وجزء مقيد',
+};
+
+export const atlasLibraryIntro = 'قسم جامع للخرائط والأرشيفات والكتب المتخصصة في أفريقيا. كل مصدر مذكور هنا فُتح ورُوجِع قبل إدراجه، مع بيان المؤسسة والفترة واللغة ونوع الوصول. المواد المتاحة قانونًا للتحميل لها رابط مباشر، والمواد المحمية لها صفحة الاطلاع أو الفهرس بدل إعادة النشر.';
+
+export const atlasLibraryNote = 'هذه الدفعة الأولى: 31 مصدرًا موثقًا و24 مادة محددة (خريطة أو كتابًا أو وثيقة برابطها المباشر). التوسع مستمر بدفعات حسب الدولة والموضوع والفترة، وأي مصدر أو مادة لم يُتحقق من رابطها لا تُدرج.';
+
+/* ---------- مواد محددة: خريطة أو كتاب أو وثيقة برابطها المباشر ---------- */
+export type LibItemKind = 'map' | 'book' | 'document' | 'photo' | 'journal' | 'manuscripts';
+export const ITEM_KIND_LABEL: Record<LibItemKind, string> = {
+    map: 'خريطة', book: 'كتاب', document: 'وثيقة', photo: 'صورة', journal: 'دورية', manuscripts: 'مخطوطات',
+};
+export type AtlasLibraryItem = {
+    id: string;
+    collectionId: string;
+    kind: LibItemKind;
+    title: string;
+    creator?: string;
+    date: string;
+    lang?: string;
+    rights?: string;
+    note?: string;
+    url: string;
+};
+
+const GALLICA_RIGHTS = 'العمل الأصلي منقضي الحقوق؛ شروط إعادة الاستخدام التجاري مذكورة على صفحة غاليكا.';
+
+export const atlasLibraryItems: AtlasLibraryItem[] = [
+    { id: 'gallica-delisle-1772', collectionId: 'gallica', kind: 'map', title: '«خريطة أفريقيا المعدّة لاستخدام الملك» (Carte d’Afrique dressée pour l’usage du Roy)', creator: 'غيوم دي ليل (1675–1726)', date: '1772', lang: 'فرنسية', rights: GALLICA_RIGHTS, url: 'https://gallica.bnf.fr/ark:/12148/btv1b8469159g' },
+    { id: 'gallica-sanson-1669', collectionId: 'gallica', kind: 'map', title: 'خريطة «أفريقيا» لنيكولا سانسون، صحّحها ابنه', creator: 'نيكولا سانسون', date: '1669', lang: 'فرنسية', rights: GALLICA_RIGHTS, url: 'https://gallica.bnf.fr/ark:/12148/btv1b85951421' },
+    { id: 'gallica-jaillot-1674', collectionId: 'gallica', kind: 'map', title: '«أفريقيا مقسمة بحسب امتداد أجزائها الرئيسية» (L’Afrique divisée...)', creator: 'نيكولا سانسون / هوبير جايو', date: '1674', lang: 'فرنسية', rights: GALLICA_RIGHTS, url: 'https://gallica.bnf.fr/ark:/12148/btv1b53027560m' },
+    { id: 'gallica-caillie-1830', collectionId: 'gallica', kind: 'book', title: 'يوميات رحلة إلى تمبكتو وجينيه في وسط أفريقيا، المجلد الأول (Journal d’un voyage à Temboctou)', creator: 'رينيه كاييه', date: '1830', lang: 'فرنسية', rights: GALLICA_RIGHTS, url: 'https://gallica.bnf.fr/ark:/12148/bpt6k1049685' },
+    { id: 'gallica-ibn-khaldun-ar', collectionId: 'gallica', kind: 'book', title: 'تاريخ البربر والدول الإسلامية بشمال أفريقيا — النص العربي', creator: 'ابن خلدون؛ نشره دي سلان', date: '1847–1851', lang: 'عربية', rights: GALLICA_RIGHTS, url: 'https://gallica.bnf.fr/ark:/12148/bd6t5772806d' },
+    { id: 'gallica-selection', collectionId: 'gallica', kind: 'map', title: 'صفحة مختارات غاليكا: خرائط أفريقيا بالترتيب الزمني', date: 'صفحة منسّقة تُحدَّث', note: 'مدخل منظم لخرائط القارة في المكتبة من الأقدم إلى الأحدث.', url: 'https://gallica.bnf.fr/selections/fr/html/cartes-dafrique-acces-chronologique' },
+    { id: 'ia-barth-1857', collectionId: 'internet-archive', kind: 'book', title: 'رحلات واكتشافات في شمال ووسط أفريقيا (Travels and Discoveries in North and Central Africa)، المجلد الأول', creator: 'هاينريش بارث', date: '1857', lang: 'إنجليزية', rights: 'نسخة ممسوحة من مكتبة جامعية؛ العمل منقضي الحقوق.', url: 'https://archive.org/details/travelsdiscoveri01bart' },
+    { id: 'ia-livingstone-1857', collectionId: 'internet-archive', kind: 'book', title: 'رحلات تبشيرية وبحوث في جنوب أفريقيا (Missionary Travels and Researches in South Africa)', creator: 'ديفيد ليفينغستون', date: '1857', lang: 'إنجليزية', rights: 'نسخة ممسوحة من مكتبة جامعية؛ العمل منقضي الحقوق.', url: 'https://archive.org/details/missionarytravel01livi' },
+    { id: 'ia-leo-1896', collectionId: 'internet-archive', kind: 'book', title: 'تاريخ أفريقيا ووصفها (The History and Description of Africa)، المجلد الأول', creator: 'ليون الأفريقي؛ ترجمة جون بوري (1600) بتحقيق روبرت براون', date: '1896 (جمعية هاكلويت)', lang: 'إنجليزية', rights: 'نسخة ممسوحة من مكتبة جامعية؛ العمل منقضي الحقوق.', url: 'https://archive.org/details/historyanddescr01porygoog' },
+    { id: 'ia-ibn-khaldun', collectionId: 'internet-archive', kind: 'book', title: 'تاريخ البربر والدول الإسلامية بشمال أفريقيا (Histoire des Berbères)، المجلد الأول', creator: 'ابن خلدون؛ ترجمة دي سلان', date: 'القرن 19', lang: 'فرنسية', rights: 'نسخة ممسوحة؛ العمل منقضي الحقوق.', url: 'https://archive.org/details/histoiredesberbe01ibnk' },
+    { id: 'ia-idrisi-1866', collectionId: 'internet-archive', kind: 'book', title: 'وصف أفريقيا وإسبانيا (Description de l’Afrique et de l’Espagne) — نص عربي مع ترجمة فرنسية', creator: 'الإدريسي؛ تحقيق دوزي ودي غويه', date: '1866', lang: 'عربية وفرنسية', rights: 'نسخة ممسوحة؛ العمل منقضي الحقوق.', url: 'https://archive.org/details/descriptiondela00goejgoog' },
+    { id: 'ia-speke-1863', collectionId: 'internet-archive', kind: 'book', title: 'يوميات اكتشاف منبع النيل (Journal of the Discovery of the Source of the Nile)', creator: 'جون هانينغ سبيك', date: '1863', lang: 'إنجليزية', rights: 'نسخة ممسوحة؛ العمل منقضي الحقوق.', url: 'https://archive.org/details/journalofdiscove00spek' },
+    { id: 'ia-stanley-1878', collectionId: 'internet-archive', kind: 'book', title: 'عبر القارة المظلمة (Through the Dark Continent)، المجلد الأول', creator: 'هنري مورتون ستانلي', date: '1878', lang: 'إنجليزية', rights: 'نسخة ممسوحة؛ العمل منقضي الحقوق.', url: 'https://archive.org/details/throughdarkconti1878stan1' },
+    { id: 'ia-ibn-battuta', collectionId: 'internet-archive', kind: 'book', title: 'رحلات ابن بطوطة — نص عربي مع ترجمة فرنسية', creator: 'تحقيق دوفريمي وسانجينيتي، الجمعية الآسيوية', date: '1853–1859', lang: 'عربية وفرنسية', rights: 'نسخة ممسوحة؛ العمل منقضي الحقوق.', url: 'https://archive.org/details/voyagesdibnbato01sanggoog' },
+    { id: 'eap-infa-yattara', collectionId: 'eap', kind: 'manuscripts', title: 'مجموعة مكتبة آل إنفا يتارة الأهلية: نحو 50 مخطوطًا عربيًا من تمبكتو', creator: 'مكتبة أهلية محفوظة في باماكو، مالي', date: '1313–1963', lang: 'عربية وفرنسية', rights: 'الأصول باقية في المكتبة الأهلية؛ النسخ الرقمية للاطلاع على موقع البرنامج.', url: 'https://eap.bl.uk/collection/EAP913-1' },
+    { id: 'eap-ethiopia-286', collectionId: 'eap', kind: 'manuscripts', title: 'مجموعة مخطوطات معهد الدراسات الإثيوبية: مخطوطات جعزية وعربية وكتب وصور', creator: 'جامعة أديس أبابا، معهد الدراسات الإثيوبية', date: 'القرن 14 إلى 21', lang: 'جعزية وأمهرية وعربية ولغات أخرى', note: 'نحو 74,562 صورة ممسوحة؛ الاطلاع لأغراض البحث فقط حسب صفحة البرنامج.', url: 'https://eap.bl.uk/collection/EAP286-1' },
+    { id: 'eap-madani-senegal', collectionId: 'eap', kind: 'manuscripts', title: 'مجموعة مدني-السنغال: ثمانية مخطوطات عربية من مكتبة آل تال في داكار', creator: 'منها أصول بخط الحاج عمر تال وتلاميذه', date: '1786–1962', lang: 'عربية', note: '2949 صفحة؛ الأصول في مكتبة العائلة بداكار.', url: 'https://eap.bl.uk/collection/EAP1245-2' },
+    { id: 'eap-hamza-sudan', collectionId: 'eap', kind: 'document', title: 'مجموعة عبد الله بك حمزة: أوراق تاجر سوداني من متمة', creator: 'عبد الله بك حمزة ومعاصروه، منهم مراسلات من الزبير باشا', date: 'القرن 19 — أوائل القرن 20 (نحو 1270–1370 هجريًا)', lang: 'عربية وإنجليزية', note: '18 ملفًا توثق العهد التركي المصري والمهدي والحكم الثنائي البريطاني المصري.', url: 'https://eap.bl.uk/collection/EAP1284-1' },
+    { id: 'qdl-zanzibar', collectionId: 'qdl', kind: 'document', title: 'ملف «شؤون زنجبار» من سجلات مكتب الهند البريطاني (IOR/L/PS/5/504)', creator: 'المكتبة البريطانية / مكتبة قطر الوطنية', date: 'القرن 19', lang: 'إنجليزية بواجهة عربية', note: '32 صورة ممسوحة لأوراق الملف (الأوراق 66–81 من السجل).', url: 'https://www.qdl.qa/en/archive/81055/vdc_100081317367.0x000016' },
+    { id: 'disa-freedom-charter', collectionId: 'disa', kind: 'document', title: 'ميثاق الحرية المعتمد في مؤتمر الشعب في كليبتاون', creator: 'تحالف المؤتمر الجنوب أفريقي', date: '1955', lang: 'إنجليزية', url: 'https://disa.ukzn.ac.za/gandhi-luthuli-documentation-centre/freedom-charter' },
+    { id: 'persee-cea', collectionId: 'persee', kind: 'journal', title: 'دورية «دفاتر الدراسات الأفريقية» (Cahiers d’Études africaines)', creator: 'مدرسة الدراسات العليا في العلوم الاجتماعية، باريس', date: 'الأرشيف الكامل منذ 1960', lang: 'فرنسية', url: 'https://www.persee.fr/collection/cea' },
+    { id: 'ajol-african-zoology', collectionId: 'ajol', kind: 'journal', title: 'دورية «علم الحيوان الأفريقي» (African Zoology)', creator: 'جمعية علم الحيوان لجنوب أفريقيا', date: 'أعداد حتى 2026', lang: 'إنجليزية', note: 'بعض المقالات مجاني وبعضها مدفوع حسب العدد.', url: 'https://www.ajol.info/index.php/az' },
+    { id: 'scielo-sajs', collectionId: 'scielo-za', kind: 'journal', title: 'المجلة الجنوب أفريقية للعلوم (South African Journal of Science)', creator: 'أكاديمية العلوم الجنوب أفريقية', date: 'وصول حر؛ الأعداد حتى 2025', lang: 'إنجليزية', note: 'دورية متعددة التخصصات تصدر كل شهرين.', url: 'https://www.scielo.org.za/j/sajs/' },
+    { id: 'lens-pra-river-1890s', collectionId: 'africa-lens', kind: 'photo', title: '«رجل الطب يخاطب روح الفتيش نيابة عن نساء قرية على نهر برا» — ساحل الذهب', creator: 'مكتب المستعمرات البريطاني (CO 1069/34)', date: 'تسعينيات القرن 19', lang: 'إنجليزية', rights: 'رخصة الحكومة المفتوحة OGL v1.0.', note: 'التعليق هو الوصف الأصلي في الأرشيف، وغانا الحالية هي موضع الصورة.', url: 'https://commons.wikimedia.org/wiki/File:The_National_Archives_UK_-_CO_1069-34-87-1-001.jpg' },
+];
+
+export const atlasLibraryEntries: AtlasLibraryEntry[] = [
+    /* ---------- خرائط ---------- */
+    {
+        id: 'afriterra', ar: 'مكتبة أفريتيرا الخرائطية', en: 'Afriterra — The Cartographic Free Library',
+        group: 'maps', org: 'مؤسسة أفريتيرا (غير ربحية)',
+        scope: 'مكتبة متخصصة كليًا في الخريطة الأفريقية: نحو 5000 خريطة تاريخية للقارة بدقة عالية مع تكبير تفصيلي (Pan & Zoom).',
+        period: 'من القرن الخامس عشر إلى العشرين', lang: 'واجهة إنجليزية؛ الخرائط بلغات أوروبية عدة',
+        access: 'view',
+        accessNote: 'المعاينة والتكبير مجانيان على الموقع؛ شروط إعادة الاستخدام تختلف من خريطة لأخرى وتُذكر معها.',
+        url: 'https://afriterra.org/',
+    },
+    {
+        id: 'oldmapsonline', ar: 'خرائط قديمة أونلاين', en: 'Old Maps Online',
+        group: 'maps', org: 'بوابة مشتركة بمشاركة مكتبات كبرى',
+        scope: 'فهرس بحث جغرافي: تحدد المكان على خريطة العالم فيظهر لك كل الخرائط التاريخية المتاحة له من مكتبات متعددة، منها أقسام أفريقية كبيرة.',
+        period: 'خرائط من قرون متعددة', lang: 'واجهة إنجليزية',
+        access: 'view',
+        accessNote: 'البوابة مجانية؛ التحميل وإعادة الاستخدام يتبعان سياسة المكتبة المالكة لكل خريطة.',
+        url: 'https://www.oldmapsonline.org/',
+    },
+    {
+        id: 'rumsey', ar: 'مجموعة ديفيد رمزي للخرائط التاريخية', en: 'David Rumsey Map Collection',
+        group: 'maps', org: 'ديفيد رمزي، بالشراكة مع جامعة ستانفورد',
+        scope: 'من أضخم مجموعات الخرائط المتاحة مجانًا بدقة عالية في العالم، وبها قسم واسع لخرائط أفريقيا التاريخية يمكن استعراضه بالبحث عن اسم الدولة أو المنطقة.',
+        period: 'من القرن السادس عشر إلى العشرين', lang: 'إنجليزية',
+        access: 'view',
+        accessNote: 'المعاينة عالية الدقة مجانية؛ بعض المواد لها رخص إعادة استخدام محددة مذكورة مع كل خريطة. الموقع تفاعلي ويحتاج متصفحًا حديثًا.',
+        url: 'https://www.davidrumsey.com/',
+    },
+    /* ---------- أرشيفات ---------- */
+    {
+        id: 'eap', ar: 'برنامج الأرشيفات المهددة بالاندثار', en: 'Endangered Archives Programme (EAP)',
+        group: 'archives', org: 'المكتبة البريطانية، بتمويل من مؤسسة أركاديا',
+        scope: 'يرقمن أرشيفات مهددة بالتلف حول العالم ويعيد نسخة إلى أصحابها محليًا. تغطيته الأفريقية واسعة: مخطوطات وسجلات وصور وصحف من دول عدة بينها مالي وإثيوبيا والسنغال.',
+        period: 'مواد من قرون متعددة', lang: 'واجهة إنجليزية؛ المواد بلغاتها الأصلية',
+        access: 'view',
+        accessNote: 'المواد المرقمنة متاحة للاطلاع المجاني على الموقع، وتبقى ملكيتها لأصحابها الأصليين.',
+        url: 'https://eap.bl.uk/',
+    },
+    {
+        id: 'disa', ar: 'أرشيف الابتكار الرقمي لجنوب أفريقيا (ديزا)', en: 'Digital Innovation South Africa (DISA)',
+        group: 'archives', org: 'جامعة كوازولو ناتال ومؤسسات جنوب أفريقية',
+        scope: 'أرشيف رقمي لتاريخ جنوب أفريقيا وبخاصة كفاح التحرر ضد الفصل العنصري: وثائق وصحف ومنشورات الحركات.',
+        access: 'view', countries: ['جنوب أفريقيا'],
+        url: 'https://disa.ukzn.ac.za/',
+    },
+    {
+        id: 'saha', ar: 'أرشيف تاريخ جنوب أفريقيا (ساها)', en: 'South African History Archive (SAHA)',
+        group: 'archives', org: 'مؤسسة أرشيف مستقلة، جوهانسبرغ',
+        scope: 'أرشيف مستقل يوثق حركات حقوق الإنسان ومقاومة الفصل العنصري: ملصقات وصور وأوراق منظمات، مع معروضات رقمية على الموقع.',
+        access: 'mixed',
+        accessNote: 'بعض المجموعات معروضة على الموقع وبعضها يُطلب من الأرشيف مباشرة.',
+        countries: ['جنوب أفريقيا'],
+        url: 'https://www.saha.org.za/',
+    },
+    {
+        id: 'aaa-msu', ar: 'أرشيف الناشطين الأفارقة', en: 'African Activist Archive',
+        group: 'archives', org: 'جامعة ولاية ميشيغان',
+        scope: 'يوثق نشاط المتضامنين الأمريكيين مع أفريقيا من الخمسينيات إلى التسعينيات: منشورات وصور وشهادات حركات دعم التحرر ومناهضة الفصل العنصري.',
+        period: 'الخمسينيات إلى التسعينيات', lang: 'إنجليزية',
+        access: 'view',
+        url: 'https://africanactivist.msu.edu/',
+    },
+    {
+        id: 'overcoming-apartheid', ar: 'جنوب أفريقيا: تجاوز الفصل العنصري وبناء الديمقراطية', en: 'South Africa: Overcoming Apartheid, Building Democracy',
+        group: 'archives', org: 'جامعة ولاية ميشيغان',
+        scope: 'وحدات تعليمية ومقابلات مصورة مع مناضلين ضد الفصل العنصري، مرتبة زمنيًا وموضوعيًا.',
+        access: 'view', countries: ['جنوب أفريقيا'],
+        url: 'https://overcomingapartheid.msu.edu/',
+    },
+    {
+        id: 'bmarchives', ar: 'أرشيف بعثة بازل', en: 'Basel Mission Archives (BM Archives)',
+        group: 'archives', org: 'بعثة بازل / ميشن 21، سويسرا',
+        scope: 'أرشيف بعثة تبشيرية سويسرية نشطة منذ 1815: صور وخرائط ومراسلات من غانا والكاميرون ونيجيريا وغيرها.',
+        period: 'القرنان التاسع عشر والعشرون', lang: 'ألمانية وإنجليزية',
+        access: 'registration',
+        accessNote: 'التصفح الأساسي متاح، وبعض المواد أو التحميل قد يتطلب تسجيلًا مجانيًا.',
+        context: 'مواد أُنتجت من منظور تبشيري أوروبي: توثق الحياة اليومية بثراء لكن بعين صنّاعها.',
+        url: 'https://www.bmarchives.org/',
+    },
+    {
+        id: 'vhmml', ar: 'مكتبة هيل الرقمية للمخطوطات', en: 'HMML — Virtual Hill Museum & Manuscript Library',
+        group: 'archives', org: 'متحف ومكتبة هيل للمخطوطات',
+        scope: 'من أكبر مشاريع رقمنة المخطوطات المهددة في العالم، وتشمل المخطوطات العربية في غرب أفريقيا (مشروع تمبكتو/سافاما في مالي) والمخطوطات الإثيوبية المسيحية.',
+        period: 'مخطوطات من قرون متعددة', lang: 'واجهة إنجليزية؛ المخطوطات بالعربية والجعزية وغيرهما',
+        access: 'registration',
+        accessNote: 'قاعة الاطلاع الرقمية تتطلب حسابًا مجانيًا.',
+        countries: ['مالي', 'إثيوبيا'],
+        url: 'https://www.vhmml.org/',
+    },
+    {
+        id: 'memoria-africa', ar: 'ذكريات أفريقيا والشرق', en: 'Memórias de África e do Oriente',
+        group: 'archives', org: 'جامعة أفييرو بالتعاون مع أرشيفات برتغالية',
+        scope: 'صور وأفلام من المستعمرات البرتغالية السابقة: موزمبيق وأنغولا وغينيا بيساو وساو تومي وبرينسيبي والرأس الأخضر.',
+        period: 'الحقبة الاستعمارية البرتغالية', lang: 'برتغالية',
+        access: 'view',
+        context: 'مواد أُنتجت في الحقبة الاستعمارية وبعضها دعائي بطبيعته؛ تُقرأ في سياقها لا كسرد محايد.',
+        countries: ['موزمبيق', 'أنغولا', 'غينيا بيساو', 'ساو تومي وبرينسيبي', 'الرأس الأخضر'],
+        url: 'https://memoria-africa.ua.pt/',
+    },
+    {
+        id: 'crl-camp', ar: 'فهرس مركز مكتبات البحوث — مشروع المواد الأفريقية التعاوني', en: 'CRL Catalog — Cooperative Africana Materials Project (CAMP)',
+        group: 'archives', org: 'مركز مكتبات البحوث، شيكاغو',
+        scope: 'مشروع تعاوني بين مكتبات لحفظ الصحف والوثائق والأرشيفات الأفريقية النادرة ميكروفيلميًا ورقميًا؛ فهرسه يفصّل المقتنيات دولةً دولة.',
+        access: 'catalogue',
+        accessNote: 'الفهرس مفتوح للجميع؛ الوصول الرقمي الكامل غالبًا عبر المكتبات الأعضاء.',
+        url: 'https://catalog.crl.edu/',
+    },
+    {
+        id: 'africa-lens', ar: 'أفريقيا عبر العدسة: صور مكتب المستعمرات البريطاني', en: 'Africa Through a Lens (Colonial Office CO 1069)',
+        group: 'archives', org: 'الأرشيف الوطني البريطاني، بالنسخ على ويكيميديا كومنز',
+        scope: 'صور سلسلة CO 1069 الرسمية بمكتب المستعمرات البريطاني: مشاهد من المستعمرات الأفريقية من القرن التاسع عشر إلى الستينيات، منشورة برخص مفتوحة.',
+        period: 'القرن 19 إلى الستينيات', lang: 'إنجليزية',
+        access: 'open',
+        context: 'صور رسمية استعمارية تعكس زاوية الإدارة البريطانية واختياراتها.',
+        url: 'https://commons.wikimedia.org/wiki/Category:Images_from_the_Africa_Through_a_Lens_project',
+    },
+    {
+        id: 'qdl', ar: 'المكتبة الرقمية القطرية', en: 'Qatar Digital Library',
+        group: 'archives', org: 'مكتبة قطر الوطنية بالشراكة مع المكتبة البريطانية',
+        scope: 'سجلات مكتب الهند البريطاني وما يتصل بها من وثائق عن شرق أفريقيا: زنجبار وتجارة المحيط الهندي وقمع تجارة الرقيق والاستكشاف، بواجهة عربية كاملة.',
+        period: 'القرنان 19 و20', lang: 'عربية وإنجليزية',
+        access: 'open',
+        context: 'سجلات إدارية إمبراطورية بريطانية تُقرأ بوصفها وثائق صانع قرار لا سردًا محايدًا.',
+        countries: ['تنزانيا'],
+        url: 'https://www.qdl.qa/en',
+    },
+    {
+        id: 'wits-hp', ar: 'الأوراق التاريخية بجامعة ويتواترسراند', en: 'Historical Papers Research Archive, Wits University',
+        group: 'archives', org: 'جامعة ويتواترسراند، جوهانسبرغ',
+        scope: 'من أغنى أرشيفات جنوب أفريقيا: أوراق أحزاب ونقابات وشخصيات وصحف، وبعض المجموعات مرقمنة ومتاحة على الموقع.',
+        access: 'mixed', countries: ['جنوب أفريقيا'],
+        url: 'https://www.wits.ac.za/historicalpapers/',
+    },
+    /* ---------- كتب ودوريات ---------- */
+    {
+        id: 'loc-country-studies', ar: 'دراسات الدول — مكتبة الكونغرس', en: 'Country Studies — Library of Congress',
+        group: 'books', org: 'قسم البحوث الفيدرالي بمكتبة الكونغرس',
+        scope: 'ثمانون كتابًا إلكترونيًا مجانيًا عن دول العالم، منها دول أفريقية كثيرة: التاريخ والمجتمع والاقتصاد والسياسة والمؤسسات في كتاب واحد لكل دولة.',
+        lang: 'إنجليزية',
+        access: 'open',
+        context: 'أُعدت الكتب بتمويل من الجيش الأمريكي أواخر القرن العشرين: مدخل عام مفيد لكنه يحمل زاوية صنّاعه وزمنه.',
+        url: 'https://www.loc.gov/collections/country-studies/about-this-collection/',
+    },
+    {
+        id: 'persee', ar: 'برسيه', en: 'Persée',
+        group: 'books', org: 'منصة وطنية فرنسية للنشر العلمي المفتوح',
+        scope: 'أعداد كاملة من دوريات علمية فرنسية مجانًا، بينها دوريات أفريقانية رئيسية مثل Cahiers d’Études africaines وJournal des Africanistes.',
+        lang: 'فرنسية',
+        access: 'open',
+        url: 'https://www.persee.fr/',
+    },
+    {
+        id: 'ajol', ar: 'المجلات الأفريقية على الإنترنت', en: 'African Journals Online (AJOL)',
+        group: 'books', org: 'منظمة غير ربحية تعمل منذ 1998',
+        scope: 'منصة تجمع دوريات محكّمة صادرة داخل أفريقيا من 40 دولة، أوضحها تمثيلًا نيجيريا وجنوب أفريقيا وكينيا وإثيوبيا؛ بعض المقالات مجاني وبعضها مدفوع حسب الدورية.',
+        lang: 'إنجليزية أساسًا',
+        access: 'mixed',
+        url: 'https://www.ajol.info/',
+    },
+    {
+        id: 'scielo-za', ar: 'سايلو جنوب أفريقيا', en: 'SciELO South Africa',
+        group: 'books', org: 'مكتبة سايلو بالتعاون مع أكاديمية العلوم الجنوب أفريقية',
+        scope: 'دوريات جنوب أفريقية محكّمة بوصول حر كامل النص في العلوم والطب والعلوم الاجتماعية.',
+        access: 'open', countries: ['جنوب أفريقيا'],
+        url: 'https://www.scielo.org.za/',
+    },
+    {
+        id: 'abc', ar: 'تجمّع الكتب الأفريقية', en: 'African Books Collective',
+        group: 'books', org: 'مبادرة يملكها ناشرون أفارقة مستقلون',
+        scope: 'منصة توزيع لكتب ناشرين أفارقة: فهرس واسع بالإصدارات الأفريقية الحديثة في العلوم الاجتماعية والتاريخ والأدب.',
+        lang: 'إنجليزية',
+        access: 'catalogue',
+        accessNote: 'الفهرسة والتصفح مجانيان؛ الكتب نفسها تُشترى أو تُطلب عبر المكتبات.',
+        url: 'https://www.africanbookscollective.com/',
+    },
+    {
+        id: 'codesria', ar: 'مجلس تنمية البحوث الاجتماعية في أفريقيا (كوديسريا)', en: 'CODESRIA',
+        group: 'books', org: 'مجلس بحثي قاري مقره داكار',
+        scope: 'من أعرق مؤسسات البحث الاجتماعي في القارة؛ ينشر كتبًا ودوريات عن قضايا أفريقيا، وكثير من إصداراته متاح مجانًا بصيغة PDF على موقعه.',
+        lang: 'إنجليزية وفرنسية',
+        access: 'mixed', countries: ['السنغال'],
+        url: 'https://codesria.org/',
+    },
+    {
+        id: 'africabib', ar: 'أفريكابيب', en: 'AfricaBib',
+        group: 'books', org: 'مشروع ببليوغرافي مستقل',
+        scope: 'قواعد ببليوغرافية مجانية متخصصة في الدراسات الأفريقية، مع قواعد فرعية لموضوعات مثل المرأة في أفريقيا والإسلام في أفريقيا والمياه.',
+        access: 'open',
+        url: 'https://www.africabib.org/',
+    },
+    /* ---------- مكتبات ومجموعات عامة ---------- */
+    {
+        id: 'gallica', ar: 'مكتبة غاليكا الرقمية', en: 'Gallica',
+        group: 'general', org: 'المكتبة الوطنية الفرنسية (BnF)',
+        scope: 'من أكبر المكتبات الرقمية في العالم: كتب وخرائط وصور وصحف، وبها مادة أفريقية ضخمة خاصة عن غرب وشمال أفريقيا الفرنكوفونية وحقبة الاستعمار الفرنسي.',
+        period: 'من القرن الخامس عشر حتى اليوم', lang: 'فرنسية أساسًا',
+        access: 'open',
+        accessNote: 'الاطلاع مجاني، وتحميل كثير من المواد منقضية الحقوق متاح.',
+        context: 'جزء كبير من المادة الأفريقية أُنتج في سياق استعماري فرنسي ويحتاج قراءة نقدية.',
+        url: 'https://gallica.bnf.fr/',
+    },
+    {
+        id: 'loc-africana', ar: 'المقتنيات الرقمية الأفريقية في مكتبة الكونغرس', en: 'Africana at the Library of Congress — Digital Collections',
+        group: 'general', org: 'مكتبة الكونغرس الأمريكية',
+        scope: 'دليل يجمع المجموعات الرقمية المتعلقة بأفريقيا في مكتبة الكونغرس: خرائط وصور ومخطوطات وتسجيلات وكتب.',
+        lang: 'إنجليزية',
+        access: 'open',
+        url: 'https://guides.loc.gov/africana/digital',
+    },
+    {
+        id: 'aodl', ar: 'المكتبة الرقمية الأفريقية على الإنترنت', en: 'African Online Digital Library (AODL)',
+        group: 'general', org: 'جامعة ولاية ميشيغان بالشراكة مع مؤسسات أفريقية',
+        scope: 'مجموعات متعددة الوسائط عن أفريقيا: تسجيلات صوتية وسرد شفهي وفيديو وصور ونصوص، أُنتجت بالشراكة مع جامعات ومؤسسات داخل القارة.',
+        lang: 'إنجليزية أساسًا',
+        access: 'view',
+        url: 'https://aodl.org/collections/',
+    },
+    {
+        id: 'basler', ar: 'ببليوغرافيا بازل الأفريقية', en: 'Basler Afrika Bibliographien',
+        group: 'general', org: 'مركز ناميبيا للمصادر ومكتبة الجنوب الأفريقي، بازل',
+        scope: 'مكتبة وأرشيف متخصصان في ناميبيا والجنوب الأفريقي: خرائط وملصقات وصور ومطبوعات نادرة مع فهرس إلكتروني.',
+        period: 'القرن 19 حتى اليوم', lang: 'ألمانية وإنجليزية',
+        access: 'view', countries: ['ناميبيا', 'جنوب أفريقيا'],
+        url: 'https://map.baslerafrika.ch/library-holdings/',
+    },
+    {
+        id: 'asc-leiden', ar: 'مركز الدراسات الأفريقية — لايدن', en: 'African Studies Centre Leiden',
+        group: 'general', org: 'جامعة لايدن، هولندا',
+        scope: 'من أقدم المراكز الأوروبية للدراسات الأفريقية: مكتبة بفهرس مفتوح وقاعدة ملخصات الدراسات الأفريقية ومجموعات رقمية منها الملصقات والصور.',
+        lang: 'إنجليزية وهولندية',
+        access: 'mixed',
+        url: 'https://www.ascleiden.nl/',
+    },
+    {
+        id: 'nai', ar: 'معهد الشمال الأفريقي — أوبسالا', en: 'The Nordic Africa Institute',
+        group: 'general', org: 'معهد حكومي سويدي',
+        scope: 'مركز بحثي ومكتبة متخصصة في أفريقيا المعاصرة؛ إصداراته البحثية متاحة مجانًا غالبًا، ومكتبته من أغنى المكتبات الأفريقية في أوروبا.',
+        lang: 'إنجليزية',
+        access: 'mixed',
+        url: 'https://nai.uu.se/',
+    },
+    {
+        id: 'internet-archive', ar: 'أرشيف الإنترنت: كلاسيكيات أفريقية الممسوحة', en: 'Internet Archive — scanned Africana classics',
+        group: 'general', org: 'أرشيف الإنترنت بالشراكة مع مكتبات جامعية',
+        scope: 'مكتبة رقمية عامة غير متخصصة، لكنها المستضيف القانوني لنسخ ممسوحة من كلاسيكيات منقضية الحقوق عن أفريقيا: كتب الرحلات والتراجم التاريخية، أصلها من مكتبات جامعية.',
+        lang: 'حسب الكتاب', access: 'open',
+        accessNote: 'الكتب منقضية الحقوق تُقرأ وتُحمَّل مجانًا؛ بعض العناوين الأحدث متاحة للاستعارة المقيدة فقط.',
+        url: 'https://archive.org/',
+    },
+    {
+        id: 'ifra', ar: 'المعهد الفرنسي للبحث في أفريقيا — نيجيريا', en: 'IFRA Nigeria',
+        group: 'general', org: 'معهد بحثي في جامعة إبادان',
+        scope: 'معهد متخصص في نيجيريا وغرب أفريقيا: ينشر دراسات ويحتفظ بمجموعات رقمية ومكتبة متخصصة.',
+        lang: 'إنجليزية وفرنسية',
+        access: 'view', countries: ['نيجيريا'],
+        url: 'https://ifra-nigeria.org/',
+    },
+    {
+        id: 'rmca', ar: 'مكتبة المتحف الملكي لوسط أفريقيا', en: 'Royal Museum for Central Africa — Libraries',
+        group: 'general', org: 'المتحف الملكي لوسط أفريقيا، ترفورن (بلجيكا)',
+        scope: 'مكتبة ومحفوظات متخصصة في وسط أفريقيا، خاصة الكونغو ورواندا وبوروندي: كتب وخرائط وصور ووثائق بفهارس إلكترونية.',
+        lang: 'فرنسية وهولندية وإنجليزية',
+        access: 'catalogue',
+        accessNote: 'الفهرسة الإلكترونية متاحة؛ الاطلاع الكامل على كثير من المواد في قاعة الاطلاع.',
+        context: 'جزء من المجموعات نشأ في الحقبة الاستعمارية البلجيكية.',
+        countries: ['جمهورية الكونغو الديمقراطية', 'رواندا', 'بوروندي'],
+        url: 'https://www.africamuseum.be/en/research/discover/collections_management/archives_and_documentation/libraries',
+    },
+];

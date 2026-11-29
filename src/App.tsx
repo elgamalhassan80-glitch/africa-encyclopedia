@@ -15,6 +15,7 @@ function useAnimals(): Animal[] | null {
 }
 import { countries } from './mapdata';
 import { AtlasPage } from './countryatlas';
+import { AtlasLibraryPage } from './atlaslibrarypage';
 import { ethnicGroups, ethnicNote } from './ethnic';
 import { peopleIntro, peopleRefs, peoples, civs, relIntro, rels, Entry } from './culture';
 import { BigFiveStrip, Hero, IdentityStrip, Watermark } from './motifs';
@@ -780,6 +781,7 @@ const sections: { to: string; label: string; end?: boolean }[] = [
     { to: '/egypt', label: 'الحضارة المصرية' },
     { to: '/geography', label: 'جغرافيا أفريقيا' },
     { to: '/atlas', label: 'أطلس الدول' },
+    { to: '/atlas-library', label: 'أطلس أفريقيا' },
     { to: '/peoples', label: 'الشعوب' },
     { to: '/civilizations', label: 'الحضارات' },
     { to: '/religions', label: 'الأديان' },
@@ -904,6 +906,7 @@ export function App() {
             <Route path="/countries" element={<CountryGallery />} />
             <Route path="/geography" element={<Geography />} />
             <Route path="/atlas" element={<AtlasPage />} />
+            <Route path="/atlas-library" element={<AtlasLibraryPage />} />
             <Route path="/peoples" element={<Peoples />} />
             <Route path="/civilizations" element={<Civs />} />
             <Route path="/religions" element={<Religions />} />
