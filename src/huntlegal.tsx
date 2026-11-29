@@ -42,10 +42,11 @@ export function HuntLegal() {
         </Callout>
         <Paragraph>أربعة أنواع من الطرائد وخمسة عشر نوعًا من الطيور. الأسماء العلمية كما طُبعت في الإشعار، وملاحظات التصنيف من مصادر أخرى مذكورة في العمود الأخير. جدول الأمر التشريعي يذكر أنواعًا إضافية (bushpig وbuffalo وeland، وطيورًا منها crested francolin وcommon quail) لم يضع لها إشعار 2026 موسمًا، فلا بطاقات لها هنا. النسخة التي قرأتها من الأمر التشريعي معدّلة حتى 2003 فقط، ولم أتحقق من تعديلات لاحقة للجداول.</Paragraph>
         <div className="hl-wrap" dir="ltr"><table className="hl-table">
-            <thead><tr><th>Species (as named)</th><th>Scientific name as printed</th><th>2026 season</th><th>Limit per hunter per day</th><th>Note</th></tr></thead>
-            <tbody>{namHunt.map(r => <tr key={r.en}><td>{r.en}</td><td><i>{r.sci}</i></td><td>{r.t === 'game' ? '1 May to 31 Aug (fenced conservancy or farm); 1 Jun to 31 Jul (farm with adequate fence)' : r.season}</td><td>{r.t === 'game' ? 'season totals, see below' : r.limit}</td><td dir="rtl">{r.note}</td></tr>)}</tbody>
+            <thead><tr><th>Species</th><th>Scientific name as printed</th><th>2026 season</th><th>Daily limit</th></tr></thead>
+            <tbody>{namHunt.map(r => <tr key={r.en}><td>{r.en}</td><td><i>{r.sci}</i></td><td>{r.t === 'game' ? '1 May to 31 Aug*' : r.season}</td><td>{r.t === 'game' ? 'season totals*' : r.limit}</td></tr>)}</tbody>
         </table></div>
-        <Caption>الطرائد: الإشعار يضع إجماليات موسمية للشخص (ثلاث كبيرة، أو اثنتان كبيرتان وأربع صغيرة، أو واحدة كبيرة وثمان صغيرة، أو 12 صغيرة؛ وكودو واحد فقط) وهي أعداد حيوانات لا أنواع. الكبيرة: كودو وأوريكس؛ الصغيرة: سبرينغبوك ووارثوغ. موسم الطيور في الجدول بنص الإشعار، والحد المذكور لكل صياد في اليوم. كيف يتفاعل حد المزرعة المسيّجة في المادة 30 مع الإشعار غير محسوم هنا.</Caption>
+        <Caption>* الطرائد الأربع: الموسم 1 مايو إلى 31 أغسطس في المحمية أو المزرعة المسيّجة بسياج يمنع الحيوان، و1 يونيو إلى 31 يوليو في مزرعة بسياج كافٍ. الإشعار يضع إجماليات موسمية للشخص (ثلاث كبيرة، أو اثنتان كبيرتان وأربع صغيرة، أو واحدة كبيرة وثمان صغيرة، أو 12 صغيرة؛ وكودو واحد فقط) وهي أعداد حيوانات لا أنواع. الكبيرة: كودو وأوريكس؛ الصغيرة: سبرينغبوك ووارثوغ. موسم الطيور في الجدول بنص الإشعار، والحد المذكور لكل صياد في اليوم. كيف يتفاعل حد المزرعة المسيّجة في المادة 30 مع الإشعار غير محسوم هنا.</Caption>
+        <ul className="fauna-sp">{namHunt.filter(r => r.note).map(r => <li key={r.en}><b dir="ltr">{r.en}:</b> {r.note}</li>)}</ul>
         <p className="fauna-refs">{A(NAM_GN145, 'الإشعار الحكومي 145 لسنة 2026 (نسخة NamibLII)')} · {A('https://biodiversity.org.na/taxondisplay.php?nr=561', 'قاعدة التنوع الحيوي الناميبية: الفرنكولين نهر أورانج')}</p>
 
         <Heading sub="Tunisia: small-game season 2026/27, for licence holders">تونس: موسم صيد الطرائد الصغيرة 2026/2027 لحاملي الرخص</Heading>
