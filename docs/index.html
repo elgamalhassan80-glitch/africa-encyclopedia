@@ -63,6 +63,23 @@
     remove();
   }
   /* مفيش شاشة عند فتح التطبيق ولا عند الرجوع له — الصورة بتظهر بس لما المستخدم يسحب للتحديث */
+  /* تظهر مرة واحدة عند تشغيل التطبيق من جديد. الخروج والرجوع للتطبيق وهو مفتوح ما يعيدهاش،
+     وإعادة التحميل (تحديث تلقائي أو سحب) ما تعيدهاش كمان */
+  var seen = false;
+  try { seen = sessionStorage.getItem('africa_opened') === '1'; } catch (e) {}
+  if (!seen && window.__africaSplashHTML) {
+    try { sessionStorage.setItem('africa_opened', '1'); } catch (e) {}
+    state = 'launch';
+    inject();
+    var ticks = 0;
+    var iv = setInterval(function () {
+      ticks++;
+      if (appReady() || ticks > 140) {
+        clearInterval(iv);
+        if (state === 'launch') { state = 'done'; remove(); }
+      }
+    }, 50);
+  }
   window.__africaSplashShow = function () {
     state = 'pull';
     inject();
