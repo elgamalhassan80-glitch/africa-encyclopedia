@@ -301,18 +301,19 @@ self.addEventListener('fetch', (event) => {
   if (/\.(mp4|webm|m4v)$/i.test(url.pathname)) return;
 
   if (req.mode === 'navigate') {
+    /* fast first: answer the launch from the saved copy straight away, so opening the app never
+       waits on the network and works with no connection at all. The page asks for a fresh build
+       in the background as soon as it renders, and a new build installs then reloads once. */
     event.respondWith((async () => {
+      const meta = await readMeta();
+      if (meta.active) {
+        const cache = await caches.open(PREFIX + meta.active);
+        const hit = (await cache.match(INDEX_URL)) || (await cache.match(req));
+        if (hit) return hit;
+      }
       try {
-        /* bypass the HTTP cache: the site serves index.html with max-age=600, and a cached copy
-           points at the previous build's bundles, which is how a rename can take 10 minutes to appear */
         return await fetch(new Request(req, { cache: 'reload' }));
       } catch (err) {
-        const meta = await readMeta();
-        if (meta.active) {
-          const cache = await caches.open(PREFIX + meta.active);
-          const hit = (await cache.match(INDEX_URL)) || (await cache.match(req));
-          if (hit) return hit;
-        }
         const rc = await caches.open(RUNTIME);
         return (await rc.match(req)) || Response.error();
       }
