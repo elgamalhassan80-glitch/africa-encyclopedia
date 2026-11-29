@@ -199,3 +199,22 @@ body { padding-bottom: 76px; }
 .egc-anthem-sub { margin: 2px 0 8px; color: var(--ds-ink-2); font-size: .95em; }
 .egc-audio { width: 100%; max-width: 420px; }
 .egc-credit { display: block; margin: 6px 0 0; font-size: .78em; opacity: .72; line-height: 1.6; }
+
+/* ===== Egypt rulers gallery (egc) ===== */
+.egc-lead { color: var(--ds-ink-2); margin: 10px 0 4px; }
+.egc-sub-head { margin: 22px 0 8px; font-size: 1.15rem; color: #f0c86a; }
+.egc-rulers { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin: 8px 0 4px; }
+.egc-ruler { border: 1px solid var(--ds-hairline); border-radius: 12px; overflow: hidden; background: rgba(10,40,26,.55); display: flex; flex-direction: column; }
+.egc-ruler-img { width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: center 18%; display: block; background: #0a2a1c; }
+.egc-ruler-noimg { display: grid; place-items: center; font-size: 1.5rem; color: #f0c86a; background: repeating-linear-gradient(45deg, rgba(232,181,64,.10) 0 8px, transparent 8px 16px), #0a2a1c; }
+.egc-ruler-body { padding: 8px 10px 10px; }
+.egc-ruler-role { margin: 0; font-size: .72em; color: #f0c86a; font-weight: 700; }
+.egc-ruler-name { margin: 2px 0 0; font-size: .98rem; line-height: 1.3; }
+.egc-ruler-dates { margin: 3px 0 6px; font-size: .74em; color: var(--ds-ink-2); }
+.egc-ruler-note { margin: 0; font-size: .8em; line-height: 1.65; color: var(--ds-ink-2); }
+.egc-ancient { display: grid; gap: 0; margin: 8px 0; }
+.egc-ancient-row { padding: 10px 0; border-top: 1px solid var(--ds-hairline); }
+.egc-ancient-when { margin: 0; font-size: .78em; color: #f0c86a; font-weight: 700; }
+.egc-ancient-name { margin: 2px 0 4px; font-weight: 600; }
+.egc-ancient-name span { color: var(--ds-ink-2); font-weight: 400; font-size: .9em; }
+.egc-ancient-note { margin: 0; color: var(--ds-ink-2); font-size: .92em; }

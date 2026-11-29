@@ -44,6 +44,7 @@ import { riversIntro, riversNote, riverLinks, gerdFacts, sides, timeline, scenar
 import { amphibians, birds, fish, insects, mammals, others, regions, reptiles, Order } from './data';
 import { egyptIntro, egyptRefs, egyptGroups, egyptPhotos } from './egypt';
 import { EgyptAnthem } from './egypt_anthem';
+import { EgyptRulers, EgyptAncientRulersList } from './egypt_rulers';
 
 function Mixed({ text }: { text: string }) {
     return <>{text.split(/(\{[^}]+\})/).map((part, i) => part.startsWith('{') ? <bdi key={i} dir="ltr"><em>{part.slice(1, -1)}</em></bdi> : <React.Fragment key={i}>{part}</React.Fragment>)}</>;
@@ -495,6 +496,10 @@ function EgyptPage() {
     return <Group label="قسم خاص" heading="الحضارة المصرية">
         <EgyptAnthem />
         <Paragraph>{egyptIntro}</Paragraph>
+        <Heading sub="Rulers from Muhammad Ali to el-Sisi">حكام مصر من محمد علي إلى السيسي</Heading>
+        <EgyptRulers />
+        <Heading sub="Famous rulers across the ages">أشهر من حكم مصر عبر العصور</Heading>
+        <EgyptAncientRulersList />
         <Refs items={egyptRefs} />
         {egyptGroups.map(g => <Group key={g.heading} label={g.items.length + ' موضوعات'} heading={g.heading}>
             {g.items.map(e => <div className="fauna-order" key={e.en}>
