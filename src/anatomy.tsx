@@ -88,6 +88,7 @@ import hyenaSkull from './photos/anatomy/spotted-hyena-skull-stegmann.jpg';
 import baboonPalm from './photos/anatomy/papio-anubis-palmaris-types-landfald.jpg';
 import baboonForearm from './photos/anatomy/papio-anubis-forearm-palmar-landfald.jpg';
 import zebraND from './photos/anatomy/plains-zebra-nasal-diverticulum-jang.jpg';
+import porcupineMRI from './photos/anatomy/crested-porcupine-head-mri-morales-bordon.jpg';
 
 import nakedMoleratMuscles from './photos/anatomy/naked-mole-rat-masticatory-cox.jpg';
 
@@ -1311,6 +1312,28 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
     refs: [
       { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Naked_mole-rat' },
       { label: 'عضلات المضغ في الجرذ الخلد العاري (Cox & Faulkes 2014، PeerJ، CC BY 4.0)', href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4081180/' },
+    ],
+  },
+
+  'Hystrix cristata': {
+    status: {
+      skeleton: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة هيكل كامل موسومة حرة الترخيص ومؤكدة النوع للنيص المتوج'),
+      internal: S('partial', 'الدماغ والرأس فقط (تصوير بالرنين المغناطيسي لرأس النيص المتوج، Morales-Bordon وآخرون 2023)؛ ليست تشريحاً داخلياً كاملاً'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة أثر حرة الترخيص ومؤكدة النوع'),
+    },
+    figures: [
+      {
+        img: porcupineMRI,
+        cap: 'صورة رنين مغناطيسي (T2W) سهمية (A) وجانب سهمية (B) لرأس النيص المتوج Hystrix cristata، الشكل 8 من Morales-Bordon وآخرين (2023). الرموز كما طُبعت في المصدر، وقائمة اختصاراتها الكاملة في الورقة. العينات: جثث نيص بالغة من حديقة حيوان (جزر الكناري). الدماغ والرأس فقط.',
+        credit: 'Morales-Bordon et al. (2023), Animals 13:2551, Fig. 8', lic: 'CC BY 4.0',
+        src: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10451156/',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Crested_porcupine' },
+      { label: 'تشريح رأس النيص المتوج بالمقاطع والرنين (Morales-Bordon وآخرون 2023، Animals، CC BY 4.0)', href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10451156/' },
     ],
   },
 };
