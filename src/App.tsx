@@ -488,11 +488,7 @@ function EconomyPage() {
         <Callout title="تنبيه منهجي" tone="warning">{debtNote}</Callout>
         {debtCountries.map(e => <DebtStatCard key={e.en} e={e} />)}
         <Refs items={debtSources} />
-        <Heading sub="Gross completion ratios (UIS via World Bank)">معدلات الإتمام الإجمالية: الابتدائية والأولى الثانوية</Heading>
-        <Paragraph>{compIntro}</Paragraph>
-        <Callout title="تنبيه منهجي" tone="warning">{compNote}</Callout>
-        {eduComp.map(e => <EduCompCard key={e.en} e={e} />)}
-        <Heading sub="Reading the numbers">قراءة في الأرقام</Heading>
+
         {econRows.map(s => <Row key={s.title} title={s.title}><Paragraph>{s.body}</Paragraph></Row>)}
         <Refs items={econSources} />
     </Group>;
@@ -526,6 +522,11 @@ function EducationPage() {
         <Heading sub="Top 15 by population (World Bank, 2024)">أكبر 15 دولة سكانًا (ترتيب 2024، البنك الدولي)</Heading>
         {eduCountries.map(e => <EduStatCard key={e.en} e={e} />)}
         <Heading sub="Reading the numbers">قراءة في الأرقام</Heading>
+        <Heading sub="Gross completion ratios (UIS via World Bank)">معدلات الإتمام الإجمالية: الابتدائية والأولى الثانوية</Heading>
+        <Paragraph>{compIntro}</Paragraph>
+        <Callout title="تنبيه منهجي" tone="warning">{compNote}</Callout>
+        {eduComp.map(e => <EduCompCard key={e.en} e={e} />)}
+        <Heading sub="Reading the numbers">قراءة في الأرقام</Heading>        <Heading sub="Reading the numbers">قراءة في الأرقام</Heading>
         {eduRows.map(s => <Row key={s.title} title={s.title}><Paragraph>{s.body}</Paragraph></Row>)}
         <Refs items={eduSources} />
     </Group>;
