@@ -85,6 +85,9 @@ import lemurSubHisto from './photos/anatomy/lemur-catta-sublingua-histology-past
 
 import hyenaSkull from './photos/anatomy/spotted-hyena-skull-stegmann.jpg';
 
+import baboonPalm from './photos/anatomy/papio-anubis-palmaris-types-landfald.jpg';
+import baboonForearm from './photos/anatomy/papio-anubis-forearm-palmar-landfald.jpg';
+
 export type AnatLabel = { x: number; y: number; ar: string; la: string; tx?: number; ty?: number };
 export type AnatFigure = { img: string; cap: string; credit: string; lic: string; src: string; labels?: AnatLabel[] };
 export type AnatState = 'ok' | 'partial' | 'pending';
@@ -1235,6 +1238,33 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
     refs: [
       { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Spotted_hyena' },
       { label: 'دراسة جمجمة وقياسات الضبع المرقط وأقاربه (Stegmann وآخرون 2026، BMC Vet Res، CC BY 4.0)', href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12918353/' },
+    ],
+  },
+  'Papio anubis': {
+    status: {
+      skeleton: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة هيكل موسومة لهذا النوع حرة الترخيص ومؤكدة النوع'),
+      internal: S('partial', 'عضلة وأوتار الساعد الراحية القريبة من المعصم فقط (Landfald وآخرون 2026)؛ ليست تشريحاً عاماً للحيوان'),
+      external: S('pending', 'لم نضف صورة تشريح خارجي موسومة بعد'),
+      tracks: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة أثر حرة الترخيص ومؤكدة النوع'),
+    },
+    figures: [
+      {
+        img: baboonForearm,
+        cap: 'منظر راحي للساعد البعيد والرسغ في البابون الزيتوني (Papio anubis)، الشكل 2 من Landfald وDiogo وRuzik وCavalcante وAbreu وCiechanowska وOlewnik (2026، Biology). الاختصارات مطبوعة من المؤلفين: PLT وتر العضلة الراحية الطويلة، FCRT وتر عضلة ثني الرسغ الكعبرية، FCU عضلة ثني الرسغ الزندية، FDST أوتار عضلة ثني الأصابع السطحية، MN العصب المتوسط، PA اللفافة الراحية. يقول المؤلفون إن وتر PLT يمر سطحياً على الخط الأوسط بينما يقع العصب المتوسط تحته عند مستوى الرسغ. مقياس الرسم كما هو مطبوع في الصورة، لكن دقته محل شك (تنبيه من فريق التحرير) فلا يُعتمد عليه في القياس. الصورة تغطي الساعد البعيد فقط وليست تشريحاً عاماً.',
+        credit: 'Landfald IC, Diogo R, Ruzik K, et al. (2026), Biology 15(7):562, Fig. 2', lic: 'CC BY 4.0',
+        src: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13071963/',
+      },
+      {
+        img: baboonPalm,
+        cap: 'نمطان لبنية العضلة الراحية الطويلة البعيدة في Papio anubis، الشكل 1 من الدراسة نفسها: (A) النمط الأول بوتر واحد يصل إلى اللفافة الراحية، (B) النمط الثاني حيث ينقسم الوتر قرب نهايته إلى شريطين. الاختصارات من المؤلفين: PLM العضلة الراحية الطويلة، PLT وترها، FCR وFCU عضلتا ثني الرسغ الكعبرية والزندية، FCRT وFCUT وتراهما، PA اللفافة الراحية. العينات مواد أرشيفية من مجموعة التشريح في جامعة لودز الطبية بحسب المؤلفين. الصورة تغطي هذه العضلة فقط.',
+        credit: 'Landfald IC, Diogo R, Ruzik K, et al. (2026), Biology 15(7):562, Fig. 1', lic: 'CC BY 4.0',
+        src: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13071963/',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Olive_baboon' },
+      { label: 'دراسة العضلة الراحية الطويلة عند البابون الزيتوني (Landfald وآخرون 2026، Biology، CC BY 4.0)', href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13071963/' },
     ],
   },
 };
