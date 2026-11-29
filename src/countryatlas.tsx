@@ -611,8 +611,8 @@ function CountryMap({ c }: { c: AtlasCountry }) {
                 <g transform={`translate(${isl.tx},${isl.ty}) scale(${isl.sc})`}>
                     <path d={m.ext} fill={color} fillOpacity=".85" stroke="#fbf0d6" strokeWidth={0.6 / isl.sc} />
                 </g>
-                <rect x={isl.win[0]} y={isl.win[1]} width={Math.max(isl.win[2], 2)} height={Math.max(isl.win[3], 2)} fill="none" stroke="#e8b540" strokeWidth="1.2" strokeDasharray="3 2" />
-                <text x={ix + iw / 2} y={iy + ih - 4} textAnchor="middle" fontFamily="inherit" fontSize="12" fill="rgba(251,240,214,.75)">كامل الأرخبيل</text>
+                {m.mainu ? <rect x={isl.win[0]} y={isl.win[1]} width={Math.max(isl.win[2], 2)} height={Math.max(isl.win[3], 2)} fill="none" stroke="#e8b540" strokeWidth="1.2" strokeDasharray="3 2" /> : null}
+                <text x={ix + iw / 2} y={iy + ih - 4} textAnchor="middle" fontFamily="inherit" fontSize="12" fill="rgba(251,240,214,.75)">{m.insetLabel || 'كامل الأرخبيل'}</text>
             </g> : mx && <g>
                 <rect x={ix} y={iy} width={iw} height={ih} rx="8" fill="rgba(10,40,26,.85)" stroke="rgba(232,181,64,.35)" />
                 <g transform={`translate(${ix + 4},${iy + 2}) scale(${(iw - 8) / 750},${(ih - 4) / 740})`}>

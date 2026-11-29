@@ -37,6 +37,7 @@ import ColonialMap from './colmap';
 import { countryPhotos } from './countryphotos';
 import { naturePhotos } from './naturephotos';
 import { huntPhotos } from './huntphotos';
+import { HuntMedia } from './huntmedia';
 import { slaveryPhotos } from './slaveryphotos';
 import { conflictPhotos } from './conflictphotos';
 import { peoplesPhotos } from './peoplesphotos';
@@ -418,6 +419,7 @@ function Hunting() {
             <figcaption><span>{p.note}</span><small>صورة: {p.credit} · <TextLink href={'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(p.file)}>المصدر</TextLink></small></figcaption>
         </figure>)}</div>
         <Caption>الصور لمناظر ومركبات ومخيمات وأدوات فقط، بلا صور لحيوانات مصطادة، وكلها بترخيص حر مع اسم المصور.</Caption>
+        <HuntMedia />
         <Heading sub="Big Five">الخمسة الكبار</Heading>
         <Paragraph>{H.big5}</Paragraph>
         <Refs items={[H.big5Ref, H.cites]} />

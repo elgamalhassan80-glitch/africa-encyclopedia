@@ -169,7 +169,7 @@ async function checkForUpdate() {
 
 /* Every photo the site ships is a hashed asset (name-XXXXXXXX.jpg) referenced by the stored bundle.
    The list is read from the active version itself, so it always matches the deployed build. */
-const HASHED_PHOTO = /-[A-Za-z0-9_-]{8}\.(?:jpe?g|png|webp)$/i;
+const HASHED_PHOTO = /-[A-Za-z0-9_-]{8}\.(?:jpe?g|png|webp|svg)$/i;
 
 function stemOf(url) {
   const f = String(url).split('?')[0].split('/').pop() || '';
@@ -181,7 +181,7 @@ async function photoSources() {
   if (!meta.active) return [];
   const vc = await caches.open(PREFIX + meta.active);
   const jsUrls = (await vc.keys()).map((r) => r.url).filter((u) => /\.js($|\?)/.test(u));
-  const photoRe = /new URL\(\s*[`"']([^`"'\s]{1,140}\.(?:jpe?g|png|webp))[`"']|["'`](?:\.\/)?assets\/([^"'`\s]{1,140}\.(?:jpe?g|png|webp))["'`]/g;
+  const photoRe = /new URL\(\s*[`"']([^`"'\s]{1,140}\.(?:jpe?g|png|webp|svg))[`"']|["'`](?:\.\/)?assets\/([^"'`\s]{1,140}\.(?:jpe?g|png|webp|svg))["'`]/g;
   const seen = new Set();
   for (const u of jsUrls) {
     const r = await vc.match(u);
@@ -191,6 +191,8 @@ async function photoSources() {
     for (const m of text.matchAll(photoRe)) {
       const c = m[1] || m[2];
       if (!c || /^https?:/.test(c)) continue;
+      /* a credit line can name a flag file that the build does not ship; only a hashed asset is ours */
+      if (/\.svg$/i.test(c) && !/-[A-Za-z0-9_-]{8}\.svg$/i.test(c)) continue;
       try { seen.add(new URL(c, u).href); } catch (e) {}
     }
   }
@@ -306,7 +308,7 @@ async function mediaSources() {
   if (!meta.active) return [];
   const vc = await caches.open(PREFIX + meta.active);
   const out = new Set();
-  const re = /["'`]([^"'`\s]{0,160}\.(?:mp4|webm|m4v))["'`]/g;
+  const re = /["'`]([^"'`\s]{0,160}\.(?:mp4|webm|m4v|mp3|m4a|aac|ogg|wav|opus))["'`]/g;
   const ir = await vc.match(INDEX_URL);
   if (ir) {
     let html = '';
@@ -319,7 +321,7 @@ async function mediaSources() {
     if (!jr) continue;
     let t = '';
     try { t = await jr.text(); } catch (e) { continue; }
-    for (const m of t.matchAll(re)) { try { out.add(new URL(m[1], INDEX_URL).href); } catch (e) {} }
+    for (const m of t.matchAll(re)) { try { out.add(new URL(m[1], /^\.?\//.test(m[1]) ? INDEX_URL : req.url).href); } catch (e) {} }
   }
   return Array.from(out);
 }
@@ -664,7 +666,7 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-  if (/\.(mp4|webm|m4v)$/i.test(url.pathname)) {
+  if (/\.(mp4|webm|m4v|mp3|m4a|aac|ogg|wav|opus)$/i.test(url.pathname)) {
     if (req.method !== 'GET' && req.method !== 'HEAD') return;
     event.respondWith((async () => {
       try {
