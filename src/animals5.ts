@@ -919,7 +919,7 @@ const raw:Animal2[]=[
 ,{
  "n": 396,
  "g": "mammals",
- "ar": "المنجبي السخامي",
+ "ar": "المنجبي الأسخم",
  "en": "Sooty mangabey",
  "lat": "Cercocebus atys",
  "codes": "W",
@@ -976,7 +976,7 @@ const raw:Animal2[]=[
 },{
  "n": 399,
  "g": "mammals",
- "ar": "القندس الأفريقي الصغير",
+ "ar": "زغبة الغابات الأفريقية",
  "en": "Woodland dormouse",
  "lat": "Graphiurus murinus",
  "codes": "ES",
