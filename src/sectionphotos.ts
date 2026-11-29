@@ -1,4 +1,14 @@
 // Section photo groups from the final imagery manifests (2026-11-29). Captions describe only what the manifest/source states; nothing here is a claim of completeness.
+import sp272 from './photos/sp-272.jpg';
+import sp273 from './photos/sp-273.jpg';
+import sp274 from './photos/sp-274.jpg';
+import sp275 from './photos/sp-275.jpg';
+import sp276 from './photos/sp-276.jpg';
+import sp277 from './photos/sp-277.jpg';
+import sp278 from './photos/sp-278.jpg';
+import sp279 from './photos/sp-279.jpg';
+import sp280 from './photos/sp-280.jpg';
+import sp281 from './photos/sp-281.jpg';
 import sp0 from './photos/sp-000.jpg';
 import sp1 from './photos/sp-001.jpg';
 import sp2 from './photos/sp-002.jpg';
@@ -580,6 +590,18 @@ export const sectionPhotos: Record<string, { heading: string; items: SectionPhot
     { id: 258, img: sp258, note: "صيادون من الهادزابي عائدون من الصيد", credit: "Andreas Lederer · CC BY 2.0", file: "Hadazbe returning from hunt.jpg" },
     { id: 259, img: sp259, note: "نصل أسيجاي، سجل صورة لقطعة أثرية من معهد كورنوال الملكي (موقع العثور غير مذكور هنا، فلا تدل على أسلوب صيد معين)", credit: "Royal Institution of Cornwall, Anna Tyacke, 2010-09-19 22:54 · CC BY-SA 2.0", file: "Assegai blade (blade) (FindID 406883).jpg", contain: true },
     { id: 271, img: sp271, note: "صناعة رماح عند الدينكا في واو (وصف الملف: Wau, Sudan): ورشة حدادة بنار وقطع معدنية، والصورة لا تُظهر صيدًا", credit: "Bertramz · CC BY-SA 3.0", file: "Dinka spear manufacturing.jpg" },
+  ] },
+  waters: { heading: "صور المسطحات المائية", items: [
+    { id: 272, img: sp272, note: "بحيرة ملاوي من المدار (ناسا)، التقطها روّاد مكوك فضاء في 3 ديسمبر 1998", credit: "ناسا (NASA) · ملكية عامة", file: "Lake Malawi seen from orbit.jpg", contain: true },
+    { id: 273, img: sp273, note: "بحيرة توركانا في كينيا: قارب على الشاطئ وجبال في الخلفية", credit: "CaptChandra · CC BY-SA 4.0", file: "Lake Turkana in Kenya 01.jpg" },
+    { id: 274, img: sp274, note: "بحيرة كيفو (صورة من بعثة مونوسكو)", credit: "MONUSCO Photos · CC BY-SA 2.0", file: "Lake Kivu (20439784294).jpg" },
+    { id: 275, img: sp275, note: "بحيرة فولتا قرب أكوسومبو في غانا (جزء من البحيرة والجبال المحيطة)", credit: "Odjer1 · CC BY-SA 4.0", file: "Photo of Lake Volta near the Afrikiko Hotel, Akosombo.jpg", contain: true },
+    { id: 276, img: sp276, note: "بحيرة كاريبا من محطة الفضاء الدولية (طاقم البعثة 4، مايو 2002)", credit: "طاقم ISS Expedition 4 · ملكية عامة", file: "Lake Kariba.jpg" },
+    { id: 277, img: sp277, note: "شلالات النيل الأزرق (تيس عيسات) في إثيوبيا، صورة من فبراير 2006", credit: "CT Snow · CC BY 2.0", file: "Blue Nile Falls-03, by CT Snow.jpg" },
+    { id: 278, img: sp278, note: "صورة تاريخية، عنوان الملف «ملتقى النيل الأبيض والأزرق» عند الخرطوم؛ مجموعة ماتسون (مكتبة الكونغرس)، والتاريخ في سجل الملف 1936", credit: "مجموعة ماتسون · ملكية عامة", file: "Sudan. Khartoum. Meeting of White and Blue Nile LOC matpc.17287.jpg" },
+    { id: 279, img: sp279, note: "نهر أورانج عند غروبلرشوب في كيب الشمالية بجنوب أفريقيا", credit: "Ymblanter · CC BY-SA 4.0", file: "Groblershoop The Orange River seen from N8 to the south 01.jpg" },
+    { id: 280, img: sp280, note: "منظر لمنحدرات شلالات إنغا على نهر الكونغو، جمهورية الكونغو الديمقراطية", credit: "Χρίστος Ιμμανοελ · CC BY-SA 4.0", file: "Inga Falls.jpg" },
+    { id: 281, img: sp281, note: "بحيرة ألبرت من الشاطئ في بوهوكا بأوغندا", credit: "Macholi · CC BY-SA 4.0", file: "Lake Albert view from the shoreline and the bordering landscape in Buhuka, Kikuube District.jpg" },
   ] },
   lang: { heading: "خرائط وخطوط اللغات", items: [
     { id: 228, img: sp228, note: "خريطة العائلات اللغوية في أفريقيا (تعكس تصنيفًا واحدًا؛ تجميعات الخويسان والنيلية-الصحراوية محل نقاش، فيُرجع إلى مصدر الخريطة وتاريخها)", credit: "Seb az86556 · CC BY 3.0", file: "Languages of Africa map.svg", contain: true },

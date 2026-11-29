@@ -393,6 +393,7 @@ function Waters() {
         <Heading sub="Lakes and the Rift">البحيرات والصدع</Heading><EntryList items={lakes} />
         <Heading sub="Famous waterfalls">أشهر الشلالات</Heading><EntryList items={waterfalls} />
         <Heading sub="Seas and oceans">البحار والمحيطات</Heading><EntryList items={seas} />
+        <SectionPhotos k="waters" />
     </Group>;
 }
 function Habitats() {
