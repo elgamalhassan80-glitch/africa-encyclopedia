@@ -350,3 +350,81 @@ h1, h2, h3 { scroll-margin-top: 64px; }
 .hl-table { table-layout: fixed; }
 .hl-table td, .hl-table th { overflow-wrap: anywhere; white-space: normal; }
 .fauna-hz { margin: 0 0 10px; font-size: 0.92em; }
+
+/* === Settings dock: appearance + font size === */
+.settings-fab {
+    position: fixed; left: 10px; bottom: 88px; z-index: 70;
+    width: 48px; height: 48px; border-radius: 50%;
+    border: 1px solid var(--ds-hairline);
+    background: var(--ds-background-1); color: var(--ds-ink);
+    font-size: 22px; line-height: 1; cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0,0,0,.4);
+    display: flex; align-items: center; justify-content: center;
+}
+.settings-fab:focus-visible { outline: 2px solid #e8b540; outline-offset: 2px; }
+.settings-panel {
+    position: fixed; left: 10px; bottom: 146px; z-index: 71;
+    width: min(300px, 86vw);
+    background: var(--ds-background-1); color: var(--ds-ink);
+    border: 1px solid var(--ds-hairline); border-radius: 14px;
+    padding: 14px 16px; box-shadow: 0 10px 30px rgba(0,0,0,.5);
+}
+.settings-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.settings-close { border: none; background: transparent; color: var(--ds-ink-2); font-size: 16px; cursor: pointer; min-width: 40px; min-height: 40px; }
+.settings-group { margin: 10px 0; }
+.settings-label { display: block; font-size: .85em; color: var(--ds-ink-2); margin-bottom: 6px; }
+.settings-opts { display: flex; gap: 6px; }
+.settings-opt {
+    flex: 1; min-height: 44px; padding: 0 8px;
+    border: 1px solid var(--ds-hairline); border-radius: 999px;
+    background: transparent; color: var(--ds-ink); font: inherit; cursor: pointer;
+}
+.settings-opt[aria-pressed="true"] {
+    border-color: #e8b540; background: rgba(232,181,64,.18);
+    box-shadow: inset 0 0 0 1px #e8b540; font-weight: 600;
+}
+.settings-opt:focus-visible { outline: 2px solid var(--ds-ink); outline-offset: 2px; }
+
+/* font size prefs */
+html.fs-small { font-size: 88%; }
+html.fs-large { font-size: 118%; }
+
+/* day appearance */
+html.th-day, html.th-day body, html.th-day #root {
+    --ds-background-2: rgba(255,250,238,.55);
+    --ds-background-1: #fffaf0;
+    --ds-muted: #e9dcbe;
+    --ds-foreground-1: #2e2113;
+    --ds-foreground-2: rgba(46,33,19,.82);
+    --ds-foreground-3: rgba(46,33,19,.62);
+    --ds-foreground-4: rgba(176,124,26,.40);
+    --ds-foreground-5: rgba(176,124,26,.12);
+    --ds-hairline: rgba(140,100,40,.35);
+    --ds-success: #1d6b3f;
+    --ds-page: rgba(255,250,238,.55);
+    --ds-ink: #2e2113;
+    --ds-ink-2: rgba(46,33,19,.82);
+    color-scheme: light;
+}
+html.th-day body { background-color: #f3ead6; }
+html.th-day .bg-scrim { background: linear-gradient(180deg, rgba(243,234,214,.30) 0%, rgba(243,234,214,.52) 45%, rgba(243,234,214,.74) 100%); }
+html.th-day .file-nav a { background: rgba(255,250,238,.55); }
+html.th-day .file-nav a[aria-current="page"] { color: #6b4a08; background: rgba(232,181,64,.28); }
+
+/* night appearance */
+html.th-night, html.th-night body, html.th-night #root {
+    --ds-background-2: rgba(4,10,7,.55);
+    --ds-background-1: #0a120d;
+    --ds-muted: #12241b;
+    --ds-foreground-1: #f2e9d4;
+    --ds-foreground-2: rgba(242,233,212,.82);
+    --ds-foreground-3: rgba(242,233,212,.62);
+    --ds-hairline: rgba(232,181,64,.22);
+    --ds-page: rgba(4,10,7,.55);
+    --ds-ink: #f2e9d4;
+    --ds-ink-2: rgba(242,233,212,.82);
+    color-scheme: dark;
+}
+html.th-night body { background-color: #050a07; }
+html.th-night .bg-scrim { background: linear-gradient(180deg, rgba(3,8,5,.55) 0%, rgba(3,8,5,.72) 45%, rgba(3,8,5,.88) 100%); }
+html.th-night .file-nav a { background: rgba(4,10,7,.45); }

@@ -22,6 +22,7 @@ import { FuturePage } from './futurepage';
 import { ethnicGroups, ethnicNote } from './ethnic';
 import { peopleIntro, peopleRefs, peoples, civs, relIntro, rels, Entry } from './culture';
 import { BigFiveStrip, Hero, IdentityStrip, Watermark } from './motifs';
+import { SettingsDock } from './settings';
 import { rivers, lakes, seas, waterfalls, habIntro, habitats } from './nature';
 import { whRows, whIntro, whSrc, whListSrc } from './worldheritage';
 import { geoIntro, terrain, climate, climateNow, climateNowIntro, geoRegions, coasts, islands, geoRefs } from './geography';
@@ -145,10 +146,7 @@ function Overview() {
     return <>
         <BigFiveStrip />
         <Group label="فيديو" heading="ملخص فيديو للموسوعة">
-            <video controls preload="none" poster="./video_poster.jpg" style={{ width: '100%', borderRadius: 8 }} src="https://github.com/elgamalhassan80-glitch/africa-encyclopedia/releases/download/film-africa-1800-v1/africa_1800_master.mp4" />
-            <Caption>فيلم من ثلاثين دقيقة بالضبط (30:00): يبدأ من مصر ثم يمتد إلى القارة كلها في 160 لقطة. كل صورة بترخيص حر ومكتوب عليها اسم مصورها وترخيصها، والتعليق الصوتي مولّد آليًا من نص كتبته الموسوعة، وبطاقات الختام بلا تعليق قصدًا. يُبث الفيلم عبر الإنترنت من إصدار المشروع على GitHub (حجم الملف نحو 211 ميجابايت، أي 201.5 ميبيبايت) ولا يدخل في الحزمة التلقائية دون إنترنت لحجمه، لكن يمكن حفظه اختياريًا على الجهاز بزر «حفظ الفيلم» أدناه فيعمل لاحقًا دون اتصال. قائمة المصورين والتراخيص كاملة في ملف الحقوق المرافق للإصدار.</Caption>
-            <p className="fauna-refs"><strong>الحقوق والإصدار: </strong><TextLink href="https://github.com/elgamalhassan80-glitch/africa-encyclopedia/releases/download/film-africa-1800-v1/credits_30min.md"><bdi dir="ltr">ملف الحقوق والمصادر (160 لقطة)</bdi></TextLink>{' · '}<TextLink href="https://github.com/elgamalhassan80-glitch/africa-encyclopedia/releases/tag/film-africa-1800-v1"><bdi dir="ltr">صفحة الإصدار على GitHub</bdi></TextLink></p>
-            <div id="africa-film-panel"></div>
+            <Callout title="الفيلم تحت المراجعة" tone="warning">يجري حاليًا تعديل الفيلم: تُزال منه المواد التي لا تناسب شروط حقوقها الهدف من المشروع، ويعود للنشر بعد اكتمال المراجعة واعتماده من صاحب الموسوعة.</Callout>
         </Group>
         <Callout title="ما المقصود بالشمول هنا" tone="warning">قائمة فيها كل نوع حرفيًا غير ممكنة: الحشرات وحدها عشرات الآلاف من الأنواع، ويُكتشف منها الجديد كل سنة. هذا التصنيف يغطي كل المجموعات الكبرى دون استثناء، ويذكر لكل رتبة فصائلها وأشهر أنواعها. الأرقام تقديرات تقريبية وتختلف حسب المصدر وحسب هل تحسب مدغشقر.</Callout>
         <Group label="الحجم التقريبي" heading="كم نوع في أفريقيا">
@@ -1123,6 +1121,7 @@ export function App() {
             <Route path="/education" element={<EducationPage />} />
         </Routes>
         <BottomNav />
+        <SettingsDock />
         <BackToTop />
         <div className="fauna-band" aria-hidden="true" />
         <Closing>إصدار {new Date(__BUILD_STAMP__).toLocaleString('ar-EG',{day:'2-digit',month:'long',hour:'2-digit',minute:'2-digit'})} — أنواع كل مجموعة تقديرية وغير حصرية. معلومات بطاقات الحيوانات مأخوذة من ويكيبيديا، عدا البطاقات التي يذكر سطر المصادر فيها أنها قُرئت على IUCN وCITES مباشرة، وصورها من ويكيميديا كومنز بتراخيصها، وحدود الدول من Natural Earth. درجة الخطر تقدير عام وليست تصنيفًا رسميًا، وتعني انخفاض الخطر المعتاد لا أمان التعامل؛ حتى الحيوانات الأقل خطرًا قد تعض دفاعًا عن نفسها أو تنقل أمراضًا، فلا تقترب من الحيوانات البرية ولا تمسكها ولا تطعمها. راجع قوائم الاتحاد الدولي لحماية الطبيعة (IUCN) لحالة كل نوع، ومصادر أكاديمية أخرى ستُضاف في الدفعات التالية.</Closing>
