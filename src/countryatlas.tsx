@@ -2,6 +2,7 @@ import * as React from 'react';
 import { Group, Heading, Paragraph, Facts, Caption, Callout, TextLink } from './kit';
 import { countries as mapCountries } from './mapdata';
 import { atlasMaps } from './atlasmaps';
+import { countryProfiles } from './countryprofiles';
 import flagEGY from './flags/EGY.svg';
 import flagNGA from './flags/NGA.svg';
 import flagKEN from './flags/KEN.svg';
@@ -993,6 +994,23 @@ function CountryMap({ c }: { c: AtlasCountry }) {
 }
 
 /* ---------- بطاقة بلد ---------- */
+function SrcLine({ items, pre }: { items: { label: string; href: string }[]; pre: string }) {
+    return <p className="atlas-src">{pre} {items.map((s, i) => <React.Fragment key={s.href + i}>{i > 0 && ' · '}<TextLink href={s.href}>{s.label}</TextLink></React.Fragment>)}</p>;
+}
+function ProfileBlock({ iso }: { iso: string }) {
+    const p = countryProfiles[iso];
+    if (!p) return null;
+    return <div className="atlas-prof">
+        {p.capitalNote && <><p className="atlas-pol"><b>ملاحظة عن العاصمة: </b>{p.capitalNote}</p>{p.capitalSources && <SrcLine pre="مصادر العاصمة:" items={p.capitalSources} />}</>}
+        <h4 className="atlas-prof-h">نبذة تاريخية</h4>
+        <p className="atlas-pol">{p.history.text}</p>
+        <SrcLine pre="مصادر التاريخ:" items={p.history.sources} />
+        <h4 className="atlas-prof-h">المشكلات الحالية <span className="atlas-asof">(آخر مصدر مؤرخ: {p.problems.asOf})</span></h4>
+        <ul className="atlas-prof-list">{p.problems.items.map((t, i) => <li key={i}>{t}</li>)}</ul>
+        <SrcLine pre="مصادر المشكلات:" items={p.problems.sources} />
+    </div>;
+}
+
 function CountryCard({ c }: { c: AtlasCountry }) {
     return <article className="atlas-card" id={'atlas-' + c.iso}>
         <header className="atlas-head">
@@ -1021,6 +1039,7 @@ function CountryCard({ c }: { c: AtlasCountry }) {
         <p className="atlas-pol"><b>الوضع السياسي: </b>{c.politics}</p>
         <p className="atlas-pol"><b>الوضع العسكري: </b>{c.military}</p>
         {c.borders && <p className="atlas-pol"><b>الحدود: </b>{c.borders}</p>}
+        <ProfileBlock iso={c.iso} />
         <p className="atlas-src">المصادر: {c.sources.map((s, i) => <React.Fragment key={s.href}>{i > 0 && ' · '}<TextLink href={s.href}>{s.label}</TextLink></React.Fragment>)}</p>
     </article>;
 }

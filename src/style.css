@@ -316,3 +316,9 @@ h1, h2, h3 { scroll-margin-top: 64px; }
 .section-back:active { transform: translateY(-50%) scale(.94); }
 .section-cartouche { margin: 0; text-align: center; }
 .sec-dup { display: none; }
+
+.atlas-prof { margin-top: 14px; padding-top: 10px; border-top: 1px solid rgba(232,181,64,.25); }
+.atlas-prof-h { margin: 14px 0 0; font-size: 1rem; color: #e8b540; }
+.atlas-asof { font-size: .75rem; color: var(--ds-ink-2); font-weight: 400; }
+.atlas-prof-list { margin: 8px 0 0; padding: 0 20px 0 0; font-size: .92rem; line-height: 1.75; }
+.atlas-prof-list li { margin: 6px 0; }
