@@ -19,6 +19,8 @@ import elephantFeet from './photos/anatomy/elephant-feet.jpg';
 import elephantHeart from './photos/anatomy/elephant-heart.jpg';
 import elephantSkulls from './photos/anatomy/elephant-skulls.jpg';
 import elephantSpoor from './photos/anatomy/elephant-spoor.jpg';
+import whiterhinoBrain from './photos/anatomy/whiterhino-brain.jpg';
+import blackrhinoBrain from './photos/anatomy/blackrhino-brain.jpg';
 import whiterhinoSkulls from './photos/anatomy/whiterhino-skulls.jpg';
 import blackrhinoOrgans from './photos/anatomy/black-rhino-organs.jpg';
 import blackrhinoSpoor from './photos/anatomy/black-rhino-spoor-eye.jpg';
@@ -296,7 +298,7 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
   'Ceratotherium simum': {
     status: {
       skeleton: S('ok', 'هيكل كامل معروض بمتحف التشريح المقارن (باريس) وبطاقة المتحف تسمي النوع + لوحة جماجم Heller'),
-      internal: S('pending', 'لم يُضف بعد'),
+      internal: S('partial', 'الدماغ فقط (صور سطح دماغ محفوظ بالمثبّت، عينة أنثى واحدة عمرها 3 سنوات، Bhagwandin وآخرون 2017)؛ بقية الأعضاء الداخلية لم نعثر لها في بحثنا حتى الآن على صورة حرة الترخيص موسومة للنوع'),
       external: S('partial', 'لوحة Lydekker (1913) المقارنة: بنية الرأس والشفة المربعة'),
       tracks: S('pending', 'لم يُعثر على صورة أثر حرة الترخيص للنوع'),
     },
@@ -336,6 +338,22 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
           L(26, 14, 'القحف (مؤخر الجمجمة)', 'Occiput'),
         ],
       },
+      {
+        img: whiterhinoBrain,
+        cap: 'دماغ وحيد قرن أبيض (Ceratotherium simum): أنثى عمرها 3 سنوات، دماغ مُثبَّت بالبارافورمالدهيد بعد التروية وأُخرج من الجمجمة، وهذه صور فوتوغرافية لسطحه (لا صور رنين مغناطيسي، فالرنين استُعمل في أشكال أخرى من الدراسة نفسها). ثلاثة مناظر: علوي وجانبي وسفلي؛ العمود الأيسر بلا حروف والأيمن بحروف المؤلفين الأصلية المطبوعة على الصورة، وشريط المقياس 1 سم. علامة (؟) عند المؤلفين تعني احتمالاً غير مؤكد. هذه الصورة تغطي الدماغ فقط وليست تشريحًا داخليًا كاملاً للنوع. الشارات المرقمة في الهامش الأسود موصولة بخطوط رفيعة بنقاط صغيرة على البنية، وحروف المؤلفين المطبوعة على الصورة لم تُحجب. أسماء الشارات في القائمة أسفل الصورة',
+        credit: 'Bhagwandin A, Haagensen M, Manger PR (2017), Frontiers in Neuroanatomy 11:74, Fig. 2', lic: 'CC BY 4.0',
+        src: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5583206/',
+        labels: [
+          L(59.3, 4.9, 'القشرة المخية الحديثة (NEO)', 'Neocortex (NEO)', 59.3, 19.7),
+          L(80.7, 4.9, 'نصفا المخيخ (h)', 'Pars hemispherica cerebelli (h)', 73.8, 19.1),
+          L(94.6, 16.9, 'الدودة المخيخية (v)', 'Vermis cerebelli (v)', 73.5, 22.8),
+          L(94.6, 27.4, 'الحبل الشوكي (sc)', 'Medulla spinalis (sc)', 81.7, 22.8),
+          L(44.7, 94.4, 'البصلة الشمية (OB)', 'Bulbus olfactorius (OB)', 44.7, 71.4),
+          L(58.2, 94.4, 'الجسمان الحلميان (mb)', 'Corpora mammillaria (mb)', 61.1, 74.0),
+          L(70.8, 94.4, 'الجسر (p)', 'Pons (p)', 70.8, 71.7),
+          L(82.7, 94.4, 'النخاع المستطيل (mo)', 'Medulla oblongata (mo)', 74.7, 72.0),
+        ],
+      },
     ],
     signs: [
       'الأثر: ثلاثي الأصابع مميز (ثلاثة أصابع واضحة للأمام)، أعرض من أثر وحيد القرن الأسود عادة.',
@@ -350,7 +368,7 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
   'Diceros bicornis': {
     status: {
       skeleton: S('ok', 'هيكل كامل موسوم أدناه + جمجمة بقرنيها'),
-      internal: S('partial', 'رسم أعضاء بتعليقات غوردون اليدوية (تشريح 1778): كبد ومعدة ولسان وطحال؛ بقية الأعضاء قيد الإضافة'),
+      internal: S('partial', 'رسم أعضاء بتعليقات غوردون اليدوية (تشريح 1778): كبد ومعدة ولسان وطحال + الدماغ (صور سطح دماغ محفوظ، ذكر واحد، Bhagwandin وآخرون 2017)؛ بقية الأعضاء قيد الإضافة'),
       external: S('partial', 'جمجمة بقرنيها الكيراتينيين + لوحة قرون موصوفة في نص صفحتها (PZSL 1889) + لوحة Lydekker المقارنة للشفة القابضة + دراسة عين بالحجم الطبيعي (غوردون 1778)'),
       tracks: S('ok', 'رسم أثر بمقاسات بخط غوردون (تشريح 1778، رايكس) + لوحة Stigand'),
     },
@@ -421,6 +439,24 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
         cap: 'لوحة أثر قدم «وحيد قرن، ذكر، في الرمل الصلب» من كتاب Stigand (1909)، عُدّل اتجاهها لقراءة عنوانها المطبوع ورُفع التباين قليلًا لإظهار الرسم الرصاصي الباهت دون تغيير محتواه. نسبة الأثر إلى وحيد القرن الأسود مستندة إلى سياق الكتاب: فصل وحيد القرن فيه (ص 74-77) مخصص للنوع Rhinoceros bicornis ويميّزه عن وحيد قرن برشل الأبيض، وليست تشخيصًا مستقلًا من الأثر وحده؛ ولا يمكن الجزم بتمييز أثر الأسود عن الأبيض من هذا الرسم منفردًا. يظهر ثلاث أصابع عريضة تشبه قطع الحافر في مقدمة الأثر، ويذكر النص أن القدم الأمامية أكبر من الخلفية وكلتاهما مستديرتان تقريبًا',
         credit: 'C. H. Stigand (1909)', lic: 'ملك عام',
         src: 'https://commons.wikimedia.org/wiki/File:Central_African_game_and_its_spoor_(IA_centralafricanga00stig).pdf',
+      },
+      {
+        img: blackrhinoBrain,
+        cap: 'دماغ وحيد قرن أسود (Diceros bicornis): ذكر عمره 40 سنة من حديقة بريتوريا الوطنية للحيوان، دماغ مُثبَّت بالبارافورمالدهيد بعد التروية وأُخرج من الجمجمة؛ صور فوتوغرافية لسطحه (لا رنين مغناطيسي). مناظر علوي وجانبي وسفلي؛ العمود الأيسر بلا حروف والأيمن بحروف المؤلفين، وشريط المقياس 1 سم. علامتا (؟) تعنيان احتمالاً غير مؤكد عند المؤلفين. هذه الصورة تغطي الدماغ فقط. الشارات المرقمة في الهامش الأسود موصولة بخطوط رفيعة بنقاط صغيرة على البنية، وحروف المؤلفين المطبوعة على الصورة لم تُحجب؛ علامة sf? الأصلية غير مرقمة هنا. أسماء الشارات في القائمة أسفل الصورة',
+        credit: 'Bhagwandin A, Haagensen M, Manger PR (2017), Frontiers in Neuroanatomy 11:74, Fig. 1', lic: 'CC BY 4.0',
+        src: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5583206/',
+        labels: [
+          L(46.6, 4.1, 'البصلة الشمية (OB)', 'Bulbus olfactorius (OB)', 46.6, 21.6),
+          L(55.1, 4.1, 'ثلم مخروطي محتمل (cs?) — غير مؤكد عند المؤلفين', 'Sulcus cruciatus? (cs?)', 53.0, 23.0),
+          L(66.4, 4.1, 'القشرة المخية الحديثة (NEO)', 'Neocortex (NEO)', 64.9, 20.1),
+          L(78.2, 4.1, 'نصفا المخيخ (h)', 'Pars hemispherica cerebelli (h)', 76.4, 19.8),
+          L(94.8, 11.2, 'الحبل الشوكي (sc)', 'Medulla spinalis (sc)', 83.2, 20.4),
+          L(94.8, 21.8, 'الدودة المخيخية (v)', 'Vermis cerebelli (v)', 76.4, 26.0),
+          L(46.6, 95.3, 'البصلة الشمية (OB) — المنظر السفلي', 'Bulbus olfactorius (OB), ventral', 46.6, 73.2),
+          L(61.6, 95.3, 'الجسمان الحلميان (mb)', 'Corpora mammillaria (mb)', 63.5, 75.3),
+          L(72.3, 95.3, 'الجسر (p)', 'Pons (p)', 72.6, 74.7),
+          L(82.9, 95.3, 'النخاع المستطيل (mo)', 'Medulla oblongata (mo)', 78.2, 75.0),
+        ],
       },
     ],
     signs: [
