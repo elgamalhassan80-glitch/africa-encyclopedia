@@ -48,6 +48,7 @@ import { slaveryPhotos } from './slaveryphotos';
 import { conflictPhotos } from './conflictphotos';
 import { SectionPhotos } from './sectionphotoview';
 import { ThematicMaps } from './thematicmaps';
+import { HuntLegal } from './huntlegal';
 import { peoplesPhotos } from './peoplesphotos';
 import { civPhotos } from './civphotos';
 import { relPhotos } from './relphotos';
@@ -363,6 +364,7 @@ function Hunting() {
             <ul className="fauna-sp">{c.points.map((p, i) => <li key={i}>{p}</li>)}</ul>
             <Refs items={c.refs} />
         </div>)}
+        <HuntLegal />
         <Heading sub="Minimum calibres">الحد الأدنى للأعيرة</Heading>
         <ul className="fauna-sp">{H.calibers.map((p, i) => <li key={i}>{p}</li>)}</ul>
         <Callout title="تنبيه على المصدر" tone="warning">{H.caliberNote}</Callout>

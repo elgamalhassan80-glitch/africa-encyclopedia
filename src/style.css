@@ -331,3 +331,9 @@ h1, h2, h3 { scroll-margin-top: 64px; }
 .themap-legend { display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 8px 2px; font-size: 12px; }
 .themap-legend span { display: inline-flex; align-items: center; gap: 5px; }
 .themap-legend i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; border: 1px solid rgba(255,255,255,.3); }
+.hl-wrap { overflow-x: auto; margin: 10px 0; border: 1px solid var(--ds-hairline); border-radius: 12px; }
+.hl-table { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 1.5; }
+.hl-table th, .hl-table td { padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,.12); vertical-align: top; text-align: start; }
+.hl-table th { color: #f0c35a; white-space: nowrap; }
+.hl-table { table-layout: fixed; }
+.hl-table td, .hl-table th { overflow-wrap: anywhere; white-space: normal; }
