@@ -6,8 +6,7 @@
 </head>
 <body>
 <style id="africa-splash-css">
-  #africa-splash{position:fixed;inset:0;pointer-events:none;z-index:2147483002;background:#0a2a1c;color:#fbf0d6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;transition:opacity .28s ease}
-  #africa-splash.as-out{opacity:0}
+  #africa-splash{position:fixed;inset:0;pointer-events:none;z-index:2147483002;background:#0a2a1c;color:#fbf0d6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;}
   #africa-splash .as-title{font-size:22px;font-weight:700;color:#e8b540;letter-spacing:0}
   #africa-splash .as-sub{font-size:13px;color:#fbf0d6;opacity:.85}
   #africa-splash .as-row{display:flex;gap:10px;direction:rtl;margin-top:6px}
@@ -23,11 +22,11 @@
   <div class="as-title">موسوعة أفريقيا</div>
   <div class="as-sub">الخمسة الكبار</div>
   <div class="as-row">
-    <div class="as-cell"><img class="as-img" alt="" src="./assets/lion-cQ3_oXPy.jpg"><span class="as-name">الأسد</span></div>
-    <div class="as-cell"><img class="as-img" alt="" src="./assets/leopard-DkeB_1EN.jpg"><span class="as-name">النمر الأفريقي</span></div>
-    <div class="as-cell"><img class="as-img" alt="" src="./assets/african-bush-elephant-DTt6PIq2.jpg"><span class="as-name">الفيل</span></div>
-    <div class="as-cell"><img class="as-img" alt="" src="./assets/african-buffalo-1oJPn8DV.jpg"><span class="as-name">الجاموس</span></div>
-    <div class="as-cell"><img class="as-img" alt="" src="./assets/white-rhinoceros-MuXTcoR2.jpg"><span class="as-name">وحيد القرن</span></div>
+    <div class="as-cell"><img class="as-img" alt="" src="__AS_LION__"><span class="as-name">الأسد</span></div>
+    <div class="as-cell"><img class="as-img" alt="" src="__AS_LEOPARD__"><span class="as-name">النمر الأفريقي</span></div>
+    <div class="as-cell"><img class="as-img" alt="" src="__AS_ELEPHANT__"><span class="as-name">الفيل</span></div>
+    <div class="as-cell"><img class="as-img" alt="" src="__AS_BUFFALO__"><span class="as-name">الجاموس</span></div>
+    <div class="as-cell"><img class="as-img" alt="" src="__AS_RHINO__"><span class="as-name">وحيد القرن</span></div>
   </div>
   <div class="as-line"><i></i></div>
 </div>
@@ -40,8 +39,8 @@
   function hide() {
     if (done) return;
     done = true;
-    try { sp.className = 'as-out'; } catch (e) {}
-    setTimeout(function () { if (sp && sp.parentNode) sp.parentNode.removeChild(sp); }, 320);
+    try { sp.style.display = 'none'; } catch (e) {}
+    if (sp && sp.parentNode) sp.parentNode.removeChild(sp);
   }
   function appReady() {
     var root = document.getElementById('root');
