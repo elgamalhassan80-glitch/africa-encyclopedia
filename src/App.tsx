@@ -550,7 +550,7 @@ function EconomyPage() {
     return <Group label="نصف العاملين في الزراعة جنوب الصحراء" heading="الاقتصاد والعمل">
         <Paragraph>{econIntro}</Paragraph>
         <Callout title="منهجية الأرقام" tone="warning">{econNote}</Callout>
-        <Heading sub="Sub-Saharan Africa aggregate">متوسط القارة جنوب الصحراء</Heading>
+        <Heading sub="Sub-Saharan Africa aggregate">بيانات أفريقيا جنوب الصحراء</Heading>
         <EconStatCard e={econSSA} />
         <Heading sub="Top 15 by population (World Bank, 2024)">أكبر 15 دولة سكانًا (ترتيب 2024، البنك الدولي)</Heading>
         {econCountries.map(e => <EconStatCard key={e.en} e={e} />)}
@@ -575,7 +575,7 @@ function EducationPage() {
     return <Group label="68.7٪ من البالغين يجيدون القراءة جنوب الصحراء" heading="التعليم">
         <Paragraph>{eduIntro}</Paragraph>
         <Callout title="منهجية الأرقام" tone="warning">{eduNote}</Callout>
-        <Heading sub="Sub-Saharan Africa aggregate">متوسط القارة جنوب الصحراء</Heading>
+        <Heading sub="Sub-Saharan Africa aggregate">بيانات أفريقيا جنوب الصحراء</Heading>
         <EduStatCard e={eduSSA} />
         <Heading sub="Top 15 by population (World Bank, 2024)">أكبر 15 دولة سكانًا (ترتيب 2024، البنك الدولي)</Heading>
         {eduCountries.map(e => <EduStatCard key={e.en} e={e} />)}
