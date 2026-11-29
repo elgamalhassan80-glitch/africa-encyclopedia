@@ -826,7 +826,7 @@ function SearchPage() {
 }
 
 const REGION_CODES: Record<number, { code: string; extra?: string[]; note?: string }> = {
-    1: { code: 'N' },
+    1: { code: 'N', note: 'منها الصحراء الغربية، وهي إقليم لا دولة عضو في الأمم المتحدة.' },
     2: { code: 'W' },
     3: { code: 'C' },
     4: { code: 'E' },
@@ -839,12 +839,15 @@ function RegionMap({ n, label }: { n: number; label: string }) {
     if (!conf) return null;
     const set = new Set(countries.filter(c => c.reg === conf.code).map(c => c.iso));
     (conf.extra || []).forEach(i => set.add(i));
-    const count = set.size;
+    const members = countries.filter(c => set.has(c.iso));
+    const count = members.length;
+    const dots = members.filter(c => (c.b[2] - c.b[0]) * (c.b[3] - c.b[1]) < 2.5);
     return <figure className="reg-map">
         <svg viewBox="-58 2 776 852" className="reg-svg" role="img" aria-label={label}>
             {countries.map(c => <path key={c.iso} d={c.d} className={set.has(c.iso) ? 'reg-on' : 'reg-off'} />)}
+            {dots.map(c => <circle key={c.iso} cx={c.c[0]} cy={c.c[1]} r="5.5" className="reg-dot" />)}
         </svg>
-        <figcaption>الدول الملوّنة بالذهبي هي دول هذه المنطقة، وعددها في بيانات الخريطة: {count}. الحدود من Natural Earth (ملكية عامة).{conf.note ? ' ' + conf.note : ''}</figcaption>
+        <figcaption>الكيانات الملوّنة بالذهبي في بيانات الخريطة: {count}.{dots.length > 0 ? ' والكيانات الأصغر من أن تُرى بهذا المقياس تُعلَّم بنقطة ذهبية.' : ''} الحدود من Natural Earth (ملكية عامة).{conf.note ? ' ' + conf.note : ''}</figcaption>
     </figure>;
 }
 
