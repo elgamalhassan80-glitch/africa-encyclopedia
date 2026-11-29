@@ -106,6 +106,10 @@ import xenopusDigestive from './photos/anatomy/xenopus-laevis-dissection-digesti
 import xenopusFemale from './photos/anatomy/xenopus-laevis-dissection-female-dbcls.jpg';
 import xenopusMale from './photos/anatomy/xenopus-laevis-dissection-male-dbcls.jpg';
 
+import mongooseSkel from './photos/anatomy/egyptian-mongoose-skeleton-blainville.jpg';
+import bonoboSkull1 from './photos/anatomy/bonobo-skull-replica-tervuren-1.jpg';
+import bonoboSkull2 from './photos/anatomy/bonobo-skull-replica-tervuren-2.jpg';
+
 export type AnatLabel = { x: number; y: number; ar: string; la: string; tx?: number; ty?: number };
 export type AnatFigure = { img: string; cap: string; credit: string; lic: string; src: string; labels?: AnatLabel[] };
 export type AnatState = 'ok' | 'partial' | 'pending';
@@ -1525,6 +1529,54 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
       { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/African_clawed_frog' },
       { label: 'صفحة المصدر في TogoTV (DBCLS)', href: 'https://doi.org/10.7875/togopic.2021.079' },
       { label: 'تصنيف ملف كومنز: Xenopus laevis anatomy (CC BY 4.0)', href: 'https://commons.wikimedia.org/wiki/Category:Xenopus_laevis_anatomy' },
+    ],
+  },
+  'Herpestes ichneumon': {
+    status: {
+      skeleton: S('partial', 'رسم هيكل عظمي كامل بلا تسميات من المصدر (بلانفيل، بين 1839 و1864)؛ لم نعثر في بحثنا حتى الآن على رسم هيكل موسوم حر الترخيص'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة أثر حرة الترخيص ومؤكدة النوع'),
+    },
+    figures: [
+      {
+        img: mongooseSkel,
+        cap: 'هيكل عظمي كامل لنمس المصري Herpestes ichneumon، منظر جانبي، رسم هنري ماري دوكروتاي دو بلانفيل (Blainville) من كتاب «وصف مصوَّر مقارن لهيكل وأسنان الثدييات الحديثة والأحفورية»، بين 1839 و1864 (وصف الملف: Egyptian mongoose skeleton). الرسم بلا تسميات من المصدر ولم نضف عليه تسميات. رسم واحد فقط.',
+        credit: 'H.-M. Ducrotay de Blainville (1839–1864)', lic: 'Public domain',
+        src: 'https://commons.wikimedia.org/wiki/File:Description_iconographique_compar%C3%A9e_du_squelette_et_du_syst%C3%A8me_dentaire_des_mammif%C3%A8res_r%C3%A9cents_et_fossiles_(Herpestes_ichneumon).jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Egyptian_mongoose' },
+      { label: 'ملف الصورة على ويكيميديا كومنز (ملكية عامة)', href: 'https://commons.wikimedia.org/wiki/File:Description_iconographique_compar%C3%A9e_du_squelette_et_du_syst%C3%A8me_dentaire_des_mammif%C3%A8res_r%C3%A9cents_et_fossiles_(Herpestes_ichneumon).jpg' },
+    ],
+  },
+  'Pan paniscus': {
+    status: {
+      skeleton: S('partial', 'الجمجمة فقط (نسخة طبق الأصل في متحف) بلا تسميات؛ لم نعثر في بحثنا حتى الآن على رسم هيكل موسوم حر الترخيص'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة أثر حرة الترخيص ومؤكدة النوع'),
+    },
+    figures: [
+      {
+        img: bonoboSkull1,
+        cap: 'جمجمة البونوبو Pan paniscus: منظر مائل من الأمام والجانب. الصورة لنسخة طبق الأصل (réplique حسب وصف المصدر) معروضة في متحف أفريقيا (Africa Museum) في تيرفورين، بتاريخ 2019-09-05. الصورة بلا تسميات من المصدر ولم نضف عليها تسميات، والمصدر لا يذكر عمر العينة الأصلية ولا جنسها. جمجمة واحدة فقط.',
+        credit: 'Ji-Elle', lic: 'CC BY-SA 4.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Cr%C3%A2ne_de_bonobo-Africa_Museum_(1).jpg',
+      },
+      {
+        img: bonoboSkull2,
+        cap: 'جمجمة البونوبو Pan paniscus: منظر أمامي. الصورة لنسخة طبق الأصل (réplique حسب وصف المصدر) معروضة في متحف أفريقيا (Africa Museum) في تيرفورين، بتاريخ 2019-09-05. الصورة بلا تسميات من المصدر ولم نضف عليها تسميات، والمصدر لا يذكر عمر العينة الأصلية ولا جنسها. جمجمة واحدة فقط.',
+        credit: 'Ji-Elle', lic: 'CC BY-SA 4.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Cr%C3%A2ne_de_bonobo-Africa_Museum_(2).jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Bonobo' },
+      { label: 'ملف الصورة على ويكيميديا كومنز (CC BY-SA 4.0)', href: 'https://commons.wikimedia.org/wiki/File:Cr%C3%A2ne_de_bonobo-Africa_Museum_(1).jpg' },
     ],
   },
 };

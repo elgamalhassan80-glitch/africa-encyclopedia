@@ -1014,4 +1014,4 @@ const raw:Animal2[]=[
 }
 ];
 const photos=[r351,r352,r353,r354,r355,r356,r357,r358,r359,r360,r361,r362,r363,r364,r365,r366,r367,r368,r369,r370,r371,r372,r373,r374,r375,r376,r377,r378,r379,r380,r381,r382,r383,r384,r385,r386,r387,r388,r389,r390,r391,r392,r393,r394,r395,r396,r397,r398,r399,r400];
-export const animals5=raw.map((o,i)=>({...o,photo:photos[i]}));
+export const animals5=raw.map((o)=>({...o,photo:photos[o.n-351]}));
