@@ -154,4 +154,4 @@ const raw:Animal2[]=[
  }
 ];
 const photos:Record<number,string>={401:r401,402:r402,403:r403,404:r404,405:r405,406:r406,407:r407};
-export const animals6=raw.map((o)=>({...o,photo:photos[o.n]}));
+export const animals6=raw.map((o)=>({...o,photo:photos[o.n],v:1 as const}));
