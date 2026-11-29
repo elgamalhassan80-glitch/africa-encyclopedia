@@ -323,7 +323,7 @@ async function mediaSources() {
     try { t = await jr.text(); } catch (e) { continue; }
     for (const m of t.matchAll(re)) { try { out.add(new URL(m[1], /^\.?\//.test(m[1]) ? INDEX_URL : req.url).href); } catch (e) {} }
   }
-  return Array.from(out);
+  return Array.from(out).filter((u) => { try { return new URL(u).origin === self.location.origin; } catch (e) { return false; } });
 }
 
 async function readManifests() {
@@ -392,6 +392,7 @@ async function packFile(url, budgetMs, files) {
   if (!size) return { url, complete: false, error: 'no size' };
 
   const type = (first.headers.get('content-type') || 'video/mp4');
+  if (!/^(video|audio)\//i.test(type)) return { url, complete: false, notMedia: true, type };
   const chunks = ranged ? Math.max(1, Math.ceil(size / MEDIA_CHUNK)) : 1;
   const entry = { url, size, chunk: ranged ? MEDIA_CHUNK : size, chunks, complete: false, type, ranged, at: Date.now() };
   let stored = 0, bytes = 0, failed = 0, remaining = 0;
@@ -452,10 +453,12 @@ async function packMedia(budgetMs) {
   for (const url of urls) {
     const left = budgetMs - (Date.now() - t0);
     if (left <= 0) { out.push({ url, complete: false, skipped: true }); continue; }
-    out.push(await packFile(url, left, files));
+    const r = await packFile(url, left, files);
+    if (r && r.notMedia) files[url] = { url, size: 0, chunks: 0, stored: 0, complete: false, skipped: 'not media', type: r.type };
+    out.push(r);
   }
   await writeManifests(files);
-  const complete = urls.every((u) => files[u] && files[u].complete);
+  const complete = urls.every((u) => files[u] && (files[u].complete || files[u].skipped));
   if (complete) {
     /* the previous video is dropped only now that every current file is whole and on the device */
     try {

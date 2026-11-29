@@ -253,3 +253,13 @@ body { padding-bottom: 76px; }
 .egc-dam-craft .egc-ruler-name { color: #f0c86a; }
 .egc-religions { margin-top: 22px; border-top: 1px solid var(--ds-hairline); padding-top: 10px; }
 .egc-religions > .egc-era-title { font-size: 1.35rem; }
+
+/* قسم محافظات مصر (خريطة مرقّمة + مفتاح) */
+.egc-govmap img { max-height: 620px; background: #fff; }
+.egc-gov-legend { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 5px 12px; margin: 10px 0 10px; padding: 0; list-style: none; font-size: .84em; }
+.egc-gov-legend li { display: flex; gap: 6px; align-items: baseline; color: var(--ds-ink-2); }
+.egc-gov-n { flex: 0 0 auto; min-width: 1.5em; text-align: center; color: #f0c86a; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* خرائط العصور: بطاقة قيد التحقق + رابط التكبير */
+.egc-era-pending { margin: 10px 0; padding: 10px 12px; border: 1px dashed var(--ds-hairline); border-radius: 12px; color: var(--ds-ink-2); font-size: .84em; }
+.egc-map-zoom { display: block; cursor: zoom-in; }

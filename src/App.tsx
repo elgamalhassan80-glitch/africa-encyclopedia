@@ -49,6 +49,8 @@ import { egyptIntro, egyptRefs, egyptGroups, egyptPhotos } from './egypt';
 import { DamiettaSection } from './damietta';
 import { ReligionsSection } from './religions';
 import { EgyptAnthem } from './egypt_anthem';
+import { EgyptEras } from './egypt_eras';
+import { EgyptGovernorates } from './egypt_governorates';
 import { EgyptRulers, EgyptAncientRulersList } from './egypt_rulers';
 
 function Mixed({ text }: { text: string }) {
@@ -523,6 +525,9 @@ function EgyptPage() {
     return <Group label="قسم خاص" heading="الحضارة المصرية">
         <EgyptAnthem />
         <Paragraph>{egyptIntro}</Paragraph>
+        <Heading sub="Maps across the ages, each with its date and scope">خرائط مصر عبر العصور</Heading>
+        <EgyptEras />
+        <EgyptGovernorates />
         <Heading sub="Rulers from Muhammad Ali to el-Sisi">حكام مصر من محمد علي إلى السيسي</Heading>
         <EgyptRulers />
         <Heading sub="Famous rulers across the ages">أشهر من حكم مصر عبر العصور</Heading>
