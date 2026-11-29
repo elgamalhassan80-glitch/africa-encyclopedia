@@ -952,6 +952,17 @@ function HomeChrome() {
 // decorated cartouche, back arrow in a small circle at the upper LEFT pointing
 // outward left, sitting below the fixed language menu. Language control and the
 // original bottom nav stay untouched and appear on every page.
+/* in-app navigation depth: 0 on a fresh load (deep link), grows with each route change.
+   The back button uses it to go to the previous page, falling back to home only when
+   there is no earlier in-app page. */
+let inAppRouteChanges = 0;
+function TrackInAppNav() {
+    const loc = useLocation();
+    const first = React.useRef(true);
+    React.useEffect(() => { if (first.current) { first.current = false; return; } inAppRouteChanges++; }, [loc.pathname]);
+    return null;
+}
+
 function SectionHeader() {
     const loc = useLocation();
     const nav = useNavigate();
@@ -974,7 +985,7 @@ function SectionHeader() {
     }, [loc.pathname]);
     if (onHome || !sec) return null;
     return <div className="section-topbar">
-        <button type="button" className="section-back" aria-label="العودة إلى الرئيسية" title="العودة إلى الرئيسية" onClick={() => nav('/')}>
+        <button type="button" className="section-back" aria-label="رجوع للصفحة السابقة" title="رجوع" onClick={() => { if (inAppRouteChanges > 0 && window.history.length > 1) nav(-1); else nav('/'); }}>
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z" fill="currentColor"/></svg>
         </button>
         <h1 className="kit-cartouche is-md section-cartouche">{sec.label}</h1>
@@ -987,6 +998,7 @@ export function App() {
         <div className="fauna-band" aria-hidden="true" />
         <HomeChrome />
         <SectionHeader />
+        <TrackInAppNav />
         <HomeSelReset />
         <ScrollToTopOnRoute />
         <Routes>
