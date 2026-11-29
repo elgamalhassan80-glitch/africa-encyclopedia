@@ -14,6 +14,7 @@ function useAnimals(): Animal[] | null {
     return list;
 }
 import { countries } from './mapdata';
+import { AtlasPage } from './countryatlas';
 import { ethnicGroups, ethnicNote } from './ethnic';
 import { peopleIntro, peopleRefs, peoples, civs, relIntro, rels, Entry } from './culture';
 import { BigFiveStrip, Hero, IdentityStrip, Watermark } from './motifs';
@@ -449,6 +450,7 @@ function Geography() {
         <Paragraph>المضايق الكبرى مثل باب المندب وجبل طارق وقناة السويس ودورها في التجارة في قسم <a href="#/transport">الممرات والسكك والمنظمات</a>.</Paragraph>
         <Heading sub="Islands">الجزر</Heading><EntryList items={islands} />
         <Paragraph>صور وحدود كل دولة وجزيرة في قسمَي <a href="#/countries">صور الدول</a> و<a href="#/map">الخريطة</a>.</Paragraph>
+        <Callout title="أطلس الدول">لكل دولة بطاقة مستقلة في <a href="#/atlas">أطلس الدول</a>: خريطتها بحدودها وعاصمتها موسومة عليها، والعلم والاستقلال والعملة واللغات والحاكم ونظام الحكم والدخل القومي والحيوان الوطني.</Callout>
         <p className="fauna-refs">{geoRefs.map((r, i) => <span key={i}>{i > 0 && ' · '}<TextLink href={r.href}>{r.label}</TextLink></span>)}</p>
     </Group>;
 }
@@ -746,6 +748,7 @@ const sections: { to: string; label: string; end?: boolean }[] = [
     { to: '/countries', label: 'صور الدول' },
     { to: '/egypt', label: 'الحضارة المصرية' },
     { to: '/geography', label: 'جغرافيا أفريقيا' },
+    { to: '/atlas', label: 'أطلس الدول' },
     { to: '/peoples', label: 'الشعوب' },
     { to: '/civilizations', label: 'الحضارات' },
     { to: '/religions', label: 'الأديان' },
@@ -869,6 +872,7 @@ export function App() {
             <Route path="/map" element={<MapView />} />
             <Route path="/countries" element={<CountryGallery />} />
             <Route path="/geography" element={<Geography />} />
+            <Route path="/atlas" element={<AtlasPage />} />
             <Route path="/peoples" element={<Peoples />} />
             <Route path="/civilizations" element={<Civs />} />
             <Route path="/religions" element={<Religions />} />
