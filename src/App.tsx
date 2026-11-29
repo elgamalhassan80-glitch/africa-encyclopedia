@@ -27,7 +27,7 @@ import { plantsIntro, plantsNote, wildPlants, crops, fertileLands, fertileNote, 
 import { medIntro, medNote, meds, medSafety, medSources } from './medicine';
 import { langIntro, langNote, langFamilies, langMajor, langRows, langSources, langOfficial, langOfficialNote } from './languages';
 import { econIntro, econNote, econSSA, econCountries, econRows, econSources, debtIntro, debtNote, debtCountries, debtSources } from './economy';
-import { eduIntro, eduNote, eduSSA, eduCountries, eduRows, eduSources } from './education';
+import { eduIntro, eduNote, eduSSA, eduCountries, eduRows, eduSources, compIntro, compNote, eduComp } from './education';
 import { conflictsIntro, conflictsNote, conflictRefs, ongoing, civilWars, interstate, revolts, revoltsNote } from './conflicts';
 import { portraits } from './portraits';
 import { explorers, modern, hunters, huntersNote, colonialIntro, colonial, colonialMaps } from './history';
@@ -488,6 +488,10 @@ function EconomyPage() {
         <Callout title="تنبيه منهجي" tone="warning">{debtNote}</Callout>
         {debtCountries.map(e => <DebtStatCard key={e.en} e={e} />)}
         <Refs items={debtSources} />
+        <Heading sub="Gross completion ratios (UIS via World Bank)">معدلات الإتمام الإجمالية: الابتدائية والأولى الثانوية</Heading>
+        <Paragraph>{compIntro}</Paragraph>
+        <Callout title="تنبيه منهجي" tone="warning">{compNote}</Callout>
+        {eduComp.map(e => <EduCompCard key={e.en} e={e} />)}
         <Heading sub="Reading the numbers">قراءة في الأرقام</Heading>
         {econRows.map(s => <Row key={s.title} title={s.title}><Paragraph>{s.body}</Paragraph></Row>)}
         <Refs items={econSources} />
@@ -502,6 +506,14 @@ function EduStatCard({ e }: { e: import('./education').EduCountry }) {
         {e.sec && <Paragraph><b>الالتحاق بالثانوية: </b>{e.sec.value}٪ إجمالي ({e.sec.year})</Paragraph>}
         {e.ter && <Paragraph><b>الالتحاق بالجامعية: </b>{e.ter.value}٪ إجمالي ({e.ter.year})</Paragraph>}
         {e.xpd && <Paragraph><b>الإنفاق الحكومي على التعليم: </b>{e.xpd.value}٪ من الناتج المحلي ({e.xpd.year})</Paragraph>}
+    </div>;
+}
+
+function EduCompCard({ e }: { e: import('./education').EduComp }) {
+    return <div className="fauna-order">
+        <Heading sub={e.en}>{e.ar}</Heading>
+        <Paragraph><b>إتمام الابتدائية: </b>{e.prm ? e.prm.value + '٪ (' + e.prm.year + ')' : 'غير متاح'}</Paragraph>
+        <Paragraph><b>إتمام الأولى الثانوية: </b>{e.lo ? e.lo.value + '٪ (' + e.lo.year + ')' : 'غير متاح'}</Paragraph>
     </div>;
 }
 
