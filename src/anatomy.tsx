@@ -37,6 +37,7 @@ import hippoSpoorPlate from './photos/anatomy/hippo-spoor-plate.jpg';
 import hippoExternal from './photos/anatomy/hippo-external.jpg';
 import hippoKidneys from './photos/anatomy/hippo-kidneys.jpg';
 import hippoStomach from './photos/anatomy/hippo-stomach.jpg';
+import hippoGordonStomach from './photos/anatomy/hippo-gordon-stomach.jpg';
 import hippoStomachBuffonExt from './photos/anatomy/hippo-stomach-buffon-ext.jpg';
 import hippoSkinExudate from './photos/anatomy/hippo-skin-exudate.png';
 import crocodileSkeleton from './photos/anatomy/crocodile-skeleton.jpg';
@@ -477,11 +478,22 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
   'Hippopotamus amphibius': {
     status: {
       skeleton: S('ok', 'هيكل كامل موسوم أدناه'),
-      internal: S('partial', 'معدة خارجية بمفتاح نص طبعة بوفون + معدة داخلية (تفسير مقارن) + كليتان موسومتان؛ بقية الأعضاء قيد الإضافة'),
+      internal: S('partial', 'معدة وأمعاء برسم غوردون (تشريح 1778، رايكس) بترقيمه التاريخي No.I–IV + معدة بوفون وكليتان؛ بقية الأعضاء قيد الإضافة'),
       external: S('partial', 'صورة جانبية موسومة + لوحة إفراز الجلد؛ رسوم تشريح خارجية مفصلة قيد الإضافة'),
       tracks: S('ok', 'صورة أثر (روندفلاي) + لوحة Stigand'),
     },
     figures: [
+      {
+        img: hippoGordonStomach,
+        cap: 'معدة فرس النهر بأقسامها وأمعاؤه من تشريح روبرت ياكوب غوردون لحيوان نصف ناضج بالكاب (أطلس غوردون، رايكس RP-T-1914-17-209-B). كل رسم معلّق بخط غوردون نفسه: الأحشاء «كما تظهر والبطن مشقوق والحيوان على ظهره» مع تدوين «20 بوصة طولًا»، والمعدة مرقّمة منه No.I إلى No.IIII مع ملاحظته المدوّنة أسفل الورقة: «المعدة الثانية والثالثة تقريبًا كما عند البقر، أما الأولى فأدقّ نسيجًا والرابعة ملساء تمامًا»، وكتب على الثالثة «عشر خانات في المعدة الكبرى». الترقيم No.I–IV ترقيم غوردون التاريخي على قياس البقر كما دوّن؛ أما التشريح الحديث لمعدة فرس النهر تحديدًا (Langer 1975 و1976) فيسمي أربع حجرات بأسماء أخرى: كيسًا أعور جداريًا وكيسًا أعور حشويًا وحجرة موصلة ومعدة غدية، ولا يمكن مطابقة أرقام غوردون عليها واحدًا واحدًا من الرسم وحده. النقاط المرقمة وأسماؤها بالعربية واللاتينية في القائمة أسفل الصورة',
+        credit: 'R. J. Gordon (1777-1795), Gordon Atlas, Rijksmuseum RP-T-1914-17-209-B', lic: 'ملك عام',
+        src: 'https://commons.wikimedia.org/wiki/File:Hippopotamus_amphibius_(Nijlpaard),_maag_en_ingewanden,_RP-T-1914-17-209-B.jpg',
+        labels: [
+          L(86.2, 85.2, 'المعدة (No. I بترقيم غوردون)', 'Gaster No. I (Gordon 1778)'), L(65.9, 82.3, 'المعدة (No. II بترقيم غوردون)', 'Gaster No. II (Gordon 1778)'),
+          L(72.7, 44, 'المعدة (No. III بترقيم غوردون)', 'Gaster No. III (Gordon 1778)'), L(69.1, 9.3, 'المعدة (No. IV بترقيم غوردون)', 'Gaster No. IV (Gordon 1778)'),
+          L(7, 21, 'الأمعاء', 'Intestina'),
+        ],
+      },
       {
         img: hippoSkeleton,
         cap: 'هيكل فرس النهر (عينة متحف التشريح البيطري FMVZ USP). النقاط المرقمة على أهم العظام وأسماؤها بالعربية واللاتينية في القائمة أسفل الصورة',
@@ -521,7 +533,7 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
       },
       {
         img: hippoKidneys,
-        cap: 'كليتا فرس النهر (عينة محفوظة موصومة «كليتا فرس نهر» في متحف التشريح البيطري FMVZ USP). تظهر معهما أنابيب وكيس موصولان لم تُثبتهما بطاقة العينة. النقطتان المرقمتان على الكليتين',
+        cap: 'كليتا فرس النهر (عينة محفوظة موصومة «كليتا فرس نهر» في متحف التشريح البيطري FMVZ USP). تظهر معهما أنابيب وكيس موصولان لم تُثبتهما بطاقة العينة، فلم تُوسم. النقطتان المرقمتان على الكليتين',
         credit: 'Wagner Souza e Silva / Museum of Veterinary Anatomy FMVZ USP', lic: 'CC BY-SA 4.0',
         src: 'https://commons.wikimedia.org/wiki/File:Hippo_kidneys--_FMVZ_USP-07.jpg',
         labels: [
