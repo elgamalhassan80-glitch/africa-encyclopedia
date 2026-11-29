@@ -37,6 +37,7 @@ import { countryPhotos } from './countryphotos';
 import { naturePhotos } from './naturephotos';
 import { huntPhotos } from './huntphotos';
 import { slaveryPhotos } from './slaveryphotos';
+import { conflictPhotos } from './conflictphotos';
 import { peoplesPhotos } from './peoplesphotos';
 import { civPhotos } from './civphotos';
 import { relPhotos } from './relphotos';
@@ -626,6 +627,12 @@ function Conflicts() {
         <Paragraph>{conflictsIntro}</Paragraph>
         <Callout title="تنبيه على التحديث" tone="warning">{conflictsNote}</Callout>
         <Refs items={conflictRefs} />
+        <Heading sub="Documented images">صور موثقة من مواقع مرتبطة بالصراعات</Heading>
+        <div className="cp-grid">{conflictPhotos.map(p => <figure className="cp-fig" key={p.file}>
+            <img src={p.img} alt={p.note} loading="lazy" />
+            <figcaption><span>{p.note}</span><small>صورة: {p.credit} · <TextLink href={'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(p.file)}>المصدر</TextLink></small></figcaption>
+        </figure>)}</div>
+        <Caption>خمس صور موثقة: انتفاضة شعبية (التحرير 2011)، وقوات حفظ سلام في كيفو، ونصب الإبادة الرواندية، وجدار الصحراء الغربية، ومعدات حرب الاستقلال الإريترية. ليست تغطية لكل الصراعات في القسم.</Caption>
         <Heading sub="Ongoing conflicts">صراعات جارية حسب المراجع</Heading><EntryList items={ongoing} />
         <Heading sub="Civil wars and insurgencies">حروب أهلية وتمردات انتهت</Heading><EntryList items={civilWars} />
         <Heading sub="Wars between states">حروب بين دول</Heading><EntryList items={interstate} />
