@@ -179,7 +179,7 @@ function AnimalCard({ a }: { a: Animal }) {
         photos={[{ src: a.photo, alt: `${a.ar}، ${a.en}`, fit: a.fit || 'cover', background: a.fit === 'contain' ? '#f5f1e6' : undefined }]}
         photoCredit={`صورة: ${a.artist}، ${a.lic}${(a as { cap?: string }).cap ? ' · ' + (a as { cap?: string }).cap : ''}`}
         links={[{ label: 'مصدر الصورة', href: 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(a.file.replace(/ /g, '_')) }, { label: 'المرجع العلمي', href: wikiUrl(a.wiki) }, ...(a.hunt ? [{ label: 'فيديو صيد فعلي (سنة نشر الفيديو ' + a.hunt.y + ') — ' + a.hunt.c, href: 'https://www.youtube.com/watch?v=' + a.hunt.v }] : [])]}>
-        <p className="fauna-lat"><bdi dir="ltr">{a.en}</bdi> · <bdi dir="ltr"><em>{a.lat}</em></bdi></p>
+        <p className="fauna-lat"><bdi dir="ltr">{a.en}</bdi><br /><bdi dir="ltr" style={{ whiteSpace: 'nowrap' }}><em>{a.lat}</em></bdi></p>
         <div className="fauna-danger" data-level={a.dg}><span className="fauna-dots" aria-hidden="true">{[0, 1, 2, 3].map(i => <i key={i} className={i < a.dg ? 'on' : ''} />)}</span>{dangerLabels[a.dg]}</div>
         <div className="fauna-status"><span className="fauna-iucn" data-s={a.iucn || 'NA'}>{a.iucn ? <>IUCN <bdi dir="ltr">{a.iucn}</bdi> · {iucnLabels[a.iucn] || a.iucn}</> : 'IUCN: غير متوفر في المرجع'}</span>{a.cites && <span className="fauna-cites">CITES <bdi dir="ltr">{a.cites}</bdi></span>}</div>
         <div className="fauna-regs">{a.codes.split('').map(c => <span key={c} style={{ background: regionInfo[c]?.color }}>{regionInfo[c]?.ar}</span>)}</div>
