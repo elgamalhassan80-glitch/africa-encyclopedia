@@ -33,6 +33,12 @@ import flagSSD from './flags/SSD.png';
 import flagSOM from './flags/SOM.png';
 import flagDJI from './flags/DJI.png';
 import flagERI from './flags/ERI.png';
+import flagBWA from './flags/BWA.png';
+import flagLSO from './flags/LSO.png';
+import flagNAM from './flags/NAM.png';
+import flagSWZ from './flags/SWZ.png';
+import flagZWE from './flags/ZWE.png';
+import flagMOZ from './flags/MOZ.png';
 
 /* ---------- أنواع البيانات ---------- */
 type Status = 'member' | 'disputed' | 'selfdeclared';
@@ -553,6 +559,87 @@ export const atlasCountries: AtlasCountry[] = [
         politics: 'بعد دستور 2024 أصبحت توغو جمهورية برلمانية: سافي دو توفي رئيسًا للجمهورية، وفور غناسينغبي رئيسًا لمجلس الوزراء منذ مايو 2025 بصلاحيات تنفيذية واسعة.', military: 'الإنفاق العسكري 1.9% من الناتج المحلي سنة 2025 (البنك الدولي)؛ ويأمن الجيش الحدود الشمالية ضد امتداد جماعات الساحل.',
         borders: 'حدود مع غانا وبوركينا فاسو وبنين.',
         sources: [{ label: 'Wikipedia: Prime Minister of Togo', href: 'https://en.wikipedia.org/wiki/Prime_Minister_of_Togo' }, { label: 'The Africa Report (18 يناير 2026)', href: 'https://www.theafricareport.com/405596/how-togos-faure-gnassingbe-has-reshaped-his-inner-circle/' }, { label: 'Wikipedia: Togo', href: 'https://en.wikipedia.org/wiki/Togo' }, { label: 'البنك الدولي: الدخل القومي الإجمالي (طريقة أطلس)', href: 'https://data.worldbank.org/indicator/NY.GNP.ATLS.CD' }],
+    },
+    {
+        iso: 'BWA', ar: "بوتسوانا", en: "Botswana", region: 'S', status: 'member', flag: flagBWA,
+        capital: "غابورون", capitalCoord: [25.9122, -24.6581],
+        independence: { label: "الاستقلال عن بريطانيا", date: "30 سبتمبر 1966" },
+        currency: "بولا (BWP)", languages: "الإنجليزية (رسمية)، والسيتسوانا",
+        offices: [{ title: "رئيس الجمهورية", name: "دوما بوكو" }, { title: "نائب الرئيس", name: "ندابا غاولاثي" }],
+        gov: "جمهورية برلمانية برئيس تنفيذي",
+        gni: { year: 2025, value: 18929674037.73 }, gniPc: { year: 2025, value: 7390 }, gdp: { year: 2025, value: 19928479839.45 }, mil: { year: 2025, value: 3.11 },
+        animal: { ar: "الحمار الوحشي", kind: 'symbol', note: "يرد الحمار الوحشي في شعار الدولة ويرتبط بالبلاد؛ أذكره رمزًا لا حيوانًا معلنًا رسميًا.", src: { label: 'Wikipedia', href: "https://en.wikipedia.org/wiki/Coat_of_arms_of_Botswana" } },
+        known: "الماس والاقتصاد الأكثر استقرارًا في الجنوب؛ دلتا أوكافانغو وصحراء كالاهاري.",
+        politics: "فاز دوما بوكو (الجبهة الديمقراطية الموحدة) في انتخابات أكتوبر 2024 وأنهى 58 عامًا من حكم الحزب الديمقراطي، وأدّى اليمين في نوفمبر 2024؛ وللمعارضة حضور أقوى في البرلمان.", military: "الإنفاق العسكري 3.1% من الناتج المحلي سنة 2025 (البنك الدولي)؛ وقوة الدفاع البوتسوانية صغيرة ومهنية.",
+        borders: "حدود مع جنوب أفريقيا وناميبيا وزامبيا وزيمبابوي.",
+        sources: [{ label: "AfDB: زيارة الرئيس بوكو (19 نوفمبر 2026)", href: "https://www.afdb.org/en/news-and-events/press-releases/botswana-president-duma-boko-pays-official-visit-98746" }, { label: "Wikipedia: Duma Boko", href: "https://en.wikipedia.org/wiki/Duma_Boko" }, { label: "Wikipedia: Botswana", href: "https://en.wikipedia.org/wiki/Botswana" }, { label: "البنك الدولي: الدخل القومي الإجمالي (طريقة أطلس)", href: "https://data.worldbank.org/indicator/NY.GNP.ATLS.CD" }],
+    },
+    {
+        iso: 'LSO', ar: "ليسوتو", en: "Lesotho", region: 'S', status: 'member', flag: flagLSO,
+        capital: "ماسيرو", capitalCoord: [27.48, -29.31],
+        independence: { label: "الاستقلال عن بريطانيا", date: "4 أكتوبر 1966" },
+        currency: "لوتي (LSL) والراند الجنوب أفريقي", languages: "السيسوتو والإنجليزية (رسميتان)",
+        offices: [{ title: "الملك", name: "ليتسي الثالث" }, { title: "رئيس الوزراء", name: "سام ماتيكاني" }],
+        gov: "ملكية دستورية برلمانية",
+        gni: { year: 2025, value: 3030329513.36 }, gniPc: { year: 2025, value: 1280 }, gdp: { year: 2025, value: 2573572920.05 }, mil: { year: 2025, value: 1.63 },
+        known: "دولة محاطة بجنوب أفريقيا بالكامل؛ أعلى أدنى نقطة في العالم (2,140 م) ومياه نهر أورانج المصدرة.",
+        politics: "رئيس الوزراء سام ماتيكاني منذ أكتوبر 2022 على رأس ائتلاف حزبي، والملك ليتسي الثالث رأس الدولة. يعتمد الاقتصاد على تحويلات العاملين في جنوب أفريقيا وبيع المياه والمنسوجات.", military: "الإنفاق العسكري 1.6% من الناتج المحلي سنة 2025 (البنك الدولي).",
+        borders: "محاطة بجنوب أفريقيا من كل الجهات.",
+        sources: [{ label: "Lesotho Tribune (1 نوفمبر 2026)", href: "https://lesothotribune.co.ls/matekane-four-years-in-one-year-out/" }, { label: "Government of Lesotho: Cabinet", href: "https://www.gov.ls/cabinet/" }, { label: "Wikipedia: Lesotho", href: "https://en.wikipedia.org/wiki/Lesotho" }, { label: "البنك الدولي: الدخل القومي الإجمالي (طريقة أطلس)", href: "https://data.worldbank.org/indicator/NY.GNP.ATLS.CD" }],
+    },
+    {
+        iso: 'NAM', ar: "ناميبيا", en: "Namibia", region: 'S', status: 'member', flag: flagNAM,
+        capital: "ويندهوك", capitalCoord: [17.0836, -22.57],
+        independence: { label: "الاستقلال عن جنوب أفريقيا", date: "21 مارس 1990" },
+        currency: "دولار ناميبي (NAD)", languages: "الإنجليزية (رسمية)، والأوشيوامبو والأفريكانية ولغات أخرى",
+        offices: [{ title: "رئيسة الجمهورية", name: "نتومبو ناندي-ندايتواه" }, { title: "نائبة الرئيسة", name: "لوسيا فيتبوي" }, { title: "رئيس الوزراء", name: "إيليجا نغوراري" }],
+        gov: "جمهورية شبه رئاسية",
+        gni: { year: 2025, value: 13432459327.06 }, gniPc: { year: 2025, value: 4340 }, gdp: { year: 2025, value: 15080340653.53 }, mil: { year: 2025, value: 2.77 },
+        animal: { ar: "المها (الأوريكس)", kind: 'symbol', note: "يرد المها حيوانًا وطنيًا في مصادر عامة ورمزًا في شعار الدولة؛ أذكره رمزًا.", src: { label: 'Wikipedia', href: "https://en.wikipedia.org/wiki/Coat_of_arms_of_Namibia" } },
+        known: "صحراء ناميب وسوسوسفلي؛ اليورانيوم والألماس والهيدروجين الأخضر.",
+        politics: "فازت نتومبو ناندي-ندايتواه (سوابو) بانتخابات نوفمبر 2024 وأدت اليمين في 21 مارس 2025 أول امرأة ترأس البلاد.", military: "الإنفاق العسكري 2.8% من الناتج المحلي سنة 2025 (البنك الدولي).",
+        borders: "حدود مع أنغولا وزامبيا وبوتسوانا وجنوب أفريقيا، وساحل على الأطلسي.",
+        sources: [{ label: "New Era (23 نوفمبر 2026)", href: "https://neweralive.na/nandi-ndaitwah-warns-of-global-economic-fallout/" }, { label: "Office of the President: Namibia", href: "https://op.gov.na/president" }, { label: "Wikipedia: Netumbo Nandi-Ndaitwah", href: "https://en.wikipedia.org/wiki/Netumbo_Nandi-Ndaitwah" }, { label: "البنك الدولي: الدخل القومي الإجمالي (طريقة أطلس)", href: "https://data.worldbank.org/indicator/NY.GNP.ATLS.CD" }],
+    },
+    {
+        iso: 'SWZ', ar: "إسواتيني", en: "Eswatini", region: 'S', status: 'member', flag: flagSWZ,
+        capital: "مبابان", capitalCoord: [31.1333, -26.3167],
+        independence: { label: "الاستقلال عن بريطانيا", date: "6 سبتمبر 1968" },
+        currency: "ليلانغيني (SZL)", languages: "السوازي والإنجليزية (رسميتان)",
+        offices: [{ title: "الملك", name: "مسواتي الثالث" }, { title: "رئيس الوزراء", name: "راسل دلاميني" }],
+        gov: "ملكية مطلقة (نظام تينخوندلا)",
+        gni: { year: 2025, value: 4689070309.44 }, gniPc: { year: 2025, value: 3730 }, gdp: { year: 2025, value: 5160679612.82 }, mil: { year: 2025, value: 1.6 },
+        known: "آخر ملكية مطلقة في أفريقيا؛ السكر والمنسوجات؛ مبابان الإدارية ولوبامبا التشريعية.",
+        politics: "الملك مسواتي الثالث يحكم بنظام تينخوندلا: يعيّن رئيس الوزراء وجزءًا من البرلمان، وتُجرى الانتخابات دون أحزاب. رئيس الوزراء راسل دلاميني منذ نوفمبر 2023.", military: "الإنفاق العسكري 1.6% من الناتج المحلي سنة 2025 (البنك الدولي).",
+        borders: "حدود مع جنوب أفريقيا وموزمبيق.",
+        sources: [{ label: "Eswatini Observer (27 نوفمبر 2026)", href: "https://www.eswatiniobserver.com/eswatini-pm-ministries-job-creation-priority/" }, { label: "Parliament of Eswatini: Prime Minister", href: "https://parliament.gov.sz/about/pm/" }, { label: "Wikipedia: Eswatini", href: "https://en.wikipedia.org/wiki/Eswatini" }, { label: "البنك الدولي: الدخل القومي الإجمالي (طريقة أطلس)", href: "https://data.worldbank.org/indicator/NY.GNP.ATLS.CD" }],
+    },
+    {
+        iso: 'ZWE', ar: "زيمبابوي", en: "Zimbabwe", region: 'E', status: 'member', flag: flagZWE,
+        capital: "هراري", capitalCoord: [31.0522, -17.8292],
+        independence: { label: "الاستقلال عن بريطانيا", date: "18 أبريل 1980" },
+        currency: "زيغ (ZWG)", languages: "16 لغة رسمية منها الإنجليزية والشونا والنديبيلية",
+        offices: [{ title: "رئيس الجمهورية", name: "إيمرسون منانغاغوا" }, { title: "النائب الأول", name: "كونستانتينو تشيوينغا" }, { title: "النائب الثاني", name: "كيمبو موهادي" }],
+        gov: "جمهورية رئاسية",
+        gni: { year: 2025, value: 45031135041.61 }, gniPc: { year: 2025, value: 2660 }, gdp: { year: 2025, value: 51215643905.59 }, mil: { year: 2025, value: 0.56 },
+        animal: { ar: "طائر زيمبابوي", kind: 'symbol', note: "طائر زيمبابوي المنحوت رمز وطني على العلم والعملة، وليس حيوانًا معلنًا.", src: { label: 'Wikipedia', href: "https://en.wikipedia.org/wiki/Zimbabwe_Bird" } },
+        known: "شلالات فيكتوريا؛ تاريخ التضخم الجامح؛ مناجم الذهب والليثيوم.",
+        politics: "منانغاغوا في السلطة منذ 2017. وقّع في يوليو 2026 التعديل الدستوري رقم 3 الذي ألغى الانتخاب المباشر للرئيس وأجّل انتخابات 2028 سنتين ومدّد فترته إلى 2030 (AP، 7 يوليو 2026)؛ وأرجأت المحكمة الدستورية في 25 نوفمبر 2026 جلسات طعنَين على القانون (The Maravi Post، 25 نوفمبر 2026).", military: "الإنفاق العسكري 0.6% من الناتج المحلي سنة 2025 (البنك الدولي).",
+        borders: "حدود مع زامبيا وجنوب أفريقيا وناميبيا وبوتسوانا وموزمبيق.",
+        sources: [{ label: "AP (7 يوليو 2026): قانون تأجيل الانتخابات وتمديد الفترة", href: "https://apnews.com/article/zimbabwe-constitutional-changes-delay-elections-extend-president-term-5be7e9711d7b7c81a0d7dc8e0196fdfe" }, { label: "The Maravi Post (25 نوفمبر 2026)", href: "https://www.maravipost.com/constitutional-court-postpones-two-challenges-on-mnangagwa-term-extension/" }, { label: "Wikipedia: Zimbabwe", href: "https://en.wikipedia.org/wiki/Zimbabwe" }, { label: "البنك الدولي: الدخل القومي الإجمالي (طريقة أطلس)", href: "https://data.worldbank.org/indicator/NY.GNP.ATLS.CD" }],
+    },
+    {
+        iso: 'MOZ', ar: "موزمبيق", en: "Mozambique", region: 'E', status: 'member', flag: flagMOZ,
+        capital: "مابوتو", capitalCoord: [32.5733, -25.9689],
+        independence: { label: "الاستقلال عن البرتغال", date: "25 يونيو 1975" },
+        currency: "متكال (MZN)", languages: "البرتغالية (رسمية)",
+        offices: [{ title: "رئيس الجمهورية", name: "دانيال شابو" }, { title: "رئيسة الوزراء", name: "ماريا بنفيندا ليفي" }],
+        gov: "جمهورية شبه رئاسية",
+        gni: { year: 2025, value: 20432988742.25 }, gniPc: { year: 2025, value: 570 }, gdp: { year: 2025, value: 22337997046.19 }, mil: { year: 2025, value: 1.87 },
+        known: "الغاز في حوض روفوما وسد كاهورا باسا؛ جزيرة موزمبيق وساحل المرجان.",
+        politics: "شابو رئيس منذ 15 يناير 2025 بعد انتخابات أكتوبر 2024 المتنازع عليها واحتجاجات واسعة، والحكومة تواجه تمردًا إسلاميًا في كابو ديلغادو. رئيسة الوزراء ماريا بنفيندا ليفي.", military: "الإنفاق العسكري 1.9% من الناتج المحلي سنة 2025 (البنك الدولي)؛ وتمرد مسلح في الشمال.",
+        borders: "حدود مع تنزانيا وملاوي وزامبيا وزيمبابوي وجنوب أفريقيا وإسواتيني.",
+        sources: [{ label: "MZNews (27 نوفمبر 2026)", href: "https://mznews.co.mz/en/governo-instaura-1-026-processos-disciplinares-no-ambito-do-combate-a-corrupcao/" }, { label: "Wikipedia: Maria Benvinda Levy", href: "https://en.wikipedia.org/wiki/Maria_Benvinda_Levy" }, { label: "Wikipedia: Mozambique", href: "https://en.wikipedia.org/wiki/Mozambique" }, { label: "البنك الدولي: الدخل القومي الإجمالي (طريقة أطلس)", href: "https://data.worldbank.org/indicator/NY.GNP.ATLS.CD" }],
     },
 ];
 
