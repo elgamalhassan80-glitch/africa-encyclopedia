@@ -25,6 +25,7 @@ import blackrhinoHornsPage from './photos/anatomy/blackrhino-horns-page.png';
 import rhinoSpoorStigand from './photos/anatomy/rhino-spoor-stigand.jpg';
 import whiterhinoSkeletonMnhn from './photos/anatomy/whiterhino-skeleton-mnhn.jpg';
 import rhinoHeadsLydekker from './photos/anatomy/rhino-heads-lydekker.jpg';
+import buffaloExterior from './photos/anatomy/buffalo-exterior.jpg';
 import buffaloSkeleton from './photos/anatomy/buffalo-skeleton.jpg';
 import buffaloSpoor from './photos/anatomy/buffalo-spoor.jpg';
 import buffaloSpoorPlate from './photos/anatomy/buffalo-spoor-plate.jpg';
@@ -400,10 +401,21 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
     status: {
       skeleton: S('ok', 'هيكل كامل موسوم أدناه'),
       internal: S('pending', 'لم يُضف بعد'),
-      external: S('partial', 'لوحة جبهة وقرني ثور كونغو مسن (العينة النمطية بالمتحف البريطاني، 1898)'),
+      external: S('partial', 'صورة كاملة موسومة (قاعدة القرن، العين، الأذن، الخطم، الذيل) + لوحة قرني ثور كونغو 1898؛ الأقدام مخفية بالعشب'),
       tracks: S('ok', 'رسم أثر بمقياس + لوحة Stigand'),
     },
     figures: [
+      {
+        img: buffaloExterior,
+        cap: 'جاموس الكاب في حديقة بحيرة ناكورو الوطنية بكينيا (التحديد النوعي من عنوان المصدر، وإقليم ناكورو ضمن انتشار S. c. caffer). النقاط المرقمة على المعالم الظاهرة وأسماؤها بالعربية واللاتينية في القائمة أسفل الصورة. الأقدام مخفية بالعشب الكثيف فلم تُوسم. الطائر الصغير على الظهر نقّار ثيران (Buphagus) وليس جزءًا من التشريح',
+        credit: 'Diego Delso (2024)', lic: 'CC BY-SA 4.0',
+        src: 'https://commons.wikimedia.org/wiki/File:B%C3%BAfalo_cafre_(Syncerus_caffer),_parque_nacional_del_lago_Nakuru,_Kenia,_2024-05-18,_DD_85.jpg',
+        labels: [
+          L(23.1, 40.4, 'قاعدة القرن الملتحمة', 'Basis cornu (boss)'), L(25.8, 50.7, 'العين', 'Oculus'),
+          L(33.8, 56.3, 'الأذن', 'Auris'), L(18.8, 55.3, 'الخطم', 'Planum nasolabiale'),
+          L(89.5, 57.2, 'الذيل', 'Cauda'),
+        ],
+      },
       {
         img: buffaloSkeleton,
         cap: 'هيكل جاموس الكاب (عينة متحف التشريح البيطري FMVZ USP، موصوفة نصًا Syncerus caffer). النقاط المرقمة على أهم العظام وأسماؤها بالعربية واللاتينية في القائمة أسفل الصورة',
@@ -449,6 +461,7 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
       { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/African_buffalo' },
       { label: 'صورة الهيكل (ويكيميديا كومنز)', href: 'https://commons.wikimedia.org/wiki/File:Buffalo_skeleton_at_MAV-USP.jpg' },
       { label: 'لوحة قرون جاموس الكونغو، Lydekker 1898 (ويكيميديا كومنز)', href: 'https://commons.wikimedia.org/wiki/File:Wild_oxen,_sheep_and_goats_of_all_lands,_living_and_extinct_(Page_106,_Fig._21)_BHL9370062.jpg' },
+      { label: 'صورة الجاموس الخارجية، ناكورو 2024 (ويكيميديا كومنز)', href: 'https://commons.wikimedia.org/wiki/File:B%C3%BAfalo_cafre_(Syncerus_caffer),_parque_nacional_del_lago_Nakuru,_Kenia,_2024-05-18,_DD_85.jpg' },
     ],
   },
   'Hippopotamus amphibius': {
