@@ -52,6 +52,10 @@ import flagTZA from './flags/TZA.png';
 import flagUGA from './flags/UGA.png';
 import flagZMB from './flags/ZMB.png';
 import flagMUS from './flags/MUS.png';
+import flagAGO from './flags/AGO.png';
+import flagBDI from './flags/BDI.png';
+import flagCOM from './flags/COM.png';
+import flagSTP from './flags/STP.png';
 
 /* ---------- أنواع البيانات ---------- */
 type Status = 'member' | 'disputed' | 'selfdeclared';
@@ -822,6 +826,58 @@ export const atlasCountries: AtlasCountry[] = [
         politics: "تطالب موريشيوس بريطانيا باستكمال نقل سيادة أرخبيل تشاغوس، وأعلن رئيس الوزراء في قمة الكومنولث (CHOGM) في نوفمبر 2026 أنه دفع الملف قدمًا (حكومة موريشيوس، 5 نوفمبر 2026).", military: "الإنفاق العسكري 0.15% من الناتج المحلي سنة 2025 (البنك الدولي).",
         borders: "جزر في المحيط الهندي، بلا حدود برية.",
         sources: [{ label: "حكومة موريشيوس: بيان رئيس الوزراء عن تشاغوس (5 نوفمبر 2026)", href: "https://gisnews.govmu.org/GalleryFile/GetCommuniqueDocument?communiquesFileName=PMO+Communiqu%C3%A9+5.11.2026%281%29.pdf&newsId=2892" }, { label: "رئاسة الجمهورية: الرئيس دارامبير غوكول", href: "https://president.govmu.org/president/mission-vision/" }, { label: "البنك الدولي: الدخل القومي الإجمالي (طريقة أطلس)", href: "https://data.worldbank.org/indicator/NY.GNP.ATLS.CD" }],
+    },
+    {
+        iso: 'AGO', ar: "أنغولا", en: "Angola", region: 'C', status: 'member', flag: flagAGO,
+        capital: "لواندا", capitalCoord: [13.2439, -8.8272],
+        independence: { label: "الاستقلال عن البرتغال", date: "11 نوفمبر 1975" },
+        currency: "كوانزا أنغولي (AOA)", languages: "البرتغالية (رسمية)",
+        offices: [{ title: "رئيس الجمهورية", name: "جواو لوورينسو" }, { title: "نائبة الرئيس", name: "إسبيرانزا دا كوستا" }],
+        gov: "جمهورية رئاسية",
+        gni: { year: 2025, value: 111626608228.74 }, gniPc: { year: 2025, value: 2860 }, gdp: { year: 2025, value: 122174889423.63 }, mil: { year: 2025, value: 1.4 },
+        known: "النفط والماس؛ ممر لوبيتو وميناء لواندا.",
+        politics: "أيدت اللجنة المركزية للحركة الشعبية لتحرير أنغولا ترشيح جواو لوورينسو لرئاسة الحزب قبل مؤتمره التاسع في ديسمبر 2026، وهو رئيس البلاد منذ 2017 (TRT Afrika، 8 نوفمبر 2026).", military: "الإنفاق العسكري 1.4% من الناتج المحلي سنة 2025 (البنك الدولي).",
+        borders: "حدود مع ناميبيا وزامبيا والكونغو الديمقراطية وجمهورية الكونغو؛ وساحل على المحيط الأطلسي.",
+        sources: [{ label: "TRT Afrika (8 نوفمبر 2026): تأييد ترشيح لوورينسو", href: "https://www.trtafrika.com/english/article/74124eefdb63" }, { label: "نائبة الرئيس الأنغولية (10 نوفمبر 2026)", href: "https://vicepresidente.gov.ao/web/noticias/vpr-ja-no-moxico-para-orientar-o-acto-central-do-11-de-novembro" }, { label: "البنك الدولي: الدخل القومي الإجمالي (طريقة أطلس)", href: "https://data.worldbank.org/indicator/NY.GNP.ATLS.CD" }],
+    },
+    {
+        iso: 'BDI', ar: "بوروندي", en: "Burundi", region: 'E', status: 'member', flag: flagBDI,
+        capital: "غيتيغا", capitalCoord: [29.925, -3.4283],
+        independence: { label: "الاستقلال عن بلجيكا", date: "1 يوليو 1962" },
+        currency: "فرنك بوروندي (BIF)", languages: "الكيروندية والفرنسية والإنجليزية والسواحيلية",
+        offices: [{ title: "رئيس الجمهورية", name: "إيفاريست نداييشيميي" }, { title: "رئيس الوزراء", name: "نيستور نتاهونتوي" }],
+        gov: "جمهورية رئاسية",
+        gni: { year: 2025, value: 3456259228.57 }, gniPc: { year: 2025, value: 240 }, gdp: { year: 2025, value: 3364713864.08 }, mil: { year: 2025, value: 3.24 },
+        known: "بحيرة طنجانيقا والقهوة والشاي؛ كثافة سكانية عالية.",
+        politics: "أعلنت اللجنة الانتخابية المستقلة في 27 نوفمبر 2026 قبول سبع ترشحات لانتخابات 3 مايو 2027 بينها الرئيس نداييشيميي، واستبعدت أبرز قادة المعارضة أغاثون رواسا، والطعون أمام المحكمة الدستورية حتى 6 ديسمبر 2026 (RPA، 27 نوفمبر 2026).", military: "الإنفاق العسكري 3.2% من الناتج المحلي سنة 2025 (البنك الدولي).",
+        borders: "حدود مع رواندا وتنزانيا والكونغو الديمقراطية؛ وبحيرة طنجانيقا غربًا.",
+        sources: [{ label: "RPA (27 نوفمبر 2026): ترشحات 2027", href: "https://www.rpa.bi/index.php/actualites/politique" }, { label: "رئاسة بوروندي: أعضاء الحكومة", href: "https://presidence.gov.bi/gouvernement/" }, { label: "البنك الدولي: الدخل القومي الإجمالي (طريقة أطلس)", href: "https://data.worldbank.org/indicator/NY.GNP.ATLS.CD" }],
+    },
+    {
+        iso: 'COM', ar: "جزر القمر", en: "Comoros", region: 'E', status: 'member', flag: flagCOM,
+        capital: "موروني", capitalCoord: [43.256, -11.699],
+        independence: { label: "الاستقلال عن فرنسا", date: "6 يوليو 1975" },
+        currency: "فرنك قمري (KMF)", languages: "القمرية والعربية والفرنسية",
+        offices: [{ title: "رئيس الجمهورية", name: "غزالي عثماني" }],
+        gov: "جمهورية اتحادية رئاسية",
+        gni: { year: 2025, value: 1721937642.60 }, gniPc: { year: 2025, value: 1950 }, gdp: { year: 2025, value: 1814920856.27 }, mil: { year: 2025, value: 0 },
+        known: "الفانيليا والقرنفل؛ مطالبة مستمرة بجزيرة مايوت.",
+        politics: "بعد لقاء بعثة أممية في موتسامودو في 8 أكتوبر 2026، أعلنت أحزاب المعارضة (أوبدك وأورانج وناريباريكيشي وكومريد وجفر وجوا) في 20 أكتوبر أنها تنتظر لقاء الرئيس غزالي عثماني لبحث شروط انتخابات 2029 (الوطن، 21 أكتوبر 2026).", military: "لا توجد بيانات إنفاق عسكري منشورة لهذا البلد في النافذة المطلوبة (البنك الدولي).",
+        borders: "جزر في المحيط الهندي بين موزمبيق ومدغشقر، بلا حدود برية.",
+        sources: [{ label: "الوطن (21 أكتوبر 2026): معارضة وانتخابات 2029", href: "https://alwatwan.net/politique/elections-de-2029-des-groupes-de-lopposition-sexpriment-apr%C3%A8s-une-rencontre-avec-une-mission-onusienne.html" }, { label: "البنك الدولي: الدخل القومي الإجمالي (طريقة أطلس)", href: "https://data.worldbank.org/indicator/NY.GNP.ATLS.CD" }],
+    },
+    {
+        iso: 'STP', ar: "ساو تومي وبرينسيبي", en: "Sao Tome and Principe", region: 'C', status: 'member', flag: flagSTP,
+        capital: "ساو تومي", capitalCoord: [6.7283, 0.3375],
+        independence: { label: "الاستقلال عن البرتغال", date: "12 يوليو 1975" },
+        currency: "دوبرا (STN)", languages: "البرتغالية (رسمية)",
+        offices: [{ title: "رئيس الجمهورية", name: "كارلوس فيلا نوفا" }, { title: "رئيس الوزراء", name: "أمريكو راموس" }],
+        gov: "جمهورية شبه رئاسية",
+        gni: { year: 2025, value: 912648016.31 }, gniPc: { year: 2025, value: 3800 }, gdp: { year: 2025, value: 981293586.91 }, mil: { year: 2025, value: 0 },
+        known: "الكاكاو والبن؛ جزيرتان في خليج غينيا.",
+        politics: "أعلنت المحكمة الدستورية في 28 يوليو 2026 فوز كارلوس فيلا نوفا بولاية ثانية بـ31,613 صوتًا (55.88%)، وفي 12 نوفمبر 2026 عيّن الرئيس أمريكو راموس من الحزب الديمقراطي المستقل رئيسًا للوزراء بعد انتخابات 27 سبتمبر التي فازت بها حركة تحرير ساو تومي بـ24 مقعدًا من 55 دون ضمانات استقرار برلماني (RSTP، 12 نوفمبر 2026).", military: "لا توجد بيانات إنفاق عسكري منشورة لهذا البلد في النافذة المطلوبة (البنك الدولي).",
+        borders: "جزيرتان في خليج غينيا، بلا حدود برية.",
+        sources: [{ label: "RSTP (28 يوليو 2026): إعلان المحكمة الدستورية", href: "https://rstp.st/2026/07/28/eleicoes26-tc-declara-carlos-vila-nova-presidente-da-republica-de-sao-tome-e-principe/" }, { label: "RSTP (12 نوفمبر 2026): تعيين رئيس الوزراء", href: "https://rstp.st/2026/11/12/americo-ramos-nomeado-pm-de-sao-tome-e-principe/" }, { label: "البنك الدولي: الدخل القومي الإجمالي (طريقة أطلس)", href: "https://data.worldbank.org/indicator/NY.GNP.ATLS.CD" }],
     },
 ];
 
