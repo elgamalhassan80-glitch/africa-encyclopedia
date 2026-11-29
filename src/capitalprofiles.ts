@@ -467,6 +467,8 @@ export const capitalProfiles: Record<string, CapitalProfile> = {
   "name": "العيون",
   "text": "العيون أكبر مدن الصحراء الغربية، وهو إقليم متنازع عليه. تدعي الجمهورية العربية الصحراوية الديمقراطية أنها عاصمتها، والمدينة تحت إدارة المغرب. تقول ويكيبيديا إن المدينة الحديثة يُعتقد أن النقيب الإسباني أنطونيو دي أورو أسسها سنة 1938، وصارت منذ 1958 العاصمة الإدارية للصحراء الإسبانية. وهي عاصمة جهة العيون الساقية الحمراء التي يديرها المغرب، وكانت مقر بعثة الأمم المتحدة المينورسو التي انتهت ولايتها في 31 أكتوبر 2026. وتقول ويكيبيديا إن تيفاريتي عاصمة مؤقتة للجمهورية الصحراوية.",
   "sources": [
+   {"label":"الأمم المتحدة (1 نوفمبر 2026): بيان انتهاء ولاية المينورسو وبدء التصفية","href":"https://www.un.org/sg/en/content/sg/statements/2026-11-01/statement-attributable-the-spokesperson-for-the-secretary-general-the-end-of-the-mandate-of-the-united-nations-mission-for-the-referendum-western-sahara-%28minurso%29"},
+   {"label":"الأمم المتحدة لحفظ السلام (1 نوفمبر 2026): انتهت الولاية عند منتصف ليل 31 أكتوبر","href":"https://peacekeeping.un.org/en/news/western-sahara-un-stands-ready-to-keep-supporting-peace-efforts-as-minurso"},
    {
     "label": "Wikipedia: Laayoune",
     "href": "https://en.wikipedia.org/wiki/Laayoune"
