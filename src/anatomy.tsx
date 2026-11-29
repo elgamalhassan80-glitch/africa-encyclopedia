@@ -80,6 +80,8 @@ import wildDogEye from './photos/anatomy/wilddog-eye-orbit-fig1.jpg';
 import wildDogOrbit from './photos/anatomy/wilddog-orbit-skull-fig5.jpg';
 import aardvarkLimb from './photos/anatomy/aardvark-limb-bones-legendre.jpg';
 import aardvarkEye from './photos/anatomy/aardvark-eye-peichl.jpg';
+import lemurSubVentral from './photos/anatomy/lemur-catta-sublingua-ventral-pastor.jpg';
+import lemurSubHisto from './photos/anatomy/lemur-catta-sublingua-histology-pastor.jpg';
 
 import hyenaSkull from './photos/anatomy/spotted-hyena-skull-stegmann.jpg';
 
@@ -1185,6 +1187,33 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
       { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Aardvark' },
       { label: 'دراسة عظام الطرف (Legendre وBotha-Brink 2018، PeerJ، CC BY 4.0)', href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6045922/' },
       { label: 'دراسة العين (Peichl وآخرون 2025، PLOS ONE، CC BY 4.0)', href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11932471/' },
+    ],
+  },
+  'Lemur catta': {
+    status: {
+      skeleton: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة هيكل موسومة حرة الترخيص ومؤكدة النوع'),
+      internal: S('partial', 'البنية تحت اللسان (Sublingua) فقط، تشريح عياني ومجهري (Pastor وآخرون 2025)؛ ليست صورة تشريح عامة للحيوان'),
+      external: S('pending', 'لم نضف صورة تشريح خارجي موسومة بعد'),
+      tracks: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة أثر حرة الترخيص ومؤكدة النوع'),
+    },
+    figures: [
+      {
+        img: lemurSubVentral,
+        cap: 'السطح البطني للبنية تحت اللسان (Sublingua) في عدة عينات من الليمور ذي الذيل الحلقي (Lemur catta)، الشكل 5 من Pastor وآخرون (2025، Animals). الصور (a-e) من عينات و(a′-e′) تكبيراً لها، و(f, g) صورتان بالمجهر الإلكتروني الماسح لطرف هذه البنية عند أنثى وذكر، و(f′, g′) رسمان للمؤلفين يلخصان فرق الجنسين في الطرف. المطبوع في الصورة من المؤلفين هو اسم النوع وجنس العينة (female أو male) ومقاييس الرسم فقط، ولا توجد أسماء أعضاء. نطاق الصورة: بنية صغيرة تحت اللسان وليست تشريحاً عاماً للحيوان. العينات من حيوانات حديقة نفقت لأسباب طبيعية بحسب المؤلفين.',
+        credit: 'Pastor JF, Muchlinski MN, Potau JM, et al. (2025), Animals 15(2):275, Fig. 5', lic: 'CC BY 4.0',
+        src: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11760434/',
+      },
+      {
+        img: lemurSubHisto,
+        cap: 'البنية الداخلية للبنية تحت اللسان (Sublingua) في Lemur catta بصبغة Masson trichrome، الشكل 4 من الدراسة نفسها. (a) صورة عيانية للبنية تحت اللسان مع خطوط مستويات المقاطع، و(b-e) المقاطع العرضية المجهرية عند هذه المستويات. المطبوع من المؤلفين هو حروف المستويات واسم النوع فقط. نطاق الصورة: تشريح مجهري لبنية تحت اللسان وليس تشريحاً عاماً.',
+        credit: 'Pastor JF, Muchlinski MN, Potau JM, et al. (2025), Animals 15(2):275, Fig. 4', lic: 'CC BY 4.0',
+        src: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11760434/',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Ring-tailed_lemur' },
+      { label: 'دراسة البنية تحت اللسان عند الليمور (Pastor وآخرون 2025، Animals، CC BY 4.0)', href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11760434/' },
     ],
   },
   'Crocuta crocuta': {
