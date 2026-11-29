@@ -104,3 +104,22 @@ body { margin: 0; color: var(--ds-ink); font: 17px/1.7 "Noto Naskh Arabic", "Seg
 @media (max-width: 380px) {
     .kit-cartouche.is-md { font-size: 1.05rem; }
 }
+
+/* Google Translate active (LTR target): translated text is longer than the Arabic
+   it replaces. The cartouche is inline-flex, so its text cannot wrap and a long
+   translation overflows the viewport; mobile Chrome then expands the layout
+   viewport (shrink-to-fit) and every fixed element (background, bottom nav,
+   language menu, scroll thumb) goes off-screen. Under translation: flip content
+   direction to LTR and let cartouches wrap within the viewport. */
+html.translated-ltr body { direction: ltr; }
+html.translated-ltr .kit-cartouche {
+    height: auto;
+    min-height: 2.2em;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    padding-block: .18em;
+    line-height: 1.35;
+}
+html.translated-ltr .kit-cartouche font { white-space: normal; overflow-wrap: anywhere; }
+html.translated-ltr img, html.translated-ltr video, html.translated-ltr canvas { max-width: 100%; height: auto; }
