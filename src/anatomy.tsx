@@ -81,6 +81,8 @@ import wildDogOrbit from './photos/anatomy/wilddog-orbit-skull-fig5.jpg';
 import aardvarkLimb from './photos/anatomy/aardvark-limb-bones-legendre.jpg';
 import aardvarkEye from './photos/anatomy/aardvark-eye-peichl.jpg';
 
+import hyenaSkull from './photos/anatomy/spotted-hyena-skull-stegmann.jpg';
+
 export type AnatLabel = { x: number; y: number; ar: string; la: string; tx?: number; ty?: number };
 export type AnatFigure = { img: string; cap: string; credit: string; lic: string; src: string; labels?: AnatLabel[] };
 export type AnatState = 'ok' | 'partial' | 'pending';
@@ -1183,6 +1185,27 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
       { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Aardvark' },
       { label: 'دراسة عظام الطرف (Legendre وBotha-Brink 2018، PeerJ، CC BY 4.0)', href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6045922/' },
       { label: 'دراسة العين (Peichl وآخرون 2025، PLOS ONE، CC BY 4.0)', href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11932471/' },
+    ],
+  },
+  'Crocuta crocuta': {
+    status: {
+      skeleton: S('partial', 'الجمجمة والفك السفلي فقط بنقاط القياس الموسومة من المؤلفين (Stegmann وآخرون 2026)؛ لم نضف هيكلاً كاملاً بعد'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نضف صورة تشريح خارجي موسومة بعد'),
+      tracks: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة أثر حرة الترخيص ومؤكدة النوع'),
+    },
+    figures: [
+      {
+        img: hyenaSkull,
+        cap: 'جمجمة الضبع المرقط (Crocuta crocuta) وفكها السفلي، الشكل 3 من دراسة Stegmann وBadenhorst وBorawski وPoradowski وJaneczek وMucha وKlećkowska-Nawrot (2026، BMC Veterinary Research)، وهو مثال المؤلفين لتوضيح القياسات. (a) منظر ظهري، (b) منظر قاعدي، (c) منظر جانبي أيمن، (d) منظر قفوي، (e) الفك السفلي. الرموز الحمراء مطبوعة من المؤلفين وهي نقاط قياس عظمية: A Akrokranion، B Basion، Cr Coronion، Ect Ectorbitale، Ent Entorbitale، Eu Euryon، F منتصف الجبهة، Id Infradentale، N Nasion، O Opisthion، Ot Otion، P Prosthion، Po Palatinoorale، Rh Rhinion، S Synsphenion، St Staphylion، Zy Zygion. الأرقام والخطوط مطبوعة من المؤلفين ولم ننقل تعريف الأرقام. المقياس الأصفر 1 سم. الصورة للجمجمة والفك فقط.',
+        credit: 'Stegmann K, Badenhorst S, Borawski W, et al. (2026), BMC Vet Res, Fig. 3', lic: 'CC BY 4.0',
+        src: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12918353/',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Spotted_hyena' },
+      { label: 'دراسة جمجمة وقياسات الضبع المرقط وأقاربه (Stegmann وآخرون 2026، BMC Vet Res، CC BY 4.0)', href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12918353/' },
     ],
   },
 };
