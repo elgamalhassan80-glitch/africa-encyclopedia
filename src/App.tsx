@@ -27,6 +27,7 @@ import { plantsIntro, plantsNote, wildPlants, crops, fertileLands, fertileNote, 
 import { medIntro, medNote, meds, medSafety, medSources } from './medicine';
 import { langIntro, langNote, langFamilies, langMajor, langRows, langSources, langOfficial, langOfficialNote } from './languages';
 import { econIntro, econNote, econSSA, econCountries, econRows, econSources } from './economy';
+import { eduIntro, eduNote, eduSSA, eduCountries, eduRows, eduSources } from './education';
 import { conflictsIntro, conflictsNote, conflictRefs, ongoing, civilWars, interstate, revolts, revoltsNote } from './conflicts';
 import { portraits } from './portraits';
 import { explorers, modern, hunters, huntersNote, colonialIntro, colonial, colonialMaps } from './history';
@@ -549,13 +550,38 @@ function EconomyPage() {
     return <Group label="نصف العاملين في الزراعة جنوب الصحراء" heading="الاقتصاد والعمل">
         <Paragraph>{econIntro}</Paragraph>
         <Callout title="منهجية الأرقام" tone="warning">{econNote}</Callout>
-        <Heading sub="Continental average">متوسط القارة جنوب الصحراء</Heading>
+        <Heading sub="Sub-Saharan Africa aggregate">متوسط القارة جنوب الصحراء</Heading>
         <EconStatCard e={econSSA} />
-        <Heading sub="Largest countries by population">أكبر دول القارة سكانًا</Heading>
+        <Heading sub="Top 15 by population (World Bank, 2024)">أكبر 15 دولة سكانًا (ترتيب 2024، البنك الدولي)</Heading>
         {econCountries.map(e => <EconStatCard key={e.en} e={e} />)}
         <Heading sub="Reading the numbers">قراءة في الأرقام</Heading>
         {econRows.map(s => <Row key={s.title} title={s.title}><Paragraph>{s.body}</Paragraph></Row>)}
         <Refs items={econSources} />
+    </Group>;
+}
+
+function EduStatCard({ e }: { e: import('./education').EduCountry }) {
+    return <div className="fauna-order">
+        <Heading sub={e.en}>{e.ar}</Heading>
+        {e.lit && <Paragraph><b>محو أمية البالغين: </b>{e.lit.value}٪ ({e.lit.year})</Paragraph>}
+        {e.prm && <Paragraph><b>الالتحاق بالابتدائية: </b>{e.prm.value}٪ إجمالي ({e.prm.year})</Paragraph>}
+        {e.sec && <Paragraph><b>الالتحاق بالثانوية: </b>{e.sec.value}٪ إجمالي ({e.sec.year})</Paragraph>}
+        {e.ter && <Paragraph><b>الالتحاق بالجامعية: </b>{e.ter.value}٪ إجمالي ({e.ter.year})</Paragraph>}
+        {e.xpd && <Paragraph><b>الإنفاق الحكومي على التعليم: </b>{e.xpd.value}٪ من الناتج المحلي ({e.xpd.year})</Paragraph>}
+    </div>;
+}
+
+function EducationPage() {
+    return <Group label="68.7٪ من البالغين يجيدون القراءة جنوب الصحراء" heading="التعليم">
+        <Paragraph>{eduIntro}</Paragraph>
+        <Callout title="منهجية الأرقام" tone="warning">{eduNote}</Callout>
+        <Heading sub="Sub-Saharan Africa aggregate">متوسط القارة جنوب الصحراء</Heading>
+        <EduStatCard e={eduSSA} />
+        <Heading sub="Top 15 by population (World Bank, 2024)">أكبر 15 دولة سكانًا (ترتيب 2024، البنك الدولي)</Heading>
+        {eduCountries.map(e => <EduStatCard key={e.en} e={e} />)}
+        <Heading sub="Reading the numbers">قراءة في الأرقام</Heading>
+        {eduRows.map(s => <Row key={s.title} title={s.title}><Paragraph>{s.body}</Paragraph></Row>)}
+        <Refs items={eduSources} />
     </Group>;
 }
 
@@ -763,6 +789,7 @@ const baseIndex: Hit[] = [
     ...[...langFamilies, ...langMajor].map(e => ({ sec: 'اللغات', to: '/languages', title: e.ar, sub: e.en, text: e.body, ref: e.refs[0].url })),
     ...langOfficial.map(e => ({ sec: 'اللغات', to: '/languages', title: e.ar, sub: e.en, text: e.official, ref: e.refs[0].url })),
     ...econCountries.map(e => ({ sec: 'الاقتصاد والعمل', to: '/economy', title: e.ar, sub: e.en, text: `زراعة ${e.agr.value}٪ صناعة ${e.ind.value}٪ خدمات ${e.srv.value}٪ بطالة ${e.uem.value}٪`, ref: econSources[0].href })),
+    ...eduCountries.map(e => ({ sec: 'التعليم', to: '/education', title: e.ar, sub: e.en, text: `محو أمية ${e.lit ? e.lit.value + '٪' : 'غير متاح'}`, ref: eduSources[0].href })),
     ...[...regionsS, ...resist, ...abolition].map(e => ({ sec: 'عصر الرق', to: '/slavery', title: e.ar, sub: e.en, text: e.body, ref: e.ref })),
     ...[...straits, ...ports, ...rails.map(r => r.e), ...orgs].map(e => ({ sec: 'الممرات والمنظمات', to: '/transport', title: e.ar, sub: e.en, text: e.body, ref: e.ref })),
     ...basins.map(e => ({ sec: 'صراعات الأنهار', to: '/rivers', title: e.ar, sub: e.en, text: e.body, ref: e.ref })),
@@ -844,6 +871,7 @@ const sections: { to: string; label: string; end?: boolean }[] = [
     { to: '/medicine', label: 'الطب التقليدي' },
     { to: '/languages', label: 'اللغات' },
     { to: '/economy', label: 'الاقتصاد والعمل' },
+    { to: '/education', label: 'التعليم' },
     { to: '/regions', label: 'مناطق توزيع الحيوانات' },
 ];
 
@@ -980,6 +1008,7 @@ export function App() {
             <Route path="/medicine" element={<MedicinePage />} />
             <Route path="/languages" element={<LanguagesPage />} />
             <Route path="/economy" element={<EconomyPage />} />
+            <Route path="/education" element={<EducationPage />} />
         </Routes>
         <BottomNav />
         <div className="fauna-band" aria-hidden="true" />

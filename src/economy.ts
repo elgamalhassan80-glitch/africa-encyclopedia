@@ -17,14 +17,14 @@ export const econCountries: EconCountry[] = [
  { ar: 'تنزانيا', en: 'Tanzania', agr: { year: 2024, value: 65.1 }, ind: { year: 2024, value: 8.1 }, srv: { year: 2024, value: 26.9 }, uem: { year: 2024, value: 1.6 } },
  { ar: 'جنوب أفريقيا', en: 'South Africa', agr: { year: 2024, value: 5.4 }, ind: { year: 2024, value: 20.8 }, srv: { year: 2024, value: 73.8 }, uem: { year: 2024, value: 32.3 } },
  { ar: 'كينيا', en: 'Kenya', agr: { year: 2024, value: 46.5 }, ind: { year: 2024, value: 12.3 }, srv: { year: 2024, value: 41.2 }, uem: { year: 2024, value: 5.5 } },
- { ar: 'الجزائر', en: 'Algeria', agr: { year: 2024, value: 9.7 }, ind: { year: 2024, value: 32.1 }, srv: { year: 2024, value: 58.2 }, uem: { year: 2024, value: 11.7 } },
  { ar: 'السودان', en: 'Sudan', agr: { year: 2022, value: 39.8 }, ind: { year: 2022, value: 14.0 }, srv: { year: 2022, value: 46.2 }, uem: { year: 2022, value: 7.5 } },
- { ar: 'المغرب', en: 'Morocco', agr: { year: 2024, value: 28.3 }, ind: { year: 2024, value: 23.6 }, srv: { year: 2024, value: 48.1 }, uem: { year: 2024, value: 9.1 } },
- { ar: 'غانا', en: 'Ghana', agr: { year: 2024, value: 35.2 }, ind: { year: 2024, value: 17.9 }, srv: { year: 2024, value: 46.9 }, uem: { year: 2024, value: 2.8 } },
- { ar: 'ساحل العاج', en: "Cote d'Ivoire", agr: { year: 2024, value: 46.3 }, ind: { year: 2024, value: 14.0 }, srv: { year: 2024, value: 39.7 }, uem: { year: 2024, value: 2.3 } },
  { ar: 'أوغندا', en: 'Uganda', agr: { year: 2024, value: 65.4 }, ind: { year: 2024, value: 7.2 }, srv: { year: 2024, value: 27.4 }, uem: { year: 2024, value: 2.7 } },
+ { ar: 'الجزائر', en: 'Algeria', agr: { year: 2024, value: 9.7 }, ind: { year: 2024, value: 32.1 }, srv: { year: 2024, value: 58.2 }, uem: { year: 2024, value: 11.7 } },
+ { ar: 'المغرب', en: 'Morocco', agr: { year: 2024, value: 28.3 }, ind: { year: 2024, value: 23.6 }, srv: { year: 2024, value: 48.1 }, uem: { year: 2024, value: 9.1 } },
  { ar: 'أنغولا', en: 'Angola', agr: { year: 2024, value: 52.2 }, ind: { year: 2024, value: 7.2 }, srv: { year: 2024, value: 40.7 }, uem: { year: 2024, value: 14.0 } },
  { ar: 'موزمبيق', en: 'Mozambique', agr: { year: 2024, value: 73.1 }, ind: { year: 2024, value: 6.4 }, srv: { year: 2024, value: 20.5 }, uem: { year: 2024, value: 6.7 } },
+ { ar: 'غانا', en: 'Ghana', agr: { year: 2024, value: 35.2 }, ind: { year: 2024, value: 17.9 }, srv: { year: 2024, value: 46.9 }, uem: { year: 2024, value: 2.8 } },
+ { ar: 'مدغشقر', en: 'Madagascar', agr: { year: 2024, value: 69.5 }, ind: { year: 2024, value: 9.9 }, srv: { year: 2024, value: 20.6 }, uem: { year: 2024, value: 3.1 } },
 ];
 
 export const econRows: { title: string; body: string }[] = [
@@ -39,4 +39,5 @@ export const econSources: { label: string; href: string }[] = [
  { label: 'البنك الدولي: العمالة في الصناعة (٪ من إجمالي العمالة)، تقدير ILO النموذجي', href: WB + 'SL.IND.EMPL.ZS' },
  { label: 'البنك الدولي: العمالة في الخدمات (٪ من إجمالي العمالة)، تقدير ILO النموذجي', href: WB + 'SL.SRV.EMPL.ZS' },
  { label: 'البنك الدولي: البطالة (٪ من إجمالي القوى العاملة)، تقدير ILO النموذجي', href: WB + 'SL.UEM.TOTL.ZS' },
+ { label: 'البنك الدولي: إجمالي السكان (ترتيب أكبر 15 دولة، 2024)', href: WB + 'SP.POP.TOTL' },
 ];

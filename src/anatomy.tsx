@@ -20,6 +20,7 @@ import whiterhinoSkulls from './photos/anatomy/whiterhino-skulls.jpg';
 import blackrhinoSkeleton from './photos/anatomy/blackrhino-skeleton.jpg';
 import blackrhinoSkull from './photos/anatomy/blackrhino-skull.jpg';
 import blackrhinoHornsPage from './photos/anatomy/blackrhino-horns-page.png';
+import rhinoSpoorStigand from './photos/anatomy/rhino-spoor-stigand.jpg';
 import buffaloSkeleton from './photos/anatomy/buffalo-skeleton.jpg';
 import buffaloSpoor from './photos/anatomy/buffalo-spoor.jpg';
 import buffaloSpoorPlate from './photos/anatomy/buffalo-spoor-plate.jpg';
@@ -279,7 +280,7 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
       skeleton: S('ok', 'هيكل كامل موسوم أدناه + جمجمة بقرنيها'),
       internal: S('pending', 'لم يُضف بعد'),
       external: S('partial', 'جمجمة بقرنيها الكيراتينيين + لوحة قرون موصوفة في نص صفحتها (PZSL 1889)'),
-      tracks: S('pending', 'لم يُعثر على صورة أثر حرة الترخيص للنوع'),
+      tracks: S('partial', 'لوحة Stigand (أثر «وحيد قرن» ذكر في رمل صلب؛ النوع من سياق فصل الكتاب)'),
     },
     figures: [
       {
@@ -312,6 +313,12 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
           L(28, 69, 'القرن الأمامي', 'Cornu anterius'), L(47, 65, 'القرن الثاني', 'Cornu posterius'),
           L(72, 66, 'القرن الثالث الشاذ', 'Cornu tertium abnorme'),
         ],
+      },
+      {
+        img: rhinoSpoorStigand,
+        cap: 'لوحة أثر قدم «وحيد قرن، ذكر، في الرمل الصلب» من كتاب Stigand (1909)، عُدّل اتجاهها لقراءة عنوانها المطبوع ورُفع التباين قليلًا لإظهار الرسم الرصاصي الباهت دون تغيير محتواه. نسبة الأثر إلى وحيد القرن الأسود مستندة إلى سياق الكتاب: فصل وحيد القرن فيه (ص 74-77) مخصص للنوع Rhinoceros bicornis ويميّزه عن وحيد قرن برشل الأبيض، وليست تشخيصًا مستقلًا من الأثر وحده؛ ولا يمكن الجزم بتمييز أثر الأسود عن الأبيض من هذا الرسم منفردًا. يظهر ثلاث أصابع عريضة تشبه قطع الحافر في مقدمة الأثر، ويذكر النص أن القدم الأمامية أكبر من الخلفية وكلتاهما مستديرتان تقريبًا',
+        credit: 'C. H. Stigand (1909)', lic: 'ملك عام',
+        src: 'https://commons.wikimedia.org/wiki/File:Central_African_game_and_its_spoor_(IA_centralafricanga00stig).pdf',
       },
     ],
     signs: [
