@@ -1419,7 +1419,8 @@ const raw:Omit<Animal,'photo'>[]=[
 "lic": "CC BY-SA 4.0",
 "artist": "Giles Laurent",
 "file": "174_Male_Springbok_in_Etosha_National_Park_Photo_by_Giles_Laurent.jpg",
-"wiki": "Springbok"
+"wiki": "Springbok",
+"hunt": { "v": "vI0S85Wzbvo", "y": "2024", "c": "Aim Small Miss Small" }
 },
 {
 "iucn": "LC",

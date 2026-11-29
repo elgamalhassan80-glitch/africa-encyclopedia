@@ -286,3 +286,7 @@ body { padding-bottom: 76px; }
 .anat-signs h5 { margin: .2rem 0 .3rem; font-size: .9rem; color: #e8b540; }
 .anat-signs ul { margin: 0; padding-inline-start: 1.1rem; }
 .anat-signs li { font-size: .85rem; color: var(--ds-foreground-2); margin-bottom: .2rem; line-height: 1.6; }
+.anat-refs { margin-top: .8rem; }
+.anat-refs h5 { margin: .2rem 0 .3rem; font-size: .9rem; color: #e8b540; }
+.anat-refs ul { margin: 0; padding-inline-start: 1.1rem; }
+.anat-refs li { font-size: .85rem; color: var(--ds-foreground-2); margin-bottom: .2rem; line-height: 1.6; }

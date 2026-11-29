@@ -9,6 +9,8 @@ import lionSpoor from './photos/anatomy/lion-spoor.jpg';
 import leopardSkeleton from './photos/anatomy/leopard-skeleton.jpg';
 import leopardTracks from './photos/anatomy/leopard-tracks.jpg';
 import leopardClawmarks from './photos/anatomy/leopard-clawmarks.jpg';
+import leopardStructure from './photos/anatomy/leopard-structure.png';
+import leopardStomach from './photos/anatomy/leopard-stomach-buffon.jpg';
 import elephantSkeleton from './photos/anatomy/elephant-skeleton.jpg';
 import elephantHeart from './photos/anatomy/elephant-heart.jpg';
 import elephantSkulls from './photos/anatomy/elephant-skulls.jpg';
@@ -16,12 +18,18 @@ import elephantSpoor from './photos/anatomy/elephant-spoor.jpg';
 import whiterhinoSkulls from './photos/anatomy/whiterhino-skulls.jpg';
 import blackrhinoSkeleton from './photos/anatomy/blackrhino-skeleton.jpg';
 import blackrhinoSkull from './photos/anatomy/blackrhino-skull.jpg';
+import blackrhinoHornsPage from './photos/anatomy/blackrhino-horns-page.png';
 import buffaloSkeleton from './photos/anatomy/buffalo-skeleton.jpg';
 import buffaloSpoor from './photos/anatomy/buffalo-spoor.jpg';
 import buffaloSpoorPlate from './photos/anatomy/buffalo-spoor-plate.jpg';
+import buffaloHorns from './photos/anatomy/buffalo-horns-congo.jpg';
 import hippoSkeleton from './photos/anatomy/hippo-skeleton.jpg';
 import hippoSpoor from './photos/anatomy/hippo-spoor.jpg';
 import hippoSpoorPlate from './photos/anatomy/hippo-spoor-plate.jpg';
+import hippoExternal from './photos/anatomy/hippo-external.jpg';
+import hippoKidneys from './photos/anatomy/hippo-kidneys.jpg';
+import hippoStomach from './photos/anatomy/hippo-stomach.jpg';
+import hippoSkinExudate from './photos/anatomy/hippo-skin-exudate.png';
 import crocodileSkeleton from './photos/anatomy/crocodile-skeleton.jpg';
 import crocodileSpoorPlate from './photos/anatomy/crocodile-spoor-plate.jpg';
 
@@ -101,8 +109,8 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
   'Panthera pardus': {
     status: {
       skeleton: S('ok', 'هيكل كامل موسوم أدناه'),
-      internal: S('pending', 'لم يُضف بعد'),
-      external: S('pending', 'لم يُضف بعد — يُكتفى حاليًا بالهيكل الموسوم'),
+      internal: S('partial', 'لوحة معدة مفتوحة بمفتاح وصف بوفون/دوبانتون (1761)؛ بقية الأعضاء الداخلية قيد الإضافة'),
+      external: S('partial', 'رسم ملامح موسوم (نمر قوقازي P. p. tulliana، موضح على الصورة)؛ تغطية خارجية أفريقية مفصلة قيد الإضافة'),
       tracks: S('ok', 'صورة أثر (رواها) + علامات مخالب'),
     },
     figures: [
@@ -119,10 +127,34 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
         ],
       },
       {
+        img: leopardStomach,
+        cap: 'معدة النمر من الداخل مفتوحة — اللوحة XV من المجلد التاسع لـ«التاريخ الطبيعي» لبوفون (1761). وصف دوبانتون التشريحي في المجلد نفسه (ص 180) يفسّر حروف اللوحة: المريء (C) وفوهته العليا (B)، والثنايا الطولية (A)، وفوهات الغدد تحت الانحناء الصغير (F) وعلى الجانبين (G,H)، وموضع زاوية الجزء الأيمن (D). الحيوان المشرَّح ورد في النص باسم «Panthère» وهو النمر Panthera pardus. الشكلان 2 و3 أسفل اللوحة تكبيران لجدار المعدة ولم يرد لهما مفتاح صريح في النص فلم نوسمهما. النقاط المرقمة وأسماؤها في القائمة أسفل الصورة',
+        credit: 'De Sève del. / Buffon, Histoire naturelle t. IX (1761), Iconographia Zoologica UvA', lic: 'ملك عام',
+        src: 'https://commons.wikimedia.org/wiki/File:Felis_pardus_-_anatomie_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ22100137.tif',
+        labels: [
+          L(52.8, 13.5, 'المريء (C)', 'Oesophagus'), L(54.2, 19.2, 'الفوهة العليا «الفؤاد» (B)', 'Ostium cardiacum'),
+          L(34.8, 25.8, 'الثنايا الطولية (A)', 'Plicae longitudinales'),
+          L(48.5, 30.3, 'فوهات الغدد تحت الانحناء الصغير (F)', 'Ostia glandularum'),
+          L(49, 35.7, 'موضع زاوية الجزء الأيمن (D)', 'Angulus partis dextrae'),
+          L(34.5, 33, 'فوهات الغدد الجانبية (G)', 'Ostia glandularum'),
+          L(70.8, 33.3, 'فوهات الغدد الجانبية (H)', 'Ostia glandularum'),
+        ],
+      },
+      {
         img: leopardTracks,
         cap: 'آثار أقدام نمر في الرمل، منتزه رواها الوطني، تنزانيا',
         credit: 'Richard Mortel', lic: 'CC BY 2.0',
         src: 'https://commons.wikimedia.org/wiki/File:Leopard_tracks,_Ruaha_National_Park_(1)_(29022939005).jpg',
+      },
+      {
+        img: leopardStructure,
+        cap: 'رسم توضيحي لملامح النمر: مخطط لنمر قوقازي (Panthera pardus tulliana — سلالة آسيوية من النوع نفسه) مع تفصيلات لطرف الذيل وباطن القدم والذراع؛ القياسات الرقمية على الرسم خاصة بهذه السلالة ولا تُقدَّم بوصفها أبعاد النمر الأفريقي. النقاط المرقمة على الملامح وأسماؤها بالعربية واللاتينية في القائمة أسفل الصورة',
+        credit: "O'micron", lic: 'CC0',
+        src: 'https://commons.wikimedia.org/wiki/File:Caucasian-leopard-structure-full.png',
+        labels: [
+          L(46, 42, 'ورديات الفراء', 'Maculae rosaceae'), L(33, 24, 'العين', 'Oculus'),
+          L(80, 22, 'تفصيلة طرف الذيل', 'Cauda'), L(10, 72, 'باطن القدم: أربع أصابع ووسادة', 'Planta pedis'),
+        ],
       },
       {
         img: leopardClawmarks,
@@ -139,6 +171,9 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
     refs: [
       { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Leopard' },
       { label: 'صورة الهيكل (ويكيميديا كومنز)', href: 'https://commons.wikimedia.org/wiki/File:Panthera_pardus_skeleton.JPG' },
+      { label: 'رسم ملامح النمر القوقازي (ويكيميديا كومنز)', href: 'https://commons.wikimedia.org/wiki/File:Caucasian-leopard-structure-full.png' },
+      { label: 'لوحة معدة النمر، بوفون 1761 (ويكيميديا كومنز/جامعة أمستردام)', href: 'https://commons.wikimedia.org/wiki/File:Felis_pardus_-_anatomie_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ22100137.tif' },
+      { label: 'نص بوفون «التاريخ الطبيعي» المجلد التاسع - مفتاح اللوحة ص 180 (أرشيف الإنترنت)', href: 'https://archive.org/details/BIUSante_pharma_006262x09' },
     ],
   },
   'Loxodonta africana': {
@@ -226,7 +261,7 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
     status: {
       skeleton: S('ok', 'هيكل كامل موسوم أدناه + جمجمة بقرنيها'),
       internal: S('pending', 'لم يُضف بعد'),
-      external: S('partial', 'صورة جمجمة بقرنيها الكيراتينيين فقط'),
+      external: S('partial', 'جمجمة بقرنيها الكيراتينيين + لوحة قرون موصوفة في نص صفحتها (PZSL 1889)'),
       tracks: S('pending', 'لم يُعثر على صورة أثر حرة الترخيص للنوع'),
     },
     figures: [
@@ -251,6 +286,16 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
         credit: 'Jebulon', lic: 'CC0',
         src: 'https://commons.wikimedia.org/wiki/File:Diceros_bicornis_MNHN.jpg',
       },
+      {
+        img: blackrhinoHornsPage,
+        cap: 'جلد وجه ذكر وحيد قرن أسود شرقي (Rhinoceros bicornis، عينة من كليمنجارو وصفها W. H. Flower في PZSL 1889): يذكر نص الصفحة نفسه قرنًا أماميًا بطول 13.5 بوصة، وقرنًا ثانيًا 10 بوصات، وقرنًا ثالثًا شاذًا 5.5 بوصات خلف الثاني. التسميات من مفتاح نص الصفحة، والنقاط المرقمة وأسماؤها في القائمة أسفل الصورة',
+        credit: 'W. H. Flower / PZSL (1889)', lic: 'ملك عام',
+        src: 'https://commons.wikimedia.org/wiki/File:PZSL1889Page448.png',
+        labels: [
+          L(28, 69, 'القرن الأمامي', 'Cornu anterius'), L(47, 65, 'القرن الثاني', 'Cornu posterius'),
+          L(72, 66, 'القرن الثالث الشاذ', 'Cornu tertium abnorme'),
+        ],
+      },
     ],
     signs: [
       'الأثر: ثلاثي الأصابع مميز مثل وحيد القرن الأبيض، مع حواف أدق.',
@@ -259,13 +304,14 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
     refs: [
       { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Black_rhinoceros' },
       { label: 'صورة الهيكل (ويكيميديا كومنز)', href: 'https://commons.wikimedia.org/wiki/File:African_Black_Rhinoceros_Skeleton_at_Regional_Museum_of_Natural_History,_Bhubaneswar.jpg' },
+      { label: 'صفحة PZSL 1889 لوصف القرون (ويكيميديا كومنز)', href: 'https://commons.wikimedia.org/wiki/File:PZSL1889Page448.png' },
     ],
   },
   'Syncerus caffer': {
     status: {
       skeleton: S('ok', 'هيكل كامل موسوم أدناه'),
       internal: S('pending', 'لم يُضف بعد'),
-      external: S('pending', 'لم يُضف بعد — يُكتفى حاليًا بالهيكل الموسوم'),
+      external: S('partial', 'لوحة جبهة وقرني ثور كونغو مسن (العينة النمطية بالمتحف البريطاني، 1898)'),
       tracks: S('ok', 'رسم أثر بمقياس + لوحة Stigand'),
     },
     figures: [
@@ -296,6 +342,15 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
         credit: 'C. H. Stigand (1909)', lic: 'ملك عام',
         src: 'https://commons.wikimedia.org/wiki/File:Central_African_game_and_its_spoor_(IA_centralafricanga00stig).pdf',
       },
+      {
+        img: buffaloHorns,
+        cap: 'جبهة وقرنا ثور مسن من جاموس الكونغو الأحمر (Syncerus caffer nanus) من العينة النمطية المحفوظة في المتحف البريطاني — من كتاب Lydekker «Wild Oxen, Sheep and Goats» (1898)، والتسمية من تعليق اللوحة المطبوع أسفلها. النقطتان واسمتاهما في القائمة أسفل الصورة',
+        credit: 'R. Lydekker (1898)', lic: 'ملك عام',
+        src: 'https://commons.wikimedia.org/wiki/File:Wild_oxen,_sheep_and_goats_of_all_lands,_living_and_extinct_(Page_106,_Fig._21)_BHL9370062.jpg',
+        labels: [
+          L(39, 57, 'القرن', 'Cornu'), L(50, 61.5, 'الجبهة بين قاعدتي القرنين', 'Frontlet'),
+        ],
+      },
     ],
     signs: [
       'الأثر: خف مشقوق كبير يشبه أثر البقر لكنه أعرض وأثقل، ويتسع انفتاحه في الأرض اللينة.',
@@ -304,13 +359,14 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
     refs: [
       { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/African_buffalo' },
       { label: 'صورة الهيكل (ويكيميديا كومنز)', href: 'https://commons.wikimedia.org/wiki/File:Buffalo_skeleton_at_MAV-USP.jpg' },
+      { label: 'لوحة قرون جاموس الكونغو، Lydekker 1898 (ويكيميديا كومنز)', href: 'https://commons.wikimedia.org/wiki/File:Wild_oxen,_sheep_and_goats_of_all_lands,_living_and_extinct_(Page_106,_Fig._21)_BHL9370062.jpg' },
     ],
   },
   'Hippopotamus amphibius': {
     status: {
       skeleton: S('ok', 'هيكل كامل موسوم أدناه'),
-      internal: S('pending', 'لم يُضف بعد'),
-      external: S('pending', 'لم يُضف بعد — يُكتفى حاليًا بالهيكل الموسوم'),
+      internal: S('partial', 'معدة وكليتان موسومتان؛ بقية الأعضاء قيد الإضافة'),
+      external: S('partial', 'صورة جانبية موسومة + لوحة إفراز الجلد؛ رسوم تشريح خارجية مفصلة قيد الإضافة'),
       tracks: S('ok', 'صورة أثر (روندفلاي) + لوحة Stigand'),
     },
     figures: [
@@ -340,6 +396,44 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
         credit: 'C. H. Stigand (1909)', lic: 'ملك عام',
         src: 'https://commons.wikimedia.org/wiki/File:Central_African_game_and_its_spoor_(IA_centralafricanga00stig).pdf',
       },
+      {
+        img: hippoExternal,
+        cap: 'فرس نهر من الجانب (حديقة حيوان مدريد). النقاط المرقمة على أبرز ملامح الهيئة الخارجية وأسماؤها بالعربية واللاتينية في القائمة أسفل الصورة',
+        credit: 'Fernando Losada Rodríguez', lic: 'CC BY-SA 4.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Hippopotamus_amphibius.001_-_Zoo_Aquarium_de_Madrid.JPG',
+        labels: [
+          L(13.5, 59, 'المنخر', 'Nares'), L(19.5, 49, 'العين', 'Oculus'),
+          L(21, 43, 'الأذن', 'Auris'), L(52, 33, 'الجلد السميك', 'Cutis crassa'),
+          L(36, 68, 'قدم أمامية', 'Pes anterior'), L(88, 43, 'الذيل', 'Cauda'),
+        ],
+      },
+      {
+        img: hippoKidneys,
+        cap: 'كليتا فرس النهر (عينة محفوظة موصومة «كليتا فرس نهر» في متحف التشريح البيطري FMVZ USP). تظهر معهما أنابيب وكيس موصولان لم تُثبتهما بطاقة العينة. النقطتان المرقمتان على الكليتين',
+        credit: 'Wagner Souza e Silva / Museum of Veterinary Anatomy FMVZ USP', lic: 'CC BY-SA 4.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Hippo_kidneys--_FMVZ_USP-07.jpg',
+        labels: [
+          L(35, 42, 'الكلية', 'Ren'), L(63, 41, 'الكلية', 'Ren'),
+        ],
+      },
+      {
+        img: hippoStomach,
+        cap: 'معدة فرس النهر مفتوحة تظهر طياتها الداخلية (طبعة من مؤلف بوفون، القرن 18، Iconographia Zoologica — جامعة أمستردام). معدة فرس النهر أربع حجرات وفق الوصف المقارن في Crisp 1867 وArman & Field 1973: ردبان أماميان وحجرة متوسطة كبيرة ذات طيات هلالية وحجرة خلفية غدية؛ والتسمية هنا تفسير مقارن لأن النقش لا يحمل مفتاحًا لحروفه. النقطتان المرقمتان وأسماؤهما في القائمة أسفل الصورة',
+        credit: 'Buffon / Iconographia Zoologica, University of Amsterdam', lic: 'ملك عام',
+        src: 'https://commons.wikimedia.org/wiki/File:Hippopotamus_amphibius_-_maag_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ21900029.tif',
+        labels: [
+          L(50, 45, 'الحجرة الرئيسية (المتوسطة)', 'Ventriculus'), L(38, 17, 'ردب المعدة', 'Diverticulum ventriculi'),
+        ],
+      },
+      {
+        img: hippoSkinExudate,
+        cap: 'إفراز جلد فرس النهر («العرق الدموي») تحت المجهر، من لوحة في وقائع الجمعية الحيوانية بلندن (PZSL 1850). مفتاح اللوحة المطبوع عليها: A كريات عديمة اللون، B كريات ملونة',
+        credit: 'W. Wing / PZSL 1850', lic: 'ملك عام',
+        src: 'https://commons.wikimedia.org/wiki/File:PZSL1850PlateMammalia21.png',
+        labels: [
+          L(47, 35, 'كريات عديمة اللون (A)', 'Globuli decolores'), L(48, 53, 'كريات ملونة حمراء (B)', 'Globuli colorati'),
+        ],
+      },
     ],
     signs: [
       'الأثر: أربع أصابع مستديرة منتشرة، شبيه بأثر الفيل لكن الأصابع ظاهرة فيه.',
@@ -349,6 +443,9 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
     refs: [
       { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Hippopotamus' },
       { label: 'صورة الهيكل (ويكيميديا كومنز)', href: 'https://commons.wikimedia.org/wiki/File:Hippopotamus_amphibius_at_MAV-USP.jpg' },
+      { label: 'صورة الكليتين (ويكيميديا كومنز)', href: 'https://commons.wikimedia.org/wiki/File:Hippo_kidneys--_FMVZ_USP-07.jpg' },
+      { label: 'لوحة إفراز الجلد (ويكيميديا كومنز)', href: 'https://commons.wikimedia.org/wiki/File:PZSL1850PlateMammalia21.png' },
+      { label: 'Crisp 1867: تشريح فرس النهر (أرشيف الإنترنت، ملك عام)', href: 'https://archive.org/details/proceedingsofzoo1867zool' },
     ],
   },
   'Crocodylus niloticus': {
@@ -438,6 +535,12 @@ export function AnatomySection({ a }: { a: Animal }) {
         <h5>العلامات والآثار في البرية</h5>
         <ul>{anat.signs.map((s, i) => <li key={i}>{s}</li>)}</ul>
       </div>
+      {anat.refs && anat.refs.length > 0 && (
+        <div className="anat-refs">
+          <h5>المراجع والمصادر</h5>
+          <ul>{anat.refs.map((r, i) => <li key={i}><a className="kit-link" href={r.href} target="_blank" rel="noopener noreferrer">{r.label}</a></li>)}</ul>
+        </div>
+      )}
     </section>
   );
 }
