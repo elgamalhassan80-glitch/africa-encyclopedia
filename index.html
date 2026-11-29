@@ -14,7 +14,7 @@ document.addEventListener("click",function(e){if(!document.getElementById("lang-
 document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
 render(cur());
 window.googleTranslateElementInit=function(){new google.translate.TranslateElement({pageLanguage:"ar",includedLanguages:"en,fr,es,de,pt,it,tr,ru,zh-CN,sw,ha,am"},"google_translate_element")};})()</script><script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script><script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(){})})}</script><script>
-/* build 2026-11-29T02:06 */
+/* build 2026-11-29T02:21 */
 /* موسوعة أفريقيا — الحفظ على الجهاز، التحديثات، السحب للتحديث.
    - يعرض آخر تحديث ناجح داخل التطبيق.
    - يخبر المستخدم عند تحديث المحتوى أو فشل التحديث (النسخة المحفوظة تفضل شغالة).
@@ -63,41 +63,98 @@ window.googleTranslateElementInit=function(){new google.translate.TranslateEleme
     return e;
   }
 
-  function render() {
-    if (!document.body) return;
-    if (!inApp) return; /* على المتصفح: التوست فقط، بدون شريط ثابت */
-    if (!bar) {
-      bar = el('div', 'position:fixed;left:8px;bottom:8px;z-index:2147483000;display:flex;gap:6px;align-items:center;flex-direction:row-reverse;font:12px/1.4 system-ui,"Segoe UI",Tahoma,sans-serif;direction:rtl', '');
-      document.body.appendChild(bar);
+  var menuBtn = null, panel = null, panelOpen = false;
+
+  function fmt(ts) {
+    try {
+      return new Date(ts).toLocaleString('ar-EG', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+    } catch (e) { return ''; }
+  }
+
+  function closePanel() {
+    if (panel) { panel.style.display = 'none'; }
+    panelOpen = false;
+  }
+
+  function openPanel() {
+    if (!panel) {
+      panel = el('div', 'position:fixed;right:6px;top:38px;z-index:2147483007;display:none;flex-direction:column;gap:8px;background:rgba(11,43,29,.97);border:1px solid rgba(201,162,39,.55);border-radius:12px;padding:10px;font:12px/1.5 system-ui,"Segoe UI",Tahoma,sans-serif;color:#f3e2b6;direction:rtl;max-width:230px;box-shadow:0 8px 24px rgba(0,0,0,.45)', '');
+      document.body.appendChild(panel);
     }
-    bar.innerHTML = '';
-    var upd = el('span', 'background:rgba(11,43,29,.92);color:#c9a227;border:1px solid rgba(201,162,39,.55);border-radius:999px;padding:4px 10px;white-space:nowrap', '');
-    upd.textContent = state.updatedAt ? 'آخر تحديث ناجح: ' + fmt(state.updatedAt) : 'جاري تجهيز النسخة بدون إنترنت…';
-    bar.appendChild(upd);
+    panel.innerHTML = '';
+    var line = el('div', '', state.updatedAt ? 'آخر تحديث ناجح: ' + fmt(state.updatedAt) : 'لسه بيتجهّز للاستخدام بدون إنترنت');
+    line.style.cssText = 'color:#c9a227';
+    panel.appendChild(line);
+    var now = el('button', 'background:transparent;color:#f3e2b6;border:1px solid rgba(201,162,39,.45);border-radius:8px;padding:6px 8px;font:12px system-ui,Tahoma,sans-serif;text-align:right', 'تحديث الآن');
+    now.type = 'button';
+    now.onclick = function () { closePanel(); doRefresh(); };
+    panel.appendChild(now);
     if (!state.photosAt) {
-      var b = el('button', 'background:rgba(11,43,29,.92);color:#f3e2b6;border:1px solid rgba(201,162,39,.55);border-radius:999px;padding:4px 10px;font:12px system-ui,Tahoma,sans-serif;white-space:nowrap', '');
+      var b = el('button', 'background:transparent;color:#f3e2b6;border:1px solid rgba(201,162,39,.45);border-radius:8px;padding:6px 8px;font:12px system-ui,Tahoma,sans-serif;text-align:right', 'تحميل الصور بدون إنترنت');
       b.type = 'button';
-      b.textContent = 'تحميل الصور بدون إنترنت';
+      b.id = 'africa-dl-photos';
       b.onclick = function () {
         b.disabled = true;
         b.textContent = 'جاري تحميل الصور…';
         var w = navigator.serviceWorker.controller;
         if (w) w.postMessage({ type: 'AFRICA_CACHE_PHOTOS' });
       };
-      bar.appendChild(b);
+      panel.appendChild(b);
     } else {
-      var done = el('span', 'background:rgba(11,43,29,.92);color:#8fd6a8;border:1px solid rgba(143,214,168,.5);border-radius:999px;padding:4px 10px;white-space:nowrap', '');
-      done.textContent = 'الصور محفوظة (' + (state.photoStored || 0) + ' صورة)';
-      bar.appendChild(done);
+      var done = el('div', 'color:#8fd6a8', 'الصور محفوظة (' + (state.photoStored || 0) + ' صورة)');
+      panel.appendChild(done);
     }
+    panel.style.display = 'flex';
+    panelOpen = true;
   }
 
-  /* ---- السحب لأسفل للتحديث ---- */
+  function render() {
+    if (!document.body) return;
+    if (!inApp) return; /* على المتصفح: التوست فقط، بدون زر */
+    if (!menuBtn) {
+      menuBtn = el('button', 'position:fixed;right:6px;top:6px;z-index:2147483000;width:28px;height:28px;border-radius:50%;background:rgba(11,43,29,.75);color:#c9a227;border:1px solid rgba(201,162,39,.45);font:15px system-ui,Tahoma,sans-serif;line-height:1;padding:0;opacity:.7', '⋮');
+      menuBtn.type = 'button';
+      menuBtn.setAttribute('aria-label', 'إعدادات الموسوعة');
+      menuBtn.onclick = function (ev) {
+        ev.stopPropagation();
+        if (panelOpen) closePanel(); else openPanel();
+      };
+      document.body.appendChild(menuBtn);
+      document.addEventListener('click', function (e) {
+        if (!panelOpen) return;
+        if (panel && panel.contains(e.target)) return;
+        if (menuBtn && menuBtn.contains(e.target)) return;
+        closePanel();
+      }, true);
+    }
+    if (panelOpen) openPanel();
+  }
+
+  /* ---- السحب لأسفل للتحديث: زي كروم، مع ظهور الخمسة الكبار ---- */
+  var BIGFIVE = [
+    { k: 'lion', n: 'الأسد' },
+    { k: 'leopard', n: 'الفهد' },
+    { k: 'african-bush-elephant', n: 'الفيل' },
+    { k: 'african-buffalo', n: 'الجاموس' },
+    { k: 'white-rhinoceros', n: 'وحيد القرن' }
+  ];
+  var bigFive = null, ov = null, ovTimer = null;
   var ptr = { y0: 0, x0: 0, dy: 0, on: false, busy: false, box: null, label: null };
+
+  function atTop(target) {
+    var se = document.scrollingElement || document.documentElement;
+    if ((se ? se.scrollTop : 0) > 1 || (window.scrollY || 0) > 1) return false;
+    var n = target;
+    while (n && n.nodeType === 1 && n !== document.documentElement) {
+      if (n.scrollTop > 1) return false;
+      n = n.parentElement;
+    }
+    return true;
+  }
 
   function ptrBox() {
     if (ptr.box) return ptr.box;
-    ptr.box = el('div', 'position:fixed;top:0;left:0;right:0;height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#0b2b1d;color:#f3e2b6;font:13px system-ui,Tahoma,sans-serif;z-index:2147483003;transition:height .12s ease-out;direction:rtl', '');
+    ptr.box = el('div', 'position:fixed;top:0;left:0;right:0;height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#0b2b1d;color:#f3e2b6;font:13px system-ui,Tahoma,sans-serif;z-index:2147483005;transition:height .12s ease-out;direction:rtl', '');
     ptr.label = el('span', '', 'اسحب للتحديث');
     ptr.box.appendChild(ptr.label);
     document.body.appendChild(ptr.box);
@@ -108,13 +165,75 @@ window.googleTranslateElementInit=function(){new google.translate.TranslateEleme
     b.style.height = h + 'px';
     if (text) ptr.label.textContent = text;
   }
-  function topOf() {
-    var se = document.scrollingElement || document.documentElement;
-    return (se ? se.scrollTop : 0) || window.scrollY || 0;
+
+  function bigFiveOverlay() {
+    if (ov) return ov;
+    if (!document.getElementById('africa-bf-css')) {
+      var st = document.createElement('style');
+      st.id = 'africa-bf-css';
+      st.textContent = '#africa-bigfive{position:fixed;left:0;top:0;right:0;bottom:0;width:100%;height:100%;z-index:2147483006;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(6,20,14,.96);padding:14px 0;box-sizing:border-box;direction:rtl;margin:0}' +
+        '#africa-bigfive .bf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;max-width:420px;padding:0 10px;box-sizing:border-box;margin:0 auto}' +
+        '#africa-bigfive .bf-cell{position:relative;border-radius:10px;overflow:hidden;background:#0d2a1c}' +
+        '#africa-bigfive img{width:100%;height:92px;object-fit:cover;display:block;margin:0}' +
+        '#africa-bigfive .bf-cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#f3e2b6;font:11px system-ui,Tahoma,sans-serif;padding:14px 6px 5px;text-align:center}' +
+        '#africa-bigfive .bf-title{color:#c9a227;font:13px system-ui,Tahoma,sans-serif}';
+      document.head.appendChild(st);
+    }
+    ov = document.createElement('div');
+    ov.id = 'africa-bigfive';
+    var grid = document.createElement('div');
+    grid.className = 'bf-grid';
+    for (var i = 0; i < BIGFIVE.length; i++) {
+      var cell = document.createElement('div');
+      cell.className = 'bf-cell';
+      var img = document.createElement('img');
+      img.alt = BIGFIVE[i].n;
+      img.style.visibility = 'hidden';
+      var cap = document.createElement('div');
+      cap.className = 'bf-cap';
+      cap.textContent = BIGFIVE[i].n;
+      cell.appendChild(img);
+      cell.appendChild(cap);
+      grid.appendChild(cell);
+    }
+    ov.appendChild(grid);
+    var t = document.createElement('div');
+    t.className = 'bf-title';
+    t.textContent = 'الخمسة الكبار';
+    ov.appendChild(t);
+    document.body.appendChild(ov);
+    return ov;
   }
+
+  function applyBigFive() {
+    if (!ov || !bigFive) return;
+    var imgs = ov.querySelectorAll('img');
+    for (var i = 0; i < imgs.length; i++) {
+      var u = BIGFIVE[i] && bigFive[BIGFIVE[i].k];
+      if (u) { imgs[i].src = u; imgs[i].style.visibility = 'visible'; }
+    }
+  }
+  function requestBigFive() {
+    var w = navigator.serviceWorker.controller;
+    if (!w) return false;
+    try { w.postMessage({ type: 'AFRICA_RESOLVE_PHOTOS', stems: BIGFIVE.map(function (x) { return x.k; }) }); } catch (e) {}
+    return true;
+  }
+  function showBigFive() {
+    var o = bigFiveOverlay();
+    o.style.display = 'flex';
+    if (bigFive) applyBigFive();
+    else if (requestBigFive()) setTimeout(applyBigFive, 400);
+  }
+  function hideBigFive() {
+    if (!ov) return;
+    clearTimeout(ovTimer);
+    ovTimer = setTimeout(function () { if (ov) ov.style.display = 'none'; }, 200);
+  }
+
   function doRefresh() {
     ptr.busy = true;
-    ptrSet(48, 'جاري التحديث…');
+    ptrSet(40, 'جاري التحديث…');
     var finished = false;
     function finish(msg) {
       if (finished) return;
@@ -122,7 +241,7 @@ window.googleTranslateElementInit=function(){new google.translate.TranslateEleme
       if (msg) {
         try { localStorage.setItem(KEY, JSON.stringify(Object.assign({}, state, { pending: msg }))); } catch (e) {}
       }
-      setTimeout(function () { location.reload(); }, 500);
+      setTimeout(function () { location.reload(); }, 400);
     }
     var w = navigator.serviceWorker.controller;
     if (!w) return finish('');
@@ -130,7 +249,7 @@ window.googleTranslateElementInit=function(){new google.translate.TranslateEleme
       var d = e.data || {};
       if (d.type !== 'AFRICA_STATE') return;
       navigator.serviceWorker.removeEventListener('message', onMsg);
-      if (d.updated) finish('تم تنزيل تحديث جديد — جاري إعادة التحميل');
+      if (d.updated) finish('تم تنزيل تحديث جديد — الصفحة بتتحدث');
       else if (d.offline) finish('مفيش نت — بنعيد تحميل النسخة المحفوظة');
       else if (d.failed) finish('تعذّر تنزيل التحديث — النسخة المحفوظة شغالة زي ما هي');
       else finish('الصفحة محدَّثة بالفعل');
@@ -139,42 +258,41 @@ window.googleTranslateElementInit=function(){new google.translate.TranslateEleme
     w.postMessage({ type: 'AFRICA_REFRESH' });
     setTimeout(function () { finish(''); }, 12000);
   }
+
+  function release() {
+    var pull = ptr.dy;
+    ptr.on = false;
+    ptr.dy = 0;
+    if (ptr.busy) return;
+    if (pull < 60) { ptrSet(0); return; }
+    ptrSet(0);
+    showBigFive();
+    ptr.busy = true;
+    setTimeout(function () { hideBigFive(); ptr.busy = false; doRefresh(); }, 1600);
+  }
+
   function initPull() {
     if (!inApp) return;
-    var THRESH = 70;
+    try { document.documentElement.style.overscrollBehaviorY = 'contain'; } catch (e) {}
     document.addEventListener('touchstart', function (e) {
-      if (ptr.busy || e.touches.length !== 1 || topOf() > 0) return;
+      if (ptr.busy || e.touches.length !== 1) return;
+      if (!atTop(e.target)) return;
       ptr.on = true;
       ptr.y0 = e.touches[0].clientY;
       ptr.x0 = e.touches[0].clientX;
       ptr.dy = 0;
-    }, { passive: true });
+    }, { passive: true, capture: true });
     document.addEventListener('touchmove', function (e) {
       if (!ptr.on || ptr.busy) return;
       var dy = e.touches[0].clientY - ptr.y0;
       var dx = Math.abs(e.touches[0].clientX - ptr.x0);
-      if (dy <= 0 || dx > 45 || topOf() > 0) {
-        if (ptr.dy > 0) ptrSet(0);
-        ptr.dy = 0;
-        return;
-      }
+      if (dy <= 0 || dx > 50) { if (ptr.dy > 0) ptrSet(0); ptr.dy = 0; return; }
       ptr.dy = dy;
-      ptrSet(Math.min(56, dy * 0.6), dy >= THRESH ? 'سيب للتحديث' : 'اسحب للتحديث');
-      if (dy > 12 && e.cancelable) e.preventDefault();
-    }, { passive: false });
-    document.addEventListener('touchend', function () {
-      if (!ptr.on) return;
-      ptr.on = false;
-      if (ptr.busy) return;
-      if (ptr.dy >= THRESH) doRefresh();
-      else ptrSet(0);
-      ptr.dy = 0;
-    }, { passive: true });
-    document.addEventListener('touchcancel', function () {
-      ptr.on = false;
-      if (!ptr.busy) ptrSet(0);
-      ptr.dy = 0;
-    }, { passive: true });
+      ptrSet(Math.min(52, dy * 0.55), dy >= 60 ? 'سيب للتحديث' : 'اسحب للتحديث');
+      if (e.cancelable) e.preventDefault();
+    }, { passive: false, capture: true });
+    document.addEventListener('touchend', release, { passive: true, capture: true });
+    document.addEventListener('touchcancel', function () { ptr.on = false; ptr.dy = 0; if (!ptr.busy) ptrSet(0); }, { passive: true, capture: true });
   }
 
   navigator.serviceWorker.addEventListener('message', function (e) {
@@ -192,6 +310,9 @@ window.googleTranslateElementInit=function(){new google.translate.TranslateEleme
         var btn = bar.querySelector('button');
         if (btn) btn.textContent = 'جاري تحميل الصور… ' + d.done + '/' + d.total;
       }
+    } else if (d.type === 'AFRICA_PHOTOS') {
+      bigFive = d.urls || {};
+      applyBigFive();
     } else if (d.type === 'AFRICA_PHOTO_DONE') {
       save(Object.assign({}, state, { photosAt: Date.now(), photoStored: d.stored || 0, photoTotal: d.total || 0, photoBytes: d.bytes || 0 }));
       toast('الصور اتحفظت على الجهاز (' + (d.stored || 0) + ' صورة، ' + mb(d.bytes) + ' ميجا)');
@@ -208,6 +329,9 @@ window.googleTranslateElementInit=function(){new google.translate.TranslateEleme
     }
     render();
     initPull();
+    if (!requestBigFive()) {
+      try { navigator.serviceWorker.addEventListener('controllerchange', function () { requestBigFive(); }); } catch (e) {}
+    }
     navigator.serviceWorker.ready.then(function () {
       var w = navigator.serviceWorker.controller;
       if (w) w.postMessage({ type: 'AFRICA_REFRESH' });
