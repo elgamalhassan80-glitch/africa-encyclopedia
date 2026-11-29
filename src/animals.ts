@@ -372,7 +372,7 @@ const raw:Omit<Animal,'photo'>[]=[
 "artist": "Muhammad Mahdi Karim",
 "file": "Portrait_Hippopotamus_in_the_water.jpg",
 "wiki": "Hippopotamus",
-"hunt": { "v": "Q97_eGKkYTc", "y": "2024", "c": "Pedro Ampuero Hunting Adventures" }
+"hunt": { "v": "Q97_eGKkYTc", "y": "2025", "c": "Pedro Ampuero Hunting Adventures" }
 },
 {
 "iucn": "NT",
