@@ -498,9 +498,9 @@ export const sectionPhotos: Record<string, { heading: string; items: SectionPhot
     { id: 208, img: sp208, note: "متنزه هوانغي الوطني", credit: "Fabio Achilli from Milano, Italy · CC BY 2.0", file: "Hwange National Park, Zimbabwe (48594890001).jpg" },
     { id: 209, img: sp209, note: "غروب على نهر لوانغوا في جنوب لوانغوا", credit: "This Photo was taken by Timothy A. Gonsa · CC BY-SA 4.0", file: "Sunset Luangwa River Zambia Jul23 A7C 05789.jpg" }
   ] },
-  huntmeth: { heading: "صور أساليب الصيد وأدواته (قطع تاريخية ومتحفية)", items: [
-    { id: 210, img: sp210, note: "بندقية مزدوجة الماسورة في عرض متحفي (اسم الملف: من ماكسيميليان أمير فيد). قطعة تاريخية وليست معدات سفاري حديثة", credit: "Ulrich Schmotz · Attribution", file: "Double Rifle from Maximilian Prince of Wied.jpg" },
-    { id: 211, img: sp211, note: "بندقية صيد تاريخية مزخرفة بنمط الصوان، قطعة متحفية وليست معدات سفاري حديثة", credit: "Rama · CC BY-SA 3.0 fr", file: "Hunting rifle-IMG 0539.jpg" },
+  huntmeth: { heading: "صور أساليب الصيد (أدوات متحفية تاريخية وعروض فردية، ولا تمثل أساليب الصيد الحالية في أفريقيا)", items: [
+    { id: 210, img: sp210, note: "بندقية مزدوجة الماسورة معروضة في متحف (القطعة ظاهرة كاملة)؛ قطعة تاريخية وليست معدات سفاري حديثة", credit: "Ulrich Schmotz · Attribution", file: "Double Rifle from Maximilian Prince of Wied.jpg" },
+    { id: 211, img: sp211, note: "تفصيل مقرَّب من قفل بندقية صيد تاريخية مزخرفة (الصورة لا تُظهر القطعة كاملة)؛ قطعة متحفية وليست معدات سفاري حديثة", credit: "Rama · CC BY-SA 3.0 fr", file: "Hunting rifle-IMG 0539.jpg" },
     { id: 212, img: sp212, note: "رف بنادق في عرض متحفي؛ اسم الملف يذكر BAR وماوزر Gewehr 98، ولا تُعرَّف الصورة ببندقية ماوزر منفردة", credit: "Marchrius · CC BY-SA 4.0", file: "BAR and Mauser Gewehr 98 rifle.jpg" },
     { id: 213, img: sp213, note: "لوحة خريطة من كتاب 1908 «في سفاري: صيد الطرائد الكبيرة في شرق أفريقيا البريطاني» (خريطة وليست مشهد صيد)", credit: "Internet Archive Book Images · No restrictions", file: "On safari - big game hunting in British East Africa, with studies in bird-life (1908) (14747865291).jpg", contain: true },
     { id: 214, img: sp214, note: "صياد من الهادزا (صيد تقليدي بالقوس)", credit: "Erasmus Kamugisha · CC BY-SA 4.0", file: "Hadzabe hunter standing in front of his house.jpg" },
