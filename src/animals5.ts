@@ -247,7 +247,7 @@ const raw:Animal2[]=[
  "note": "يخطف فرائس طيور أخرى جوًا وأرضًا، وتناقصت أعداده في أنحاء كثيرة من نطاقه حتى أُدرج ضعيفًا عالميًا.",
  "lic": "CC BY-SA 4.0",
  "artist": "Charles J. Sharp",
- "file": "tawny-eagle.jpg",
+ "file": "Tawny eagle (Aquila rapax) Serengeti.jpg",
  "wiki": "Tawny_eagle"
 },{
  "n": 362,
@@ -266,7 +266,7 @@ const raw:Animal2[]=[
  "note": "تحتك حراشفها الجانبية مصدرةً أزيزًا تحذيريًا؛ سمها خطير، وتختبئ نهارًا وتصطاد ليلًا.",
  "lic": "Public domain",
  "artist": "Tim Vickers",
- "file": "saw-scaled-viper.jpg",
+ "file": "Echis pyramidum-4.jpg",
  "wiki": "Echis_pyramidum"
 },{
  "n": 363,
@@ -285,7 +285,7 @@ const raw:Animal2[]=[
  "note": "فجوة منقاره الدائمة تُمكّنه من سحق أصداف القواقع؛ ينتقل موسميًا تبعًا للأمطار.",
  "lic": "CC BY-SA 4.0",
  "artist": "Bernard Gagnon",
- "file": "african-openbill.jpg",
+ "file": "African openbill, Zimbabwe.jpg",
  "wiki": "African_openbill"
 },{
  "n": 364,
@@ -304,7 +304,7 @@ const raw:Animal2[]=[
  "note": "يعيش قرب المياه في قطعان؛ للذكور قرون مقوسة وتتجمع في ساحات تزاوج تقليدية.",
  "lic": "CC BY-SA 4.0",
  "artist": "Charles J. Sharp",
- "file": "kob.jpg",
+ "file": "Ugandan kob (Kobus kob thomasi) male.jpg",
  "wiki": "Kob"
 },{
  "n": 365,
@@ -323,7 +323,7 @@ const raw:Animal2[]=[
  "note": "يصل مبكرًا إلى الجيفة لكن النسور الأكبر تزاحمه؛ تدهورت أعداده بسرعة بسبب التسمم والصيد حتى أُدرج مهددًا بالانقراض بشدة.",
  "lic": "CC BY-SA 3.0",
  "artist": "Luc Viatour",
- "file": "white-headed-vulture.jpg",
+ "file": "Trigonoceps occipitalis 1 Luc Viatour.jpg",
  "wiki": "White-headed_vulture"
 },{
  "n": 366,
@@ -342,7 +342,7 @@ const raw:Animal2[]=[
  "note": "يعيش منفردًا أو في أزواج ويختبئ منبطحًا عند الخطر؛ يحصل على معظم مائه من الغذاء.",
  "lic": "CC BY-SA 3.0",
  "artist": "Yathin S Krishnappa",
- "file": "steenbok.jpg",
+ "file": "2012-steenbok-male.jpg",
  "wiki": "Steenbok"
 },{
  "n": 367,
@@ -361,7 +361,7 @@ const raw:Animal2[]=[
  "note": "يطلق صفيرًا عاليًا مميزًا؛ ينشط ليلًا ويرقد نهارًا في أسراب كبيرة.",
  "lic": "CC BY-SA 4.0",
  "artist": "Charles J. Sharp",
- "file": "white-faced-whistling-duck.jpg",
+ "file": "White-faced whistling duck (Dendrocygna viduata).jpg",
  "wiki": "White-faced_whistling_duck"
 },{
  "n": 368,
@@ -380,7 +380,7 @@ const raw:Animal2[]=[
  "note": "يهاجم الثعابين من الجو ويقتلها بمخالبه، وحراشف ساقيه السميكة تحميه من العض.",
  "lic": "CC BY-SA 3.0",
  "artist": "Bjørn Christian Tørrissen",
- "file": "brown-snake-eagle.jpg",
+ "file": "Circaetus-cinereus-Kenya.JPG",
  "wiki": "Brown_snake_eagle"
 },{
  "n": 369,
@@ -399,7 +399,7 @@ const raw:Animal2[]=[
  "note": "يتحمل الجفاف ويظهر بكثرة بعد الأمطار؛ غدد خلف عينيه تفرز سائلًا رديء المذاق للدفاع.",
  "lic": "CC0",
  "artist": "Marius Burger",
- "file": "square-marked-toad.jpg",
+ "file": "Sclerophrys regularis.jpg",
  "wiki": "Sclerophrys_regularis"
 },{
  "n": 370,
@@ -418,7 +418,7 @@ const raw:Animal2[]=[
  "note": "للذكر انتفاخ عظمي على المنقار يكبر في موسم التزاوج؛ يعشش في تجاويف الأشجار.",
  "lic": "CC BY-SA 4.0",
  "artist": "Charles J. Sharp",
- "file": "knob-billed-duck.jpg",
+ "file": "Knob-billed duck (Sarkidiornis melanotos) male.jpg",
  "wiki": "Knob-billed_duck"
 },{
  "n": 371,
@@ -437,7 +437,7 @@ const raw:Animal2[]=[
  "note": "من أقوى الضفادع قفزًا بفضل قوائمه الخلفية الطويلة؛ يضع بيضه في مياه ضحلة مؤقتة بعد الأمطار.",
  "lic": "CC BY-SA 4.0",
  "artist": "Charles J. Sharp",
- "file": "mascarene-grass-frog.jpg",
+ "file": "Mascarene ridged frog (Ptychadena mascareniensis) Ranomafana.jpg",
  "wiki": "Ptychadena_mascareniensis"
 },{
  "n": 372,
@@ -456,7 +456,7 @@ const raw:Animal2[]=[
  "note": "تنجذب البالغات إلى الفاكهة المتخمرة أكثر من الأزهار؛ شريطها الأبيض العريض يميزها عن قريناتها.",
  "lic": "CC0",
  "artist": "NSG group",
- "file": "white-barred-charaxes.jpg",
+ "file": "KAP081 Charaxes brutus (3430958375).jpg",
  "wiki": "Charaxes_brutus"
 },{
  "n": 373,
@@ -475,7 +475,7 @@ const raw:Animal2[]=[
  "note": "بطن الذكر أزرق سماوي بخط ظهري أسود مميز؛ من كبار اليعاسيب وتوسع مداه شمالًا في أوروبا منذ التسعينيات.",
  "lic": "CC BY 3.0",
  "artist": "Quartl",
- "file": "emperor-dragonfly.jpg",
+ "file": "Anax imperator qtl2.jpg",
  "wiki": "Emperor_dragonfly"
 },{
  "n": 374,
@@ -494,7 +494,7 @@ const raw:Animal2[]=[
  "note": "من أسماك النيل المعروفة ويُصطاد للغذاء؛ فمه السفلي ملائم للرعي على القاع. الصورة لوحة تاريخية من وصف مصر (الطبعة الإمبراطورية).",
  "lic": "Public domain",
  "artist": "Description de l'Égypte",
- "file": "nile-labeo.jpg",
+ "file": "Labeo niloticus.jpg",
  "wiki": "Labeo_niloticus",
  "fit": "contain"
 },{
@@ -514,7 +514,7 @@ const raw:Animal2[]=[
  "note": "شائع في مصر على ضفاف النيل والترع؛ يدافع بجرأة عن عشه، ولجناحه نتوء شوكي يقاتل به.",
  "lic": "CC BY-SA 4.0",
  "artist": "Charles J. Sharp",
- "file": "spur-winged-lapwing.jpg",
+ "file": "Spur-winged lapwing (Vanellus spinosus) in flight.jpg",
  "wiki": "Spur-winged_lapwing"
 },{
  "n": 376,
@@ -533,7 +533,7 @@ const raw:Animal2[]=[
  "note": "ضفدع حفّار مستدير الجسم بخطم مدبب؛ يبقى مدفونًا في التربة أغلب السنة ويخرج بعد الأمطار ليتكاثر في المياه المؤقتة.",
  "lic": "CC BY 4.0",
  "artist": "Kelly Abram",
- "file": "marbled-snout-burrower.jpg",
+ "file": "Hemisus marmoratus 221507541.jpg",
  "wiki": "Hemisus_marmoratus"
 },{
  "n": 377,
@@ -552,7 +552,7 @@ const raw:Animal2[]=[
  "note": "رأسه رمادي وبطنه صفراء زاهية؛ من الببغاوات الأليفة الشائعة، وجميع الببغاوات مدرجة في الملحق الثاني لسايتس باستثناءات قليلة معروفة.",
  "lic": "CC BY 4.0",
  "artist": "Christoph Moning",
- "file": "senegal-parrot.jpg",
+ "file": "Poicephalus senegalus, Fulladu West, Gambia 1.jpg",
  "wiki": "Poicephalus_senegalus"
 },{
  "n": 378,
@@ -571,7 +571,7 @@ const raw:Animal2[]=[
  "note": "جسمه فضي بأشرطة عمودية داكنة وزعانف ضاربة للحمرة؛ من أسماك الزينة المعروفة في الأحواض الكبيرة.",
  "lic": "CC BY-SA 3.0",
  "artist": "Hectonichus",
- "file": "sixbar-distichodus.jpg",
+ "file": "Distichodontidae - Distichodus sexfasciatus.JPG",
  "wiki": "Distichodus_sexfasciatus"
 },{
  "n": 379,
@@ -590,7 +590,7 @@ const raw:Animal2[]=[
  "note": "نهاري سريع الحركة، خلفي الأنياب وغير خطر على الإنسان؛ يمتاز بخطوطه الطولية وعينيه الكبيرتين.",
  "lic": "CC BY-SA 3.0",
  "artist": "Mizsei Edvard",
- "file": "striped-sand-snake.jpg",
+ "file": "Psammophis sibilans.jpg",
  "wiki": "Psammophis_sibilans"
 },{
  "n": 380,
@@ -609,7 +609,7 @@ const raw:Animal2[]=[
  "note": "من الفراشات المهاجرة التي تظهر في أسراب كبيرة بعد الأمطار؛ أفراد الموسم الجاف يختلفون في التلوين عن أفراد موسم الأمطار.",
  "lic": "CC BY-SA 4.0",
  "artist": "Diego Delso",
- "file": "pioneer-white.jpg",
+ "file": "Belenois aurota, delta del Okavango, Botsuana, 2018-07-31, DD 14.jpg",
  "wiki": "Belenois_aurota"
 },{
  "n": 381,
