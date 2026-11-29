@@ -50,8 +50,8 @@ const videos: HVideo[] = [
         credit: 'BoschNel Safaris', source: 'https://www.youtube.com/watch?v=SXuV15uGHvs', when: '2024',
     },
     {
-        kind: 'embed', yt: 'UMBFx1xz_6I', title: 'الجاموس الأفريقي — صيد جاموس مع BoschNel Safaris',
-        note: 'حلقة من قناة الشركة الرسمية على يوتيوب.',
+        kind: 'embed', verified: true, yt: 'UMBFx1xz_6I', title: 'الجاموس الأفريقي — صيد جاموس مع BoschNel Safaris (حلقة كاملة 12:16)',
+        note: 'حلقة كاملة من قناة الشركة الرسمية: تصويب على جاموس في الأدغال، ثم لقطة قرن الجاموس بعد الصيد.',
         credit: 'BoschNel Safaris', source: 'https://www.youtube.com/watch?v=UMBFx1xz_6I', when: '2025',
     },
     {
@@ -61,8 +61,8 @@ const videos: HVideo[] = [
         credit: 'Ibn Shiraz', license: 'CC BY-SA 4.0', source: 'https://commons.wikimedia.org/wiki/File:A_Leopard_Hunted_and_Skinned_By_Warriors_of_Ashongman_Accra,_Ghana.webm', when: '2021',
     },
     {
-        kind: 'embed', yt: 'b11XAcvWEdY', title: 'وحيد القرن — صيد وحيد قرن أبيض مع Witkop Safaris',
-        note: 'من قناة الشركة الرسمية على يوتيوب (شركة صيد مرخّصة في جنوب أفريقيا).',
+        kind: 'embed', verified: true, yt: 'b11XAcvWEdY', title: 'وحيد القرن — مقطع دعائي قصير (٢:٠٤) من صيد وحيد قرن أبيض مع Witkop Safaris',
+        note: 'مقطع دعائي قصير من رحلة صيد، وليس الحلقة الكاملة: يظهر فيه وحيد القرن بعد الصيد وخلفه فريق الصيد. الفيلم من African Sun Productions ويُعرض عبر مشغّل يوتيوب الرسمي فقط.',
         credit: 'Witkop Safaris', source: 'https://www.youtube.com/watch?v=b11XAcvWEdY', when: '2023',
     },
     {
@@ -71,8 +71,8 @@ const videos: HVideo[] = [
         credit: 'Pedro Ampuero Hunting Adventures', source: 'https://www.youtube.com/watch?v=Q97_eGKkYTc', when: '2024',
     },
     {
-        kind: 'embed', yt: '37KDUTYw4sE', title: 'التمساح النيلي — صيد تمساح في الأنهار العميقة',
-        note: 'من قناة Pedro Ampuero الرسمية على يوتيوب.',
+        kind: 'embed', verified: true, yt: '37KDUTYw4sE', title: 'التمساح النيلي — صيد تمساح في الأنهار العميقة (١٩:٣٤)',
+        note: 'فيلم من قناة Pedro Ampuero الرسمية: تحضير الطُعم على ضفة نهر كواندو في ناميبيا لصيد تمساح.',
         credit: 'Pedro Ampuero Hunting Adventures', source: 'https://www.youtube.com/watch?v=37KDUTYw4sE', when: '2025',
     },
 ];
@@ -81,10 +81,10 @@ export function HuntMedia() {
     const [open, setOpen] = React.useState(false);
     return <>
         <Heading sub="Real hunting photographs and videos">صور وفيديوهات صيد حقيقية</Heading>
-        <Paragraph>هذا القسم يعرض صور صيد فعلية وصورًا بعد الصيد (١٤ صورة)، ومقاطع فيديو. الصور من أرشيفات مفتوحة (ملك عام) أو بترخيص حر. مقطعا الفيل والفهد محفوظان داخل الموقع بترخيص حر ومحققا الإطارات؛ وتضمينا الأسد وفرس النهر من يوتيوب تحقّق تشغيلهما ويحتاجان إنترنت. ثلاثة مقاطع أخرى مرشحة (الجاموس ووحيد القرن والتمساح) ما زالت قيد التحقق ولا تُعرض كلاعبة قبل اكتماله.</Paragraph>
+        <Paragraph>هذا القسم يعرض صور صيد فعلية وصورًا بعد الصيد (١٤ صورة)، ومقاطع فيديو. الصور من أرشيفات مفتوحة (ملك عام) أو بترخيص حر. مقطعا الفيل والفهد محفوظان داخل الموقع بترخيص حر ومحققا الإطارات؛ وخمسة تضمينات يوتيوب (الأسد والجاموس ووحيد القرن وفرس النهر والتمساح) تحقّق تشغيلها وتحتاج إنترنت.</Paragraph>
         <Callout title="تنبيه قبل العرض" tone="warning">
             <p>الصور والفيديوهات هنا فيها مشاهد صيد حقيقية، وقد تكون صادمة، وبعضها يحتوي دمًا أو جسدًا ميتًا. لا شيء منها يظهر قبل ضغطتك، ولا يوجد تشغيل تلقائي.</p>
-            {!open && <button type="button" className="hunt-open" onClick={() => setOpen(true)}>أظهر المحتوى الصريح (١٤ صورة و٤ مقاطع)</button>}
+            {!open && <button type="button" className="hunt-open" onClick={() => setOpen(true)}>أظهر المحتوى الصريح (١٤ صورة و٧ مقاطع)</button>}
             {open && <button type="button" className="hunt-open" onClick={() => setOpen(false)}>إخفاء المحتوى الصريح</button>}
         </Callout>
         {open && <>
@@ -102,7 +102,7 @@ export function HuntMedia() {
                         : <div className="hunt-pending">هذا المقطع مرشّح من قناة رسمية على يوتيوب ولم يُتحقق بعد من تشغيله ومحتواه كاملًا؛ لا يُنشر داخل الموقع قبل اكتمال التحقق.</div>)}
                 <figcaption><span>{v.title} — {v.note}</span><small>{v.when} · {v.credit}{v.kind === 'file' ? ' · ' + v.license : (v.verified ? ' · يوتيوب — تحقق التشغيل، يحتاج إنترنت' : ' · قيد التحقق — يوتيوب')} · <TextLink href={v.source}>المصدر</TextLink></small></figcaption>
             </figure>)}</div>
-            <Caption>مقطعا الفيل والفهد محفوظان داخل الموقع ويعملان دون إنترنت. تضمينا الأسد وفرس النهر يُشاهدان عبر مشغّل يوتيوب الرسمي ويحتاجان إنترنت، وليسا ضمن الحزمة دون إنترنت. مقاطع الجاموس ووحيد القرن والتمساح قيد التحقق ولا تُنشر قبل اكتماله.</Caption>
+            <Caption>مقطعا الفيل والفهد محفوظان داخل الموقع ويعملان دون إنترنت. تضمينات يوتيوب الخمسة (الأسد والجاموس ووحيد القرن وفرس النهر والتمساح) تُشاهَد عبر مشغّل يوتيوب الرسمي وتحتاج إنترنت، وليست ضمن الحزمة دون إنترنت.</Caption>
         </>}
     </>;
 }
