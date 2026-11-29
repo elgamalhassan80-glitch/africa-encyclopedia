@@ -110,6 +110,9 @@ import mongooseSkel from './photos/anatomy/egyptian-mongoose-skeleton-blainville
 import bonoboSkull1 from './photos/anatomy/bonobo-skull-replica-tervuren-1.jpg';
 import bonoboSkull2 from './photos/anatomy/bonobo-skull-replica-tervuren-2.jpg';
 
+import ostrichSkel from './photos/anatomy/somali-ostrich-skeleton-gnm.jpg';
+import macaqueSkull from './photos/anatomy/barbary-macaque-skull-brain-gervais.png';
+
 export type AnatLabel = { x: number; y: number; ar: string; la: string; tx?: number; ty?: number };
 export type AnatFigure = { img: string; cap: string; credit: string; lic: string; src: string; labels?: AnatLabel[] };
 export type AnatState = 'ok' | 'partial' | 'pending';
@@ -1577,6 +1580,48 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
     refs: [
       { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Bonobo' },
       { label: 'ملف الصورة على ويكيميديا كومنز (CC BY-SA 4.0)', href: 'https://commons.wikimedia.org/wiki/File:Cr%C3%A2ne_de_bonobo-Africa_Museum_(1).jpg' },
+    ],
+  },
+  'Struthio molybdophanes': {
+    status: {
+      skeleton: S('partial', 'هيكل عظمي كامل مركّب لعينة واحدة في متحف بلا تسميات؛ لم نعثر في بحثنا حتى الآن على رسم هيكل موسوم حر الترخيص'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة أثر حرة الترخيص ومؤكدة النوع'),
+    },
+    figures: [
+      {
+        img: ostrichSkel,
+        cap: 'هيكل عظمي كامل مركّب للنعام الصومالي Struthio molybdophanes في متحف غوتنبرغ للتاريخ الطبيعي (السويد)، منظر جانبي مائل، بتاريخ 2018-02-11. لافتة المتحف المنقولة في وصف الملف تذكر: ذكر مسنّ، مات في غوتنبرغ سنة 1896، وانتشار النوع في الصومال وشرق أفريقيا. وسم ملف المصدر الصورة بأنها معدَّلة (خلفية مموَّهة). الصورة بلا تسميات من المصدر ولم نضف عليها تسميات. هيكل واحد فقط.',
+        credit: 'Gunnar Creutz (Achird)', lic: 'CC BY-SA 4.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Struthio_molybdophanes_(skeleton)_at_G%C3%B6teborgs_Naturhistoriska_Museum_2640.jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Somali_ostrich' },
+      { label: 'ملف الصورة على ويكيميديا كومنز (CC BY-SA 4.0)', href: 'https://commons.wikimedia.org/wiki/File:Struthio_molybdophanes_(skeleton)_at_G%C3%B6teborgs_Naturhistoriska_Museum_2640.jpg' },
+    ],
+  },
+  'Macaca sylvanus': {
+    status: {
+      skeleton: S('partial', 'رسم قديم للجمجمة (مع الدماغ) بلا تسميات إلا عنوان اللوحة؛ لم نعثر في بحثنا حتى الآن على رسم هيكل كامل موسوم حر الترخيص'),
+      internal: S('partial', 'اللوحة القديمة نفسها تظهر الدماغ من الجانب بلا تسميات داخلية؛ لا تغطي بقية الأعضاء ولا تعد تشريحًا داخليًا كاملًا'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة أثر حرة الترخيص ومؤكدة النوع'),
+    },
+    figures: [
+      {
+        img: macaqueSkull,
+        cap: 'جمجمة (يسار) ودماغ (يمين) قرد المكاك البربري Macaca sylvanus، منظر جانبي، رسم من كتاب بول جيرفيه «التاريخ الطبيعي للثدييات» (1854). عنوان اللوحة في الرسم نفسه: «Crâne du Magot» أي جمجمة المكاك (الماغوت)، و«Cerveau du Magot» أي دماغه، بمقياس 2/5 و1/2 من الحجم. الرسم بلا تسميات أخرى ولم نضف عليه تسميات. دقة الملف منخفضة. جمجمة ودماغ فقط.',
+        credit: 'Paul Gervais (1854)', lic: 'Public domain',
+        src: 'https://commons.wikimedia.org/wiki/File:Barbarymaqaqueskull%26brain.png',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Barbary_macaque' },
+      { label: 'ملف الصورة على ويكيميديا كومنز (ملكية عامة)', href: 'https://commons.wikimedia.org/wiki/File:Barbarymaqaqueskull%26brain.png' },
     ],
   },
 };
