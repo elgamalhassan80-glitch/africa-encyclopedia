@@ -29,6 +29,11 @@ import r377 from './photos/senegal-parrot.jpg';
 import r378 from './photos/sixbar-distichodus.jpg';
 import r379 from './photos/striped-sand-snake.jpg';
 import r380 from './photos/pioneer-white.jpg';
+import r381 from './photos/tree-pangolin.jpg';
+import r382 from './photos/cattle-egret.jpg';
+import r383 from './photos/bibrons-stiletto-snake.jpg';
+import r384 from './photos/fornasinis-reed-frog.jpg';
+import r385 from './photos/blue-pansy.jpg';
 
 const raw:Animal2[]=[
 {
@@ -606,7 +611,102 @@ const raw:Animal2[]=[
  "artist": "Diego Delso",
  "file": "pioneer-white.jpg",
  "wiki": "Belenois_aurota"
+},{
+ "n": 381,
+ "g": "mammals",
+ "ar": "آكل النمل الحرشفي الشجري",
+ "en": "Tree pangolin",
+ "lat": "Phataginus tricuspis",
+ "codes": "WCE",
+ "dg": 0,
+ "iucn": "EN",
+ "cites": "I",
+ "reg": "غرب ووسط أفريقيا: من السنغال غربًا إلى أوغندا وكينيا شرقًا وجنوبًا إلى شمال زامبيا وأنغولا",
+ "hab": "غابات مطيرة وغابات ثانوية وسافانا شجرية",
+ "size": "طول الرأس والجسم 35–45 سم والذيل 45–60 سم، والوزن 2–3 كجم",
+ "diet": "نمل ونمل أبيض يقتنصها بلسانه اللزج الطويل",
+ "note": "آكل النمل الحرشفي الأكثر شيوعًا في أفريقيا؛ ليلي يعيش غالبًا على الأشجار ويتدحرج كرةً عند الخطر، وهو مهدد بالانقراض بسبب الصيد والاتجار، ومدرج في الملحق الأول من CITES.",
+ "lic": "CC BY-SA 4.0",
+ "artist": "Charles J. Sharp",
+ "file": "tree-pangolin.jpg",
+ "wiki": "Tree_pangolin"
+},{
+ "n": 382,
+ "g": "birds",
+ "ar": "بلشون البقر",
+ "en": "Cattle egret",
+ "lat": "Bubulcus ibis",
+ "codes": "NWCESM",
+ "dg": 0,
+ "iucn": "LC",
+ "cites": "",
+ "reg": "معظم أفريقيا ومنها مصر ومدغشقر، وانتشر عالميًا حتى صار من أوسع الطيور انتشارًا",
+ "hab": "مراعٍ وأراضٍ زراعية رطبة وحول الماشية",
+ "size": "طائر أبيض متوسط يقارب نصف متر طولًا",
+ "diet": "حشرات وجراد تلتقطها قرب الماشية، وضفادع وديدان",
+ "note": "يرافق قطعان الماشية والجاموس ليقتنص ما تثيره من حشرات، ويُعرف في مصر بأبي قردان؛ الصورة من المكسيك لطائر عالمي الانتشار.",
+ "lic": "CC BY-SA 4.0",
+ "artist": "Charles J. Sharp",
+ "file": "cattle-egret.jpg",
+ "wiki": "Cattle_egret"
+},{
+ "n": 383,
+ "g": "reptiles",
+ "ar": "ثعبان بيبرون النشّاب",
+ "en": "Bibron's stiletto snake",
+ "lat": "Atractaspis bibronii",
+ "codes": "CES",
+ "dg": 3,
+ "iucn": "LC",
+ "cites": "",
+ "reg": "وسط وشرق وجنوب أفريقيا: من الصومال وكينيا جنوبًا إلى جنوب أفريقيا، ومن أنغولا شرقًا إلى موزمبيق",
+ "hab": "سافانا وأراضٍ عشبية وشجرية وغابات؛ حفّار يقضي معظم حياته تحت الأرض",
+ "size": "ثعبان أسود بني يقارب نصف متر طولًا ببطن فاتح",
+ "diet": "سحالي وثعابين صغيرة وقوارض يقتنصها في الجحور",
+ "note": "سمّه قوي التأثير الخلوي: ألم شديد وتورم وقد يسبب تقرحات ونخرًا ولا يوجد مضاد سم له، ويُعد من أكثر الثعابين تسببًا للدغات الخطيرة في جنوب أفريقيا رغم أن الوفيات نادرة؛ لا يمكن الإمساك به خلف الرأس لأنه يطعن بأنيابه جانبًا.",
+ "lic": "CC BY-SA 4.0",
+ "artist": "Matt Muir",
+ "file": "bibrons-stiletto-snake.jpg",
+ "wiki": "Atractaspis_bibronii"
+},{
+ "n": 384,
+ "g": "amphibians",
+ "ar": "ضفدع فورناسيني الشوكي",
+ "en": "Fornasini's spiny reed frog",
+ "lat": "Afrixalus fornasini",
+ "codes": "ES",
+ "dg": 0,
+ "iucn": "LC",
+ "cites": "",
+ "reg": "شرق وجنوب شرق أفريقيا: من كينيا وتنزانيا إلى موزمبيق وزيمبابوي وجنوب أفريقيا",
+ "hab": "سافانا رطبة وأحراش قرب المياه الضحلة والمستنقعات المؤقتة",
+ "size": "ضفدع صغير نحو 3 سم بجلد شوكي الملمس",
+ "diet": "حشرات وغيرها من اللافقاريات الصغيرة",
+ "note": "يضع بيضه في أوراق يطويها فوق الماء، ويتحمل الجفاف بدفن نفسه في حالة سبات؛ ألوانه تتبدل بين الليل والنهار.",
+ "lic": "CC BY-SA 4.0",
+ "artist": "Dylan Leonard",
+ "file": "fornasinis-reed-frog.jpg",
+ "wiki": "Afrixalus_fornasini"
+},{
+ "n": 385,
+ "g": "invertebrates",
+ "ar": "الفراشة الزرقاء الداكنة",
+ "en": "Blue pansy",
+ "lat": "Junonia oenone",
+ "codes": "NWCESM",
+ "dg": 0,
+ "iucn": "LC",
+ "cites": "",
+ "reg": "معظم أفريقيا جنوب الصحراء ومنها السودان ومدغشقر، ولا يشمل انتشارها مصر",
+ "hab": "سافانا وأراضٍ عشبية مفتوحة وحواف الغابات والحدائق",
+ "size": "باع جناحيها نحو 4 إلى 5 سم",
+ "diet": "اليرقات على نباتات الأقانتية وشبيهاتها، والفراشات على رحيق الأزهار",
+ "note": "تتألق أجنحتها العلوية ببقع زرقاء معدنية تختلف شدتها بين الفصول؛ الذكور إقليمية تطارد ما يمر بجوارها.",
+ "lic": "CC BY-SA 4.0",
+ "artist": "Charles J. Sharp",
+ "file": "blue-pansy.jpg",
+ "wiki": "Junonia_oenone"
 }
 ];
-const photos=[r351,r352,r353,r354,r355,r356,r357,r358,r359,r360,r361,r362,r363,r364,r365,r366,r367,r368,r369,r370,r371,r372,r373,r374,r375,r376,r377,r378,r379,r380];
+const photos=[r351,r352,r353,r354,r355,r356,r357,r358,r359,r360,r361,r362,r363,r364,r365,r366,r367,r368,r369,r370,r371,r372,r373,r374,r375,r376,r377,r378,r379,r380,r381,r382,r383,r384,r385];
 export const animals5=raw.map((o,i)=>({...o,photo:photos[i]}));
