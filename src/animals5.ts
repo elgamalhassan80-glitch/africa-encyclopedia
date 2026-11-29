@@ -34,6 +34,11 @@ import r382 from './photos/cattle-egret.jpg';
 import r383 from './photos/bibrons-stiletto-snake.jpg';
 import r384 from './photos/fornasinis-reed-frog.jpg';
 import r385 from './photos/blue-pansy.jpg';
+import r386 from './photos/african-striped-weasel.jpg';
+import r387 from './photos/lesser-egyptian-jerboa.jpg';
+import r388 from './photos/zanzibar-red-colobus.jpg';
+import r389 from './photos/greater-cane-rat.jpg';
+import r390 from './photos/marsh-mongoose.jpg';
 
 const raw:Animal2[]=[
 {
@@ -707,6 +712,103 @@ const raw:Animal2[]=[
  "file": "Blue pansy (Junonia oenone oenone).jpg",
  "wiki": "Junonia_oenone"
 }
+,{
+ "n": 386,
+ "g": "mammals",
+ "ar": "ابن العرس المخطط الأفريقي",
+ "en": "African striped weasel",
+ "lat": "Poecilogale albinucha",
+ "codes": "CES",
+ "dg": 0,
+ "iucn": "LC",
+ "cites": "",
+ "reg": "وسط وشرق وجنوب أفريقيا: من كينيا وجمهورية الكونغو الديمقراطية جنوبًا إلى جنوب أفريقيا",
+ "hab": "سافانا وأراضٍ عشبية وأحراش وأطراف الغابات، من الأراضي المنخفضة إلى المرتفعات",
+ "size": "من أصغر ابن عرس أفريقيا؛ يبلغ نحو 25 إلى 35 سم مع الذيل",
+ "diet": "قوارض صغيرة وطيور وبيض وحشرات، يصطادها ليلًا في الجحور والشقوق",
+ "note": "خطوطه البيضاء والسوداء تذكّر بالظربان لكنه أنحف بكثير، ويتميز ببقعة بيضاء على قمة الرأس؛ يعيش منفردًا وينشط ليلًا.",
+ "lic": "Public domain",
+ "artist": "Devonpike",
+ "file": "Whitenapedweasellg2.jpg",
+ "wiki": "Poecilogale"
+},{
+ "n": 387,
+ "g": "mammals",
+ "ar": "اليربوع المصري الصغير",
+ "en": "Lesser Egyptian jerboa",
+ "lat": "Jaculus jaculus",
+ "codes": "NWE",
+ "dg": 0,
+ "iucn": "LC",
+ "cites": "",
+ "reg": "صحاري الشمال والغرب والشرق: من المغرب ومصر والسودان إلى مالي والنيجر والسنغال، وإريتريا والصومال",
+ "hab": "كثبان رملية وسهوب وصحاري حصبية قاحلة",
+ "size": "قارض صغير نحو 10 سم، وأرجله الخلفية أطول من الأمامية بأربع مرات",
+ "diet": "بذور وجذور ونباتات عصارية، ويكاد لا يشرب الماء",
+ "note": "يقفز قفزات طويلة بأرجله الخلفية ويوازنه ذيله الطويل ذو الخصلة، ويستمد ما يحتاجه من الماء من رطوبة غذائه في بيئات شديدة الجفاف.",
+ "lic": "CC BY-SA 3.0",
+ "artist": "Elias Neideck",
+ "file": "Jaculus jaculus.jpg",
+ "wiki": "Lesser_Egyptian_jerboa"
+},{
+ "n": 388,
+ "g": "mammals",
+ "ar": "كولوبس زنجبار الأحمر",
+ "en": "Zanzibar red colobus",
+ "lat": "Piliocolobus kirkii",
+ "codes": "E",
+ "dg": 0,
+ "iucn": "EN",
+ "cites": "I",
+ "reg": "متوطن في جزيرة أنغوجا (زنجبار) بتنزانيا فقط",
+ "hab": "غابات جوزاني الاستوائية وأحراج المانغروف الساحلية والمزارع المجاورة",
+ "size": "قرد متوسط؛ طول الجسم نحو 45 إلى 65 سم وذيله أطول من جسمه",
+ "diet": "أوراق فتية وبراعم وثمار غير ناضجة",
+ "note": "من أكثر قرود أفريقيا تعرضًا للخطر: تقييمه العالمي مهدد بالانقراض لانكماش موائله في الجزيرة، وهو مدرج بالاسم في الملحق الأول لاتفاقية سايتس.",
+ "lic": "CC BY-SA 4.0",
+ "artist": "Diego Delso",
+ "file": "Colobo rojo de Zanzíbar (Piliocolobus kirkii), parque nacional de la Bahía Jozani Chwaka, Zanzíbar, Tanzania, 2024-06-02, DD 26.jpg",
+ "wiki": "Zanzibar_red_colobus"
+},{
+ "n": 389,
+ "g": "mammals",
+ "ar": "جرذ القصب الكبير",
+ "en": "Greater cane rat",
+ "lat": "Thryonomys swinderianus",
+ "codes": "NWCES",
+ "dg": 0,
+ "iucn": "LC",
+ "cites": "",
+ "reg": "معظم أفريقيا جنوب الصحراء: من السنغال إلى السودان وإثيوبيا وجنوبًا حتى جنوب أفريقيا",
+ "hab": "ضفاف الأنهار وحقول القصب والذرة ومناطق الأعشاب العالية الرطبة",
+ "size": "من أضخم قوارض أفريقيا؛ يصل إلى نحو 60 سم ووزن 9 كجم",
+ "diet": "قصب وأعشاب ونباتات مائية ومحاصيل زراعية",
+ "note": "يسبح بمهارة ويغوص عند الشعور بالخطر، ويُصطاد على نطاق واسع لحوم البرية ويُربَّى كماشية صغيرة في دول غرب أفريقيا.",
+ "lic": "CC BY-SA 2.0",
+ "artist": "rbaird",
+ "file": "Thryonomys swinderianus1.jpeg",
+ "wiki": "Greater_cane_rat"
+},{
+ "n": 390,
+ "g": "mammals",
+ "ar": "النمس المائي",
+ "en": "Marsh mongoose",
+ "lat": "Atilax paludinosus",
+ "codes": "NWCES",
+ "dg": 0,
+ "iucn": "LC",
+ "cites": "",
+ "reg": "معظم أفريقيا جنوب الصحراء: من السنغال إلى إثيوبيا والصومال وجنوبًا إلى جنوب أفريقيا",
+ "hab": "ضفاف الأنهار والمستنقعات وشواطئ البحيرات، ونادرًا ما يبتعد عن الماء",
+ "size": "نمس متوسط؛ طول الجسم نحو 45 إلى 62 سم وذيل كثيف",
+ "diet": "سرطانات المياه العذبة وقواقع وبرمائيات وأسماك صغيرة وفاكهة",
+ "note": "أصابعه غير مكففة تقريبًا لكنه سبّاح ماهر، ويدحرج القواقع على الصخور لكسر أصدافها على طريقة القضاعة.",
+ "lic": "CC BY 2.0",
+ "artist": "Derek Keats",
+ "file": "Marsh mongoose or water mongoose, Atilax paludinosus, at Rietvlei Nature Reserve, Gauteng, South Africa (22548192738).jpg",
+ "fit": "contain",
+ "wiki": "Marsh_mongoose"
+}
 ];
-const photos=[r351,r352,r353,r354,r355,r356,r357,r358,r359,r360,r361,r362,r363,r364,r365,r366,r367,r368,r369,r370,r371,r372,r373,r374,r375,r376,r377,r378,r379,r380,r381,r382,r383,r384,r385];
+const photos=[r351,r352,r353,r354,r355,r356,r357,r358,r359,r360,r361,r362,r363,r364,r365,r366,r367,r368,r369,r370,r371,r372,r373,r374,r375,r376,r377,r378,r379,r380,r381,r382,r383,r384,r385,r386,r387,r388,r389,r390];
 export const animals5=raw.map((o,i)=>({...o,photo:photos[i]}));
