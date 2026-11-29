@@ -90,7 +90,7 @@ const continentStatSources = [
 function Overview() {
     return <>
         <BigFiveStrip />
-        <Group label="فيديو" heading="ملخص مصور للموسوعة">
+        <Group label="فيديو" heading="ملخص فيديو للموسوعة">
             <video controls preload="metadata" style={{ width: '100%', borderRadius: 8 }} src="./africa_summary.mp4" />
             <Caption>فيديو من نحو دقيقتين: 30 صورة بتراخيص حرة مع اسم المصور على كل صورة وفي الشاشة الأخيرة. التعليق الصوتي مولّد آليًا من نص كتبته الموسوعة، وبدون أرقام أو تواريخ.</Caption>
         </Group>
