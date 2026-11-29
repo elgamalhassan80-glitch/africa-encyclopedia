@@ -14,6 +14,11 @@ import r362 from './photos/saw-scaled-viper.jpg';
 import r363 from './photos/african-openbill.jpg';
 import r364 from './photos/kob.jpg';
 import r365 from './photos/white-headed-vulture.jpg';
+import r366 from './photos/steenbok.jpg';
+import r367 from './photos/white-faced-whistling-duck.jpg';
+import r368 from './photos/brown-snake-eagle.jpg';
+import r369 from './photos/square-marked-toad.jpg';
+import r370 from './photos/knob-billed-duck.jpg';
 
 const raw:Animal2[]=[
 {
@@ -305,7 +310,102 @@ const raw:Animal2[]=[
  "artist": "Luc Viatour",
  "file": "white-headed-vulture.jpg",
  "wiki": "White-headed_vulture"
+},{
+ "n": 366,
+ "g": "mammals",
+ "ar": "الستينبوك",
+ "en": "Steenbok",
+ "lat": "Raphicerus campestris",
+ "codes": "ES",
+ "dg": 0,
+ "iucn": "LC",
+ "cites": "",
+ "reg": "شرق أفريقيا وجنوبها من كينيا إلى جنوب أفريقيا",
+ "hab": "أراضٍ عشبية مفتوحة وأحراش خفيفة",
+ "size": "نحو 45 إلى 60 سم عند الكتف و7 إلى 16 كجم",
+ "diet": "أعشاب وأوراق وبراعم وجذور",
+ "note": "يعيش منفردًا أو في أزواج ويختبئ منبطحًا عند الخطر؛ يحصل على معظم مائه من الغذاء.",
+ "lic": "CC BY-SA 3.0",
+ "artist": "Yathin S Krishnappa",
+ "file": "steenbok.jpg",
+ "wiki": "Steenbok"
+},{
+ "n": 367,
+ "g": "birds",
+ "ar": "بطة الصفارة بيضاء الوجه",
+ "en": "White-faced whistling duck",
+ "lat": "Dendrocygna viduata",
+ "codes": "WCESM",
+ "dg": 0,
+ "iucn": "LC",
+ "cites": "",
+ "reg": "أفريقيا جنوب الصحراء ومدغشقر، وأمريكا الجنوبية",
+ "hab": "بحيرات ضحلة ومستنقعات وحقول أرز",
+ "size": "نحو 38 إلى 48 سم",
+ "diet": "بذور وأعشاب مائية ولافقاريات",
+ "note": "يطلق صفيرًا عاليًا مميزًا؛ ينشط ليلًا ويرقد نهارًا في أسراب كبيرة.",
+ "lic": "CC BY-SA 4.0",
+ "artist": "Charles J. Sharp",
+ "file": "white-faced-whistling-duck.jpg",
+ "wiki": "White-faced_whistling_duck"
+},{
+ "n": 368,
+ "g": "birds",
+ "ar": "عقاب الثعابين البني",
+ "en": "Brown snake eagle",
+ "lat": "Circaetus cinereus",
+ "codes": "WCES",
+ "dg": 1,
+ "iucn": "LC",
+ "cites": "II",
+ "reg": "أفريقيا جنوب الصحراء من السنغال إلى إثيوبيا وجنوبًا",
+ "hab": "سافانا وأحراش مفتوحة",
+ "size": "طول نحو 55 إلى 70 سم وباع جناحيه نحو 1.6 إلى 1.75 م",
+ "diet": "ثعابين أساسًا وسحالٍ وقوارض صغيرة",
+ "note": "يهاجم الثعابين من الجو ويقتلها بمخالبه، وحراشف ساقيه السميكة تحميه من العض.",
+ "lic": "CC BY-SA 3.0",
+ "artist": "Bjørn Christian Tørrissen",
+ "file": "brown-snake-eagle.jpg",
+ "wiki": "Brown_snake_eagle"
+},{
+ "n": 369,
+ "g": "amphibians",
+ "ar": "علجوم مربع العلامات",
+ "en": "Square-marked toad",
+ "lat": "Sclerophrys regularis",
+ "codes": "WCES",
+ "dg": 0,
+ "iucn": "LC",
+ "cites": "",
+ "reg": "معظم أفريقيا جنوب الصحراء",
+ "hab": "سافانا وأراضٍ رطبة موسمية وحول التجمعات البشرية",
+ "size": "نحو 7 إلى 9 سم",
+ "diet": "حشرات ولافقاريات صغيرة",
+ "note": "يتحمل الجفاف ويظهر بكثرة بعد الأمطار؛ غدد خلف عينيه تفرز سائلًا رديء المذاق للدفاع.",
+ "lic": "CC0",
+ "artist": "Marius Burger",
+ "file": "square-marked-toad.jpg",
+ "wiki": "Sclerophrys_regularis"
+},{
+ "n": 370,
+ "g": "birds",
+ "ar": "البطة عقدية المنقار",
+ "en": "Knob-billed duck",
+ "lat": "Sarkidiornis melanotos",
+ "codes": "WCESM",
+ "dg": 0,
+ "iucn": "LC",
+ "cites": "II",
+ "reg": "أفريقيا جنوب الصحراء ومدغشقر، وجنوب آسيا",
+ "hab": "مستنقعات وبحيرات قرب الأشجار",
+ "size": "نحو 56 إلى 76 سم",
+ "diet": "نباتات مائية وبذور ولافقاريات",
+ "note": "للذكر انتفاخ عظمي على المنقار يكبر في موسم التزاوج؛ يعشش في تجاويف الأشجار.",
+ "lic": "CC BY-SA 4.0",
+ "artist": "Charles J. Sharp",
+ "file": "knob-billed-duck.jpg",
+ "wiki": "Knob-billed_duck"
 }
 ];
-const photos=[r351,r352,r353,r354,r355,r356,r357,r358,r359,r360,r361,r362,r363,r364,r365];
+const photos=[r351,r352,r353,r354,r355,r356,r357,r358,r359,r360,r361,r362,r363,r364,r365,r366,r367,r368,r369,r370];
 export const animals5=raw.map((o,i)=>({...o,photo:photos[i]}));
