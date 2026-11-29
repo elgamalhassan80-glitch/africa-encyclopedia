@@ -15,6 +15,7 @@ import leopardUrogenital from './photos/anatomy/leopard-urogenital-buffon.jpg';
 import leopardExterior from './photos/anatomy/leopard-exterior.jpg';
 import elephantSkeleton from './photos/anatomy/elephant-skeleton.jpg';
 import elephantExternal from './photos/anatomy/elephant-external.jpg';
+import elephantFeet from './photos/anatomy/elephant-feet.jpg';
 import elephantHeart from './photos/anatomy/elephant-heart.jpg';
 import elephantSkulls from './photos/anatomy/elephant-skulls.jpg';
 import elephantSpoor from './photos/anatomy/elephant-spoor.jpg';
@@ -221,7 +222,7 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
     status: {
       skeleton: S('ok', 'هيكل كامل موسوم أدناه'),
       internal: S('ok', 'قلب حقيقي محفوظ + لوحة مقارنة الجماجم'),
-      external: S('partial', 'صورة خارجية موسومة (ماساي مارا): أذن وعين وناب وخرطوم وذيل'),
+      external: S('ok', 'صورتا خارجية موسومتان: أذن وعين وناب وخرطوم وذيل (ماساي مارا) + أقدام موسومة بالأظافر والجلد المتشقق (دامارالاند)'),
       tracks: S('ok', 'صورة أثر قدم (تسافو)'),
     },
     figures: [
@@ -235,6 +236,17 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
           L(30.5, 63.3, 'الناب (عاج)', 'Dens eburneus'),
           L(32.5, 55, 'الخرطوم', 'Proboscis'),
           L(88, 52, 'الذيل', 'Cauda'),
+        ],
+      },
+      {
+        img: elephantFeet,
+        cap: 'قدما فيل سافانا أفريقي صحراوي (دامارالاند، ناميبيا) من الأمام، تظهر أظافرهما المستديرة البالية من المشي وجلد القدم متعدّد التشققات. الأفيال تمشي على أطراف أصابعها (وضعية دون-حافرية subunguligrade) بينما تعمل القدم وظيفيًا كقدم مسطحة بفضل وسادة دهنية كبيرة مرنة خلف الأصابع تغرس فيها أصابع زائفة (predigits) تنقل الحمل إلى الطرف (Panagiotopoulou وآخرون 2016، R. Soc. Open Science، عن النوع نفسه). لم تُرقَّم الأظافر بأرقام أصابع لأن تعيين كل ظفر لإصبعه غير مؤكد من هذا المنظور وحده. النقاط المرقمة وأسماؤها بالعربية واللاتينية في القائمة أسفل الصورة. المعالجة: تصغير من الأصل 4380×2920 إلى 2048 بكسل عرضًا',
+        credit: 'Charles J. Sharp (Sharp Photography)', lic: 'CC BY-SA 4.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Desert_elephant_(Loxodonta_africana)_feet.jpg',
+        labels: [
+          L(21, 77.9, 'أظافر القدم (في يسار الصورة)', 'Ungues'),
+          L(59.3, 79.6, 'أظافر القدم (في يمين الصورة)', 'Ungues'),
+          L(72, 72, 'جلد القدم المتشقق', 'Cutis rimata'),
         ],
       },
       {
