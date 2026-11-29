@@ -92,6 +92,10 @@ import porcupineMRI from './photos/anatomy/crested-porcupine-head-mri-morales-bo
 
 import nakedMoleratMuscles from './photos/anatomy/naked-mole-rat-masticatory-cox.jpg';
 
+import suricataSkull from './photos/anatomy/suricata-skull-wiesbaden.jpg';
+import mandrillSkull from './photos/anatomy/mandrill-skull-wiesbaden.jpg';
+import hyraxSkeleton from './photos/anatomy/rock-hyrax-skeleton-cliff.jpg';
+
 import latimeriaXray from './photos/anatomy/latimeria-xray-raredon.jpg';
 
 export type AnatLabel = { x: number; y: number; ar: string; la: string; tx?: number; ty?: number };
@@ -1336,6 +1340,69 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
     refs: [
       { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Crested_porcupine' },
       { label: 'تشريح رأس النيص المتوج بالمقاطع والرنين (Morales-Bordon وآخرون 2023، Animals، CC BY 4.0)', href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10451156/' },
+    ],
+  },
+  'Suricata suricatta': {
+    status: {
+      skeleton: S('partial', 'صورة جمجمة فقط، من مجموعة متحف فيسبادن؛ لا ترميز في الصورة ولم نعثر في بحثنا حتى الآن على رسم هيكل موسوم حر الترخيص'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة أثر حرة الترخيص ومؤكدة النوع'),
+    },
+    figures: [
+      {
+        img: suricataSkull,
+        cap: 'جمجمة ميركات (Suricata suricatta)، منظر أمامي، عينة من مجموعة متحف فيسبادن (Museum Wiesbaden)، تاريخ التصوير 2011-03-10 كما في ملف المصدر. الصورة مقتطعة من الأصل وبلا ترميز من المصدر ولم نضف عليها تسميات. الجمجمة فقط.',
+        credit: 'Klaus Rassinger وGerhard Cammerer، Museum Wiesbaden (مقتطعة)', lic: 'CC BY-SA 3.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Suricata_suricatta_01_MWNH_1514.jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Meerkat' },
+      { label: 'ملف الصورة على ويكيميديا كومنز (CC BY-SA 3.0)', href: 'https://commons.wikimedia.org/wiki/File:Suricata_suricatta_01_MWNH_1514.jpg' },
+    ],
+  },
+  'Mandrillus sphinx': {
+    status: {
+      skeleton: S('partial', 'صورة جمجمة فقط، من مجموعة متحف فيسبادن؛ لا ترميز في الصورة ولم نعثر في بحثنا حتى الآن على رسم هيكل موسوم حر الترخيص'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة أثر حرة الترخيص ومؤكدة النوع'),
+    },
+    figures: [
+      {
+        img: mandrillSkull,
+        cap: 'جمجمة الماندريل (Mandrillus sphinx)، منظر أمامي، عينة من مجموعة متحف فيسبادن (Museum Wiesbaden)، تاريخ التصوير 2011-03-10 كما في ملف المصدر. بلا ترميز من المصدر ولم نضف عليها تسميات. الجمجمة فقط.',
+        credit: 'Klaus Rassinger وGerhard Cammerer، Museum Wiesbaden', lic: 'CC BY-SA 3.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Mandrillus_spinx_01_MWNH_197.jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Mandrill' },
+      { label: 'ملف الصورة على ويكيميديا كومنز (CC BY-SA 3.0)', href: 'https://commons.wikimedia.org/wiki/File:Mandrillus_spinx_01_MWNH_197.jpg' },
+    ],
+  },
+  'Procavia capensis': {
+    status: {
+      skeleton: S('partial', 'هيكل عظمي كامل مركّب في متحف، بلا ترميز للعظام؛ لم نعثر في بحثنا حتى الآن على رسم هيكل موسوم حر الترخيص'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة أثر حرة الترخيص ومؤكدة النوع'),
+    },
+    figures: [
+      {
+        img: hyraxSkeleton,
+        cap: 'هيكل عظمي كامل مركّب لوبر الصخور Procavia capensis، منظر جانبي، في معرض متحف (الصورة بتاريخ 2008-07-06؛ اسم المتحف غير مذكور في ملف المصدر). اللافتة الظاهرة في الصورة نفسها تحمل اسم النوع، ولم نضف أي تسميات للعظام. هيكل عظمي مركّب لعينة واحدة فقط.',
+        credit: 'Cliff (Flickr/Commons)', lic: 'CC BY 2.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Procavia_capensis_skeleton.jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Rock_hyrax' },
+      { label: 'ملف الصورة على ويكيميديا كومنز (CC BY 2.0)', href: 'https://commons.wikimedia.org/wiki/File:Procavia_capensis_skeleton.jpg' },
     ],
   },
   'Latimeria chalumnae': {
