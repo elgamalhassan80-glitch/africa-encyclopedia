@@ -39,6 +39,12 @@ import flagNAM from './flags/NAM.png';
 import flagSWZ from './flags/SWZ.png';
 import flagZWE from './flags/ZWE.png';
 import flagMOZ from './flags/MOZ.png';
+import flagCMR from './flags/CMR.png';
+import flagCAF from './flags/CAF.png';
+import flagTCD from './flags/TCD.png';
+import flagCOG from './flags/COG.png';
+import flagGAB from './flags/GAB.png';
+import flagGNQ from './flags/GNQ.png';
 
 /* ---------- أنواع البيانات ---------- */
 type Status = 'member' | 'disputed' | 'selfdeclared';
@@ -640,6 +646,84 @@ export const atlasCountries: AtlasCountry[] = [
         politics: "شابو رئيس منذ 15 يناير 2025 بعد انتخابات أكتوبر 2024 المتنازع عليها واحتجاجات واسعة، والحكومة تواجه تمردًا إسلاميًا في كابو ديلغادو. رئيسة الوزراء ماريا بنفيندا ليفي.", military: "الإنفاق العسكري 1.9% من الناتج المحلي سنة 2025 (البنك الدولي)؛ وتمرد مسلح في الشمال.",
         borders: "حدود مع تنزانيا وملاوي وزامبيا وزيمبابوي وجنوب أفريقيا وإسواتيني.",
         sources: [{ label: "MZNews (27 نوفمبر 2026)", href: "https://mznews.co.mz/en/governo-instaura-1-026-processos-disciplinares-no-ambito-do-combate-a-corrupcao/" }, { label: "Wikipedia: Maria Benvinda Levy", href: "https://en.wikipedia.org/wiki/Maria_Benvinda_Levy" }, { label: "Wikipedia: Mozambique", href: "https://en.wikipedia.org/wiki/Mozambique" }, { label: "البنك الدولي: الدخل القومي الإجمالي (طريقة أطلس)", href: "https://data.worldbank.org/indicator/NY.GNP.ATLS.CD" }],
+    },
+    {
+        iso: 'CMR', ar: "الكاميرون", en: "Cameroon", region: 'C', status: 'member', flag: flagCMR,
+        capital: "ياوندي", capitalCoord: [11.5167, 3.8667],
+        independence: { label: "الاستقلال عن فرنسا", date: "1 يناير 1960" },
+        currency: "فرنك أفريقيا الوسطى (XAF)", languages: "الفرنسية والإنجليزية (رسميتان)",
+        offices: [{ title: "رئيس الجمهورية", name: "بول بيا" }, { title: "رئيس الوزراء", name: "جوزيف نغوتي" }],
+        gov: "جمهورية رئاسية",
+        gni: { year: 2025, value: 55430407744.86 }, gniPc: { year: 2025, value: 1860 }, gdp: { year: 2025, value: 58933453923.76 }, mil: { year: 2025, value: 1.06 },
+        known: "النفط والكاكاو والبن؛ منتخب الأسود غير المروّضة؛ تنوع لغوي فرنسي-إنجليزي.",
+        politics: "بول بيا في السلطة منذ 1982 وأعيد انتخابه في 12 أكتوبر 2025 بنسبة 53.66% كما أعلن المجلس الدستوري في 27 أكتوبر 2025 (AP)؛ وتستمر أزمة الناطقين بالإنجليزية في الشمال الغربي والجنوب الغربي.", military: "الإنفاق العسكري 1.1% من الناتج المحلي سنة 2025 (البنك الدولي)؛ وعمليات ضد بوكو حرام في أقصى الشمال.",
+        borders: "حدود مع نيجيريا وتشاد وأفريقيا الوسطى والكونغو والغابون وغينيا الاستوائية.",
+        sources: [{ label: "AP (27 أكتوبر 2025): فوز بيا بولاية جديدة", href: "https://apnews.com/article/cameroon-protests-election-tchiroma-biya-885d5a2cd41164e37e760777946a60e7" }, { label: "Presidency of Cameroon", href: "https://www.prc.cm/" }, { label: "Wikipedia: Cameroon", href: "https://en.wikipedia.org/wiki/Cameroon" }, { label: "البنك الدولي: الدخل القومي الإجمالي (طريقة أطلس)", href: "https://data.worldbank.org/indicator/NY.GNP.ATLS.CD" }],
+    },
+    {
+        iso: 'CAF', ar: "أفريقيا الوسطى", en: "Central African Republic", region: 'C', status: 'member', flag: flagCAF,
+        capital: "بانغي", capitalCoord: [18.5628, 4.3733],
+        independence: { label: "الاستقلال عن فرنسا", date: "13 أغسطس 1960" },
+        currency: "فرنك أفريقيا الوسطى (XAF)", languages: "الفرنسية والسانغو (رسميتان)",
+        offices: [{ title: "رئيس الجمهورية", name: "فوستين-أركانج تواديرا" }, { title: "رئيس الوزراء", name: "فيليكس مولوا" }],
+        gov: "جمهورية رئاسية",
+        gni: { year: 2025, value: 3101871223.71 }, gniPc: { year: 2025, value: 560 }, gdp: { year: 2025, value: 3066109226.40 }, mil: { year: 2025, value: 2.33 },
+        known: "الألماس والذهب واليورانيوم؛ أزمة أمنية طويلة ومجموعات مسلحة.",
+        politics: "أيدت المحكمة الدستورية في 19 يناير 2026 فوز تواديرا بولاية جديدة في انتخابات ديسمبر 2025 المتنازع عليها (Reuters وAP)؛ وتنتشر قوات روسية ورواندية إلى جانب الجيش، وتسيطر مجموعات مسلحة على أجزاء من البلاد.", military: "الإنفاق العسكري 2.3% من الناتج المحلي سنة 2025 (البنك الدولي)؛ وصراع مستمر مع تحالف المجموعات المسلحة.",
+        borders: "حدود مع تشاد والسودان وجنوب السودان والكونغو الديمقراطية والكونغو والكاميرون.",
+        sources: [{ label: "Reuters (19 يناير 2026): تأييد فوز تواديرا", href: "https://www.reuters.com/world/africa/central-african-republic-court-validates-touaderas-re-election-2026-01-19/" }, { label: "AP (19 يناير 2026)", href: "https://apnews.com/article/central-african-republic-election-results-touadera-dologuele-66860f354854b90b1194f509746f190c" }, { label: "Wikipedia: Central African Republic", href: "https://en.wikipedia.org/wiki/Central_African_Republic" }, { label: "البنك الدولي: الدخل القومي الإجمالي (طريقة أطلس)", href: "https://data.worldbank.org/indicator/NY.GNP.ATLS.CD" }],
+    },
+    {
+        iso: 'TCD', ar: "تشاد", en: "Chad", region: 'C', status: 'member', flag: flagTCD,
+        capital: "نجامينا", capitalCoord: [15.0447, 12.1053],
+        independence: { label: "الاستقلال عن فرنسا", date: "11 أغسطس 1960" },
+        currency: "فرنك أفريقيا الوسطى (XAF)", languages: "الفرنسية والعربية (رسميتان)",
+        offices: [{ title: "رئيس الجمهورية", name: "محمد إدريس ديبي" }, { title: "رئيس الوزراء", name: "ألاماي هالينا" }],
+        gov: "جمهورية رئاسية",
+        gni: { year: 2025, value: 20371137552.17 }, gniPc: { year: 2025, value: 970 }, gdp: { year: 2025, value: 21472835225.43 }, mil: { year: 2025, value: 3.19 },
+        known: "النفط منذ 2003؛ بحيرة تشاد؛ جبال تيبستي وهضبة إنيدي.",
+        politics: "محمد إدريس ديبي رئيس منذ مايو 2024 بعد فترة انتقالية قادها إثر مقتل والده؛ وشكّل حكومة جديدة في أبريل 2026 (Ecofin، 2 أبريل 2026).", military: "الإنفاق العسكري 3.2% من الناتج المحلي سنة 2025 (البنك الدولي)؛ مواجهات مع بوكو حرام وتنظيم الدولة في حوض بحيرة تشاد، وتوترات على الحدود السودانية.",
+        borders: "حدود مع ليبيا والسودان وأفريقيا الوسطى والكاميرون ونيجيريا والنيجر.",
+        sources: [{ label: "Ecofin (2 أبريل 2026): حكومة جديدة", href: "https://www.ecofinagency.com/news/0204-54370-chad-s-deby-appoints-new-government-mixing-continuity-and-new-faces" }, { label: "Primature du Tchad", href: "https://primature.gouv.td/biographie-du-pm/" }, { label: "Wikipedia: Chad", href: "https://en.wikipedia.org/wiki/Chad" }, { label: "البنك الدولي: الدخل القومي الإجمالي (طريقة أطلس)", href: "https://data.worldbank.org/indicator/NY.GNP.ATLS.CD" }],
+    },
+    {
+        iso: 'COG', ar: "الكونغو", en: "Republic of the Congo", region: 'C', status: 'member', flag: flagCOG,
+        capital: "برازافيل", capitalCoord: [15.2667, -4.2667],
+        independence: { label: "الاستقلال عن فرنسا", date: "15 أغسطس 1960" },
+        currency: "فرنك أفريقيا الوسطى (XAF)", languages: "الفرنسية (رسمية)، والكيتوبا واللينغالا",
+        offices: [{ title: "رئيس الجمهورية", name: "ديني ساسو نغيسو" }, { title: "رئيس الوزراء", name: "أناتول كولينيه ماكوسو" }],
+        gov: "جمهورية شبه رئاسية",
+        gni: { year: 2025, value: 14794185971.62 }, gniPc: { year: 2025, value: 2280 }, gdp: { year: 2025, value: 16306633778.76 }, mil: { year: 2025, value: 1.31 },
+        known: "النفط والخشب؛ حوض الكونغو ومستنقعات سانغها.",
+        politics: "فاز ساسو نغيسو بولايته الخامسة بنسبة 94.90%، وأعلنت المحكمة الدستورية النتائج النهائية في 28 مارس 2026 ورفضت طعن أحد المرشحين (AP، 28 مارس 2026)؛ وأعيد تعيين ماكوسو رئيسًا للوزراء في 24 أبريل 2026.", military: "الإنفاق العسكري 1.3% من الناتج المحلي سنة 2025 (البنك الدولي).",
+        borders: "حدود مع الغابون والكاميرون وأفريقيا الوسطى والكونغو الديمقراطية وأنغولا (كابيندا).",
+        sources: [{ label: "AP (28 مارس 2026): تأييد المحكمة الدستورية للنتائج", href: "https://apnews.com/article/congo-election-president-constitutional-court-nguesso-c432bcb46fab80bdc8852f29f6b8bc6e" }, { label: "Gouvernement.cg (24 أبريل 2026)", href: "https://gouvernement.cg/executif-anatole-collinet-makosso-reconduit-au-poste-de-premier-ministre-chef-du-gouvernement/" }, { label: "البنك الدولي: الدخل القومي الإجمالي (طريقة أطلس)", href: "https://data.worldbank.org/indicator/NY.GNP.ATLS.CD" }],
+    },
+    {
+        iso: 'GAB', ar: "الغابون", en: "Gabon", region: 'C', status: 'member', flag: flagGAB,
+        capital: "ليبرفيل", capitalCoord: [9.4403, 0.4078],
+        independence: { label: "الاستقلال عن فرنسا", date: "17 أغسطس 1960" },
+        currency: "فرنك أفريقيا الوسطى (XAF)", languages: "الفرنسية (رسمية)",
+        offices: [{ title: "رئيس الجمهورية ورئيس الحكومة", name: "بريس أوليغي نغيما" }, { title: "نائب رئيس الجمهورية", name: "ألكسندر بارو شامبرييه" }, { title: "نائب رئيس الحكومة", name: "هيرمان إيمونغو" }],
+        gov: "جمهورية رئاسية (رئيس الدولة هو رئيس الحكومة)",
+        gni: { year: 2025, value: 20986746746.69 }, gniPc: { year: 2025, value: 8090 }, gdp: { year: 2025, value: 21427119323.28 }, mil: { year: 2025, value: 1.66 },
+        known: "النفط والمنغنيز والغابات؛ محميات الحياة البرية في لوبي.",
+        politics: "بعد انقلاب أغسطس 2023، فاز بريس أوليغي نغيما في انتخابات 12 أبريل 2025 بنسبة 94.85% وأدى اليمين في 4 مايو 2025 لولاية من سبع سنوات، وهو رئيس الدولة ورئيس الحكومة معًا (الرئاسة الغابونية). وفي 1 يناير 2026 شُكّلت حكومة من 31 وزيرًا وعُيّن هيرمان إيمونغو نائبًا لرئيس الحكومة، وهو منصب مكافئ لمنصب رئيس الوزراء (RFI، 2 يناير 2026).", military: "الإنفاق العسكري 1.7% من الناتج المحلي سنة 2025 (البنك الدولي).",
+        borders: "حدود مع غينيا الاستوائية والكاميرون والكونغو، وساحل على الأطلسي.",
+        sources: [{ label: "Presidence.ga (4 مايو 2025): أداء اليمين", href: "https://presidence.ga/2025/05/04/le-president-brice-clotaire-oligui-nguema-prete-serment/" }, { label: "RFI (27 نوفمبر 2026)", href: "https://www.rfi.fr/fr/afrique/20261127-gabon-le-paysage-politique-se-recompose-autour-du-parti-du-pr%C3%A9sident-oligui-nguema" }, { label: "Wikipedia: Prime Minister of Gabon", href: "https://en.wikipedia.org/wiki/Prime_Minister_of_Gabon" }, { label: "البنك الدولي: الدخل القومي الإجمالي (طريقة أطلس)", href: "https://data.worldbank.org/indicator/NY.GNP.ATLS.CD" }],
+    },
+    {
+        iso: 'GNQ', ar: "غينيا الاستوائية", en: "Equatorial Guinea", region: 'C', status: 'member', flag: flagGNQ,
+        capital: "مدينة السلام", capitalCoord: [10.8225, 1.5889],
+        independence: { label: "الاستقلال عن إسبانيا", date: "12 أكتوبر 1968" },
+        currency: "فرنك أفريقيا الوسطى (XAF)", languages: "الإسبانية والفرنسية والبرتغالية (رسمية)",
+        offices: [{ title: "رئيس الجمهورية", name: "تيودورو أوبيانغ نغيما مباسوغو" }, { title: "نائب الرئيس", name: "تيودورو نغيما أوبيانغ مانغي" }, { title: "رئيس الوزراء (مكلف بالتنسيق الإداري)", name: "مانويل أوسا نسويه نسوا" }],
+        gov: "جمهورية رئاسية",
+        gni: { year: 2025, value: 11420330262.70 }, gniPc: { year: 2025, value: 5890 }, gdp: { year: 2025, value: 12823210425.92 }, mil: { year: 2025, value: 0.9 },
+        known: "النفط والغاز؛ جزيرة بيوكو؛ عاصمة جديدة «مدينة السلام» على البر الرئيسي.",
+        politics: "أوبيانغ في السلطة منذ 1979. أعلن في يناير 2026 بمرسوم قانوني أن «مدينة السلام» (أويالا سابقًا) عاصمة البلاد (الحكومة، 2 يناير 2026)؛ وأعيد تعيين مانويل أوسا نسويه نسوا رئيسًا للوزراء بالمرسوم 59/2026 في 19 يونيو 2026 (مكلفًا بالتنسيق الإداري).", military: "الإنفاق العسكري 0.9% من الناتج المحلي سنة 2025 (البنك الدولي).",
+        borders: "حدود مع الكاميرون والغابون، وجزر في خليج غينيا.",
+        sources: [{ label: "حكومة غينيا الاستوائية (2 يناير 2026): مدينة السلام عاصمة", href: "https://www.guineaecuatorialpress.com/noticias/el_presidente_de_la_republica_proclama_la_ciudad_de_la_paz_como_capital_de_la_republica_de_guinea_ecuatorial_con_la_firma_de_un_decreto_ley" }, { label: "حكومة غينيا الاستوائية (19 يونيو 2026): إعادة تعيين رئيس الوزراء", href: "https://www.guineaecuatorialpress.com/noticias/manuel_osa_nsue_nsua_ha_sido_nombrado_nuevamente_primer_ministro_por_el_jefe_de_estado" }, { label: "Wikipedia: Equatorial Guinea", href: "https://en.wikipedia.org/wiki/Equatorial_Guinea" }, { label: "البنك الدولي: الدخل القومي الإجمالي (طريقة أطلس)", href: "https://data.worldbank.org/indicator/NY.GNP.ATLS.CD" }],
     },
 ];
 
