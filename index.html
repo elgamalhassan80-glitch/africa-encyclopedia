@@ -225,6 +225,7 @@ window.googleTranslateElementInit=function(){new google.translate.TranslateEleme
       pullBusy = true;
       shownAt = Date.now();
       pullOverlay(true);
+      if (navigator.onLine === false) return finish();
       var w = navigator.serviceWorker.controller;
       if (!w) return finish();
       var onMsg = function (e) {
@@ -521,6 +522,8 @@ window.googleTranslateElementInit=function(){new google.translate.TranslateEleme
       }
       setTimeout(function () { location.reload(); }, 400);
     }
+    /* offline: never wait on a network that is not there, reopen the saved copy at once */
+    if (navigator.onLine === false) return finish('مفيش نت — بنعيد تحميل النسخة المحفوظة');
     var w = navigator.serviceWorker.controller;
     if (!w) return finish('');
     var onMsg = function (e) {
@@ -533,7 +536,7 @@ window.googleTranslateElementInit=function(){new google.translate.TranslateEleme
     };
     navigator.serviceWorker.addEventListener('message', onMsg);
     w.postMessage({ type: 'AFRICA_REFRESH' });
-    setTimeout(function () { finish(''); }, 12000);
+    setTimeout(function () { finish(''); }, 9000);
   }
 
   function release() {
@@ -556,6 +559,8 @@ window.googleTranslateElementInit=function(){new google.translate.TranslateEleme
       var wait = Math.max(0, 1500 - (Date.now() - t0));
       setTimeout(function () { hideBigFive(); location.reload(); }, wait);
     }
+    /* offline: never wait on a network that is not there, reopen the saved copy at once */
+    if (navigator.onLine === false) return finish('مفيش نت — بنعيد تحميل النسخة المحفوظة');
     var w = navigator.serviceWorker.controller;
     if (!w) return finish('');
     var onMsg = function (e) {
@@ -568,7 +573,7 @@ window.googleTranslateElementInit=function(){new google.translate.TranslateEleme
     };
     navigator.serviceWorker.addEventListener('message', onMsg);
     w.postMessage({ type: 'AFRICA_REFRESH' });
-    setTimeout(function () { finish(''); }, 12000);
+    setTimeout(function () { finish(''); }, 9000);
   }
 
   function initPull() {
@@ -782,4 +787,52 @@ window.googleTranslateElementInit=function(){new google.translate.TranslateEleme
     window.addEventListener('resize', pos, { passive: true });
   } catch (e) {}
 })();
-</script></body></html>
+</script>
+<script id="africa-pack-driver">
+/* Offline pack driver.
+   The pack is built in short steps: the page asks for one step, the worker does a bounded slice,
+   replies, and the page asks again. A step that is cut off costs nothing because every stored
+   piece is skipped next time, and nothing is marked complete until everything is on the device.
+   No button, no spinner, no waiting on screen. */
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  var done = false, busy = false, timer = null, fails = 0;
+  function later(ms) { clearTimeout(timer); timer = setTimeout(tick, ms); }
+  function tick() {
+    if (done || busy) return;
+    if (navigator.onLine === false) return;          /* resumes on the next launch or when online fires */
+    var w = navigator.serviceWorker.controller;
+    if (!w) return;
+    busy = true;
+    try { w.postMessage({ type: 'AFRICA_PACK_STEP' }); } catch (e) { busy = false; return; }
+    later(45000);                                     /* safety net if the worker is stopped mid-step */
+  }
+  function nudge(ms) { if (!done) later(ms); }
+  navigator.serviceWorker.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.type === 'AFRICA_PACK_DONE') { done = true; busy = false; clearTimeout(timer); return; }
+    if (d.type === 'AFRICA_PACK_INCOMPLETE' || d.type === 'AFRICA_PACK_RESULT') {
+      busy = false;
+      var r = d.result || d;
+      if (r && r.done) { done = true; clearTimeout(timer); return; }
+      if (r && r.busy) { later(900); return; }        /* another driver is already working */
+      fails++;
+      var wait = Math.min(300000, 600 * Math.pow(2, Math.min(fails, 9)));
+      later(wait);
+    }
+  });
+  navigator.serviceWorker.addEventListener('controllerchange', function () { fails = 0; nudge(700); });
+  window.addEventListener('online', function () { fails = 0; nudge(1200); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) nudge(1500); });
+  window.addEventListener('load', function () { nudge(1500); });
+  /* ask for the device to keep the pack instead of evicting it; best effort, never required */
+  try {
+    if (navigator.storage && navigator.storage.persist) {
+      navigator.storage.persist().then(function (granted) {
+        try { localStorage.setItem('africa_persist', granted ? 'granted' : 'denied'); } catch (e) {}
+      }).catch(function () {});
+    }
+  } catch (e) {}
+})();
+</script>
+</body></html>
