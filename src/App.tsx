@@ -185,7 +185,8 @@ function AnimalCard({ a }: { a: Animal }) {
         <div className="fauna-regs">{a.codes.split('').map(c => <span key={c} style={{ background: regionInfo[c]?.color }}>{regionInfo[c]?.ar}</span>)}</div>
         <Facts items={[{ label: 'الانتشار', value: a.reg }, { label: 'البيئة', value: a.hab }, { label: 'الحجم', value: a.size }, { label: 'الغذاء', value: a.diet }]} />
         <Paragraph>{a.note}</Paragraph>
-        {a.n >= 250 && <p className="fauna-refs">تنبيه: الانتشار والبيئة والحجم والغذاء في هذه البطاقة ملخص عام لم يُدقَّق بعد على مصدر لكل نوع، واسم الصورة وترخيصها وحالة IUCN من ويكيبيديا وكومنز.</p>}
+        {a.n >= 401 && <p className="fauna-refs">مصادر هذه البطاقة: حالة IUCN من صفحة التقييم العالمي للنوع في القائمة الحمراء، وملحق CITES من ملاحق CITES السارية من 5 مارس 2026 (وإن لم يظهر ملحق فمعناه أنني لم أجد إدراجًا في بحثي لا أنه تأكيد رسمي بعدم الإدراج)، والانتشار والبيئة والحجم والغذاء من ويكيبيديا الإنجليزية وصفحة IUCN، والصورة من صفحة ملفها في كومنز.</p>}
+        {a.n >= 250 && a.n < 401 && <p className="fauna-refs">تنبيه: الانتشار والبيئة والحجم والغذاء في هذه البطاقة ملخص عام لم يُدقَّق بعد على مصدر لكل نوع، واسم الصورة وترخيصها وحالة IUCN من ويكيبيديا وكومنز.</p>}
         <AnatomySection a={a} />
     </RecommendationCard>;
 }
@@ -198,7 +199,7 @@ function Gallery() {
     const qq = q.trim().toLowerCase();
     const list = animals.filter(a => (g === 'all' || a.g === g) && (!qq || [a.ar, a.en, a.lat, a.hab, a.reg, a.note, a.diet].join(' ').toLowerCase().includes(qq)));
     return <Group label={loaded ? `${animals.length} بطاقة: ${animals.filter(x => !OVERVIEW_LATS.has(x.lat)).length} نوعًا (عدد مؤقت بعد فحص GBIF) + ${animals.filter(x => OVERVIEW_LATS.has(x.lat)).length} بطاقة نظرة عامة` : 'جارٍ تحميل البطاقات…'} heading="بطاقات تعريف الحيوانات">
-        <Paragraph>بطاقة لكل حيوان: صورة، الاسم بالعربية والإنجليزية واللاتينية، درجة الخطر على الإنسان، مناطق الانتشار، البيئة، الحجم، الغذاء، ومرجع علمي. حالة IUCN وملحق CITES منقولة من صندوق المعلومات في ويكيبيديا وقد تتأخر عن آخر تحديث رسمي، وغيابها يعني أن المرجع لم يذكرها. الدفعات التالية تضيف أنواعًا أخرى.</Paragraph>
+        <Paragraph>بطاقة لكل حيوان: صورة، الاسم بالعربية والإنجليزية واللاتينية، درجة الخطر على الإنسان، مناطق الانتشار، البيئة، الحجم، الغذاء، ومرجع علمي. في البطاقات الأقدم (حتى رقم 400) حالة IUCN وملحق CITES منقولة من صندوق المعلومات في ويكيبيديا وقد تتأخر عن آخر تحديث رسمي، وغيابها يعني أن المرجع لم يذكرها. أما البطاقات من 401 فصاعدًا فقد قُرئت حالتها على المصدر الرسمي، ويُذكر ذلك في كل بطاقة. الدفعات التالية تضيف أنواعًا أخرى.</Paragraph>
         <input className="fauna-search" type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="ابحث باسم الحيوان أو بيئته أو الاسم الإنجليزي أو اللاتيني" aria-label="بحث في الحيوانات" />
         <div className="fauna-filter" role="group" aria-label="تصفية حسب المجموعة">
             {groups.map(x => <button type="button" key={x.id} className="fauna-chip" aria-pressed={g === x.id} onClick={() => setG(x.id)}>{x.label}<span>{x.id === 'all' ? animals.length : animals.filter(a => a.g === x.id).length}</span></button>)}
