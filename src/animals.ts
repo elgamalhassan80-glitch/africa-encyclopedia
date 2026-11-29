@@ -1025,8 +1025,8 @@ const raw:Omit<Animal,'photo'>[]=[
 "diet": "أسماك",
 "note": "مفترس شرس بأسنان حادة، ويصطاد بالنظر.",
 "lic": "CC BY-SA 4.0",
-"artist": "Cedricguppy - Loury Cédric",
-"file": "Hydrocynus_goliath_-_Poisson-chien_-_Aqua_porte_Dorée_06.JPG",
+"artist": "Totti",
+"file": "Hydrocynus_vittatus_Gifu.jpg",
 "wiki": "Tigerfish"
 },
 {
