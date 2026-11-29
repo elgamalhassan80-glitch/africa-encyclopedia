@@ -18,6 +18,7 @@ import elephantHeart from './photos/anatomy/elephant-heart.jpg';
 import elephantSkulls from './photos/anatomy/elephant-skulls.jpg';
 import elephantSpoor from './photos/anatomy/elephant-spoor.jpg';
 import whiterhinoSkulls from './photos/anatomy/whiterhino-skulls.jpg';
+import blackrhinoOrgans from './photos/anatomy/black-rhino-organs.jpg';
 import blackrhinoSkeleton from './photos/anatomy/blackrhino-skeleton.jpg';
 import blackrhinoSkull from './photos/anatomy/blackrhino-skull.jpg';
 import blackrhinoHornsPage from './photos/anatomy/blackrhino-horns-page.png';
@@ -320,11 +321,21 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
   'Diceros bicornis': {
     status: {
       skeleton: S('ok', 'هيكل كامل موسوم أدناه + جمجمة بقرنيها'),
-      internal: S('pending', 'لم يُضف بعد'),
+      internal: S('partial', 'رسم أعضاء بتعليقات غوردون اليدوية (تشريح 1778): كبد ومعدة ولسان وطحال؛ بقية الأعضاء قيد الإضافة'),
       external: S('partial', 'جمجمة بقرنيها الكيراتينيين + لوحة قرون موصوفة في نص صفحتها (PZSL 1889) + لوحة Lydekker المقارنة للشفة القابضة'),
       tracks: S('partial', 'لوحة Stigand (أثر «وحيد قرن» ذكر في رمل صلب؛ النوع من سياق فصل الكتاب)'),
     },
     figures: [
+      {
+        img: blackrhinoOrgans,
+        cap: 'أعضاء وحيد قرن أسود رسمها روبرت ياكوب غوردون من تشريح ثور نُكّته في 2 نوفمبر 1778 عند نهر غامكا (إقليم الكاب، جنوب أفريقيا)؛ يُسنده فهرس رايكس إلى D. b. bicornis، وهو استعمال فهرسي تاريخي للاسم الثلاثي قد يخالف التصنيفات الحالية. كل عضو مسمّى بتعليق غوردون اليدوي الهولندي على الورقة نفسها: الكبد برؤيتين (A وB «من الجهة السفلى») ودوّن أنه «ثلاثة فصوص كلها مشقوقة، 28 بوصة، ولا مرارة له»؛ والمعدة («الكرش الأول» وكان مليئًا بأغصان وأوراق ممضوغة كما دوّن)؛ واللسان مع تفصيل لباطن طرفه؛ والطحال («بني اللون»، دوّن طوله 3 أقدام و9 بوصات وعرضه 8 بوصات). نصفا الورقة المطوية الأصلية (أطلس غوردون، متحف رايكس RP-T-1914-17-208) رُتّبا عموديًا ووُجّها لتُقرأ الكتابة أفقيًا. النقاط المرقمة وأسماؤها بالعربية واللاتينية في القائمة أسفل الصورة',
+        credit: 'R. J. Gordon (1778), Gordon Atlas, Rijksmuseum RP-T-1914-17-208', lic: 'ملك عام',
+        src: 'https://www.rijksmuseum.nl/en/collection/object/Diceros-bicornis-bicornis-Rhinoceros-organs--cf6dc519add33c6053794e89fdb7bcb7',
+        labels: [
+          L(71.1, 23.4, 'الكبد (من الجهة السفلى)', 'Hepar'), L(71.1, 67.6, 'المعدة (الكرش الأول)', 'Gaster'),
+          L(25, 68.5, 'اللسان', 'Lingua'), L(53.3, 89.2, 'الطحال', 'Splen'),
+        ],
+      },
       {
         img: blackrhinoSkeleton,
         cap: 'هيكل وحيد القرن الأسود كامل (المتحف الإقليمي للتاريخ الطبيعي، بوبانسوار). النقاط المرقمة على أهم العظام وأسماؤها بالعربية واللاتينية في القائمة أسفل الصورة',
