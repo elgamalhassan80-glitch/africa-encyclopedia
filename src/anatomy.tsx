@@ -38,6 +38,7 @@ import hippoSkinExudate from './photos/anatomy/hippo-skin-exudate.png';
 import crocodileSkeleton from './photos/anatomy/crocodile-skeleton.jpg';
 import crocodileSpoorPlate from './photos/anatomy/crocodile-spoor-plate.jpg';
 import crocodileViscera from './photos/anatomy/crocodile-viscera-geoffroy.jpg';
+import crocodileExternal from './photos/anatomy/crocodile-external.jpg';
 
 export type AnatLabel = { x: number; y: number; ar: string; la: string };
 export type AnatFigure = { img: string; cap: string; credit: string; lic: string; src: string; labels?: AnatLabel[] };
@@ -529,7 +530,7 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
     status: {
       skeleton: S('ok', 'هيكل كامل موسوم أدناه'),
       internal: S('partial', 'لوحة أحشاء بمفتاح Geoffroy (1803): رئتان وتأمور وكبد ومعدة وأمعاء؛ القلب وبقية الأعضاء قيد الإضافة'),
-      external: S('pending', 'لم يُضف بعد — يُكتفى حاليًا بالهيكل الموسوم'),
+      external: S('partial', 'صورة خارجية موسومة (تشوبي): أسنان متداخلة وعين وحراشف ظهرية وعرف ذيل وقدم خلفية'),
       tracks: S('ok', 'لوحة Stigand (أثر القدم الخلفية)'),
     },
     figures: [
@@ -556,6 +557,18 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
           L(40.0, 47.2, 'فصّا الكبد (C)', 'Lobi hepatis'), L(33.6, 56.8, 'العضلات الحجابية (D)', 'Mm. diaphragmatici'),
           L(48.7, 61.1, 'المعدة (E)', 'Gaster'), L(51.4, 76.4, 'القناة المعوية (F)', 'Canalis intestinalis'),
           L(66.0, 26.8, 'القص وعضلاته من الداخل (G)', 'Sternum'),
+        ],
+      },
+      {
+        img: crocodileExternal,
+        cap: 'تمساح نيل في ضوء الصباح (منتزه تشوبي الوطني، بوتسوانا). النقاط المرقمة على ملامح خارجية ظاهرة في الصورة نفسها وأسماؤها بالعربية واللاتينية في القائمة أسفل الصورة',
+        credit: 'Diego Delso (delso.photo)', lic: 'CC BY-SA 4.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Cocodrilo_del_Nilo_(Crocodylus_niloticus),_parque_nacional_de_Chobe,_Botsuana,_2018-07-28,_DD_86.jpg',
+        labels: [
+          L(23.5, 71, 'الأسنان المتداخلة ظاهرة والفم مغلق', 'Dentes interdigitati'), L(35.5, 55, 'العين', 'Oculus'),
+          L(47, 42, 'صفوف الحراشف الظهرية المدرعة', 'Osteodermata dorsalia'),
+          L(14, 53, 'أشواك عرف الذيل المزدوج', 'Crista caudalis'),
+          L(85.5, 72, 'القدم الخلفية بأصابعها المخلبية', 'Pes posterior'),
         ],
       },
       {
