@@ -690,7 +690,7 @@ export function App() {
         <nav className="file-nav" aria-label="الأقسام">
             <HomeLink />
             {sections.map(s => s.to === '/'
-                ? <div key={s.to + s.label} onClick={() => setTimeout(() => document.getElementById('overview-content')?.scrollIntoView({ behavior: 'smooth' }), 60)}><NavLink to={s.to} end={s.end}>{s.label}</NavLink></div>
+                ? <div key={s.to + s.label} onClick={() => setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 60)}><NavLink to={s.to} end={s.end}>{s.label}</NavLink></div>
                 : <NavLink key={s.to + s.label} to={s.to} end={s.end}>{s.label}</NavLink>)}
         </nav>
         <div id="overview-content" aria-hidden="true" />
