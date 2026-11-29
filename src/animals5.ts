@@ -485,7 +485,8 @@ const raw:Animal2[]=[
  "lic": "Public domain",
  "artist": "Description de l'Égypte",
  "file": "nile-labeo.jpg",
- "wiki": "Labeo_niloticus"
+ "wiki": "Labeo_niloticus",
+ "fit": "contain"
 },{
  "n": 375,
  "g": "birds",

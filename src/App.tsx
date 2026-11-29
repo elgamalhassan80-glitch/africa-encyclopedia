@@ -172,7 +172,7 @@ const wikiUrl = (w: string) => 'https://en.wikipedia.org/wiki/' + encodeURICompo
 
 function AnimalCard({ a }: { a: Animal }) {
     return <RecommendationCard number={a.n} title={a.ar} eyebrow={groups.find(x => x.id === a.g)?.label}
-        photos={[{ src: a.photo, alt: `${a.ar}، ${a.en}`, fit: 'cover' }]}
+        photos={[{ src: a.photo, alt: `${a.ar}، ${a.en}`, fit: a.fit || 'cover', background: a.fit === 'contain' ? '#f5f1e6' : undefined }]}
         photoCredit={`صورة: ${a.artist}، ${a.lic}`}
         links={[{ label: 'مصدر الصورة', href: 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(a.file.replace(/ /g, '_')) }, { label: 'المرجع العلمي', href: wikiUrl(a.wiki) }, ...(a.hunt ? [{ label: 'فيديو صيد فعلي (سنة نشر الفيديو ' + a.hunt.y + ') — ' + a.hunt.c, href: 'https://www.youtube.com/watch?v=' + a.hunt.v }] : [])]}>
         <p className="fauna-lat"><bdi dir="ltr">{a.en}</bdi> · <bdi dir="ltr"><em>{a.lat}</em></bdi></p>

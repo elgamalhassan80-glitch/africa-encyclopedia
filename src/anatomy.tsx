@@ -100,6 +100,8 @@ import latimeriaXray from './photos/anatomy/latimeria-xray-raredon.jpg';
 
 import pythonSkull from './photos/anatomy/african-rock-python-skull-gadow-1911.jpg';
 
+import wildcatSkull from './photos/anatomy/african-wildcat-skull-wiesbaden.jpg';
+
 export type AnatLabel = { x: number; y: number; ar: string; la: string; tx?: number; ty?: number };
 export type AnatFigure = { img: string; cap: string; credit: string; lic: string; src: string; labels?: AnatLabel[] };
 export type AnatState = 'ok' | 'partial' | 'pending';
@@ -1464,6 +1466,27 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
     refs: [
       { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/African_rock_python' },
       { label: 'ملف الصورة على ويكيميديا كومنز (ملكية عامة)', href: 'https://commons.wikimedia.org/wiki/File:EB1911_Reptiles_-_Skull_of_Python_sebae.jpg' },
+    ],
+  },
+  'Felis lybica': {
+    status: {
+      skeleton: S('partial', 'الجمجمة فقط (صورة متحفية بلا ترميز للعظام)؛ لم نعثر في بحثنا حتى الآن على رسم هيكل كامل موسوم حر الترخيص'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة أثر حرة الترخيص ومؤكدة النوع'),
+    },
+    figures: [
+      {
+        img: wildcatSkull,
+        cap: 'جمجمة القط البري الأفريقي، منظر أمامي، من مجموعة متحف فيسبادن. وصف ملف المصدر يسميها Felis silvestris lybica، وهو الاسم الأقدم للنوع نفسه؛ فمراجعة مجموعة خبراء القطط في الاتحاد الدولي لحفظ الطبيعة (2017) تعدّ Felis lybica نوعاً مستقلاً. موقع جمع العينة غير مذكور في المصدر، ولم نضف أي تسميات للعظام. جمجمة واحدة من منظر واحد فقط.',
+        credit: 'Klaus Rassinger & Gerhard Cammerer, Museum Wiesbaden (2011-03-10)', lic: 'CC BY-SA 3.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Felis_silvestris_lybica_01_MWNH_1347.JPG',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'مجموعة خبراء القطط (IUCN): القط البري الأفريقي', href: 'https://www.catsg.org/living-species-africanwildcat' },
+      { label: 'ملف الصورة على ويكيميديا كومنز (CC BY-SA 3.0)', href: 'https://commons.wikimedia.org/wiki/File:Felis_silvestris_lybica_01_MWNH_1347.JPG' },
     ],
   },
 };
