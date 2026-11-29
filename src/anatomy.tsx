@@ -11,6 +11,7 @@ import leopardTracks from './photos/anatomy/leopard-tracks.jpg';
 import leopardClawmarks from './photos/anatomy/leopard-clawmarks.jpg';
 import leopardStructure from './photos/anatomy/leopard-structure.png';
 import leopardStomach from './photos/anatomy/leopard-stomach-buffon.jpg';
+import leopardUrogenital from './photos/anatomy/leopard-urogenital-buffon.jpg';
 import elephantSkeleton from './photos/anatomy/elephant-skeleton.jpg';
 import elephantHeart from './photos/anatomy/elephant-heart.jpg';
 import elephantSkulls from './photos/anatomy/elephant-skulls.jpg';
@@ -109,7 +110,7 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
   'Panthera pardus': {
     status: {
       skeleton: S('ok', 'هيكل كامل موسوم أدناه'),
-      internal: S('partial', 'لوحة معدة مفتوحة بمفتاح وصف بوفون/دوبانتون (1761)؛ بقية الأعضاء الداخلية قيد الإضافة'),
+      internal: S('partial', 'لوحتا معدة وحويصلة صفراوية/جهاز بولي وتناسلي أنثوي بمفتاح بوفون (1761)؛ بقية الأعضاء الداخلية قيد الإضافة'),
       external: S('partial', 'رسم ملامح موسوم (نمر قوقازي P. p. tulliana، موضح على الصورة)؛ تغطية خارجية أفريقية مفصلة قيد الإضافة'),
       tracks: S('ok', 'صورة أثر (رواها) + علامات مخالب'),
     },
@@ -138,6 +139,20 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
           L(49, 35.7, 'موضع زاوية الجزء الأيمن (D)', 'Angulus partis dextrae'),
           L(34.5, 33, 'فوهات الغدد الجانبية (G)', 'Ostia glandularum'),
           L(70.8, 33.3, 'فوهات الغدد الجانبية (H)', 'Ostia glandularum'),
+        ],
+      },
+      {
+        img: leopardUrogenital,
+        cap: 'الحويصلة الصفراوية (شكل 1) والجهازان البولي والتناسلي الأنثوي (شكل 2) للنمر — اللوحة XVI من المجلد التاسع لـ«التاريخ الطبيعي» لبوفون (1761). مفتاح الحروف من وصف دوبانتون في المجلد نفسه (ص 192-193): المثانة (C)، الإحليل (E)، المهبل (AB)، عنق الرحم (K) وجسمه (L) وقرناه (M,N)، والمبايض (X,R — سماها النص «testicules» بمصطلح عصره)؛ وشكل 1 حويصلة صفراوية بعنق مطوي (AB). الحيوان المشرَّح أنثى وردت في النص باسم «Panthère» وهي النمر Panthera pardus. الحروف التي لا تظهر على اللوحة أو لا مفتاح نصي لها لم تُوسم. النقاط المرقمة وأسماؤها في القائمة أسفل الصورة',
+        credit: 'Buffon, Histoire naturelle t. IX (1761), Iconographia Zoologica UvA', lic: 'ملك عام',
+        src: 'https://commons.wikimedia.org/wiki/File:Felis_pardus_-_anatomie_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ22100139.tif',
+        labels: [
+          L(77.3, 41.2, 'المثانة (C)', 'Vesica urinaria'), L(65.8, 59.3, 'الإحليل (E)', 'Urethra'),
+          L(51.5, 41.1, 'جسم الرحم (L)', 'Corpus uteri'), L(51.5, 45, 'عنق الرحم (K)', 'Cervix uteri'),
+          L(51.1, 54.7, 'المهبل (AB)', 'Vagina'), L(46.8, 29.5, 'قرن الرحم (M)', 'Cornu uteri'),
+          L(32.6, 20.7, 'المبيض (X؛ «testicule» في النص)', 'Ovarium'),
+          L(76, 64, 'الحويصلة الصفراوية (شكل 1)', 'Vesica biliaris'),
+          L(76.7, 72, 'عنق الحويصلة المطوي (AB)', 'Ductus cysticus'),
         ],
       },
       {
@@ -174,6 +189,7 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
       { label: 'رسم ملامح النمر القوقازي (ويكيميديا كومنز)', href: 'https://commons.wikimedia.org/wiki/File:Caucasian-leopard-structure-full.png' },
       { label: 'لوحة معدة النمر، بوفون 1761 (ويكيميديا كومنز/جامعة أمستردام)', href: 'https://commons.wikimedia.org/wiki/File:Felis_pardus_-_anatomie_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ22100137.tif' },
       { label: 'نص بوفون «التاريخ الطبيعي» المجلد التاسع - مفتاح اللوحة ص 180 (أرشيف الإنترنت)', href: 'https://archive.org/details/BIUSante_pharma_006262x09' },
+      { label: 'لوحة الحويصلة الصفراوية والجهاز الأنثوي، بوفون 1761 (ويكيميديا كومنز/جامعة أمستردام)', href: 'https://commons.wikimedia.org/wiki/File:Felis_pardus_-_anatomie_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ22100139.tif' },
     ],
   },
   'Loxodonta africana': {
