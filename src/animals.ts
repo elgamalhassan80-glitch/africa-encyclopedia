@@ -247,7 +247,7 @@ import p246 from './photos/achatina-achatina.jpg';
 import p247 from './photos/dung-beetle.jpg';
 import p248 from './photos/oecophylla-longinoda.jpg';
 import p249 from './photos/macrotermes-bellicosus.jpg';
-export type Animal={n:number;g:string;ar:string;en:string;lat:string;codes:string;dg:number;iucn:string;cites:string;reg:string;hab:string;size:string;diet:string;note:string;lic:string;artist:string;file:string;wiki:string;photo:string};
+export type Animal={n:number;g:string;ar:string;en:string;lat:string;codes:string;dg:number;iucn:string;cites:string;reg:string;hab:string;size:string;diet:string;note:string;lic:string;artist:string;file:string;wiki:string;hunt?:{v:string;y:string;c:string};photo:string};
 const raw:Omit<Animal,'photo'>[]=[
 {
 "iucn": "EN",
@@ -267,7 +267,8 @@ const raw:Omit<Animal,'photo'>[]=[
 "lic": "CC BY-SA 4.0",
 "artist": "Giles Laurent",
 "file": "178_Male_African_bush_elephant_in_Etosha_National_Park_Photo_by_Giles_Laurent.jpg",
-"wiki": "African_bush_elephant"
+"wiki": "African_bush_elephant",
+"hunt": { "v": "gI8kkZ3coXw", "y": "2026", "c": "The Safari Film Company" }
 },
 {
 "iucn": "VU",
@@ -287,7 +288,8 @@ const raw:Omit<Animal,'photo'>[]=[
 "lic": "CC BY-SA 4.0",
 "artist": "Giles Laurent",
 "file": "020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg",
-"wiki": "Lion"
+"wiki": "Lion",
+"hunt": { "v": "SXuV15uGHvs", "y": "2024", "c": "BoschNel Safaris" }
 },
 {
 "iucn": "VU",
@@ -307,7 +309,8 @@ const raw:Omit<Animal,'photo'>[]=[
 "lic": "CC BY-SA 4.0",
 "artist": "Sumeet Moghe",
 "file": "African_leopard_male_(cropped).jpg",
-"wiki": "Leopard"
+"wiki": "Leopard",
+"hunt": { "v": "c3U2BOsRwxk", "y": "2025", "c": "Huntersinc" }
 },
 {
 "iucn": "VU",
@@ -367,7 +370,8 @@ const raw:Omit<Animal,'photo'>[]=[
 "lic": "CC BY-SA 4.0",
 "artist": "Muhammad Mahdi Karim",
 "file": "Portrait_Hippopotamus_in_the_water.jpg",
-"wiki": "Hippopotamus"
+"wiki": "Hippopotamus",
+"hunt": { "v": "Q97_eGKkYTc", "y": "2024", "c": "Pedro Ampuero Hunting Adventures" }
 },
 {
 "iucn": "NT",
@@ -387,7 +391,8 @@ const raw:Omit<Animal,'photo'>[]=[
 "lic": "CC BY-SA 4.0",
 "artist": "Giles Laurent",
 "file": "109_Male_White_rhinoceros_walking_in_the_Kalahari_Desert_of_Namibia_Photo_by_Giles_Laurent.jpg",
-"wiki": "White_rhinoceros"
+"wiki": "White_rhinoceros",
+"hunt": { "v": "-YEmJEI5rIM", "y": "2024", "c": "African Safari Films" }
 },
 {
 "iucn": "CR",
@@ -447,7 +452,8 @@ const raw:Omit<Animal,'photo'>[]=[
 "lic": "CC BY-SA 4.0",
 "artist": "Charles J. Sharp",
 "file": "African_buffalo_(Syncerus_caffer_caffer)_male_with_cattle_egret.jpg",
-"wiki": "African_buffalo"
+"wiki": "African_buffalo",
+"hunt": { "v": "UMBFx1xz_6I", "y": "2025", "c": "BoschNel Safaris" }
 },
 {
 "iucn": "LC",
@@ -867,7 +873,8 @@ const raw:Omit<Animal,'photo'>[]=[
 "lic": "CC BY-SA 2.0",
 "artist": "Dewet",
 "file": "NileCrocodile.jpg",
-"wiki": "Nile_crocodile"
+"wiki": "Nile_crocodile",
+"hunt": { "v": "37KDUTYw4sE", "y": "2025", "c": "Pedro Ampuero Hunting Adventures" }
 },
 {
 "iucn": "LC",

@@ -49,7 +49,7 @@ export const ACCESS_LABEL: Record<LibAccess, string> = {
 
 export const atlasLibraryIntro = 'قسم جامع للخرائط والأرشيفات والكتب المتخصصة في أفريقيا. كل مصدر مذكور هنا فُتح ورُوجِع قبل إدراجه، مع بيان المؤسسة والفترة واللغة ونوع الوصول. المواد المتاحة قانونًا للتحميل لها رابط مباشر، والمواد المحمية لها صفحة الاطلاع أو الفهرس بدل إعادة النشر.';
 
-export const atlasLibraryNote = 'هذه الدفعة الأولى: 31 مصدرًا موثقًا و24 مادة محددة (خريطة أو كتابًا أو وثيقة برابطها المباشر). التوسع مستمر بدفعات حسب الدولة والموضوع والفترة، وأي مصدر أو مادة لم يُتحقق من رابطها لا تُدرج.';
+export const atlasLibraryNote = '32 مصدرًا موثقًا و33 مادة محددة (خريطة أو كتابًا أو وثيقة برابطها المباشر)، على دفعات حسب الدولة والموضوع والفترة. أي مصدر أو مادة لم يُتحقق من رابطها لا تُدرج.';
 
 /* ---------- مواد محددة: خريطة أو كتاب أو وثيقة برابطها المباشر ---------- */
 export type LibItemKind = 'map' | 'book' | 'document' | 'photo' | 'journal' | 'manuscripts';
@@ -95,6 +95,15 @@ export const atlasLibraryItems: AtlasLibraryItem[] = [
     { id: 'persee-cea', collectionId: 'persee', kind: 'journal', title: 'دورية «دفاتر الدراسات الأفريقية» (Cahiers d’Études africaines)', creator: 'مدرسة الدراسات العليا في العلوم الاجتماعية، باريس', date: 'الأرشيف الكامل منذ 1960', lang: 'فرنسية', url: 'https://www.persee.fr/collection/cea' },
     { id: 'ajol-african-zoology', collectionId: 'ajol', kind: 'journal', title: 'دورية «علم الحيوان الأفريقي» (African Zoology)', creator: 'جمعية علم الحيوان لجنوب أفريقيا', date: 'أعداد حتى 2026', lang: 'إنجليزية', note: 'بعض المقالات مجاني وبعضها مدفوع حسب العدد.', url: 'https://www.ajol.info/index.php/az' },
     { id: 'scielo-sajs', collectionId: 'scielo-za', kind: 'journal', title: 'المجلة الجنوب أفريقية للعلوم (South African Journal of Science)', creator: 'أكاديمية العلوم الجنوب أفريقية', date: 'وصول حر؛ الأعداد حتى 2025', lang: 'إنجليزية', note: 'دورية متعددة التخصصات تصدر كل شهرين.', url: 'https://www.scielo.org.za/j/sajs/' },
+    { id: 'ia-roudh-el-kartas', collectionId: 'internet-archive', kind: 'book', title: 'روض القرطاس في أخبار ملوك المغرب وتاريخ مدينة فاس (Roudh el-Kartas)', creator: 'ابن أبي زرع الفاسي؛ ترجمة بومييه الفرنسية', date: '1860', lang: 'فرنسية', rights: 'نسخة ممسوحة؛ العمل منقضي الحقوق.', url: 'https://archive.org/details/roudhelkartashis00ibnauoft' },
+    { id: 'ia-monteiro-angola', collectionId: 'internet-archive', kind: 'book', title: 'أنغولا ونهر الكونغو (Angola and the River Congo)، المجلد الأول', creator: 'جواكيم جون مونتيرو', date: '1875 (ماكميلان، لندن)', lang: 'إنجليزية', rights: 'نسخة ممسوحة؛ العمل منقضي الحقوق.', url: 'https://archive.org/details/angolarivercongo001mont' },
+    { id: 'ia-livingstone-zambesi', collectionId: 'internet-archive', kind: 'book', title: 'قصة بعثة إلى الزمبيزي وروافده (Narrative of an Expedition to the Zambesi)', creator: 'ديفيد وتشارلز ليفينغستون', date: '1865', lang: 'إنجليزية', rights: 'نسخة ممسوحة؛ العمل منقضي الحقوق.', note: 'رحلة 1858–1864: الزمبيزي وبحيرتا شيروا ونياسا.', url: 'https://archive.org/details/narrativeofexpe00livi' },
+    { id: 'ia-description-egypte', collectionId: 'internet-archive', kind: 'book', title: 'وصف مصر (Description de l’Égypte)', creator: 'لجنة العلوم والفنون في الحملة الفرنسية على مصر', date: '1809', lang: 'فرنسية', rights: 'نسخة ممسوحة؛ العمل منقضي الحقوق.', note: 'موسوعة وصف مصر متعددة المجلدات من عهد الحملة الفرنسية.', url: 'https://archive.org/details/DescriptiondelE1FranA' },
+    { id: 'ia-burton-first-footsteps', collectionId: 'internet-archive', kind: 'book', title: 'أولى الخطوات في شرق أفريقيا (First Footsteps in East Africa)', creator: 'ريتشارد فرانسيس برتون', date: '1856', lang: 'إنجليزية', rights: 'نسخة ممسوحة؛ العمل منقضي الحقوق.', note: 'رحلة إلى هرر والصومال.', url: 'https://archive.org/details/firstfootstepsi00burtgoog' },
+    { id: 'ia-kingsley-west-africa', collectionId: 'internet-archive', kind: 'book', title: 'رحلات في غرب أفريقيا (Travels in West Africa)', creator: 'ماري كينغسلي', date: '1897', lang: 'إنجليزية', rights: 'نسخة ممسوحة؛ العمل منقضي الحقوق.', note: 'الكونغو الفرنسي وجزر كوريسكو والكاميرون.', url: 'https://archive.org/details/travelsinwestafr00kinguoft' },
+    { id: 'ia-andersson-ngami', collectionId: 'internet-archive', kind: 'book', title: 'بحيرة نغامي (Lake Ngami): أربع سنوات من الاستكشاف في الجنوب الغربي الأفريقي', creator: 'تشارلز جون أندرسون', date: '1857', lang: 'إنجليزية', rights: 'نسخة ممسوحة؛ العمل منقضي الحقوق.', url: 'https://archive.org/details/lakengamiorexpl00ande' },
+    { id: 'ia-bruce-nile', collectionId: 'internet-archive', kind: 'book', title: 'رحلات لاكتشاف منبع النيل (Travels to Discover the Source of the Nile)، المجلد الأول', creator: 'جيمس بروس', date: '1790', lang: 'إنجليزية', rights: 'نسخة ممسوحة؛ العمل منقضي الحقوق.', note: 'إثيوبيا ومنبع النيل الأزرق.', url: 'https://archive.org/details/travelstodiscove01bruc' },
+    { id: 'sm-sultan-fadl-letter', collectionId: 'sudan-memory', kind: 'manuscripts', title: 'رسالة من السلطان محمد الفضل إلى أهل جبل الحلة', creator: 'السلطان محمد الفضل (سلطنة دارفور)؛ الأصل في الأرشيف الوطني السوداني', date: 'لا يذكر السجل تاريخًا', lang: 'عربية', note: 'صفحة اطلاع بمعاينة الصورة ووصفها؛ من مجموعة مخطوطات الأرشيف الوطني السوداني.', url: 'https://www.sudanmemory.org/image/NRO-4000033/1/LOG_0000/' },
     { id: 'lens-pra-river-1890s', collectionId: 'africa-lens', kind: 'photo', title: '«رجل الطب يخاطب روح الفتيش نيابة عن نساء قرية على نهر برا» — ساحل الذهب', creator: 'مكتب المستعمرات البريطاني (CO 1069/34)', date: 'تسعينيات القرن 19', lang: 'إنجليزية', rights: 'رخصة الحكومة المفتوحة OGL v1.0.', note: 'التعليق هو الوصف الأصلي في الأرشيف، وغانا الحالية هي موضع الصورة.', url: 'https://commons.wikimedia.org/wiki/File:The_National_Archives_UK_-_CO_1069-34-87-1-001.jpg' },
 ];
 
@@ -339,6 +348,16 @@ export const atlasLibraryEntries: AtlasLibraryEntry[] = [
         lang: 'إنجليزية',
         access: 'mixed',
         url: 'https://nai.uu.se/',
+    },
+    {
+        id: 'sudan-memory', ar: 'ذاكرة السودان (Sudan Memory)', en: 'Sudan Memory',
+        group: 'archives', org: 'شراكة بين الأرشيف الوطني السوداني ومؤسسات تراثية أهلية',
+        scope: 'مشروع ترقيم انطلق في 2018 لإنقاذ مواد من مجموعات عامة وخاصة سودانية مهددة بالضياع: مخطوطات يعود بعضها للقرن 16، وصحفًا ومجلات وصورًا ووثائق من العهد المهدي، مع صفحة اطلاع لكل مادة بوصفها وبياناتها.',
+        period: 'من القرن 16 حتى القرن 20', lang: 'عربية وإنجليزية', access: 'view',
+        accessNote: 'المواد للاطلاع على الموقع؛ إعادة الاستخدام التجاري مقيدة حسب صفحة الحقوق في الموقع.',
+        context: 'الأصول محفوظة لدى المؤسسات السودانية المالكة، والموقع يعرض النسخ الرقمية بالاتفاق معها.',
+        countries: ['السودان'],
+        url: 'https://www.sudanmemory.org/',
     },
     {
         id: 'internet-archive', ar: 'أرشيف الإنترنت: كلاسيكيات أفريقية الممسوحة', en: 'Internet Archive — scanned Africana classics',

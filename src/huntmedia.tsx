@@ -45,6 +45,11 @@ const videos: HVideo[] = [
         credit: 'Zdravko Pečar', license: 'CC BY-SA 4.0', source: 'https://commons.wikimedia.org/wiki/File:Zdravko_Pe%C4%8Dar_-_Elephant_Hunt.mpg', when: '1970',
     },
     {
+        kind: 'embed', verified: true, yt: 'gI8kkZ3coXw', title: 'الفيل — صيد فيل حديث في منطقة زامبيزي (كابريفي سابقًا) مع Ndumo Safaris (٢٢:٥٤)',
+        note: 'فيلم صيد كامل من قناة The Safari Film Company الرسمية (يناير ٢٠٢٦): تتبع فيل في منطقة زامبيزي بناميبيا والتصويب عليه. تحققنا من المحتوى إطارًا بإطار. المشاهدة عبر مشغّل يوتيوب الرسمي وتحتاج إنترنت.',
+        credit: 'The Safari Film Company', source: 'https://www.youtube.com/watch?v=gI8kkZ3coXw', when: '2026',
+    },
+    {
         kind: 'embed', verified: true, yt: 'SXuV15uGHvs', title: 'الأسد — صيد أسد مع BoschNel Safaris',
         note: 'حلقة من قناة الشركة الرسمية على يوتيوب (شركة صيد مرخّصة في جنوب أفريقيا). المشاهدة داخل الموقع عبر مشغّل يوتيوب الرسمي.',
         credit: 'BoschNel Safaris', source: 'https://www.youtube.com/watch?v=SXuV15uGHvs', when: '2024',
@@ -55,15 +60,14 @@ const videos: HVideo[] = [
         credit: 'BoschNel Safaris', source: 'https://www.youtube.com/watch?v=UMBFx1xz_6I', when: '2025',
     },
     {
-        kind: 'file', src: './hunt/leopard-hunt.mp4', poster: m_leopard,
-        title: 'الفهد — سلخ فهد بعد صيده (ليس مشهد الصيد نفسه)',
-        note: 'محاربون من أشونغمان في أكرا يسلخون فهدًا اصطادوه في الغابة. المقطع يوثّق ما بعد الصيد، لا لحظة الصيد.',
-        credit: 'Ibn Shiraz', license: 'CC BY-SA 4.0', source: 'https://commons.wikimedia.org/wiki/File:A_Leopard_Hunted_and_Skinned_By_Warriors_of_Ashongman_Accra,_Ghana.webm', when: '2021',
+        kind: 'embed', verified: true, yt: 'c3U2BOsRwxk', title: 'الفهد — صيد فهد فعلي في نياسا، موزمبيق (١٤:٤٠)',
+        note: 'من قناة Huntersinc الرسمية (فبراير ٢٠٢٥): رحلة ٢٨ يومًا، طُعم ضربه ذكر كبير، وليلة الصيد حتى إسقاط الفهد. تحققنا من المحتوى إطارًا بإطار (شجرة الطُعم ومشهد ما بعد الرمي ليلًا). المشاهدة عبر مشغّل يوتيوب الرسمي وتحتاج إنترنت.',
+        credit: 'Huntersinc', source: 'https://www.youtube.com/watch?v=c3U2BOsRwxk', when: '2025',
     },
     {
-        kind: 'embed', verified: true, yt: 'b11XAcvWEdY', title: 'وحيد القرن — مقطع دعائي قصير (٢:٠٤) من صيد وحيد قرن أبيض مع Witkop Safaris',
-        note: 'مقطع دعائي قصير من رحلة صيد، وليس الحلقة الكاملة: يظهر فيه وحيد القرن بعد الصيد وخلفه فريق الصيد. الفيلم من African Sun Productions ويُعرض عبر مشغّل يوتيوب الرسمي فقط.',
-        credit: 'Witkop Safaris', source: 'https://www.youtube.com/watch?v=b11XAcvWEdY', when: '2023',
+        kind: 'embed', verified: true, yt: '-YEmJEI5rIM', title: 'وحيد القرن — صيد وحيد قرن أبيض فعلي في زولولاند (٢٠:٥٠)',
+        note: 'فيلم كامل من قناة African Safari Films الرسمية (أبريل ٢٠٢٤): صيد وحيد قرن أبيض مع Carlo Engelbrecht Safaris في زولولاند بجنوب أفريقيا، يظهر فيه التصويب بالمنظار على الحيوان. تحققنا من المحتوى إطارًا بإطار. المشاهدة عبر مشغّل يوتيوب الرسمي وتحتاج إنترنت.',
+        credit: 'African Safari Films', source: 'https://www.youtube.com/watch?v=-YEmJEI5rIM', when: '2024',
     },
     {
         kind: 'embed', verified: true, yt: 'Q97_eGKkYTc', title: 'فرس النهر — صيد فرس النهر مع Pedro Ampuero',
@@ -81,10 +85,10 @@ export function HuntMedia() {
     const [open, setOpen] = React.useState(false);
     return <>
         <Heading sub="Real hunting photographs and videos">صور وفيديوهات صيد حقيقية</Heading>
-        <Paragraph>هذا القسم يعرض صور صيد فعلية وصورًا بعد الصيد (١٤ صورة)، ومقاطع فيديو. الصور من أرشيفات مفتوحة (ملك عام) أو بترخيص حر. مقطعا الفيل والفهد محفوظان داخل الموقع بترخيص حر ومحققا الإطارات؛ وخمسة تضمينات يوتيوب (الأسد والجاموس ووحيد القرن وفرس النهر والتمساح) تحقّق تشغيلها وتحتاج إنترنت.</Paragraph>
+        <Paragraph>هذا القسم يعرض صور صيد فعلية وصورًا بعد الصيد (١٤ صورة)، ومقاطع فيديو لصيد فعلي لكل واحد من السبعة الخطيرين. الصور من أرشيفات مفتوحة (ملك عام) أو بترخيص حر. مقطع الفيل (١٩٧٠) محفوظ داخل الموقع بترخيص حر ومحقق الإطارات؛ وسبعة تضمينات يوتيوب حديثة (الفيل ٢٠٢٦ والأسد ٢٠٢٤ والفهد ٢٠٢٥ والجاموس ٢٠٢٥ ووحيد القرن ٢٠٢٤ وفرس النهر ٢٠٢٤ والتمساح ٢٠٢٥) تحقّقنا من تشغيلها ومحتواها إطارًا بإطار، وتحتاج إنترنت.</Paragraph>
         <Callout title="تنبيه قبل العرض" tone="warning">
             <p>الصور والفيديوهات هنا فيها مشاهد صيد حقيقية، وقد تكون صادمة، وبعضها يحتوي دمًا أو جسدًا ميتًا. لا شيء منها يظهر قبل ضغطتك، ولا يوجد تشغيل تلقائي.</p>
-            {!open && <button type="button" className="hunt-open" onClick={() => setOpen(true)}>أظهر المحتوى الصريح (١٤ صورة و٧ مقاطع)</button>}
+            {!open && <button type="button" className="hunt-open" onClick={() => setOpen(true)}>أظهر المحتوى الصريح (١٤ صورة و٨ مقاطع)</button>}
             {open && <button type="button" className="hunt-open" onClick={() => setOpen(false)}>إخفاء المحتوى الصريح</button>}
         </Callout>
         {open && <>
@@ -100,9 +104,9 @@ export function HuntMedia() {
                     : (v.verified
                         ? <div className="hunt-embed"><iframe src={'https://www.youtube-nocookie.com/embed/' + v.yt} title={v.title} loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowFullScreen /></div>
                         : <div className="hunt-pending">هذا المقطع مرشّح من قناة رسمية على يوتيوب ولم يُتحقق بعد من تشغيله ومحتواه كاملًا؛ لا يُنشر داخل الموقع قبل اكتمال التحقق.</div>)}
-                <figcaption><span>{v.title} — {v.note}</span><small>{v.when} · {v.credit}{v.kind === 'file' ? ' · ' + v.license : (v.verified ? ' · يوتيوب — تحقق التشغيل، يحتاج إنترنت' : ' · قيد التحقق — يوتيوب')} · <TextLink href={v.source}>المصدر</TextLink></small></figcaption>
+                <figcaption><span>{v.title} — {v.note}</span><small>{v.kind === 'embed' ? 'سنة نشر الفيديو ' + v.when : v.when} · {v.credit}{v.kind === 'file' ? ' · ' + v.license : (v.verified ? ' · يوتيوب — تحقق التشغيل، يحتاج إنترنت' : ' · قيد التحقق — يوتيوب')} · <TextLink href={v.source}>المصدر</TextLink></small></figcaption>
             </figure>)}</div>
-            <Caption>مقطعا الفيل والفهد محفوظان داخل الموقع ويعملان دون إنترنت. تضمينات يوتيوب الخمسة (الأسد والجاموس ووحيد القرن وفرس النهر والتمساح) تُشاهَد عبر مشغّل يوتيوب الرسمي وتحتاج إنترنت، وليست ضمن الحزمة دون إنترنت.</Caption>
+            <Caption>مقطع الفيل (١٩٧٠) محفوظ داخل الموقع ويعمل دون إنترنت. تضمينات يوتيوب السبعة (الفيل ٢٠٢٦ والأسد والفهد والجاموس ووحيد القرن وفرس النهر والتمساح) تُشاهَد عبر مشغّل يوتيوب الرسمي وتحتاج إنترنت، وليست ضمن الحزمة دون إنترنت. الروابط نفسها موجودة أيضًا داخل بطاقة كل حيوان من السبعة الخطيرين.</Caption>
         </>}
     </>;
 }
