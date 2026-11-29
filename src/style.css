@@ -295,7 +295,10 @@ body { padding-bottom: 76px; }
 .anat-leaders circle { fill: #e8b540; stroke: #14100a; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
 
 /* strip scrolling (page scroll stays instant so scrollbar-thumb dragging tracks the finger directly) */
-.colmap-scroll { -webkit-overflow-scrolling: touch; scroll-behavior: smooth; }
+.colmap-scroll { -webkit-overflow-scrolling: touch; }
+/* one scrollbar only: hide the horizontal strip's own scrollbar (swipe still works) */
+.identity-strip .identity-scroll { scrollbar-width: none; }
+.identity-strip .identity-scroll::-webkit-scrollbar { display: none; }
 /* let vertical swipes over the bottom nav keep scrolling the page */
 .bottom-nav { touch-action: pan-y; }
 /* back-to-top floating arrow (right side, above the bottom nav, under the more-sheet) */
