@@ -1769,26 +1769,6 @@ const raw:Omit<Animal,'photo'>[]=[
 "wiki": "Naked_mole-rat"
 },
 {
-"iucn": "LC",
-"cites": "III",
-"n": 76,
-"g": "mammals",
-"ar": "ذئب الأرض",
-"en": "Aardwolf",
-"lat": "Proteles cristatus",
-"codes": "ES",
-"dg": 0,
-"reg": "شرق وجنوب أفريقيا",
-"hab": "سهول جافة وعشبية",
-"size": "نحو 8 إلى 14 كجم",
-"diet": "أرضة",
-"note": "ضبع صغير يأكل الأرضة، وقد يأكل مئات الآلاف منها في الليلة. وللنوع نفسه بطاقة أحدث بتفاصيل موسعة (رقم 356).",
-"lic": "CC BY 4.0",
-"artist": "Stefan Haag",
-"file": "Aardwolf, Buffalo Springs National Park, Kenya 1.jpg",
-"wiki": "Aardwolf"
-},
-{
 "iucn": "NT",
 "cites": "",
 "n": 77,
@@ -4396,26 +4376,6 @@ const raw:Omit<Animal,'photo'>[]=[
 "artist": "Bernard DUPONT",
 "file": "Cape_gannet_(Morus_capensis)_sideview.jpg",
 "wiki": "Cape_gannet"
-},
-{
-"iucn": "LC",
-"cites": "II",
-"n": 207,
-"g": "birds",
-"ar": "بومة فيريو الكبيرة",
-"en": "Verreaux's eagle-owl",
-"lat": "Ketupa lactea",
-"codes": "WCES",
-"dg": 0,
-"reg": "أفريقيا جنوب الصحراء",
-"hab": "سافانا وغابات",
-"size": "نحو 1.5 إلى 4 كجم",
-"diet": "ثدييات وطيور",
-"note": "من أكبر بوم أفريقيا، وله جفون وردية. الاسم العلمي الحالي Ketupa lactea بعد نقله من جنس Bubo، وللنوع نفسه بطاقة أقدم بالاسم السابق Bubo lacteus (رقم 313).",
-"lic": "CC BY-SA 3.0",
-"artist": "Yathin S Krishnappa",
-"file": "2012-giant-eagle-owl.jpg",
-"wiki": "Verreaux's_eagle-owl"
 },
 {
 "iucn": "NT",

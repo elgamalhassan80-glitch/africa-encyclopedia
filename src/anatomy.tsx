@@ -102,6 +102,10 @@ import pythonSkull from './photos/anatomy/african-rock-python-skull-gadow-1911.j
 
 import wildcatSkull from './photos/anatomy/african-wildcat-skull-wiesbaden.jpg';
 
+import xenopusDigestive from './photos/anatomy/xenopus-laevis-dissection-digestive-dbcls.jpg';
+import xenopusFemale from './photos/anatomy/xenopus-laevis-dissection-female-dbcls.jpg';
+import xenopusMale from './photos/anatomy/xenopus-laevis-dissection-male-dbcls.jpg';
+
 export type AnatLabel = { x: number; y: number; ar: string; la: string; tx?: number; ty?: number };
 export type AnatFigure = { img: string; cap: string; credit: string; lic: string; src: string; labels?: AnatLabel[] };
 export type AnatState = 'ok' | 'partial' | 'pending';
@@ -1487,6 +1491,40 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
     refs: [
       { label: 'مجموعة خبراء القطط (IUCN): القط البري الأفريقي', href: 'https://www.catsg.org/living-species-africanwildcat' },
       { label: 'ملف الصورة على ويكيميديا كومنز (CC BY-SA 3.0)', href: 'https://commons.wikimedia.org/wiki/File:Felis_silvestris_lybica_01_MWNH_1347.JPG' },
+    ],
+  },
+  'Xenopus laevis': {
+    status: {
+      skeleton: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة هيكل عظمي موسومة حرة الترخيص ومؤكدة النوع'),
+      internal: S('partial', 'ثلاثة رسوم توضيحية لتشريح بطني للضفدع المخلبي الأفريقي (الجهاز الهضمي والدوري، والجهاز البولي التناسلي الأنثوي والذكري) بلا تسميات من المصدر؛ لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة أثر حرة الترخيص ومؤكدة النوع'),
+    },
+    figures: [
+      {
+        img: xenopusDigestive,
+        cap: 'الضفدع المخلبي الأفريقي Xenopus laevis بعد التشريح: الجهاز الدوري والهضمي (عنوان المصدر). رسم توضيحي بلا أي تسميات من المصدر ولم نضف عليه تسميات. منظر بطني لضفدع مشرَّح. رسم واحد فقط.',
+        credit: 'DBCLS (تصميم Yukiyo Yamatani حسب صفحة TogoTV)', lic: 'CC BY 4.0',
+        src: 'https://commons.wikimedia.org/wiki/File:202107_Anatomy_of_an_African_clawed_frog_circulatory_and_digestive_systems.svg',
+      },
+      {
+        img: xenopusFemale,
+        cap: 'الضفدع المخلبي الأفريقي Xenopus laevis بعد التشريح: الجهازان البولي والتناسلي لدى الأنثى (عنوان المصدر). رسم توضيحي بلا أي تسميات من المصدر ولم نضف عليه تسميات. منظر بطني لضفدع مشرَّح. أنثى فقط.',
+        credit: 'DBCLS (تصميم Yukiyo Yamatani حسب صفحة TogoTV)', lic: 'CC BY 4.0',
+        src: 'https://commons.wikimedia.org/wiki/File:202107_Anatomy_of_an_African_clawed_frog_female_urinary_and_reproductive_system.svg',
+      },
+      {
+        img: xenopusMale,
+        cap: 'الضفدع المخلبي الأفريقي Xenopus laevis بعد التشريح: الجهازان البولي والتناسلي لدى الذكر (عنوان المصدر). رسم توضيحي بلا أي تسميات من المصدر ولم نضف عليه تسميات. منظر بطني لضفدع مشرَّح. ذكر فقط.',
+        credit: 'DBCLS (تصميم Yukiyo Yamatani حسب صفحة TogoTV)', lic: 'CC BY 4.0',
+        src: 'https://commons.wikimedia.org/wiki/File:202107_Anatomy_of_an_African_clawed_frog_male_urinary_and_reproductive_system.svg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/African_clawed_frog' },
+      { label: 'صفحة المصدر في TogoTV (DBCLS)', href: 'https://doi.org/10.7875/togopic.2021.079' },
+      { label: 'تصنيف ملف كومنز: Xenopus laevis anatomy (CC BY 4.0)', href: 'https://commons.wikimedia.org/wiki/Category:Xenopus_laevis_anatomy' },
     ],
   },
 };
