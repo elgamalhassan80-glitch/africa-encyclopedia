@@ -12,6 +12,7 @@ import leopardClawmarks from './photos/anatomy/leopard-clawmarks.jpg';
 import leopardStructure from './photos/anatomy/leopard-structure.png';
 import leopardStomach from './photos/anatomy/leopard-stomach-buffon.jpg';
 import leopardUrogenital from './photos/anatomy/leopard-urogenital-buffon.jpg';
+import leopardExterior from './photos/anatomy/leopard-exterior.jpg';
 import elephantSkeleton from './photos/anatomy/elephant-skeleton.jpg';
 import elephantExternal from './photos/anatomy/elephant-external.jpg';
 import elephantHeart from './photos/anatomy/elephant-heart.jpg';
@@ -122,7 +123,7 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
     status: {
       skeleton: S('ok', 'هيكل كامل موسوم أدناه'),
       internal: S('partial', 'لوحتا معدة وحويصلة صفراوية/جهاز بولي وتناسلي أنثوي بمفتاح بوفون (1761)؛ بقية الأعضاء الداخلية قيد الإضافة'),
-      external: S('partial', 'رسم ملامح موسوم (نمر قوقازي P. p. tulliana، موضح على الصورة)؛ تغطية خارجية أفريقية مفصلة قيد الإضافة'),
+      external: S('partial', 'صورة نمر أفريقي كامل موسومة (العين، الأذن، الشوارب، الورديات، الكف، الذيل) + رسم ملامح موسوم (نمر قوقازي P. p. tulliana، موضح على الصورة)؛ تفصيلات الأقدام الخلفية قيد الإضافة'),
       tracks: S('ok', 'صورة أثر (رواها) + علامات مخالب'),
     },
     figures: [
@@ -180,6 +181,18 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
         labels: [
           L(46, 42, 'ورديات الفراء', 'Maculae rosaceae'), L(33, 24, 'العين', 'Oculus'),
           L(80, 22, 'تفصيلة طرف الذيل', 'Cauda'), L(10, 72, 'باطن القدم: أربع أصابع ووسادة', 'Planta pedis'),
+        ],
+      },
+      {
+        img: leopardExterior,
+        cap: 'نمر أفريقي (Panthera pardus pardus — التحديد النوعي من عنوان المصدر) يمشي في منتزه كروغر الوطنية بجنوب أفريقيا، أنثى بالغة (تسمى «Tatiana» بحسب المصدر). النقاط المرقمة على المعالم الظاهرة وأسماؤها بالعربية واللاتينية في القائمة أسفل الصورة. الذيل خارج بؤرة التركيز قليلًا لكنه ظاهر بحلقاته المميزة فوُسم؛ الأقدام الخلفية مخفية بالعشب فلم تُوسم',
+        credit: 'Charles J. Sharp (2024)', lic: 'CC BY-SA 4.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Leopard_(Panthera_pardus_pardus)_Kruger.jpg',
+        labels: [
+          L(52.8, 49, 'العين', 'Oculus'), L(52.8, 37.2, 'الأذن', 'Auris'),
+          L(49.2, 57.2, 'الشوارب (الشعيرات الحسية)', 'Vibrissae'),
+          L(65.4, 34.6, 'ورديات الفراء', 'Maculae rosaceae'),
+          L(35.8, 89.8, 'الكف الأمامي', 'Manus'), L(80, 54.8, 'الذيل', 'Cauda'),
         ],
       },
       {
