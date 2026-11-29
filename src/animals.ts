@@ -3088,7 +3088,8 @@ const raw:Omit<Animal,'photo'>[]=[
 "lic": "CC BY-SA 2.0",
 "artist": "Bernard DUPONT",
 "file": "Bontebok_(Damaliscus_pygargus_pygargus)_(30573334994).jpg",
-"wiki": "Bontebok"
+"wiki": "Bontebok",
+"hunt": { "v": "njeWZbo6WI8", "y": "2020", "c": "High Road Hunting" }
 },
 {
 "iucn": "LC",
