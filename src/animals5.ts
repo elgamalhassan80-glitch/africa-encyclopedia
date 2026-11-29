@@ -44,6 +44,11 @@ import r392 from './photos/common-kusimanse.jpg';
 import r393 from './photos/northern-talapoin.jpg';
 import r394 from './photos/suni.jpg';
 import r395 from './photos/dibatag.jpg';
+import r396 from './photos/sooty-mangabey.jpg';
+import r397 from './photos/tree-hyrax.jpg';
+import r398 from './photos/red-legged-sun-squirrel.jpg';
+import r399 from './photos/african-dormouse.jpg';
+import r400 from './photos/slender-mongoose.jpg';
 
 const raw:Animal2[]=[
 {
@@ -911,6 +916,102 @@ const raw:Animal2[]=[
  "fit": "contain",
  "wiki": "Dibatag"
 }
+,{
+ "n": 396,
+ "g": "mammals",
+ "ar": "المنجبي السخامي",
+ "en": "Sooty mangabey",
+ "lat": "Cercocebus atys",
+ "codes": "W",
+ "dg": 0,
+ "iucn": "VU",
+ "cites": "II",
+ "reg": "غرب أفريقيا: من السنغال وغينيا بيساو إلى ليبيريا وساحل العاج",
+ "hab": "غابات مطيرة وغابات ثانوية وأحراج نهرية",
+ "size": "قرد متوسط؛ نحو 40 إلى 55 سم بذيل طويل",
+ "diet": "فاكهة وبذور وحشرات، ويقضي وقتًا طويلًا على الأرض بخلاف معظم القرود",
+ "note": "أكثر المنجبيات اعتمادًا على الأرض؛ تقييمه العالمي «معرض للانقراض» بضغط الصيد وفقدان الغابات، وجميع الرئيسيات مدرجة في ملاحق سايتس (الثاني ما لم تُدرج في الأول).",
+ "lic": "CC0",
+ "artist": "Justin Philbois",
+ "file": "Cercocebus atys 219636002.jpg",
+ "wiki": "Sooty_mangabey"
+},{
+ "n": 397,
+ "g": "mammals",
+ "ar": "الوبر الشجري الجنوبي",
+ "en": "Southern tree hyrax",
+ "lat": "Dendrohyrax arboreus",
+ "codes": "CES",
+ "dg": 0,
+ "iucn": "LC",
+ "cites": "",
+ "reg": "وسط وشرق وجنوب شرق أفريقيا: من الكونغو الديمقراطية وكينيا إلى جنوب أفريقيا",
+ "hab": "غابات وأحراش كثيفة من الساحل حتى 4000 متر",
+ "size": "نحو 40 إلى 60 سم و2 إلى 4.5 كجم",
+ "diet": "أوراق وبراعم ولحاء وفاكهة",
+ "note": "ليلي شجري بخلاف أقاربه الوبرية الصخرية، وصيحاته الليلية الحادة من أشهر أصوات الغابات الأفريقية.",
+ "lic": "CC BY-SA 4.0",
+ "artist": "Haplochromis",
+ "file": "Steppenwald-Baumschliefer im Ruaha NP.jpg",
+ "wiki": "Southern_tree_hyrax"
+},{
+ "n": 398,
+ "g": "mammals",
+ "ar": "السنجاب الشمسي أحمر الساق",
+ "en": "Red-legged sun squirrel",
+ "lat": "Heliosciurus rufobrachium",
+ "codes": "WCE",
+ "dg": 0,
+ "iucn": "LC",
+ "cites": "",
+ "reg": "غرب ووسط وشرق أفريقيا: من السنغال وغامبيا إلى الكونغو الديمقراطية وكينيا وأوغندا",
+ "hab": "غابات وأحراش نهرية وسافانا مشجرة",
+ "size": "نحو 20 إلى 27 سم بذيل كثيف طويل",
+ "diet": "بذور وفاكهة وحشرات",
+ "note": "نهاري النشاط بخلاف كثير من سناجب أفريقيا، ويتميز بأطرافه السفلية المحمرّة التي أخذ منها اسمه.",
+ "lic": "CC BY-SA 4.0",
+ "artist": "Charles J. Sharp",
+ "file": "Red-legged sun squirrel (Heliosciurus rufobrachium).jpg",
+ "wiki": "Red-legged_sun_squirrel"
+},{
+ "n": 399,
+ "g": "mammals",
+ "ar": "القندس الأفريقي الصغير",
+ "en": "Woodland dormouse",
+ "lat": "Graphiurus murinus",
+ "codes": "ES",
+ "dg": 0,
+ "iucn": "LC",
+ "cites": "",
+ "reg": "شرق وجنوب أفريقيا: من إثيوبيا وكينيا إلى زيمبابوي وجنوب أفريقيا",
+ "hab": "غابات وأحراش صخرية، ويتأقلم مع الحدائق والمباني",
+ "size": "قارض صغير نحو 9 إلى 12 سم بذيل منتفش",
+ "diet": "حشرات وفاكهة وبيض صغير",
+ "note": "يدخل في خمود قصير عند البرد أو ندرة الغذاء، وعيناه الكبيرتان تساعدانه على نشاطه الليلي بين الأغصان والصخور.",
+ "lic": "CC BY-SA 3.0",
+ "artist": "Alexeames",
+ "file": "Dormouse.jpg",
+ "wiki": "Woodland_dormouse"
+},{
+ "n": 400,
+ "g": "mammals",
+ "ar": "النمس النحيل الشائع",
+ "en": "Common slender mongoose",
+ "lat": "Galerella sanguinea",
+ "codes": "NWCES",
+ "dg": 0,
+ "iucn": "LC",
+ "cites": "",
+ "reg": "معظم أفريقيا جنوب الصحراء: من موريتانيا والسنغال إلى السودان والصومال وجنوبًا حتى جنوب أفريقيا",
+ "hab": "سافانا وأحراش جافة وتلال صخرية وأطراف غابات",
+ "size": "نمس نحيل نحو 27 إلى 40 سم بذيل أسود الطرف",
+ "diet": "حشرات وقوارض صغيرة وسحالي وطيور وبيض",
+ "note": "يُعرف بطرف ذيله الأسود المميز، ويصطاد منفردًا نهارًا وقد يواجه ثعابين صغيرة بسرعته ومرونته.",
+ "lic": "CC BY-SA 2.0",
+ "artist": "Bernard DUPONT",
+ "file": "Slender Mongoose (Galerella sanguinea) (6026100674).jpg",
+ "wiki": "Slender_mongoose"
+}
 ];
-const photos=[r351,r352,r353,r354,r355,r356,r357,r358,r359,r360,r361,r362,r363,r364,r365,r366,r367,r368,r369,r370,r371,r372,r373,r374,r375,r376,r377,r378,r379,r380,r381,r382,r383,r384,r385,r386,r387,r388,r389,r390,r391,r392,r393,r394,r395];
+const photos=[r351,r352,r353,r354,r355,r356,r357,r358,r359,r360,r361,r362,r363,r364,r365,r366,r367,r368,r369,r370,r371,r372,r373,r374,r375,r376,r377,r378,r379,r380,r381,r382,r383,r384,r385,r386,r387,r388,r389,r390,r391,r392,r393,r394,r395,r396,r397,r398,r399,r400];
 export const animals5=raw.map((o,i)=>({...o,photo:photos[i]}));
