@@ -46,6 +46,7 @@ import { huntPhotos } from './huntphotos';
 import { HuntMedia } from './huntmedia';
 import { slaveryPhotos } from './slaveryphotos';
 import { conflictPhotos } from './conflictphotos';
+import { calendars, calendarsIntro } from './calendars';
 import { SectionPhotos } from './sectionphotoview';
 import { ThematicMaps } from './thematicmaps';
 import { HuntLegal } from './huntlegal';
@@ -452,6 +453,8 @@ function LanguagesPage() {
             <Paragraph>{e.body}</Paragraph>
             <p className="fauna-refs">{e.refs.map((r, i) => <span key={i}>{i > 0 && ' · '}<TextLink href={r.url}>{r.label}</TextLink></span>)}</p>
         </div>)}
+        <Heading sub="Calendars and timekeeping">تقويمات وأنظمة الزمن</Heading>
+        <Paragraph>{calendarsIntro}</Paragraph><EntryList items={calendars} />
         <Heading sub="Major languages">لغات كبرى</Heading>
         {langMajor.map(e => <div className="fauna-order" key={e.ar}>
             <Heading sub={e.en}>{e.ar}</Heading>
