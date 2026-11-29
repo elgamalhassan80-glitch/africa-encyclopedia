@@ -39,6 +39,7 @@ import hippoExternal from './photos/anatomy/hippo-external.jpg';
 import hippoKidneys from './photos/anatomy/hippo-kidneys.jpg';
 import hippoStomach from './photos/anatomy/hippo-stomach.jpg';
 import hippoGordonStomach from './photos/anatomy/hippo-gordon-stomach.jpg';
+import hippoJawsGordon from './photos/anatomy/hippo-jaws-gordon.jpg';
 import hippoStomachBuffonExt from './photos/anatomy/hippo-stomach-buffon-ext.jpg';
 import hippoSkinExudate from './photos/anatomy/hippo-skin-exudate.png';
 import crocodileSkeleton from './photos/anatomy/crocodile-skeleton.jpg';
@@ -46,7 +47,7 @@ import crocodileSpoorPlate from './photos/anatomy/crocodile-spoor-plate.jpg';
 import crocodileViscera from './photos/anatomy/crocodile-viscera-geoffroy.jpg';
 import crocodileExternal from './photos/anatomy/crocodile-external.jpg';
 
-export type AnatLabel = { x: number; y: number; ar: string; la: string };
+export type AnatLabel = { x: number; y: number; ar: string; la: string; tx?: number; ty?: number };
 export type AnatFigure = { img: string; cap: string; credit: string; lic: string; src: string; labels?: AnatLabel[] };
 export type AnatState = 'ok' | 'partial' | 'pending';
 export type AnatStatusItem = { state: AnatState; note: string };
@@ -57,7 +58,7 @@ export type SpeciesAnatomy = {
   refs: { label: string; href: string }[];
 };
 
-const L = (x: number, y: number, ar: string, la: string): AnatLabel => ({ x, y, ar, la });
+const L = (x: number, y: number, ar: string, la: string, tx?: number, ty?: number): AnatLabel => ({ x, y, ar, la, tx, ty });
 const S = (state: AnatState, note: string): AnatStatusItem => ({ state, note });
 
 export const anatomy: Record<string, SpeciesAnatomy> = {
@@ -492,7 +493,7 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
     status: {
       skeleton: S('ok', 'هيكل كامل موسوم أدناه'),
       internal: S('partial', 'معدة وأمعاء برسم غوردون (تشريح 1778، رايكس) بترقيمه التاريخي No.I–IV + معدة بوفون وكليتان؛ بقية الأعضاء قيد الإضافة'),
-      external: S('partial', 'صورة جانبية موسومة + لوحة إفراز الجلد؛ رسوم تشريح خارجية مفصلة قيد الإضافة'),
+      external: S('partial', 'صورة جانبية موسومة + لوحة إفراز الجلد + فكّان وأسنان برسم غوردون بوسمه وتعليقه (1777-1795)؛ رسوم تشريح خارجية مفصلة أخرى قيد الإضافة'),
       tracks: S('ok', 'صورة أثر (روندفلاي) + لوحة Stigand'),
     },
     figures: [
@@ -505,6 +506,18 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
           L(86.2, 85.2, 'المعدة (No. I بترقيم غوردون)', 'Gaster No. I (Gordon 1778)'), L(65.9, 82.3, 'المعدة (No. II بترقيم غوردون)', 'Gaster No. II (Gordon 1778)'),
           L(72.7, 44, 'المعدة (No. III بترقيم غوردون)', 'Gaster No. III (Gordon 1778)'), L(69.1, 9.3, 'المعدة (No. IV بترقيم غوردون)', 'Gaster No. IV (Gordon 1778)'),
           L(7, 21, 'الأمعاء', 'Intestina'),
+        ],
+      },
+      {
+        img: hippoJawsGordon,
+        cap: 'فكّا فرس النهر العلوي والسفلي بأسنانهما، برسم روبرت ياكوب غوردون (رأس الرجاء الصالح، 1777-1795، رايكسميوزيوم RP-T-1914-17-199) لمسمّى Hippopotamus amphibius. وسم غوردون اللوحة بخطه: «Bovenkaak» (الفك العلوي — لثور، وأنياب الأنثى وقواطعها أصغر بنحو الثلث) و«Beneden kaak» (الفك السفلي). من حاشيته المدوّنة: هذه العينة 36 سنًا وغالبية الأفراد 38، وتوجد أحيانًا سنان صغيرتان مدببتان زائدتان في الموضعين المعلَّمين «1.» و«2.» وقد تظهران في الفك السفلي أيضًا (العلامتان «1.» و«3.» ظاهرتان بخطه على الفك السفلي)، والنتوءان اللحميان «3:4» في الفك العلوي ينطبقان على تجويفين في الفك السفلي عند إغلاق الفم. من قياساته المدوّنة: ناب الفك السفلي 8¾ بوصة راينلاندية على امتداد انحنائه. تقاطع حديث: الصيغة السنية المعتمدة اليوم للنوع I 2/2، C 1/1، P 3-4/3-4، M 3/3 = 36-40 (Hippo Specialist Group؛ Acta Veterinaria 2018)، فعدّ غوردون المعتاد (38) داخل المدى الحديث، وتُفسَّر الأعداد الزائدة حديثًا باحتباس أسنان لبنية أو أسنان زائدة. النقاط المرقمة وأسماؤها بالعربية واللاتينية في القائمة أسفل الصورة',
+        credit: 'R. J. Gordon (1777-1795), Gordon Atlas, Rijksmuseum RP-T-1914-17-199', lic: 'CC0',
+        src: 'https://commons.wikimedia.org/wiki/File:Boven_en_onder-_kaak_van_Hippopotamus_amphibius_(Nijlpaard),_RP-T-1914-17-199.jpg',
+        labels: [
+          L(34.6, 43.1, 'أضراس الفك العلوي', 'Molares superiores'), L(46.8, 76, 'قواطع الفك العلوي', 'Incisivi superiores', 32.8, 70.8),
+          L(23.3, 75, 'ناب الفك العلوي', 'Caninus superior', 29.1, 69.3),
+          L(27.9, 54, 'النتوء اللحمي (3:4 في تعليق غوردون)', 'Torus carnosus (3:4)'),
+          L(62.4, 70.6, 'ناب الفك السفلي', 'Caninus inferior'), L(70, 72, 'قواطع الفك السفلي', 'Incisivi inferiores'),
         ],
       },
       {
@@ -690,6 +703,16 @@ export function AnatomySection({ a }: { a: Animal }) {
         <figure key={i} className="anat-fig">
           <div className="anat-imgwrap">
             <img src={f.img} alt={f.cap} loading="lazy" />
+            {f.labels?.some((l) => l.tx !== undefined && l.ty !== undefined) && (
+              <svg className="anat-leaders" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                {f.labels.filter((l) => l.tx !== undefined && l.ty !== undefined).map((l, j) => (
+                  <g key={j}>
+                    <line x1={l.x} y1={l.y} x2={l.tx} y2={l.ty} vectorEffect="non-scaling-stroke" />
+                    <circle cx={l.tx} cy={l.ty} r={0.45} />
+                  </g>
+                ))}
+              </svg>
+            )}
             {f.labels?.map((l, j) => (
               <span key={j} className="anat-dot" style={{ left: l.x + '%', top: l.y + '%' }} aria-hidden="true">
                 {j + 1}
