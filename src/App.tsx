@@ -161,6 +161,7 @@ const groups = [
     { id: 'fish', label: 'الأسماك' },
     { id: 'invertebrates', label: 'اللافقاريات' },
 ];
+const OVERVIEW_LATS = new Set(['Giraffa', 'Goliathus', 'Dorylus', 'Glossina', 'Harpactirinae', 'Madoqua', 'Chrysochloridae', 'Macroscelidea', 'Mormyridae', 'Cichlidae', 'Solifugae', 'Scarabaeinae']);
 const dangerLabels = ['خطر معتاد منخفض', 'خطر منخفض', 'خطر متوسط', 'خطر عالٍ', 'شديد الخطورة'];
 const regionInfo: Record<string, { ar: string; color: string }> = {
     N: { ar: 'شمال أفريقيا', color: '#d9ab52' },
@@ -176,7 +177,7 @@ const wikiUrl = (w: string) => 'https://en.wikipedia.org/wiki/' + encodeURICompo
 function AnimalCard({ a }: { a: Animal }) {
     return <RecommendationCard number={a.n} title={a.ar} eyebrow={groups.find(x => x.id === a.g)?.label}
         photos={[{ src: a.photo, alt: `${a.ar}، ${a.en}`, fit: a.fit || 'cover', background: a.fit === 'contain' ? '#f5f1e6' : undefined }]}
-        photoCredit={`صورة: ${a.artist}، ${a.lic}`}
+        photoCredit={`صورة: ${a.artist}، ${a.lic}${(a as { cap?: string }).cap ? ' · ' + (a as { cap?: string }).cap : ''}`}
         links={[{ label: 'مصدر الصورة', href: 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(a.file.replace(/ /g, '_')) }, { label: 'المرجع العلمي', href: wikiUrl(a.wiki) }, ...(a.hunt ? [{ label: 'فيديو صيد فعلي (سنة نشر الفيديو ' + a.hunt.y + ') — ' + a.hunt.c, href: 'https://www.youtube.com/watch?v=' + a.hunt.v }] : [])]}>
         <p className="fauna-lat"><bdi dir="ltr">{a.en}</bdi> · <bdi dir="ltr"><em>{a.lat}</em></bdi></p>
         <div className="fauna-danger" data-level={a.dg}><span className="fauna-dots" aria-hidden="true">{[0, 1, 2, 3].map(i => <i key={i} className={i < a.dg ? 'on' : ''} />)}</span>{dangerLabels[a.dg]}</div>
@@ -196,7 +197,7 @@ function Gallery() {
     const [q, setQ] = React.useState('');
     const qq = q.trim().toLowerCase();
     const list = animals.filter(a => (g === 'all' || a.g === g) && (!qq || [a.ar, a.en, a.lat, a.hab, a.reg, a.note, a.diet].join(' ').toLowerCase().includes(qq)));
-    return <Group label={loaded ? `${animals.length} حيوانًا حتى الآن` : 'جارٍ تحميل البطاقات…'} heading="بطاقات تعريف الحيوانات">
+    return <Group label={loaded ? `${animals.length} بطاقة: ${animals.filter(x => !OVERVIEW_LATS.has(x.lat)).length} نوعًا (عدد مؤقت بعد فحص GBIF) + ${animals.filter(x => OVERVIEW_LATS.has(x.lat)).length} بطاقة نظرة عامة` : 'جارٍ تحميل البطاقات…'} heading="بطاقات تعريف الحيوانات">
         <Paragraph>بطاقة لكل حيوان: صورة، الاسم بالعربية والإنجليزية واللاتينية، درجة الخطر على الإنسان، مناطق الانتشار، البيئة، الحجم، الغذاء، ومرجع علمي. حالة IUCN وملحق CITES منقولة من صندوق المعلومات في ويكيبيديا وقد تتأخر عن آخر تحديث رسمي، وغيابها يعني أن المرجع لم يذكرها. الدفعات التالية تضيف أنواعًا أخرى.</Paragraph>
         <input className="fauna-search" type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="ابحث باسم الحيوان أو بيئته أو الاسم الإنجليزي أو اللاتيني" aria-label="بحث في الحيوانات" />
         <div className="fauna-filter" role="group" aria-label="تصفية حسب المجموعة">

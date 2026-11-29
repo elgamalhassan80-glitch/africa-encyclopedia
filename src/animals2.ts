@@ -27,7 +27,7 @@ import q275 from './photos/orca.jpg';
 import q276 from './photos/common-bottlenose-dolphin.jpg';
 import q277 from './photos/indian-ocean-humpback-dolphin.jpg';
 import q278 from './photos/leatherback-sea-turtle.jpg';
-export type Animal2={n:number;g:string;ar:string;en:string;lat:string;codes:string;dg:number;iucn:string;cites:string;reg:string;hab:string;size:string;diet:string;note:string;lic:string;artist:string;file:string;wiki:string;hunt?:{v:string;y:string;c:string};fit?:'cover'|'contain'};
+export type Animal2={n:number;g:string;ar:string;en:string;lat:string;codes:string;dg:number;iucn:string;cites:string;reg:string;hab:string;size:string;diet:string;note:string;lic:string;artist:string;file:string;wiki:string;cap?:string;hunt?:{v:string;y:string;c:string};fit?:'cover'|'contain'};
 const raw:Animal2[]=[
 {
 "n": 250,
