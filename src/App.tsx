@@ -23,7 +23,7 @@ import { ethnicGroups, ethnicNote } from './ethnic';
 import { peopleIntro, peopleRefs, peoples, civs, relIntro, rels, Entry } from './culture';
 import { BigFiveStrip, Hero, IdentityStrip, Watermark } from './motifs';
 import { rivers, lakes, seas, waterfalls, habIntro, habitats } from './nature';
-import { geoIntro, terrain, climate, geoRegions, coasts, islands, geoRefs } from './geography';
+import { geoIntro, terrain, climate, climateNow, climateNowIntro, geoRegions, coasts, islands, geoRefs } from './geography';
 import { plantsIntro, plantsNote, wildPlants, crops, fertileLands, fertileNote, Plant } from './plants';
 import { medIntro, medNote, meds, medSafety, medSources } from './medicine';
 import { langIntro, langNote, langFamilies, langMajor, langRows, langSources, langOfficial, langOfficialNote } from './languages';
@@ -410,6 +410,7 @@ function Geography() {
         <ThematicMaps />
         <Heading sub="Terrain">التضاريس</Heading><EntryList items={terrain} />
         <Heading sub="Climate">المناخ</Heading><EntryList items={climate} />
+        <Heading sub="Climate now">حالة المناخ في أفريقيا 2025</Heading><Paragraph>{climateNowIntro}</Paragraph><EntryList items={climateNow} />
         <Heading sub="Regions">الأقاليم</Heading><EntryList items={geoRegions} />
         <Heading sub="Rivers and lakes">الأنهار والبحيرات</Heading>
         <Paragraph>أطوال الأنهار ومساحات البحيرات والبحار والشلالات بالتفصيل في قسم <a href="#/waters">المسطحات المائية</a>، والخلافات حول مياه الأنهار المشتركة وسد النهضة في قسم <a href="#/rivers">صراعات الأنهار</a>.</Paragraph>
