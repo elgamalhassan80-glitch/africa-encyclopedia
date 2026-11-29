@@ -91,6 +91,11 @@ body { background-image: linear-gradient(45deg, rgba(232,181,64,.05) 25%, transp
 .fauna-portrait { margin: 8px 0 12px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .fauna-portrait img { width: 100%; max-width: 260px; height: auto; border-radius: 10px; border: 2px solid #e8b540; }
 .fauna-portrait figcaption { font-size: 12px; opacity: .75; text-align: center; max-width: 420px; }
+.fauna-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 12px; }
+.fauna-gal { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.fauna-gal img { width: 100%; height: auto; border-radius: 10px; border: 2px solid #e8b540; }
+.fauna-gal figcaption { font-size: 11px; opacity: .75; text-align: center; }
+@media (max-width: 380px) { .fauna-gallery { grid-template-columns: 1fr; } }
 .colmap-scroll { overflow-x: auto; margin: 8px 0 12px; }
 .colmap-wrap { margin: 0; min-width: 640px; }
 .colmap-c { stroke: #0a2a1c; stroke-width: 0.8; cursor: pointer; transition: filter .15s; }

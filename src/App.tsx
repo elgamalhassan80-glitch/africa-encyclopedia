@@ -68,19 +68,30 @@ function Mixed({ text }: { text: string }) {
     return <>{text.split(/(\{[^}]+\})/).map((part, i) => part.startsWith('{') ? <bdi key={i} dir="ltr"><em>{part.slice(1, -1)}</em></bdi> : <React.Fragment key={i}>{part}</React.Fragment>)}</>;
 }
 
-function orderPhoto(o: Order, map: Map<string, Animal> | null): Animal | undefined {
-    if (!map) return undefined;
+function orderPhotos(o: Order, map: Map<string, Animal> | null, limit = 3): Animal[] {
+    if (!map) return [];
     const toks = [...o.sp.matchAll(/\{([^}]+)\}/g)].map(m => m[1]);
-    for (const t of toks) { const hit = map.get(t); if (hit) return hit; }
-    for (const t of toks) { for (const a of map.values()) { if (a.lat.startsWith(t + ' ')) return a; } }
-    return undefined;
+    const out: Animal[] = [];
+    const seen = new Set<string>();
+    const take = (a: Animal) => { if (out.length < limit && !seen.has(a.lat)) { out.push(a); seen.add(a.lat); } };
+    for (const t of toks) { const hit = map.get(t); if (hit) take(hit); }
+    for (const t of toks) { for (const a of map.values()) { if (a.lat.startsWith(t + ' ')) take(a); } }
+    return out;
+}
+
+function PhotoFig({ p, className }: { p: Animal; className: string }) {
+    return <figure className={className}>
+        <img src={p.photo} alt={p.ar} loading="lazy" />
+        <figcaption>{p.ar}. صورة: {p.artist}، {p.lic}.{p.file ? <> <TextLink href={'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(p.file)}>صفحة الملف</TextLink></> : null}</figcaption>
+    </figure>;
 }
 
 function OrderBlock({ o, n, photoMap }: { o: Order; n: number; photoMap: Map<string, Animal> | null }) {
-    const p = orderPhoto(o, photoMap);
+    const [first, ...rest] = orderPhotos(o, photoMap);
     return <div className="fauna-order">
         <Heading sub={o.lat}>{n}. {o.ar}</Heading>
-        {p && <figure className="fauna-portrait cp-nat"><img src={p.photo} alt={p.ar} loading="lazy" /><figcaption>{p.ar}. صورة: {p.artist}، {p.lic}.{p.file ? <> <TextLink href={'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(p.file)}>صفحة الملف</TextLink></> : null}</figcaption></figure>}
+        {first && <PhotoFig p={first} className="fauna-portrait cp-nat" />}
+        {rest.length > 0 && <div className="fauna-gallery">{rest.map(p => <PhotoFig key={p.lat} p={p} className="fauna-gal" />)}</div>}
         <Paragraph><strong>الفصائل: </strong><Mixed text={o.fam.replace(/\.$/, '')} /></Paragraph>
         <p className="fauna-label">أبرز الأنواع</p>
         <ul className="fauna-sp">{o.sp.split('، ').map((t, i) => <li key={i}><Mixed text={t.replace(/\.$/, '')} /></li>)}</ul>
