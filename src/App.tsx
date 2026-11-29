@@ -736,7 +736,6 @@ function HomeLink() {
     return <a href="#/" onClick={e => {
         e.preventDefault();
         if (loc.pathname !== '/') nav('/');
-        setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 60);
     }}>الرئيسية</a>;
 }
 
@@ -749,9 +748,7 @@ export function App() {
         <IdentityStrip />
         <nav className="file-nav" aria-label="الأقسام">
             <HomeLink />
-            {sections.map(s => s.to === '/'
-                ? <div key={s.to + s.label} onClick={() => setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 60)}><NavLink to={s.to} end={s.end}>{s.label}</NavLink></div>
-                : <NavLink key={s.to + s.label} to={s.to} end={s.end}>{s.label}</NavLink>)}
+            {sections.map(s => <NavLink key={s.to + s.label} to={s.to} end={s.end}>{s.label}</NavLink>)}
         </nav>
         <div id="overview-content" aria-hidden="true" />
         <Routes>
