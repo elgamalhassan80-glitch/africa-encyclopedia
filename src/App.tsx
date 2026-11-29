@@ -295,7 +295,7 @@ function EntryList({ items }: { items: Entry[] }) {
         {portraits[e.en] && <figure className="fauna-portrait"><img src={portraits[e.en].img} alt={`${e.ar}، ${e.en}`} loading="lazy" /><figcaption>{portraits[e.en].note}. صورة: {portraits[e.en].credit}. <TextLink href={'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(portraits[e.en].file.replace(/ /g, '_'))}>صفحة الملف</TextLink></figcaption></figure>}
         {naturePhotos[e.en] && <figure className="fauna-portrait cp-nat"><img src={naturePhotos[e.en].img} alt={e.ar + (naturePhotos[e.en].note ? '، ' + naturePhotos[e.en].note : '')} loading="lazy" /><figcaption>{naturePhotos[e.en].note ? naturePhotos[e.en].note + '. ' : ''}صورة: {naturePhotos[e.en].credit}. <TextLink href={'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(naturePhotos[e.en].file)}>صفحة الملف</TextLink></figcaption></figure>}
         <Paragraph>{e.body}</Paragraph>
-        <p className="fauna-refs"><TextLink href={e.ref}>المرجع: <bdi dir="ltr">{e.en}</bdi> (ويكيبيديا)</TextLink></p>
+        <p className="fauna-refs"><TextLink href={e.ref}>المرجع: <bdi dir="ltr">{e.refLabel ?? e.en}</bdi>{e.refLabel ? '' : ' (ويكيبيديا)'}</TextLink></p>
     </div>)}</>;
 }
 function Peoples() {
