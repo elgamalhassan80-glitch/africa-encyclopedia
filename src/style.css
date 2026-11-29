@@ -328,3 +328,6 @@ h1, h2, h3 { scroll-margin-top: 64px; }
 .themap { display: block; max-width: none; }
 .themap-hint { display: none; text-align: center; font-size: 13px; font-weight: 600; color: #f0c35a; margin-top: 8px; }
 @media (max-width: 760px) { .themap-hint { display: block; } }
+.themap-legend { display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 8px 2px; font-size: 12px; }
+.themap-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.themap-legend i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; border: 1px solid rgba(255,255,255,.3); }

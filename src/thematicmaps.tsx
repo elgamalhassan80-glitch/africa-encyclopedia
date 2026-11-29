@@ -1,6 +1,8 @@
 import * as React from 'react';
 import { Heading, Caption } from './kit';
 import { atlasCountries, REGION } from './countryatlas';
+import reliefUrl from './maprelief.jpg';
+import koppenUrl from './mapkoppen.png';
 import { NE_W, NE_H, neProj, neLand, neCountries, neLakes, neRivers } from './nedata';
 
 const X = (lon: number) => (lon - neProj.l0) * neProj.s;
@@ -12,11 +14,11 @@ atlasCountries.forEach(c => { byIso[c.iso] = c; });
 const labelPos: Record<string, [number, number]> = {};
 neCountries.forEach(c => { labelPos[c.iso] = [c.lx, c.ly]; });
 
-function Frame({ label, children }: { label: string; children: React.ReactNode }) {
+function Frame({ label, children, base = true }: { label: string; children: React.ReactNode; base?: boolean }) {
     return <><div className="themap-hint">◀ اسحب الخريطة يمينًا ويسارًا لرؤيتها كاملة ▶</div><div className="themap-scroll" tabIndex={0} role="group" aria-label={label}>
         <svg className="themap" viewBox={`0 0 ${NE_W} ${NE_H}`} width={NE_W} height={NE_H} dir="ltr" style={{ direction: 'ltr' }} role="img" aria-label={label}>
-            <rect width={NE_W} height={NE_H} fill={SEA} />
-            <path d={neLand} fill="#0d3022" stroke="rgba(251,240,214,.2)" strokeWidth=".6" />
+            {base && <><rect width={NE_W} height={NE_H} fill={SEA} />
+            <path d={neLand} fill="#0d3022" stroke="rgba(251,240,214,.2)" strokeWidth=".6" /></>}
             {children}
         </svg>
     </div></>;
@@ -70,11 +72,46 @@ export function RegionsMap() {
     </>;
 }
 
+
+const KG: [string, string, string][] = [
+    ['Af', '#0000ff', 'استوائي ماطر'], ['Am', '#0078ff', 'استوائي موسمي'], ['Aw', '#46aafa', 'سافانا استوائية'],
+    ['BWh', '#ff0000', 'صحراء حارة'], ['BWk', '#ff9696', 'صحراء باردة'], ['BSh', '#f5a500', 'شبه جافة حارة'], ['BSk', '#ffdc64', 'شبه جافة باردة'],
+    ['Csa', '#ffff00', 'متوسطي صيف حار'], ['Csb', '#c8c800', 'متوسطي صيف دافئ'],
+    ['Cwa', '#96ff96', 'معتدل شتاء جاف صيف حار'], ['Cwb', '#64c864', 'معتدل شتاء جاف صيف دافئ'],
+    ['Cfa', '#c8ff50', 'معتدل رطب صيف حار'], ['Cfb', '#64ff50', 'معتدل رطب صيف دافئ'],
+];
+
+export function ReliefMap() {
+    return <>
+        <Frame label="خريطة تضاريس أفريقيا" base={false}>
+            <image href={reliefUrl} x="0" y="0" width={NE_W} height={NE_H} preserveAspectRatio="none" />
+            {neCountries.map(c => <path key={c.iso} d={c.d} fill="none" stroke="rgba(255,255,255,.55)" strokeWidth=".6" />)}
+        </Frame>
+        <Caption>التضاريس من Natural Earth I مع الظلال التضاريسية والمياه (مقياس 1:50 مليون، ملكية عامة)، وهي صورة نقطية ملوّنة بحسب الغطاء الأرضي وليست خريطة ارتفاعات بمقياس ألوان. الخطوط البيضاء حدود الدول كما ترسمها Natural Earth. لا توجد هنا قيم ارتفاع ولا أسماء جبال.</Caption>
+    </>;
+}
+
+export function ClimateMap() {
+    return <>
+        <Frame label="خريطة المناخ في أفريقيا بتصنيف كوبن وجايغر" base={false}>
+            <defs><clipPath id="kgclip">{neCountries.map(c => <path key={'c' + c.iso} d={c.d} />)}</clipPath></defs>
+            <rect width={NE_W} height={NE_H} fill={SEA} />
+            <path d={neLand} fill="#0d3022" />
+            <g clipPath="url(#kgclip)"><image href={koppenUrl} x="0" y="0" width={NE_W} height={NE_H} preserveAspectRatio="none" style={{ imageRendering: 'pixelated' }} /></g>
+            {neCountries.map(c => <path key={c.iso} d={c.d} fill="none" stroke="rgba(8,37,26,.7)" strokeWidth=".6" />)}
+        </Frame>
+        <div className="themap-legend" dir="rtl">{KG.map(([k, col, ar]) => <span key={k}><i style={{ background: col }} />{k} {ar}</span>)}</div>
+        <Caption>تصنيف كوبن وجايغر للفترة 1980 إلى 2016 من خريطة Beck وآخرين (2018)، بدقة 0.083 درجة، ومرخصة CC BY 4.0. تُعرض هنا الفئات الثلاث عشرة الأوسع انتشارًا في أفريقيا، وتوجد فئات أصغر جدًا (مثل Cwc وCfc والتندرا ET على قمم الجبال) لم تُدرج في المفتاح. هذه تصنيفات مناخية عامة وليست درجات حرارة أو رطوبة أو جفاف موسميًا، ولا تُظهر تغير المناخ. حدود الدول من Natural Earth وقد لا تطابق حواف التصنيف عند السواحل.</Caption>
+    </>;
+}
+
 export function ThematicMaps() {
     return <>
         <Heading sub="Maps from Natural Earth">خرائط موضوعية لأفريقيا</Heading>
         <PoliticalMap />
         <RiversMap />
         <RegionsMap />
+        <ReliefMap />
+        <ClimateMap />
     </>;
 }
