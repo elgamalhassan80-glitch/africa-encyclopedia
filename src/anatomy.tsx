@@ -89,6 +89,8 @@ import baboonPalm from './photos/anatomy/papio-anubis-palmaris-types-landfald.jp
 import baboonForearm from './photos/anatomy/papio-anubis-forearm-palmar-landfald.jpg';
 import zebraND from './photos/anatomy/plains-zebra-nasal-diverticulum-jang.jpg';
 
+import nakedMoleratMuscles from './photos/anatomy/naked-mole-rat-masticatory-cox.jpg';
+
 export type AnatLabel = { x: number; y: number; ar: string; la: string; tx?: number; ty?: number };
 export type AnatFigure = { img: string; cap: string; credit: string; lic: string; src: string; labels?: AnatLabel[] };
 export type AnatState = 'ok' | 'partial' | 'pending';
@@ -1288,6 +1290,27 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
     refs: [
       { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Plains_zebra' },
       { label: 'دراسة الجيب الأنفي في Grant’s zebra (Jang وAhn 2026، J Vet Sci، CC BY 4.0)', href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13655569/' },
+    ],
+  },
+  'Heterocephalus glaber': {
+    status: {
+      skeleton: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة هيكل كامل موسومة حرة الترخيص ومؤكدة النوع للجرذ الخلد العاري'),
+      internal: S('partial', 'عضلات المضغ في الرأس فقط (إعادة بناء ثلاثية الأبعاد من التصوير المقطعي الدقيق، Cox & Faulkes 2014)؛ ليست تشريحاً داخلياً كاملاً'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة أثر حرة الترخيص ومؤكدة النوع'),
+    },
+    figures: [
+      {
+        img: nakedMoleratMuscles,
+        cap: 'عضلات المضغ في الجمجمة والفك السفلي، منظر جانبي أيمن لإعادة بناء ثلاثية الأبعاد، الجرذ الخلد العاري Heterocephalus glaber (الشكل 1، Cox & Faulkes 2014). الرموز كما في المصدر: t العضلة الصدغية (Temporalis)، dm العضلة الماضغة العميقة (Deep masseter)، sm العضلة الماضغة السطحية (Superficial masseter)، iozm العضلة الوجنية الفكية السفلية تحت الحجاجية (Infraorbital zygomaticomandibularis). مقياس الرسم 5 مم. عضلات المضغ فقط.',
+        credit: 'Cox & Faulkes (2014), PeerJ 2:e448, Fig. 1', lic: 'CC BY 4.0',
+        src: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4081180/',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Naked_mole-rat' },
+      { label: 'عضلات المضغ في الجرذ الخلد العاري (Cox & Faulkes 2014، PeerJ، CC BY 4.0)', href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4081180/' },
     ],
   },
 };
