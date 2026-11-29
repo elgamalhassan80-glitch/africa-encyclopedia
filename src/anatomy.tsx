@@ -45,6 +45,8 @@ import hippoGordonStomach from './photos/anatomy/hippo-gordon-stomach.jpg';
 import hippoJawsGordon from './photos/anatomy/hippo-jaws-gordon.jpg';
 import hippoStomachBuffonExt from './photos/anatomy/hippo-stomach-buffon-ext.jpg';
 import hippoSkinExudate from './photos/anatomy/hippo-skin-exudate.png';
+import hippoHeartWang from './photos/anatomy/hippo-heart-wang.jpg';
+import crocodileLungsHeart from './photos/anatomy/crocodile-lungs-heart.jpg';
 import crocodileSkeleton from './photos/anatomy/crocodile-skeleton.jpg';
 import crocodileSpoorPlate from './photos/anatomy/crocodile-spoor-plate.jpg';
 import crocodileViscera from './photos/anatomy/crocodile-viscera-geoffroy.jpg';
@@ -543,7 +545,7 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
   'Hippopotamus amphibius': {
     status: {
       skeleton: S('ok', 'هيكل كامل موسوم أدناه'),
-      internal: S('partial', 'معدة وأمعاء برسم غوردون (تشريح 1778، رايكس) بترقيمه التاريخي No.I–IV + معدة بوفون وكليتان؛ بقية الأعضاء قيد الإضافة'),
+      internal: S('partial', 'معدة وأمعاء برسم غوردون (تشريح 1778، رايكس) بترقيمه التاريخي No.I–IV + معدة بوفون وكليتان؛ + القلب (صور تشريح قلب مثبَّت، حيوانات حديقة كوبنهاغن، Thomsen وآخرون 2025)؛ بقية الأعضاء قيد الإضافة'),
       external: S('partial', 'صورة جانبية موسومة + لوحة إفراز الجلد + فكّان وأسنان برسم غوردون بوسمه وتعليقه (1777-1795)؛ رسوم تشريح خارجية مفصلة أخرى قيد الإضافة'),
       tracks: S('ok', 'صورة أثر (روندفلاي) + لوحة Stigand'),
     },
@@ -648,6 +650,22 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
           L(47, 35, 'كريات عديمة اللون (A)', 'Globuli decolores'), L(48, 53, 'كريات ملونة حمراء (B)', 'Globuli colorati'),
         ],
       },
+      {
+        img: hippoHeartWang,
+        cap: 'قلب فرس النهر (Hippopotamus amphibius) من اللوحة (b–d) في دراسة Thomsen وآخرين (2025): (b) قلب بالغ من الجهة اليمنى، و(c) الجدار الحاجزي الأيسر لقلب مثبَّت مفتوح بشقّين عبر الأذين والبطين الأيسرين، وتظهر الحزمة اليسرى خطًا فاتحًا تحت الشغاف، و(d) الأذين الأيمن والبطين الأيمن مفتوحين من القلب المثبَّت نفسه، وهو من حيوان صغير السن. الحيوانات وُلدت في الأسر في حديقة حيوان كوبنهاغن، ولم يُخدَّر أو يُقتل أي منها لأجل الدراسة (العينات أُخذت بشكل انتهازي). حذفتُ اللوحة (a) المعدّلة عن صورة هيكل أخرى. شريط المقياس 5 سم، وحروف المؤلفين المطبوعة على الصورة لم تُحجب؛ الشارات المرقمة في الهامش الأسود موصولة بخطوط رفيعة. هذه الصورة تغطي القلب فقط وليست تشريحًا داخليًا كاملاً. أسماء الشارات في القائمة أسفل الصورة',
+        credit: 'Thomsen MB et al. (2025), Experimental Physiology 110(12):1917-1927, Fig. 1b-d', lic: 'CC BY 4.0',
+        src: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12665947/',
+        labels: [
+          L(19.6, 7.8, 'الحزمة الجيبية الأذينية (SAN)', 'Nodus sinuatrialis (SAN)', 23.2, 22.3),
+          L(32.1, 7.8, 'الأذين الأيمن (RA)', 'Auricula dextra (RA)', 25.5, 34.7),
+          L(47.3, 7.8, 'الأذين الأيسر (LA)', 'Atrium sinistrum (LA)', 47.3, 33.5),
+          L(59.8, 7.8, 'الصمام ذو الشرفتين (التاجي، MV)', 'Valva mitralis (MV)', 53.0, 45.7),
+          L(81.4, 7.8, 'الصمام ثلاثي الشرفات (TV)', 'Valva tricuspidalis (TV)', 86.4, 37.3),
+          L(18.9, 93.9, 'البطين الأيمن (RV، القلب من الخارج)', 'Ventriculus dexter (RV)', 18.9, 72.3),
+          L(45.0, 93.9, 'الحزمة اليسرى (LBB)', 'Crus sinistrum (LBB)', 45.0, 55.8),
+          L(72.3, 93.9, 'البطين الأيمن (RV، القلب مفتوحًا)', 'Ventriculus dexter (RV), apertus', 72.3, 73.1),
+        ],
+      },
     ],
     signs: [
       'الأثر: أربع أصابع مستديرة منتشرة، شبيه بأثر الفيل لكن الأصابع ظاهرة فيه.',
@@ -665,7 +683,7 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
   'Crocodylus niloticus': {
     status: {
       skeleton: S('ok', 'هيكل كامل موسوم أدناه'),
-      internal: S('partial', 'لوحة أحشاء بمفتاح Geoffroy (1803): رئتان وتأمور وكبد ومعدة وأمعاء؛ القلب وبقية الأعضاء قيد الإضافة'),
+      internal: S('partial', 'لوحة أحشاء بمفتاح Geoffroy (1803): رئتان وتأمور وكبد ومعدة وأمعاء؛ + الرئتان والقلب في موضعه بعد إزالة التأمور (Schachner وآخرون 2013، صور عينات)؛ تفصيل حجرات القلب وبقية الأعضاء قيد الإضافة'),
       external: S('partial', 'صورة خارجية موسومة (تشوبي): أسنان متداخلة وعين وحراشف ظهرية وعرف ذيل وقدم خلفية'),
       tracks: S('ok', 'لوحة Stigand (أثر القدم الخلفية)'),
     },
@@ -712,6 +730,18 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
         cap: 'لوحة أثر القدم الخلفية للتمساح «في الرمل الرطب الناعم» من كتاب Stigand (1909)، ويذكر نصًا: خمس أصابع في الأمامية وأربع في الخلفية، والخارجية أقصر',
         credit: 'C. H. Stigand (1909)', lic: 'ملك عام',
         src: 'https://commons.wikimedia.org/wiki/File:Central_African_game_and_its_spoor_(IA_centralafricanga00stig).pdf',
+      },
+      {
+        img: crocodileLungsHeart,
+        cap: 'تمساح النيل (Crocodylus niloticus)، من الشكل 2 في دراسة Schachner وHutchinson وFarmer (2013): (A) رئتان منفوختان من حيوان وزنه 1.01 كغ، منظر بطني والرأس إلى اليمين؛ (B) منظر بطني لحلقة القصبة الهوائية والقلب بعد إزالة التأمور من حيوان وزنه 10.1 كغ. السهمان للمؤلفين: يشيران إلى حلقة القصبة الهوائية أو غيابها في الحيوان الأصغر. العينات من مركز الحفظ والتربية «La ferme aux crocodiles» (بييرلات، فرنسا) وجُمعت بعد نفوقها لأسباب طبيعية بلا مرض تنفسي. شريط المقياس 1 سم. هذه الصورة لا تُسمّي أجزاء القلب، فاستخدمت الشارات للتعريف بالعضو فقط. أسماء الشارات في القائمة أسفل الصورة',
+        credit: 'Schachner ER, Hutchinson JR, Farmer C (2013), PeerJ 1:e60, Fig. 2', lic: 'CC BY 3.0',
+        src: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3628916/',
+        labels: [
+          L(93.6, 12.5, 'الرئتان (منظر بطني، حيوان 1.01 كغ)', 'Pulmones, visio ventralis', 34.9, 12.5),
+          L(93.6, 24.6, 'أنبوب القصبة الهوائية عند الرئتين (السهم الأعلى في الصورة، ولا حلقة له في هذا الحيوان الصغير)', 'Trachea', 51.2, 31.1),
+          L(93.6, 66.9, 'القلب (بعد إزالة التأمور، حيوان 10.1 كغ)', 'Cor', 32.6, 73.1),
+          L(93.6, 82.5, 'حلقة القصبة الهوائية (سهم المؤلفين)', 'Ansa trachealis', 51.2, 83.6),
+        ],
       },
     ],
     signs: [
