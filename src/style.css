@@ -440,3 +440,36 @@ html.th-night, html.th-night body, html.th-night #root {
 html.th-night body { background-color: #050a07; }
 html.th-night .bg-scrim { background: linear-gradient(180deg, rgba(3,8,5,.55) 0%, rgba(3,8,5,.72) 45%, rgba(3,8,5,.88) 100%); }
 html.th-night .file-nav a { background: rgba(4,10,7,.45); }
+
+/* profile (device-local, cosmetic) */
+.sm-form { padding: 10px 16px 14px; }
+.sm-field { display: block; margin: 8px 0; }
+.sm-field > span { display: block; font-size: .85em; color: var(--ds-ink-2); margin-bottom: 4px; }
+.sm-field input {
+    width: 100%; box-sizing: border-box; min-height: 44px; padding: 0 12px;
+    border: 1px solid var(--ds-hairline); border-radius: 10px;
+    background: var(--ds-background-2); color: var(--ds-ink); font: inherit;
+}
+.sm-field input:focus-visible { outline: 2px solid var(--ds-accent); outline-offset: 1px; }
+.sm-photo-row { display: flex; align-items: center; gap: 12px; margin: 6px 0 10px; }
+.sm-avatar {
+    width: 56px; height: 56px; border-radius: 50%; overflow: hidden; flex: none;
+    border: 1px solid var(--ds-hairline); background: var(--ds-background-2);
+    display: flex; align-items: center; justify-content: center; font-size: 26px;
+}
+.sm-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sm-photo-btn {
+    min-height: 40px; padding: 0 14px; border: 1px solid var(--ds-hairline); border-radius: 999px;
+    background: transparent; color: var(--ds-ink); font: inherit; cursor: pointer;
+}
+.sm-save {
+    width: 100%; min-height: 46px; margin-top: 10px;
+    border: 1px solid var(--ds-accent); border-radius: 999px;
+    background: rgba(232,181,64,.18); color: var(--ds-ink); font: inherit; font-weight: 700; cursor: pointer;
+}
+.sm-save:disabled { opacity: .45; cursor: default; }
+.sm-danger .sm-row-label { color: #e07b5a; }
+.sm-profile { padding: 14px 16px 6px; text-align: center; }
+.sm-profile .sm-avatar { margin: 0 auto 8px; width: 72px; height: 72px; font-size: 34px; }
+.sm-profile-name { font-weight: 700; }
+.sm-profile-meta { color: var(--ds-ink-2); font-size: .88em; margin-top: 2px; }
