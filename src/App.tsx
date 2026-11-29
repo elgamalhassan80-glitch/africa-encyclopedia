@@ -738,7 +738,7 @@ function BottomNav() {
             onTouchStart={e => { startY.current = e.touches[0].clientY; }}
             onTouchMove={e => { if (startY.current != null && e.touches[0].clientY - startY.current > 50) { setHidden(true); setOpen(false); startY.current = null; } }}
             onTouchEnd={() => { startY.current = null; }}>
-            <NavLink to="/" end>الرئيسية</NavLink>
+            <NavLink to="/" end onClick={() => setHomeSel('home')}>الرئيسية</NavLink>
             <NavLink to="/animals">الحيوانات</NavLink>
             <NavLink to="/search">البحث</NavLink>
             <button type="button" aria-expanded={open} onClick={() => setOpen(v => !v)}>المزيد</button>
@@ -762,12 +762,48 @@ function BottomNav() {
     </>;
 }
 
+// Which root-aliasing chip is selected: الرئيسية (default) or الملخص. Never both.
+let homeSel: 'home' | 'overview' = 'home';
+const homeSelSubs: Array<() => void> = [];
+function setHomeSel(v: 'home' | 'overview') { homeSel = v; homeSelSubs.forEach(f => f()); }
+function useHomeSel() {
+    const [, bump] = React.useReducer((x: number) => x + 1, 0);
+    React.useEffect(() => {
+        const cb = () => bump();
+        homeSelSubs.push(cb);
+        return () => { const i = homeSelSubs.indexOf(cb); if (i >= 0) homeSelSubs.splice(i, 1); };
+    }, []);
+    return homeSel;
+}
+
+function HomeSelReset() {
+    const loc = useLocation();
+    React.useEffect(() => { if (loc.pathname !== '/' && homeSel !== 'home') setHomeSel('home'); }, [loc.pathname]);
+    return null;
+}
+
+function OverviewLink({ label }: { label: string }) {
+    const nav = useNavigate();
+    const loc = useLocation();
+    const onHome = loc.pathname === '/';
+    const sel = useHomeSel();
+    const active = onHome && sel === 'overview';
+    return <a href="#/" className={active ? 'active' : undefined} aria-current={active ? 'page' : undefined} onClick={e => {
+        e.preventDefault();
+        setHomeSel('overview');
+        if (!onHome) nav('/');
+    }}>{label}</a>;
+}
+
 function HomeLink() {
     const nav = useNavigate();
     const loc = useLocation();
     const onHome = loc.pathname === '/';
-    return <a href="#/" className={onHome ? 'active' : undefined} aria-current={onHome ? 'page' : undefined} onClick={e => {
+    const sel = useHomeSel();
+    const active = onHome && sel === 'home';
+    return <a href="#/" className={active ? 'active' : undefined} aria-current={active ? 'page' : undefined} onClick={e => {
         e.preventDefault();
+        setHomeSel('home');
         if (!onHome) nav('/');
     }}>الرئيسية</a>;
 }
@@ -781,9 +817,10 @@ export function App() {
         <IdentityStrip />
         <nav className="file-nav" aria-label="الأقسام">
             <HomeLink />
-            {sections.map(s => s.to === '/' ? <a key={s.to + s.label} href={'#' + s.to}>{s.label}</a> : <NavLink key={s.to + s.label} to={s.to} end={s.end}>{s.label}</NavLink>)}
+            {sections.map(s => s.to === '/' ? <OverviewLink key={s.to + s.label} label={s.label} /> : <NavLink key={s.to + s.label} to={s.to} end={s.end}>{s.label}</NavLink>)}
         </nav>
         <div id="overview-content" aria-hidden="true" />
+        <HomeSelReset />
         <Routes>
             <Route path="/" element={<Overview />} />
             <Route path="/animals" element={<Gallery />} />
