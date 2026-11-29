@@ -153,7 +153,7 @@ function Gallery() {
     React.useEffect(() => setLim(12), [g, q]);
     const qq = q.trim().toLowerCase();
     const list = animals.filter(a => (g === 'all' || a.g === g) && (!qq || [a.ar, a.en, a.lat, a.hab, a.reg, a.note, a.diet].join(' ').toLowerCase().includes(qq)));
-    return <Group label={loaded ? `${animals.length} حيوانًا حتى الآن` : 'جارٍ تحميل البطاقات…'} heading="بطاقات الحيوانات">
+    return <Group label={loaded ? `${animals.length} حيوانًا حتى الآن` : 'جارٍ تحميل البطاقات…'} heading="بطاقات تعريف الحيوانات">
         <Paragraph>بطاقة لكل حيوان: صورة، الاسم بالعربية والإنجليزية واللاتينية، درجة الخطر على الإنسان، مناطق الانتشار، البيئة، الحجم، الغذاء، ومرجع علمي. حالة IUCN وملحق CITES منقولة من صندوق المعلومات في ويكيبيديا وقد تتأخر عن آخر تحديث رسمي، وغيابها يعني أن المرجع لم يذكرها. الدفعات التالية تضيف أنواعًا أخرى.</Paragraph>
         <input className="fauna-search" type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="ابحث باسم الحيوان أو بيئته أو الاسم الإنجليزي أو اللاتيني" aria-label="بحث في الحيوانات" />
         <div className="fauna-filter" role="group" aria-label="تصفية حسب المجموعة">
@@ -552,7 +552,7 @@ export function App() {
         <nav className="file-nav" aria-label="الأقسام">
             <NavLink to="/" end>الملخص</NavLink>
             <NavLink to="/search">بحث</NavLink>
-            <NavLink to="/animals">البطاقات</NavLink>
+            <NavLink to="/animals">بطاقات تعريف الحيوانات</NavLink>
             <NavLink to="/map">الخريطة</NavLink>
             <NavLink to="/countries">صور الدول</NavLink>
             <NavLink to="/peoples">الشعوب</NavLink>
