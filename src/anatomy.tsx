@@ -52,6 +52,12 @@ import crocodileSpoorPlate from './photos/anatomy/crocodile-spoor-plate.jpg';
 import crocodileViscera from './photos/anatomy/crocodile-viscera-geoffroy.jpg';
 import crocodileExternal from './photos/anatomy/crocodile-external.jpg';
 
+import cheetahSkeleton from './photos/anatomy/cheetah-skeleton.jpg';
+import wildebeestSkeleton from './photos/anatomy/wildebeest-skeleton.jpg';
+
+import chimpanzeeSkeleton from './photos/anatomy/chimpanzee-skeleton.jpg';
+import elandSkeleton from './photos/anatomy/eland-skeleton.jpg';
+
 export type AnatLabel = { x: number; y: number; ar: string; la: string; tx?: number; ty?: number };
 export type AnatFigure = { img: string; cap: string; credit: string; lic: string; src: string; labels?: AnatLabel[] };
 export type AnatState = 'ok' | 'partial' | 'pending';
@@ -754,6 +760,125 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
       { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Nile_crocodile' },
       { label: 'صورة الهيكل (ويكيميديا كومنز)', href: 'https://commons.wikimedia.org/wiki/File:Nile_crocodile_skeleton.jpg' },
       { label: 'لوحة الأحشاء (Geoffroy 1803، archive.org)', href: 'https://archive.org/details/annalesdumusum02mus/page/n66/mode/2up' },
+    ],
+  },
+  'Acinonyx jubatus': {
+    status: {
+      skeleton: S('partial', 'صورة هيكل واحد كامل (منظر جانبي) لعينة معروضة بمتحف التشريح البيطري (FMVZ USP، ساو باولو) وتسمّي الصورة النوع؛ لم نضف بعد صور عظام منفردة'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي حرة الترخيص موسومة لهذا النوع'),
+      external: S('pending', 'لم نضف صورة تشريح خارجي موسومة بعد'),
+      tracks: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة أثر حرة الترخيص ومؤكدة النوع'),
+    },
+    figures: [
+      {
+        img: cheetahSkeleton,
+        cap: 'هيكل فهد صياد (Acinonyx jubatus) محضّر بتقنية نقع العظام (bone maceration، بحسب وصف الصورة) ومعروض في متحف التشريح البيطري، جامعة ساو باولو (FMVZ USP). النقاط المرقمة موضحة في القائمة أسفل الصورة. الصورة الأصلية من المتحف بلا أي تسميات؛ الأرقام والأسماء إضافة تحريرية على مناطق ظاهرة بوضوح فقط، أُسندت إلى مخطط هيكل مصنّف لقط منزلي (Felis catus، مرجع مقارن عام وليس للفهد) وفق المرجع في الروابط، ولم تُوضع تسميات لعظام الأطراف الفردية لأنها لم تُتحقق. مسطرة القياس 50 سم من الصورة الأصلية.',
+        credit: 'Museum of Veterinary Anatomy FMVZ USP / Wagner Souza e Silva', lic: 'CC BY-SA 4.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Cheetah_%E2%80%9CAcinonyx_jubatus%E2%80%9D.jpg',
+        labels: [
+          L(5, 14.0, 'الجمجمة', 'Cranium', 17.7, 12.0),
+          L(5, 38.0, 'الفقرات العنقية (منطقة)', 'Vv. cervicales', 26.2, 18.4),
+          L(5, 62.0, 'الفك السفلي', 'Mandibula', 16.0, 20.5),
+          L(5, 86.0, 'لوح الكتف', 'Scapula', 35.8, 29.1),
+          L(95, 14.0, 'الحوض', 'Pelvis', 55.3, 26.6),
+          L(95, 86.0, 'الأضلاع', 'Costae', 42.6, 30.4),
+        ],
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Cheetah' },
+      { label: 'صورة الهيكل (ويكيميديا كومنز)', href: 'https://commons.wikimedia.org/wiki/File:Cheetah_%E2%80%9CAcinonyx_jubatus%E2%80%9D.jpg' },
+      { label: 'مرجع التسميات: مخطط هيكل القط المصنّف (Felis catus، CC BY-SA 3.0)', href: 'https://commons.wikimedia.org/wiki/File:Skeleton_diagram_of_a_cat.svg' },
+    ],
+  },
+  'Connochaetes taurinus': {
+    status: {
+      skeleton: S('partial', 'صورة هيكل واحد كامل (منظر جانبي) لعينة معروضة بمتحف التشريح البيطري (FMVZ USP) وتسمّي الصورة النوع؛ لم نضف بعد صور عظام منفردة'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي حرة الترخيص موسومة لهذا النوع'),
+      external: S('pending', 'لم نضف صورة تشريح خارجي موسومة بعد'),
+      tracks: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة أثر حرة الترخيص ومؤكدة النوع'),
+    },
+    figures: [
+      {
+        img: wildebeestSkeleton,
+        cap: 'هيكل حيوان الجنو الأزرق (Connochaetes taurinus) محضّر بتقنية نقع العظام (bone maceration، بحسب وصف الصورة) ومعروض في متحف التشريح البيطري، جامعة ساو باولو (FMVZ USP). النقاط المرقمة موضحة في القائمة أسفل الصورة. الصورة الأصلية من المتحف بلا أي تسميات؛ الأرقام والأسماء إضافة تحريرية على مناطق ظاهرة بوضوح فقط، أُسندت إلى لوحة هيكل بقرة مصنّفة (Bos taurus، مرجع مقارن عام لحوافر مشقوقة وليس للجنو) وفق المرجع في الروابط، ولم تُوضع تسميات لعظام الأطراف الفردية لأنها لم تُتحقق. مسطرة القياس 50 سم من الصورة الأصلية.',
+        credit: 'Museum of Veterinary Anatomy FMVZ USP / Wagner Souza e Silva', lic: 'CC BY-SA 4.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Gnu_skeleton_at_MAV-USP.jpg',
+        labels: [
+          L(5, 14.0, 'الفقرات العنقية (منطقة)', 'Vv. cervicales', 42.1, 23.8),
+          L(5, 38.0, 'الجمجمة', 'Cranium', 32.1, 24.4),
+          L(5, 62.0, 'لوح الكتف', 'Scapula', 54.3, 31.7),
+          L(5, 86.0, 'الفك السفلي', 'Mandibula', 30.7, 36.0),
+          L(95, 14.0, 'الحوض', 'Pelvis', 80.7, 31.7),
+          L(95, 86.0, 'الأضلاع', 'Costae', 64.3, 36.6),
+        ],
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Blue_wildebeest' },
+      { label: 'صورة الهيكل (ويكيميديا كومنز)', href: 'https://commons.wikimedia.org/wiki/File:Gnu_skeleton_at_MAV-USP.jpg' },
+      { label: 'مرجع التسميات: هيكل البقرة المصنّف (Cutter 1875، ملك عام)', href: 'https://etc.usf.edu/clipart/50500/50510/50510_cow.htm' },
+    ],
+  },
+  'Pan troglodytes': {
+    status: {
+      skeleton: S('partial', 'صورة هيكل واحد كامل لعينة معروضة بمتحف التشريح البيطري (FMVZ USP) وتسمّي الصورة النوع؛ عمر العينة وجنسها غير مذكورين؛ لم نضف صور عظام منفردة'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي حرة الترخيص موسومة لهذا النوع'),
+      external: S('pending', 'لم نضف صورة تشريح خارجي موسومة بعد'),
+      tracks: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة أثر حرة الترخيص ومؤكدة النوع'),
+    },
+    figures: [
+      {
+        img: chimpanzeeSkeleton,
+        cap: 'هيكل شمبانزي (Pan troglodytes) محضّر بتقنية نقع العظام (bone maceration، بحسب وصف الصورة) ومعروض في متحف التشريح البيطري، جامعة ساو باولو (FMVZ USP). النقاط المرقمة موضحة في القائمة أسفل الصورة. الصورة الأصلية من المتحف بلا أي تسميات؛ الأرقام والأسماء إضافة تحريرية على مناطق ظاهرة بوضوح فقط ولم توضع تسميات لعظام فردية لأنها لم تُتحقق. المرجع المقارن للتسميات: عارض عظام eSkeletons (جامعة تكساس) للشمبانزي، رابط فقط دون نقل صور منه. مسطرة القياس 15 سم من الصورة الأصلية.',
+        credit: 'Museum of Veterinary Anatomy FMVZ USP / Wagner Souza e Silva', lic: 'CC BY-SA 4.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Chimpanzee_%E2%80%9CPan_troglodytes%E2%80%9D_01.jpg',
+        labels: [
+          L(5, 14.0, 'الجمجمة', 'Cranium', 35.1, 10.8),
+          L(5, 86.0, 'الفك السفلي', 'Mandibula', 33.9, 18.5),
+          L(95, 14.0, 'الأضلاع', 'Costae', 43.5, 31.7),
+          L(95, 86.0, 'الحوض', 'Pelvis', 61.9, 43.0),
+        ],
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Chimpanzee' },
+      { label: 'صورة الهيكل (ويكيميديا كومنز)', href: 'https://commons.wikimedia.org/wiki/File:Chimpanzee_%E2%80%9CPan_troglodytes%E2%80%9D_01.jpg' },
+      { label: 'مرجع التسميات: عارض عظام الشمبانزي (eSkeletons، جامعة تكساس)', href: 'http://www.eskeletons.org/boneviewer/species/chimpanzee/region/skull/bone/mandible' },
+    ],
+  },
+  'Tragelaphus oryx': {
+    status: {
+      skeleton: S('partial', 'صورة هيكل واحد كامل (منظر جانبي) لعينة معروضة بمتحف التشريح البيطري (FMVZ USP)؛ تسمّيها الصورة Taurotragus oryx وهو الاسم القديم المرادف لـ Tragelaphus oryx (الاسم المعتمد عند IUCN)'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي حرة الترخيص موسومة لهذا النوع'),
+      external: S('pending', 'لم نضف صورة تشريح خارجي موسومة بعد'),
+      tracks: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة أثر حرة الترخيص ومؤكدة النوع'),
+    },
+    figures: [
+      {
+        img: elandSkeleton,
+        cap: 'هيكل الإيلاند الشائع (Tragelaphus oryx، ويسمّيه المتحف Taurotragus oryx) محضّر بتقنية نقع العظام (bone maceration، بحسب وصف الصورة) ومعروض في متحف التشريح البيطري، جامعة ساو باولو (FMVZ USP). النقاط المرقمة موضحة في القائمة أسفل الصورة. الصورة الأصلية من المتحف بلا أي تسميات؛ الأرقام والأسماء إضافة تحريرية على مناطق ظاهرة بوضوح فقط ولم توضع تسميات لعظام فردية لأنها لم تُتحقق. أُسندت إلى لوحة هيكل بقرة مصنّفة (Bos taurus، مرجع مقارن عام لحوافر مشقوقة وليس للإيلاند). مسطرة القياس 50 سم من الصورة الأصلية.',
+        credit: 'Museum of Veterinary Anatomy FMVZ USP / Wagner Souza e Silva', lic: 'CC BY-SA 4.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Eland_skeleton_at_MAV-USP.jpg',
+        labels: [
+          L(5, 14.0, 'الحوض', 'Pelvis', 21.6, 36.6),
+          L(5, 86.0, 'الأضلاع', 'Costae', 39.4, 39.0),
+          L(95, 14.0, 'القرن', 'Cornu', 67.3, 6.1),
+          L(95, 38.0, 'الجمجمة', 'Cranium', 76.0, 23.2),
+          L(95, 62.0, 'الفقرات العنقية (منطقة)', 'Vv. cervicales', 61.5, 28.7),
+          L(95, 86.0, 'الفك السفلي', 'Mandibula', 76.9, 29.9),
+        ],
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Common_eland' },
+      { label: 'صورة الهيكل (ويكيميديا كومنز)', href: 'https://commons.wikimedia.org/wiki/File:Eland_skeleton_at_MAV-USP.jpg' },
+      { label: 'مرجع التسميات: هيكل البقرة المصنّف (Cutter 1875، ملك عام)', href: 'https://etc.usf.edu/clipart/50500/50510/50510_cow.htm' },
+      { label: 'الاسم المعتمد (IUCN)', href: 'https://www.iucnredlist.org/species/22055/115166135/pdf' },
     ],
   },
 };
