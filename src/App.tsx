@@ -781,7 +781,7 @@ export function App() {
         <IdentityStrip />
         <nav className="file-nav" aria-label="الأقسام">
             <HomeLink />
-            {sections.map(s => <NavLink key={s.to + s.label} to={s.to} end={s.end}>{s.label}</NavLink>)}
+            {sections.map(s => s.to === '/' ? <a key={s.to + s.label} href={'#' + s.to}>{s.label}</a> : <NavLink key={s.to + s.label} to={s.to} end={s.end}>{s.label}</NavLink>)}
         </nav>
         <div id="overview-content" aria-hidden="true" />
         <Routes>
