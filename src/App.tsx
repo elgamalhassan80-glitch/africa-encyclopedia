@@ -26,6 +26,7 @@ import { geoIntro, terrain, climate, geoRegions, coasts, islands, geoRefs } from
 import { plantsIntro, plantsNote, wildPlants, crops, fertileLands, fertileNote, Plant } from './plants';
 import { medIntro, medNote, meds, medSafety, medSources } from './medicine';
 import { langIntro, langNote, langFamilies, langMajor, langRows, langSources, langOfficial, langOfficialNote } from './languages';
+import { econIntro, econNote, econSSA, econCountries, econRows, econSources } from './economy';
 import { conflictsIntro, conflictsNote, conflictRefs, ongoing, civilWars, interstate, revolts, revoltsNote } from './conflicts';
 import { portraits } from './portraits';
 import { explorers, modern, hunters, huntersNote, colonialIntro, colonial, colonialMaps } from './history';
@@ -534,6 +535,30 @@ function LanguagesPage() {
     </Group>;
 }
 
+function EconStatCard({ e }: { e: import('./economy').EconCountry }) {
+    return <div className="fauna-order">
+        <Heading sub={e.en}>{e.ar}</Heading>
+        <Paragraph><b>الزراعة: </b>{e.agr.value}٪ من العاملين ({e.agr.year})</Paragraph>
+        <Paragraph><b>الصناعة: </b>{e.ind.value}٪ من العاملين ({e.ind.year})</Paragraph>
+        <Paragraph><b>الخدمات: </b>{e.srv.value}٪ من العاملين ({e.srv.year})</Paragraph>
+        <Paragraph><b>البطالة: </b>{e.uem.value}٪ من القوى العاملة ({e.uem.year})</Paragraph>
+    </div>;
+}
+
+function EconomyPage() {
+    return <Group label="نصف العاملين في الزراعة جنوب الصحراء" heading="الاقتصاد والعمل">
+        <Paragraph>{econIntro}</Paragraph>
+        <Callout title="منهجية الأرقام" tone="warning">{econNote}</Callout>
+        <Heading sub="Continental average">متوسط القارة جنوب الصحراء</Heading>
+        <EconStatCard e={econSSA} />
+        <Heading sub="Largest countries by population">أكبر دول القارة سكانًا</Heading>
+        {econCountries.map(e => <EconStatCard key={e.en} e={e} />)}
+        <Heading sub="Reading the numbers">قراءة في الأرقام</Heading>
+        {econRows.map(s => <Row key={s.title} title={s.title}><Paragraph>{s.body}</Paragraph></Row>)}
+        <Refs items={econSources} />
+    </Group>;
+}
+
 function EgyptPage() {
     return <Group label="قسم خاص" heading="الحضارة المصرية">
         <EgyptAnthem />
@@ -737,6 +762,7 @@ const baseIndex: Hit[] = [
     ...meds.map(e => ({ sec: 'الطب التقليدي', to: '/medicine', title: e.ar, sub: e.lat, text: e.trad + ' ' + e.evid, ref: e.refs[0].url })),
     ...[...langFamilies, ...langMajor].map(e => ({ sec: 'اللغات', to: '/languages', title: e.ar, sub: e.en, text: e.body, ref: e.refs[0].url })),
     ...langOfficial.map(e => ({ sec: 'اللغات', to: '/languages', title: e.ar, sub: e.en, text: e.official, ref: e.refs[0].url })),
+    ...econCountries.map(e => ({ sec: 'الاقتصاد والعمل', to: '/economy', title: e.ar, sub: e.en, text: `زراعة ${e.agr.value}٪ صناعة ${e.ind.value}٪ خدمات ${e.srv.value}٪ بطالة ${e.uem.value}٪`, ref: econSources[0].href })),
     ...[...regionsS, ...resist, ...abolition].map(e => ({ sec: 'عصر الرق', to: '/slavery', title: e.ar, sub: e.en, text: e.body, ref: e.ref })),
     ...[...straits, ...ports, ...rails.map(r => r.e), ...orgs].map(e => ({ sec: 'الممرات والمنظمات', to: '/transport', title: e.ar, sub: e.en, text: e.body, ref: e.ref })),
     ...basins.map(e => ({ sec: 'صراعات الأنهار', to: '/rivers', title: e.ar, sub: e.en, text: e.body, ref: e.ref })),
@@ -817,6 +843,7 @@ const sections: { to: string; label: string; end?: boolean }[] = [
     { to: '/plants', label: 'النباتات والزراعة' },
     { to: '/medicine', label: 'الطب التقليدي' },
     { to: '/languages', label: 'اللغات' },
+    { to: '/economy', label: 'الاقتصاد والعمل' },
     { to: '/regions', label: 'مناطق توزيع الحيوانات' },
 ];
 
@@ -952,6 +979,7 @@ export function App() {
             <Route path="/egypt" element={<EgyptPage />} />
             <Route path="/medicine" element={<MedicinePage />} />
             <Route path="/languages" element={<LanguagesPage />} />
+            <Route path="/economy" element={<EconomyPage />} />
         </Routes>
         <BottomNav />
         <div className="fauna-band" aria-hidden="true" />
