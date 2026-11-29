@@ -64,6 +64,9 @@ import impalaSkeleton from './photos/anatomy/impala-skeleton.jpg';
 import gemsbokSkeleton from './photos/anatomy/gemsbok-skeleton.jpg';
 import sableSkeleton from './photos/anatomy/sable-skeleton.jpg';
 
+import ostrichSkeleton from './photos/anatomy/ostrich-skeleton-kassem.jpg';
+import ostrichLung from './photos/anatomy/ostrich-lung-makanya.jpg';
+
 export type AnatLabel = { x: number; y: number; ar: string; la: string; tx?: number; ty?: number };
 export type AnatFigure = { img: string; cap: string; credit: string; lic: string; src: string; labels?: AnatLabel[] };
 export type AnatState = 'ok' | 'partial' | 'pending';
@@ -885,6 +888,34 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
       { label: 'صورة الهيكل (ويكيميديا كومنز)', href: 'https://commons.wikimedia.org/wiki/File:Eland_skeleton_at_MAV-USP.jpg' },
       { label: 'مرجع التسميات: هيكل البقرة المصنّف (Cutter 1875، ملك عام)', href: 'https://etc.usf.edu/clipart/50500/50510/50510_cow.htm' },
       { label: 'الاسم المعتمد (IUCN)', href: 'https://www.iucnredlist.org/species/22055/115166135/pdf' },
+    ],
+  },
+  'Struthio camelus': {
+    status: {
+      skeleton: S('ok', 'هيكل كامل موسوم بأرقام المؤلفين (Kassem وآخرون 2023): ذكر عمره سنتان وثلاثة أشهر من مزرعة نعام في مصر؛ السلالة الفرعية غير مذكورة؛ منظر جانبي واحد فقط'),
+      internal: S('partial', 'الرئتان فقط (Makanya وDjonov 2024، نعام بالغ من مزرعة في كينيا)؛ بقية الأعضاء الداخلية لم نعثر لها في بحثنا حتى الآن على صورة حرة الترخيص موسومة للنوع'),
+      external: S('pending', 'لم نضف صورة تشريح خارجي موسومة بعد'),
+      tracks: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة أثر حرة الترخيص ومؤكدة النوع'),
+    },
+    figures: [
+      {
+        img: ostrichSkeleton,
+        cap: 'هيكل ذكر نعام (Struthio camelus) عمره سنتان وثلاثة أشهر، منظر جانبي، من دراسة Kassem وTahon وKhalil وEl-Ayat (2023، BMC Veterinary Research)؛ حُضّر الهيكل بالنقع في هيدروكسيد البوتاسيوم 5% ثم رُكّب (بحسب المنهجية)، والأرقام الوردية مطبوعة في الصورة الأصلية من المؤلفين وليست إضافتنا، ومسطرة 10 سم من الصورة الأصلية. دليل المؤلفين: 1 الجمجمة (Skull)، 2 الفقرات العنقية، 3 الفقرات الصدرية، 4 العجز المندمج (Synsacrum)، 5 فقرات الذيل، 6 القص (Sternum)، 7 الأضلاع، 8 الحزام الصدري، 9 الجناح، 10 الحرقفة قبل الحُق (Preacetabular ilium)، 11 الحرقفة بعد الحُق (Post acetabular ilium)، 12 الإسك (Ischium)، 13 العانة (Pubis)، 14 عظم الفخذ (Femur)، 15 الرضفة القريبة، 16 الرضفة البعيدة، 17 الظنبوبي الرسغي (Tibiotarsus)، 18 الشظية (Fibula)، 19 مشط الرسغ (Tarsometatarsus)، 20 الإصبع الثالث، 21 الإصبع الرابع (الرقمان 19 و20 مكرران لأنهما يشيران إلى الرجلين معاً)',
+        credit: 'Kassem MAM, Tahon RR, Khalil KM, El-Ayat MA (2023), BMC Vet Res, Fig. 1', lic: 'CC BY 4.0',
+        src: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10401756/',
+      },
+      {
+        img: ostrichLung,
+        cap: 'رئتا النعام البالغ (Struthio camelus) من الشكل 1 في دراسة Makanya وDjonov (2024، Animals)، والحروف والأسهم مطبوعة في الصورة الأصلية من المؤلفين. (A) منظر ظهري للرئتين، (B) منظر جانبي للرئة اليسرى. L الرئة اليسرى وR اليمنى وهما صورتان مرآتيتان؛ PP المنطقة الرئوية القديمة المتطورة (paleopulmonic)؛ NP المنطقة الرئوية الجديدة القليلة التكوين (neopulmonic)؛ الأسهم السوداء (arrows) تشير إلى الأخاديد الضلعية (costal sulci)، والرؤوس السوداء (arrowheads) إلى تفرعات القصبات الثانوية الظهرية الجانبية الشفافة؛ الرأس الأبيض يدل على الاتجاه الجمجمي. الصورة للرئتين فقط',
+        credit: 'Makanya A, Djonov V (2024), Animals 14(2):316, Fig. 1', lic: 'CC BY 4.0',
+        src: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10812698/',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Ostrich' },
+      { label: 'دراسة هيكل النعام (Kassem وآخرون 2023، BMC Vet Res، CC BY 4.0)', href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10401756/' },
+      { label: 'دراسة رئة النعام (Makanya وDjonov 2024، Animals، CC BY 4.0)', href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10812698/' },
     ],
   },
   'Equus grevyi': {
