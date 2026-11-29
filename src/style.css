@@ -251,3 +251,5 @@ body { padding-bottom: 76px; }
 .egc-dam-crafts { display: grid; gap: 10px; margin: 10px 0; }
 .egc-dam-craft { border: 1px solid var(--ds-hairline); border-radius: 12px; background: rgba(10,40,26,.55); padding: 10px 12px; }
 .egc-dam-craft .egc-ruler-name { color: #f0c86a; }
+.egc-religions { margin-top: 22px; border-top: 1px solid var(--ds-hairline); padding-top: 10px; }
+.egc-religions > .egc-era-title { font-size: 1.35rem; }

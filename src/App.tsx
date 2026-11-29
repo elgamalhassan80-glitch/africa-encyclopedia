@@ -47,6 +47,7 @@ import { riversIntro, riversNote, riverLinks, gerdFacts, sides, timeline, scenar
 import { amphibians, birds, fish, insects, mammals, others, regions, reptiles, Order } from './data';
 import { egyptIntro, egyptRefs, egyptGroups, egyptPhotos } from './egypt';
 import { DamiettaSection } from './damietta';
+import { ReligionsSection } from './religions';
 import { EgyptAnthem } from './egypt_anthem';
 import { EgyptRulers, EgyptAncientRulersList } from './egypt_rulers';
 
@@ -534,6 +535,7 @@ function EgyptPage() {
                 <Paragraph><Mixed text={e.body} /></Paragraph>
             </div>)}
         </Group>)}
+        <ReligionsSection />
         <DamiettaSection />
     </Group>;
 }
