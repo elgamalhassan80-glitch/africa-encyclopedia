@@ -67,6 +67,9 @@ import sableSkeleton from './photos/anatomy/sable-skeleton.jpg';
 import ostrichSkeleton from './photos/anatomy/ostrich-skeleton-kassem.jpg';
 import ostrichLung from './photos/anatomy/ostrich-lung-makanya.jpg';
 
+import wildDogMedial from './photos/anatomy/wilddog-forelimb-medial-smith.jpg';
+import wildDogLateral from './photos/anatomy/wilddog-forelimb-lateral-smith.jpg';
+
 export type AnatLabel = { x: number; y: number; ar: string; la: string; tx?: number; ty?: number };
 export type AnatFigure = { img: string; cap: string; credit: string; lic: string; src: string; labels?: AnatLabel[] };
 export type AnatState = 'ok' | 'partial' | 'pending';
@@ -1072,6 +1075,33 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
       { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Sable_antelope' },
       { label: 'صورة الهيكل (ويكيميديا كومنز)', href: 'https://commons.wikimedia.org/wiki/File:Sable_antelope_skeleton_at_MAV-USP.jpg' },
       { label: 'مرجع التسميات: هيكل البقرة المصنّف (Cutter 1875، ملك عام)', href: 'https://etc.usf.edu/clipart/50500/50510/50510_cow.htm' },
+    ],
+  },
+  'Lycaon pictus': {
+    status: {
+      skeleton: S('pending', 'لم نضف صورة هيكل موسومة لهذا النوع بعد'),
+      internal: S('partial', 'عضلات الكتف والعضد في الطرف الأمامي فقط (Smith وآخرون 2020)، من تشريح ذكر بالغ في الأسر؛ بقية الأعضاء الداخلية لم نعثر لها في بحثنا حتى الآن على صورة موسومة حرة الترخيص'),
+      external: S('pending', 'لم نضف صورة تشريح خارجي موسومة بعد'),
+      tracks: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة أثر حرة الترخيص ومؤكدة النوع'),
+    },
+    figures: [
+      {
+        img: wildDogMedial,
+        cap: 'عضلات الكتف والعضد الأيمن من الجهة الإنسية في الكلب البري الأفريقي (Lycaon pictus)، الشكل 2 من دراسة Smith وAdrian وKoshy وAlwiel وGrossman (2020، PeerJ)، من تشريح ذكر بالغ في الأسر. الأسماء اللاتينية مطبوعة في الصورة الأصلية من المؤلفين (مثل Subscapularis وBiceps brachii وBrachialis وLatissimus dorsi وTeres major وTriceps brachii بأرؤسه) وليست إضافتنا. الصورة تغطي الطرف الأمامي فقط.',
+        credit: 'Smith HF, Adrian B, Koshy R, Alwiel R, Grossman A (2020), PeerJ 8:e9866, Fig. 2', lic: 'CC BY 4.0',
+        src: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7482643/',
+      },
+      {
+        img: wildDogLateral,
+        cap: 'عضلات الكتف والعضد الأيمن من الجهة الوحشية في Lycaon pictus، الشكل 4 من الدراسة نفسها (Smith وآخرون 2020)، والأسماء مطبوعة في الصورة الأصلية من المؤلفين (مثل Trapezius وOmotransversarius وSupraspinatus وDeltoideus pars scapularis وpars acromialis وTriceps brachii وAnconeus). الخط المنقط يدل على Teres major بحسب المؤلفين. الصورة تغطي الطرف الأمامي فقط.',
+        credit: 'Smith HF, Adrian B, Koshy R, Alwiel R, Grossman A (2020), PeerJ 8:e9866, Fig. 4', lic: 'CC BY 4.0',
+        src: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7482643/',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/African_wild_dog' },
+      { label: 'دراسة تشريح الطرف الأمامي (Smith وآخرون 2020، PeerJ، CC BY 4.0)', href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7482643/' },
     ],
   },
 };
