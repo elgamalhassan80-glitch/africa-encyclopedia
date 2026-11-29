@@ -37,6 +37,7 @@ import { countryPhotos } from './countryphotos';
 import { naturePhotos } from './naturephotos';
 import { huntPhotos } from './huntphotos';
 import { slaveryPhotos } from './slaveryphotos';
+import { peoplesPhotos } from './peoplesphotos';
 import { riversIntro, riversNote, riverLinks, gerdFacts, sides, timeline, scenarios, basins } from './rivers';
 import { amphibians, birds, fish, insects, mammals, others, regions, reptiles, Order } from './data';
 import { egyptIntro, egyptRefs, egyptGroups, egyptPhotos } from './egypt';
@@ -343,6 +344,12 @@ function Peoples() {
     return <Group label="لغات وشعوب" heading="الشعوب واللغات">
         <Paragraph>{peopleIntro}</Paragraph>
         <Refs items={peopleRefs} />
+        <Heading sub="Documented portraits">صور موثقة لأشخاص من جماعات مختلفة</Heading>
+        <div className="cp-grid">{peoplesPhotos.map(p => <figure className="cp-fig" key={p.file}>
+            <img src={p.img} alt={p.note} loading="lazy" />
+            <figcaption><span>{p.note}</span><small>صورة: {p.credit} · <TextLink href={'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(p.file)}>المصدر</TextLink></small></figcaption>
+        </figure>)}</div>
+        <Caption>كل صورة تخص الشخص أو العمل الموثق في وصفها المنشور، وليست «مظهرًا نمطيًا» يعمم على أي جماعة.</Caption>
         <EntryList items={peoples} />
         <Paragraph>{ethnicNote}</Paragraph>
         {ethnicGroups.map(g => <Group key={g.family} label={g.items.length + ' جماعة'} heading={'عائلة ' + g.family}><EntryList items={g.items} /></Group>)}
