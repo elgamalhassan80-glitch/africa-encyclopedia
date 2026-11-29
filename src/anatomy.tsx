@@ -87,6 +87,7 @@ import hyenaSkull from './photos/anatomy/spotted-hyena-skull-stegmann.jpg';
 
 import baboonPalm from './photos/anatomy/papio-anubis-palmaris-types-landfald.jpg';
 import baboonForearm from './photos/anatomy/papio-anubis-forearm-palmar-landfald.jpg';
+import zebraND from './photos/anatomy/plains-zebra-nasal-diverticulum-jang.jpg';
 
 export type AnatLabel = { x: number; y: number; ar: string; la: string; tx?: number; ty?: number };
 export type AnatFigure = { img: string; cap: string; credit: string; lic: string; src: string; labels?: AnatLabel[] };
@@ -1265,6 +1266,28 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
     refs: [
       { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Olive_baboon' },
       { label: 'دراسة العضلة الراحية الطويلة عند البابون الزيتوني (Landfald وآخرون 2026، Biology، CC BY 4.0)', href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13071963/' },
+    ],
+  },
+
+  'Equus quagga': {
+    status: {
+      skeleton: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة هيكل موسومة حرة الترخيص ومؤكدة النوع للحمار الوحشي السهلي'),
+      internal: S('partial', 'الجيب الأنفي (Nasal diverticulum) فقط في سلالة Grant’s zebra (Equus quagga boehmi) من حديقة حيوان (Jang وAhn 2026)؛ ليست تشريحاً عاماً'),
+      external: S('partial', 'منطقة المنخر فقط في الصورة نفسها؛ ليست صورة خارجية كاملة'),
+      tracks: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة أثر حرة الترخيص ومؤكدة النوع'),
+    },
+    figures: [
+      {
+        img: zebraND,
+        cap: 'الجيب الأنفي (Nasal diverticulum، ND) في حمار وحشي من سلالة Grant’s zebra، وهي السلالة Equus quagga boehmi من النوع Equus quagga (الحمار الوحشي السهلي)، الشكل 1 من Jang وAhn (2026، Journal of Veterinary Science)؛ الجثث من حديقة حيوان في بوسان بكوريا الجنوبية بحسب المؤلفين. (A) الشكل الخارجي للجانب الأيسر بعد الحقن بالسيليكون، (B) السطح الداخلي بعد إزالة قالب السيليكون، (C) و(D) منظران جانبي وإنسي لقالب السيليكون، (E) مواقع القياس، (F) الأجزاء المستخدمة لقياس الحجم. الرموز من المؤلفين: السهم الأصفر زاوية الثلمة الأنفية القاطعة، السهم الأسود الثنية المتموجة، رأس السهم الأبيض الفتحة الأنفية الدمعية، NV الدهليز الأنفي، NDCr الجزء الجمجمي من الجيب، NDCdv الجزء الذيلي البطني، Cr جمجمي، Cd ذيلي، D ظهري، V بطني، والمقياس 5 سم. الصورة تغطي الجيب الأنفي فقط، وهي لسلالة فرعية من النوع وليست لأي نوع آخر من الحمير الوحشية.',
+        credit: 'Jang YJ, Ahn D (2026), J Vet Sci 27:e50, Fig. 1', lic: 'CC BY 4.0',
+        src: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13655569/',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Plains_zebra' },
+      { label: 'دراسة الجيب الأنفي في Grant’s zebra (Jang وAhn 2026، J Vet Sci، CC BY 4.0)', href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13655569/' },
     ],
   },
 };
