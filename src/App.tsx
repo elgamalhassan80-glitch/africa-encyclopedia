@@ -47,6 +47,7 @@ import { HuntMedia } from './huntmedia';
 import { slaveryPhotos } from './slaveryphotos';
 import { conflictPhotos } from './conflictphotos';
 import { SectionPhotos } from './sectionphotoview';
+import { ThematicMaps } from './thematicmaps';
 import { peoplesPhotos } from './peoplesphotos';
 import { civPhotos } from './civphotos';
 import { relPhotos } from './relphotos';
@@ -400,6 +401,7 @@ function Habitats() {
 function Geography() {
     return <Group label="تضاريس ومناخ وأقاليم وسواحل وجزر" heading="جغرافيا أفريقيا">
         <Paragraph>{geoIntro}</Paragraph>
+        <ThematicMaps />
         <Heading sub="Terrain">التضاريس</Heading><EntryList items={terrain} />
         <Heading sub="Climate">المناخ</Heading><EntryList items={climate} />
         <Heading sub="Regions">الأقاليم</Heading><EntryList items={geoRegions} />

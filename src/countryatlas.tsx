@@ -98,7 +98,7 @@ const W = 'https://en.wikipedia.org/wiki/';
 const WB = 'https://data.worldbank.org/indicator/';
 const FLAG = (file: string) => 'https://commons.wikimedia.org/wiki/File:' + file;
 
-const REGION: Record<string, { ar: string; color: string }> = {
+export const REGION: Record<string, { ar: string; color: string }> = {
     N: { ar: 'شمال أفريقيا', color: '#e8b540' },
     W: { ar: 'غرب أفريقيا', color: '#c0603b' },
     C: { ar: 'وسط أفريقيا', color: '#7fd19b' },

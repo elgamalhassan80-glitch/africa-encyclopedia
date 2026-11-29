@@ -323,3 +323,6 @@ h1, h2, h3 { scroll-margin-top: 64px; }
 .atlas-prof-list { margin: 8px 0 0; padding: 0 20px 0 0; font-size: .92rem; line-height: 1.75; }
 .atlas-prof-list li { margin: 6px 0; }
 .cp-contain img { object-fit: contain; background: rgba(251,240,214,.06); }
+
+.themap-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--ds-hairline); border-radius: 14px; margin: 10px 0 4px; }
+.themap { display: block; max-width: none; }
