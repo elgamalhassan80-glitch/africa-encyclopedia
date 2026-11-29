@@ -286,4 +286,5 @@ const raw:Animal2[]=[
 }
 ];
 const photos:Record<number,string>={401:r401,402:r402,403:r403,404:r404,405:r405,406:r406,407:r407,408:r408,409:r409,410:r410,411:r411,412:r412,413:r413};
-export const animals6=raw.map((o)=>({...o,photo:photos[o.n],v:1 as const}));
+const hz:Record<number,string>={401:'تصفها ويكيبيديا بأنها أفعى سامة.',409:'تصفها ويكيبيديا بأنها شديدة السم.',410:'تصفه ويكيبيديا بأنه شديد السم، وتقول إن لدغته حالة طارئة تهدد الحياة.'};
+export const animals6=raw.map((o)=>({...o,photo:photos[o.n],v:1 as const,nodg:1 as const,hz:hz[o.n],arw:o.n>=408?(1 as const):undefined}));
