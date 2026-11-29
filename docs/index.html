@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>موسوعة أفريقيا</title><meta name="description" content="موسوعة عن أفريقيا: الحيوانات والشعوب والجغرافيا والتاريخ">
-<meta property="og:title" content="موسوعة أفريقيا"><meta property="og:type" content="website"><meta property="og:image" content="https://elgamalhassan80-glitch.github.io/africa-encyclopedia/og.jpg"><meta property="og:description" content="موسوعة عن أفريقيا: الحيوانات والشعوب والجغرافيا والتاريخ"><meta name="twitter:card" content="summary_large_image">  <script type="module" crossorigin src="./assets/index-BWH9hzte.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DQl3o_x8.css">
+<meta property="og:title" content="موسوعة أفريقيا"><meta property="og:type" content="website"><meta property="og:image" content="https://elgamalhassan80-glitch.github.io/africa-encyclopedia/og.jpg"><meta property="og:description" content="موسوعة عن أفريقيا: الحيوانات والشعوب والجغرافيا والتاريخ"><meta name="twitter:card" content="summary_large_image">  <script type="module" crossorigin src="./assets/index-CfN2nqGi.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-iQpErMqs.css">
 </head>
 <body>
 <style id="africa-splash-css">#africa-splash{pointer-events:none;z-index:2147483002;color:#fbf0d6;background:#0a2a1c;flex-direction:column;justify-content:center;align-items:center;gap:10px;font-family:system-ui,Segoe UI,Tahoma,sans-serif;display:flex;position:fixed;inset:0}#africa-splash .as-title{color:#e8b540;font-size:22px;font-weight:700}#africa-splash .as-sub{opacity:.85;margin-bottom:4px;font-size:13px}#africa-splash .as-grid{direction:rtl;grid-template-rows:88px 108px 88px;grid-template-columns:88px 108px 88px;gap:14px;display:grid}#africa-splash .as-cell{flex-direction:column;justify-content:center;align-items:center;gap:5px;display:flex}#africa-splash .as-img{object-fit:cover;background:#123c29;border:2px solid #e8b540;border-radius:50%;width:66px;height:66px;display:block}#africa-splash .as-cell.as-lion .as-img{border-width:3px;width:96px;height:96px}#africa-splash .as-name{text-align:center;opacity:.9;font-size:10px;line-height:1.15}#africa-splash .as-cell.as-lion .as-name{color:#e8b540;font-size:12px;font-weight:700}#africa-splash .as-line{background:#e8b5402e;height:3px;position:absolute;bottom:0;left:0;right:0;overflow:hidden}#africa-splash .as-line i{background:#e8b540;width:38%;height:100%;animation:1.15s ease-in-out infinite as-slide;position:absolute;top:0}@keyframes as-slide{0%{right:100%}50%{right:31%}to{right:-38%}}@media (prefers-reduced-motion:reduce){#africa-splash .as-line i{opacity:.5;width:100%;animation:none;right:0}}</style>
@@ -52,10 +52,30 @@
   /* مفيش شاشة عند فتح التطبيق ولا عند الرجوع له — الصورة بتظهر بس لما المستخدم يسحب للتحديث */
   /* تظهر مرة واحدة عند تشغيل التطبيق من جديد. الخروج والرجوع للتطبيق وهو مفتوح ما يعيدهاش،
      وإعادة التحميل (تحديث تلقائي أو سحب) ما تعيدهاش كمان */
-  var seen = false;
-  try { seen = sessionStorage.getItem('africa_opened') === '1'; } catch (e) {}
-  if (!seen && window.__africaSplashHTML) {
+  /* بوابة إطار الخمسة الكبار: مرة واحدة عند فتح التطبيق من جديد فقط.
+     إعادة التحميل (تلقائي أو سحب) أو الرجوع ما يعرضوش الإطار أبدا، حتى لو التخزين اتمسح.
+     الكوكي احتياطي فقط لما sessionStorage نفسه يرمي خطأ (تخزين محجوب). */
+  function __africaNavType() {
+    try { return (performance.getEntriesByType('navigation')[0] || {}).type || 'navigate'; } catch (e) { return 'navigate'; }
+  }
+  function __africaSeen(navType) {
+    if (navType === 'reload' || navType === 'back_forward') return true;
+    try { return sessionStorage.getItem('africa_opened') === '1'; }
+    catch (e) {
+      try {
+        var m = document.cookie.match(/(?:^|; )africa_opened=([^;]*)/);
+        if (m && decodeURIComponent(m[1]) === '1') return true;
+      } catch (e2) {}
+      return false;
+    }
+  }
+  function __africaMarkSeen() {
     try { sessionStorage.setItem('africa_opened', '1'); } catch (e) {}
+    try { document.cookie = 'africa_opened=1;path=/;max-age=1800;samesite=lax'; } catch (e) {}
+  }
+  var seen = __africaSeen(__africaNavType());
+  if (!seen && window.__africaSplashHTML) {
+    __africaMarkSeen();
     state = 'launch';
     inject();
     var ticks = 0;
@@ -148,8 +168,9 @@
     try { document.documentElement.style.overscrollBehaviorY = 'contain'; } catch (e) {}
     var sy = 0, sx = 0, on = false, dy = 0;
     function reset() { on = false; dy = 0; }
+    function onBar(t) { try { return !!(t && t.closest && t.closest('.bottom-nav,.bottom-nav-handle,.more-sheet')); } catch (e2) { return false; } }
     document.addEventListener('touchstart', function (e) {
-      if (pullBusy || e.touches.length !== 1 || !atTop(e.target)) { reset(); return; }
+      if (pullBusy || e.touches.length !== 1 || !atTop(e.target) || onBar(e.target)) { reset(); return; }
       on = true; sy = e.touches[0].clientY; sx = e.touches[0].clientX; dy = 0;
     }, { passive: true, capture: true });
     document.addEventListener('touchmove', function (e) {
@@ -162,7 +183,7 @@
     function finish() {
       if (!pullBusy) return;
       pullBusy = false;
-      var wait = Math.max(0, 700 - (Date.now() - shownAt));
+      var wait = 0;
       setTimeout(function () { pullOverlay(false); location.reload(); }, wait);
     }
     function end() {
@@ -605,4 +626,57 @@
 </script>
 
 <!-- encyclopedia build stamp 2026-11-29T02:02 -->
+<style id="africa-topspin-css">#africa-pull-spin{display:none!important}#africa-topspin{z-index:2147483004;pointer-events:none;opacity:0;width:38px;height:38px;margin-left:-19px;transition:transform .18s ease-out,opacity .18s linear;position:fixed;top:6px;left:50%;transform:translateY(-56px)}#africa-topspin i{box-sizing:border-box;background:#0a2a1c;border:4px solid #fbf0d638;border-top-color:#ffd76a;border-radius:50%;width:38px;height:38px;display:block;box-shadow:0 0 0 2px #0a2a1cb3,0 3px 12px #00000073}#africa-topspin.spin i{animation:.85s linear infinite africa-topspin-turn}@keyframes africa-topspin-turn{to{transform:rotate(360deg)}}</style>
+<script id="africa-topspin-js">
+/* دائرة التحديث زي كروم: بتنزل من فوق مع السحب وتلف أثناء التحديث.
+   ما تفتحش إطار الخمسة الكبار عند السحب؛ الإطار لسه بيظهر مرة واحدة عند أول فتح. */
+(function () {
+  if (window.__africaTopSpin) return;
+  window.__africaTopSpin = true;
+  var inApp = /AfricaEncyclopediaApp/.test(navigator.userAgent);
+  if (!inApp) return;
+  window.__africaSplashShow = function () {};
+  var el = document.createElement('div');
+  el.id = 'africa-topspin';
+  el.innerHTML = '<i></i>';
+  document.body.appendChild(el);
+  var sy = 0, on = false, dist = 0, busy = false, holdTimer = null;
+  function place(d, spin) {
+    el.style.opacity = (d > 0 || spin) ? '1' : '0';
+    el.style.transform = 'translateY(' + Math.min(d, 26) + 'px)';
+    if (spin) el.classList.add('spin'); else el.classList.remove('spin');
+  }
+  function reset() { on = false; dist = 0; if (!busy) place(0, false); }
+  function atTop() {
+    var sc = document.scrollingElement || document.documentElement;
+    return (window.scrollY || sc.scrollTop || 0) <= 2;
+  }
+  function onBar(t) { try { return !!(t && t.closest && t.closest('.bottom-nav,.bottom-nav-handle,.more-sheet')); } catch (e2) { return false; } }
+  document.addEventListener('touchstart', function (e) {
+    if (e.touches.length !== 1 || busy || !atTop() || onBar(e.target)) { reset(); return; }
+    on = true; sy = e.touches[0].clientY; dist = 0;
+  }, { passive: true, capture: true });
+  document.addEventListener('touchmove', function (e) {
+    if (!on || busy) return;
+    var d = e.touches[0].clientY - sy;
+    if (d <= 0) { reset(); return; }
+    dist = d;
+    place(d * 0.40, false);
+  }, { passive: true, capture: true });
+  document.addEventListener('touchend', function () {
+    if (!on) return;
+    var d = dist;
+    on = false; dist = 0;
+    if (d >= 60) {
+      busy = true;
+      place(26, true);
+      clearTimeout(holdTimer);
+      holdTimer = setTimeout(function () { busy = false; place(0, false); }, 6000);
+    } else {
+      place(0, false);
+    }
+  }, { passive: true, capture: true });
+})();
+</script>
+
 </body></html>
