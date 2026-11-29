@@ -92,6 +92,8 @@ import porcupineMRI from './photos/anatomy/crested-porcupine-head-mri-morales-bo
 
 import nakedMoleratMuscles from './photos/anatomy/naked-mole-rat-masticatory-cox.jpg';
 
+import latimeriaXray from './photos/anatomy/latimeria-xray-raredon.jpg';
+
 export type AnatLabel = { x: number; y: number; ar: string; la: string; tx?: number; ty?: number };
 export type AnatFigure = { img: string; cap: string; credit: string; lic: string; src: string; labels?: AnatLabel[] };
 export type AnatState = 'ok' | 'partial' | 'pending';
@@ -1334,6 +1336,27 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
     refs: [
       { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Crested_porcupine' },
       { label: 'تشريح رأس النيص المتوج بالمقاطع والرنين (Morales-Bordon وآخرون 2023، Animals، CC BY 4.0)', href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10451156/' },
+    ],
+  },
+  'Latimeria chalumnae': {
+    status: {
+      skeleton: S('partial', 'صورة أشعة سينية كاملة لعينة واحدة من Latimeria chalumnae بلا ترميز من المصدر (Raredon، مؤسسة سميثسونيان)؛ لم نعثر في بحثنا حتى الآن على رسم هيكل موسوم حر الترخيص'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لا ينطبق على سمكة بحرية عميقة؛ لم نعثر على صورة أثر'),
+    },
+    figures: [
+      {
+        img: latimeriaXray,
+        cap: 'صورة أشعة سينية لعينة من سمكة الكولاكانث Latimeria chalumnae. الصورة بلا ترميز من المصدر ولم نضف عليها تسميات، والمصدر لا يذكر زاوية التصوير ولا بيانات العينة. أشعة سينية لعينة واحدة فقط.',
+        credit: 'Sandra Raredon, Smithsonian Institution', lic: 'Public domain (PD-USGov-SI)',
+        src: 'https://commons.wikimedia.org/wiki/File:Latimeria_chalumnae_X-ray.jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Coelacanth' },
+      { label: 'ملف الصورة على ويكيميديا كومنز (ملكية عامة)', href: 'https://commons.wikimedia.org/wiki/File:Latimeria_chalumnae_X-ray.jpg' },
     ],
   },
 };
