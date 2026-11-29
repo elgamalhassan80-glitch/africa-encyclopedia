@@ -249,7 +249,9 @@ self.addEventListener('fetch', (event) => {
   if (req.mode === 'navigate') {
     event.respondWith((async () => {
       try {
-        return await fetch(req);
+        /* bypass the HTTP cache: the site serves index.html with max-age=600, and a cached copy
+           points at the previous build's bundles, which is how a rename can take 10 minutes to appear */
+        return await fetch(new Request(req, { cache: 'reload' }));
       } catch (err) {
         const meta = await readMeta();
         if (meta.active) {

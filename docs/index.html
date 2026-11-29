@@ -16,6 +16,7 @@ document.addEventListener("click",function(e){if(!document.getElementById("lang-
 document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
 render(cur());
 window.googleTranslateElementInit=function(){new google.translate.TranslateElement({pageLanguage:"ar",includedLanguages:"en,fr,es,de,pt,it,tr,ru,zh-CN,sw,ha,am"},"google_translate_element")};})()</script><script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script><script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(){})})}</script><script>
+/* build 2026-11-29T02:06 */
 /* موسوعة أفريقيا — الحفظ على الجهاز، التحديثات، السحب للتحديث.
    - يعرض آخر تحديث ناجح داخل التطبيق.
    - يخبر المستخدم عند تحديث المحتوى أو فشل التحديث (النسخة المحفوظة تفضل شغالة).
@@ -185,7 +186,7 @@ window.googleTranslateElementInit=function(){new google.translate.TranslateEleme
       else render();
     } else if (d.type === 'AFRICA_UPDATED') {
       save(Object.assign({}, state, { updatedAt: d.at }));
-      toast(d.first ? 'تم حفظ الموسوعة على جهازك — تقدر تقراها من غير إنترنت' : 'تم تحديث المحتوى على جهازك');
+      toast(d.first ? 'تم حفظ الموسوعة على جهازك — تقدر تقراها من غير إنترنت' : 'تم تنزيل تحديث جديد — اسحب لأسفل أو اقفل التطبيق وافتحه عشان يظهر');
     } else if (d.type === 'AFRICA_UPDATE_FAILED') {
       toast('تعذّر تنزيل التحديث — النسخة المحفوظة شغالة زي ما هي', 7000);
     } else if (d.type === 'AFRICA_PHOTO_PROGRESS') {
