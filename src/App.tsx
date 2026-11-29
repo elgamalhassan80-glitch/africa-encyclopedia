@@ -19,7 +19,6 @@ import { peopleIntro, peopleRefs, peoples, civs, relIntro, rels, Entry } from '.
 import { BigFiveStrip, Hero, IdentityStrip, Watermark } from './motifs';
 import { rivers, lakes, seas, waterfalls, habIntro, habitats } from './nature';
 import { geoIntro, terrain, climate, geoRegions, coasts, islands, geoRefs } from './geography';
-import videoPoster from './photos/all-gizah-pyramids.jpg';
 import { plantsIntro, plantsNote, wildPlants, crops, fertileLands, fertileNote, Plant } from './plants';
 import { medIntro, medNote, meds, medSafety, medSources } from './medicine';
 import { langIntro, langNote, langFamilies, langMajor, langRows, langSources } from './languages';
@@ -93,8 +92,8 @@ function Overview() {
     return <>
         <BigFiveStrip />
         <Group label="فيديو" heading="ملخص فيديو للموسوعة">
-            <video controls preload="metadata" poster={videoPoster} style={{ width: '100%', borderRadius: 8 }} src="./africa_summary.mp4" />
-            <Caption>فيديو من نحو دقيقتين: 30 صورة بتراخيص حرة مع اسم المصور على كل صورة وفي الشاشة الأخيرة. التعليق الصوتي مولّد آليًا من نص كتبته الموسوعة، وبدون أرقام أو تواريخ.</Caption>
+            <video controls preload="none" poster="./video_poster.jpg" style={{ width: '100%', borderRadius: 8 }} src="./africa_summary.mp4" />
+            <Caption>فيديو من نحو ثلاث دقائق: صور بتراخيص حرة مع اسم المصور على كل صورة وفي الشاشة الأخيرة. التعليق الصوتي مولّد آليًا من نص كتبته الموسوعة، وبدون أرقام أو تواريخ.</Caption>
         </Group>
         <Callout title="ما المقصود بالشمول هنا" tone="warning">قائمة فيها كل نوع حرفيًا غير ممكنة: الحشرات وحدها عشرات الآلاف من الأنواع، ويُكتشف منها الجديد كل سنة. هذا التصنيف يغطي كل المجموعات الكبرى دون استثناء، ويذكر لكل رتبة فصائلها وأشهر أنواعها. الأرقام تقديرات تقريبية وتختلف حسب المصدر وحسب هل تحسب مدغشقر.</Callout>
         <Group label="الحجم التقريبي" heading="كم نوع في أفريقيا">
