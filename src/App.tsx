@@ -39,6 +39,7 @@ import { huntPhotos } from './huntphotos';
 import { slaveryPhotos } from './slaveryphotos';
 import { peoplesPhotos } from './peoplesphotos';
 import { civPhotos } from './civphotos';
+import { relPhotos } from './relphotos';
 import { riversIntro, riversNote, riverLinks, gerdFacts, sides, timeline, scenarios, basins } from './rivers';
 import { amphibians, birds, fish, insects, mammals, others, regions, reptiles, Order } from './data';
 import { egyptIntro, egyptRefs, egyptGroups, egyptPhotos } from './egypt';
@@ -372,6 +373,12 @@ function Civs() {
 function Religions() {
     return <Group label="أديان القارة" heading="الأديان">
         <Paragraph>{relIntro}</Paragraph>
+        <Heading sub="Churches, mosques and sacred sites">صور: كنائس ومساجد ومواقع مقدسة</Heading>
+        <div className="cp-grid">{relPhotos.map(p => <figure className="cp-fig" key={p.file}>
+            <img src={p.img} alt={p.note} loading="lazy" />
+            <figcaption><span>{p.note}</span><small>صورة: {p.credit} · <TextLink href={'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(p.file)}>المصدر</TextLink></small></figcaption>
+        </figure>)}</div>
+        <Caption>خمس صور لمواقع قائمة يزورها الناس اليوم: كنيستان (إثيوبيا ومصر)، ومسجدان (مالي وتونس)، وموقع مقدس لديانة تقليدية (نيجيريا). ليست تغطية لكل ديانات القارة ومواقعها.</Caption>
         <EntryList items={rels} />
     </Group>;
 }
