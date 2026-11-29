@@ -21,6 +21,8 @@ import blackrhinoSkeleton from './photos/anatomy/blackrhino-skeleton.jpg';
 import blackrhinoSkull from './photos/anatomy/blackrhino-skull.jpg';
 import blackrhinoHornsPage from './photos/anatomy/blackrhino-horns-page.png';
 import rhinoSpoorStigand from './photos/anatomy/rhino-spoor-stigand.jpg';
+import whiterhinoSkeletonMnhn from './photos/anatomy/whiterhino-skeleton-mnhn.jpg';
+import rhinoHeadsLydekker from './photos/anatomy/rhino-heads-lydekker.jpg';
 import buffaloSkeleton from './photos/anatomy/buffalo-skeleton.jpg';
 import buffaloSpoor from './photos/anatomy/buffalo-spoor.jpg';
 import buffaloSpoorPlate from './photos/anatomy/buffalo-spoor-plate.jpg';
@@ -248,12 +250,36 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
   },
   'Ceratotherium simum': {
     status: {
-      skeleton: S('partial', 'المتوفر: لوحة جماجم وأسنان فقط — الهيكل الكامل قيد البحث'),
+      skeleton: S('ok', 'هيكل كامل معروض بمتحف التشريح المقارن (باريس) وبطاقة المتحف تسمي النوع + لوحة جماجم Heller'),
       internal: S('pending', 'لم يُضف بعد'),
-      external: S('pending', 'لم يُضف بعد'),
+      external: S('partial', 'لوحة Lydekker (1913) المقارنة: بنية الرأس والشفة المربعة'),
       tracks: S('pending', 'لم يُعثر على صورة أثر حرة الترخيص للنوع'),
     },
     figures: [
+      {
+        img: whiterhinoSkeletonMnhn,
+        cap: 'هيكل وحيد قرن أبيض كامل معروض في قاعة التشريح المقارن بالمتحف الوطني للتاريخ الطبيعي (باريس). بطاقة المتحف الظاهرة أسفل الصورة تسمي النوع Ceratotherium simum وتذكر أنها أنثى جمعها Delegorgue بجنوب أفريقيا (1838-1844) واقتناها المتحف عام 1846. النقاط المرقمة على أهم العظام الظاهرة وأسماؤها بالعربية واللاتينية في القائمة أسفل الصورة',
+        credit: 'Hypsibius / Wikimedia Commons', lic: 'CC BY 4.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Rhinoceros_simus_1846_MNHN.jpg',
+        labels: [
+          L(72, 26, 'الجمجمة', 'Cranium'), L(64, 44, 'الفك السفلي', 'Mandibula'),
+          L(43, 14, 'الفقرات الصدرية (أشواكها العصبية العالية)', 'Vv. thoracicae'),
+          L(23, 33, 'الأضلاع', 'Costae'), L(36, 26, 'لوح الكتف', 'Scapula'),
+          L(33, 55, 'عظام الطرف الأمامي', 'Ossa membri anterioris'),
+        ],
+      },
+      {
+        img: rhinoHeadsLydekker,
+        cap: 'لوحة مقارنة من فهرس الثدييات حافظات الظلف بالمتحف البريطاني (Lydekker 1913): رأس وحيد القرن الأبيض (يسار) بخطمها العريض المستطيل المرتبط بالرعي، ورأس وحيد القرن الأسود (يمين) بشفتها العليا المعقوفة القابضة المرتبطة بقطف الأغصان. النقاط المرقمة موضحة في القائمة أسفل الصورة',
+        credit: 'R. Lydekker, Cat. Ungulate Mammals BM (1913)', lic: 'ملك عام',
+        src: 'https://commons.wikimedia.org/wiki/File:Heads_of_White_Rhinoceros_and_Black_Rhinoceros.jpg',
+        labels: [
+          L(11, 86, 'الخطم العريض المستطيل (الشفة المربعة)', 'Rostrum latum quadratum'),
+          L(8, 40, 'القرن الأمامي', 'Cornu anterius'), L(18.5, 36, 'القرن الخلفي', 'Cornu posterius'),
+          L(43, 18, 'الأذن القمعية', 'Auricula'),
+          L(63, 83, 'الشفة العليا القابضة (وحيد القرن الأسود، تفسير مقارن)', 'Labium sup. praehensile'),
+        ],
+      },
       {
         img: whiterhinoSkulls,
         cap: 'لوحة من مرجع وحيد القرن الأبيض (Heller 1913، لوحة 21): جماجم Ceratotherium simum من الأسفل تظهر صفوف الأضراس والحنك العظمي. النقاط المرقمة موضحة في القائمة أسفل الصورة',
@@ -273,13 +299,14 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
     refs: [
       { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/White_rhinoceros' },
       { label: 'لوحة الجماجم (ويكيميديا كومنز)', href: 'https://commons.wikimedia.org/wiki/File:Heller,_The_White_Rhinoceros_(1913),_Pl._21.jpg' },
+      { label: 'صورة الهيكل الكامل MNHN (ويكيميديا كومنز)', href: 'https://commons.wikimedia.org/wiki/File:Rhinoceros_simus_1846_MNHN.jpg' },
     ],
   },
   'Diceros bicornis': {
     status: {
       skeleton: S('ok', 'هيكل كامل موسوم أدناه + جمجمة بقرنيها'),
       internal: S('pending', 'لم يُضف بعد'),
-      external: S('partial', 'جمجمة بقرنيها الكيراتينيين + لوحة قرون موصوفة في نص صفحتها (PZSL 1889)'),
+      external: S('partial', 'جمجمة بقرنيها الكيراتينيين + لوحة قرون موصوفة في نص صفحتها (PZSL 1889) + لوحة Lydekker المقارنة للشفة القابضة'),
       tracks: S('partial', 'لوحة Stigand (أثر «وحيد قرن» ذكر في رمل صلب؛ النوع من سياق فصل الكتاب)'),
     },
     figures: [
@@ -315,6 +342,17 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
         ],
       },
       {
+        img: rhinoHeadsLydekker,
+        cap: 'لوحة مقارنة من فهرس الثدييات حافظات الظلف بالمتحف البريطاني (Lydekker 1913): رأس وحيد القرن الأسود (يمين) بشفتها العليا المعقوفة القابضة التي تقطف بها الأغصان، ورأس وحيد القرن الأبيض (يسار) بخطمها العريض المستطيل. النقاط المرقمة موضحة في القائمة أسفل الصورة',
+        credit: 'R. Lydekker, Cat. Ungulate Mammals BM (1913)', lic: 'ملك عام',
+        src: 'https://commons.wikimedia.org/wiki/File:Heads_of_White_Rhinoceros_and_Black_Rhinoceros.jpg',
+        labels: [
+          L(63, 83, 'الشفة العليا المعقوفة القابضة', 'Labium sup. praehensile'),
+          L(56.5, 40, 'القرن الأمامي', 'Cornu anterius'), L(87.5, 37, 'الأذن', 'Auricula'),
+          L(11, 86, 'الخطم العريض المستطيل (وحيد القرن الأبيض، تفسير مقارن)', 'Rostrum latum quadratum'),
+        ],
+      },
+      {
         img: rhinoSpoorStigand,
         cap: 'لوحة أثر قدم «وحيد قرن، ذكر، في الرمل الصلب» من كتاب Stigand (1909)، عُدّل اتجاهها لقراءة عنوانها المطبوع ورُفع التباين قليلًا لإظهار الرسم الرصاصي الباهت دون تغيير محتواه. نسبة الأثر إلى وحيد القرن الأسود مستندة إلى سياق الكتاب: فصل وحيد القرن فيه (ص 74-77) مخصص للنوع Rhinoceros bicornis ويميّزه عن وحيد قرن برشل الأبيض، وليست تشخيصًا مستقلًا من الأثر وحده؛ ولا يمكن الجزم بتمييز أثر الأسود عن الأبيض من هذا الرسم منفردًا. يظهر ثلاث أصابع عريضة تشبه قطع الحافر في مقدمة الأثر، ويذكر النص أن القدم الأمامية أكبر من الخلفية وكلتاهما مستديرتان تقريبًا',
         credit: 'C. H. Stigand (1909)', lic: 'ملك عام',
@@ -329,6 +367,7 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
       { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Black_rhinoceros' },
       { label: 'صورة الهيكل (ويكيميديا كومنز)', href: 'https://commons.wikimedia.org/wiki/File:African_Black_Rhinoceros_Skeleton_at_Regional_Museum_of_Natural_History,_Bhubaneswar.jpg' },
       { label: 'صفحة PZSL 1889 لوصف القرون (ويكيميديا كومنز)', href: 'https://commons.wikimedia.org/wiki/File:PZSL1889Page448.png' },
+      { label: 'لوحة Lydekker المقارنة للرأسين (ويكيميديا كومنز)', href: 'https://commons.wikimedia.org/wiki/File:Heads_of_White_Rhinoceros_and_Black_Rhinoceros.jpg' },
     ],
   },
   'Syncerus caffer': {
