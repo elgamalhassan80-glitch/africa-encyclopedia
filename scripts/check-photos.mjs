@@ -4,7 +4,7 @@
 // another card's photo association (root cause fixed 2026-11-29: array-index
 // assignment shifted 232 cards after card removals).
 import { readFileSync } from 'fs';
-const mods = ['animals.ts','animals2.ts','animals3.ts','animals4.ts','animals5.ts'];
+const mods = ['animals.ts','animals2.ts','animals3.ts','animals4.ts','animals5.ts','animals6.ts'];
 let fail = 0;
 const allIds = new Map();
 for (const mod of mods) {
