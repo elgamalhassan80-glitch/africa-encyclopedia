@@ -538,6 +538,7 @@ function Colonial() {
 
 
 type Hit = { sec: string; to: string; title: string; sub: string; text: string; ref?: string };
+const normAr = (t: string) => t.toLowerCase().replace(/\u0640/g, '').replace(/[\u0623\u0625\u0622]/g, '\u0627').replace(/\u0629/g, '\u0647').replace(/\u0649/g, '\u064A').replace(/\u0624/g, '\u0648').replace(/\u0626/g, '\u064A').replace(/[\u064B-\u065F\u0670]/g, '');
 const baseIndex: Hit[] = [
     ...peoples.map(e => ({ sec: 'الشعوب', to: '/peoples', title: e.ar, sub: e.en, text: e.body, ref: e.ref })),
     ...ethnicGroups.flatMap(g => g.items.map(e => ({ sec: 'الشعوب', to: '/peoples', title: e.ar, sub: e.en, text: e.body, ref: e.ref }))),
@@ -571,8 +572,9 @@ function SearchPage() {
     const index = React.useMemo<Hit[]>(() => [...(loaded ?? []).map(a => ({ sec: 'الحيوانات', to: '/animals', title: a.ar, sub: a.en + ' · ' + a.lat, text: [a.hab, a.reg, a.note, a.diet].join(' ') })), ...baseIndex], [loaded]);
     const [q, setQ] = React.useState('');
     const [afr, setAfr] = React.useState(true);
-    const qq = q.trim().toLowerCase();
-    const res = qq ? index.filter(h => [h.title, h.sub, h.text].join(' ').toLowerCase().includes(qq)) : [];
+    const nIndex = React.useMemo(() => index.map(h => normAr([h.title, h.sub, h.text].join(' '))), [index]);
+    const qq = normAr(q.trim());
+    const res = qq ? index.filter((_, i) => nIndex[i].includes(qq)) : [];
     return <Group label={`${index.length} مادة في كل الأقسام`} heading="بحث في الموسوعة كلها">
         <input className="fauna-search" type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="ابحث عن أي شيء: حيوان، دولة، نهر، شعب، مستكشف..." aria-label="بحث في كل الموسوعة" />
         <div className="fauna-filter" role="group" aria-label="بحث خارج الموسوعة">
