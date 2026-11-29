@@ -9,6 +9,11 @@ import r357 from './photos/yellow-billed-oxpecker.jpg';
 import r358 from './photos/african-chameleon.jpg';
 import r359 from './photos/senegal-running-frog.jpg';
 import r360 from './photos/tsetse-fly.jpg';
+import r361 from './photos/tawny-eagle.jpg';
+import r362 from './photos/saw-scaled-viper.jpg';
+import r363 from './photos/african-openbill.jpg';
+import r364 from './photos/kob.jpg';
+import r365 from './photos/white-headed-vulture.jpg';
 
 const raw:Animal2[]=[
 {
@@ -206,6 +211,101 @@ const raw:Animal2[]=[
  "file": "Glossina-morsitans.jpg",
  "wiki": "Tsetse_fly"
 }
+,{ "n": 361,
+ "g": "birds",
+ "ar": "العقاب الأسمر",
+ "en": "Tawny eagle",
+ "lat": "Aquila rapax",
+ "codes": "NWCES",
+ "dg": 1,
+ "iucn": "VU",
+ "cites": "II",
+ "reg": "معظم أفريقيا جنوب الصحراء وأجزاء من شمالها، ويمتد شرقًا إلى الهند",
+ "hab": "سافانا مفتوحة وأراضٍ جافة بأشجار متناثرة",
+ "size": "طول نحو 60 إلى 75 سم وباع جناحيه نحو 1.7 إلى 1.9 م",
+ "diet": "ثدييات وطيور صغيرة وزواحف وجيف",
+ "note": "يخطف فرائس طيور أخرى جوًا وأرضًا، وتناقصت أعداده في أنحاء كثيرة من نطاقه حتى أُدرج ضعيفًا عالميًا.",
+ "lic": "CC BY-SA 4.0",
+ "artist": "Charles J. Sharp",
+ "file": "tawny-eagle.jpg",
+ "wiki": "Tawny_eagle"
+},{
+ "n": 362,
+ "g": "reptiles",
+ "ar": "الأفعى المنشارية المصرية",
+ "en": "Egyptian saw-scaled viper",
+ "lat": "Echis pyramidum",
+ "codes": "NE",
+ "dg": 4,
+ "iucn": "LC",
+ "cites": "",
+ "reg": "شمال شرق أفريقيا من مصر إلى كينيا، وجزيرة العرب",
+ "hab": "صحاري وأراضٍ صخرية جافة وسافانا قاحلة",
+ "size": "نحو 30 إلى 60 سم",
+ "diet": "سحالٍ وقوارض صغيرة وعقارب",
+ "note": "تحتك حراشفها الجانبية مصدرةً أزيزًا تحذيريًا؛ سمها خطير، وتختبئ نهارًا وتصطاد ليلًا.",
+ "lic": "Public domain",
+ "artist": "Tim Vickers",
+ "file": "saw-scaled-viper.jpg",
+ "wiki": "Echis_pyramidum"
+},{
+ "n": 363,
+ "g": "birds",
+ "ar": "مفتوح المنقار الأفريقي",
+ "en": "African openbill",
+ "lat": "Anastomus lamelligerus",
+ "codes": "WCESM",
+ "dg": 0,
+ "iucn": "LC",
+ "cites": "",
+ "reg": "أفريقيا جنوب الصحراء من السنغال إلى إثيوبيا وجنوبًا إلى جنوب أفريقيا، ومدغشقر",
+ "hab": "مستنقعات وضفاف الأنهار والبحيرات وحقول الأرز",
+ "size": "طول نحو 56 إلى 61 سم",
+ "diet": "قواقع برمائية ومحار مائي أساسًا",
+ "note": "فجوة منقاره الدائمة تُمكّنه من سحق أصداف القواقع؛ ينتقل موسميًا تبعًا للأمطار.",
+ "lic": "CC BY-SA 4.0",
+ "artist": "Bernard Gagnon",
+ "file": "african-openbill.jpg",
+ "wiki": "African_openbill"
+},{
+ "n": 364,
+ "g": "mammals",
+ "ar": "الكوب الأفريقي",
+ "en": "Kob",
+ "lat": "Kobus kob",
+ "codes": "WCE",
+ "dg": 0,
+ "iucn": "LC",
+ "cites": "",
+ "reg": "سافانا غرب ووسط أفريقيا شرقًا إلى جنوب السودان وأوغندا",
+ "hab": "سهول عشبية ومراعٍ فيضية قرب المياه",
+ "size": "نحو 90 إلى 100 سم عند الكتف و60 إلى 100 كجم",
+ "diet": "أعشاب",
+ "note": "يعيش قرب المياه في قطعان؛ للذكور قرون مقوسة وتتجمع في ساحات تزاوج تقليدية.",
+ "lic": "CC BY-SA 4.0",
+ "artist": "Charles J. Sharp",
+ "file": "kob.jpg",
+ "wiki": "Kob"
+},{
+ "n": 365,
+ "g": "birds",
+ "ar": "النسر أبيض الرأس",
+ "en": "White-headed vulture",
+ "lat": "Trigonoceps occipitalis",
+ "codes": "WCES",
+ "dg": 1,
+ "iucn": "CR",
+ "cites": "II",
+ "reg": "أفريقيا جنوب الصحراء في نطاق واسع متقطع من السنغال إلى إثيوبيا وجنوبًا",
+ "hab": "سافانا مفتوحة وأشجار متناثرة بعيدًا عن التجمعات البشرية",
+ "size": "طول نحو 78 إلى 85 سم وباع جناحيه نحو 2.1 إلى 2.3 م",
+ "diet": "جيف أساسًا وأحيانًا فرائس حية صغيرة",
+ "note": "يصل مبكرًا إلى الجيفة لكن النسور الأكبر تزاحمه؛ تدهورت أعداده بسرعة بسبب التسمم والصيد حتى أُدرج مهددًا بالانقراض بشدة.",
+ "lic": "CC BY-SA 3.0",
+ "artist": "Luc Viatour",
+ "file": "white-headed-vulture.jpg",
+ "wiki": "White-headed_vulture"
+}
 ];
-const photos=[r351,r352,r353,r354,r355,r356,r357,r358,r359,r360];
+const photos=[r351,r352,r353,r354,r355,r356,r357,r358,r359,r360,r361,r362,r363,r364,r365];
 export const animals5=raw.map((o,i)=>({...o,photo:photos[i]}));
