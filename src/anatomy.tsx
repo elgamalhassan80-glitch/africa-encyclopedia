@@ -109,6 +109,13 @@ import xenopusMale from './photos/anatomy/xenopus-laevis-dissection-male-dbcls.j
 import mongooseSkel from './photos/anatomy/egyptian-mongoose-skeleton-blainville.jpg';
 import bonoboSkull1 from './photos/anatomy/bonobo-skull-replica-tervuren-1.jpg';
 import bonoboSkull2 from './photos/anatomy/bonobo-skull-replica-tervuren-2.jpg';
+import anatImg1 from './photos/anatomy/black-backed-jackal-skeleton-polyoutis.jpg';
+import anatImg2 from './photos/anatomy/banded-mongoose-skeleton-polyoutis.jpg';
+import anatImg3 from './photos/anatomy/senegal-bushbaby-skeleton-somma.jpg';
+import anatImg4 from './photos/anatomy/african-manatee-skeleton-azuma.jpg';
+import anatImg5 from './photos/anatomy/african-manatee-skull-azuma.jpg';
+import anatImg6 from './photos/anatomy/african-forest-elephant-skull-ji-elle.jpg';
+import anatImg7 from './photos/anatomy/marabou-stork-skeleton-rvc.jpg';
 
 import ostrichSkel from './photos/anatomy/somali-ostrich-skeleton-gnm.jpg';
 import macaqueSkull from './photos/anatomy/barbary-macaque-skull-brain-gervais.png';
@@ -1622,6 +1629,138 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
     refs: [
       { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Barbary_macaque' },
       { label: 'ملف الصورة على ويكيميديا كومنز (ملكية عامة)', href: 'https://commons.wikimedia.org/wiki/File:Barbarymaqaqueskull%26brain.png' },
+    ],
+  },
+  'Lupulella mesomelas': {
+    status: {
+      skeleton: S('partial', 'هيكل عظمي كامل مركّب لعينة واحدة بلا تسميات؛ لم نعثر في بحثنا حتى الآن على رسم هيكل موسوم حر الترخيص'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة أثر حرة الترخيص ومؤكدة النوع'),
+    },
+    figures: [
+      {
+        img: anatImg1,
+        cap: 'هيكل عظمي كامل مركّب: ابن آوى أسود الظهر Lupulella mesomelas في «متحف علم العظام» (Museum of Osteology)، منظر جانبي، بتاريخ 2014-05-26. اللافتة الظاهرة في الصورة تحمل الاسم الإنجليزي Black-backed Jackal، ولم نضف أي تسميات للعظام. هيكل واحد فقط.',
+        credit: 'Polyoutis', lic: 'CC BY-SA 4.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Black-backed_Jackal_skeleton.jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Black-backed_jackal' },
+      { label: 'ملف الصورة على ويكيميديا كومنز (CC BY-SA 4.0)', href: 'https://commons.wikimedia.org/wiki/File:Black-backed_Jackal_skeleton.jpg' },
+    ],
+  },
+  'Mungos mungo': {
+    status: {
+      skeleton: S('partial', 'هيكل عظمي كامل مركّب لعينة واحدة بلا تسميات؛ لم نعثر في بحثنا حتى الآن على رسم هيكل موسوم حر الترخيص'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة أثر حرة الترخيص ومؤكدة النوع'),
+    },
+    figures: [
+      {
+        img: anatImg2,
+        cap: 'هيكل عظمي كامل مركّب: النمس المخطط Mungos mungo في «متحف علم العظام» (Museum of Osteology)، منظر جانبي، بتاريخ 2014-05-26. اللافتة الظاهرة في الصورة تحمل الاسم الإنجليزي Banded Mongoose، ولم نضف أي تسميات للعظام. هيكل واحد فقط.',
+        credit: 'Polyoutis', lic: 'CC BY-SA 4.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Banded_mongoose_Skeleton.jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Banded_mongoose' },
+      { label: 'ملف الصورة على ويكيميديا كومنز (CC BY-SA 4.0)', href: 'https://commons.wikimedia.org/wiki/File:Banded_mongoose_Skeleton.jpg' },
+    ],
+  },
+  'Galago senegalensis': {
+    status: {
+      skeleton: S('partial', 'هيكل عظمي كامل مركّب لعينة واحدة بلا تسميات؛ لم نعثر في بحثنا حتى الآن على رسم هيكل موسوم حر الترخيص'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة أثر حرة الترخيص ومؤكدة النوع'),
+    },
+    figures: [
+      {
+        img: anatImg3,
+        cap: 'هيكل عظمي كامل مركّب: بوشبيبي السنغال (غالاغو) Galago senegalensis على غصن، منظر جانبي، من صورة على فليكر نقلها ويكيميديا كومنز (وصف الملف: Galago senegalensis skeleton). لم يذكر المصدر المتحف ولا تاريخ التصوير، ولم نضف أي تسميات للعظام. هيكل واحد فقط.',
+        credit: 'Ryan Somma (Flickr)', lic: 'CC BY-SA 2.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Galago_senegalensis_skeleton.jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Senegal_bushbaby' },
+      { label: 'ملف الصورة على ويكيميديا كومنز (CC BY-SA 2.0)', href: 'https://commons.wikimedia.org/wiki/File:Galago_senegalensis_skeleton.jpg' },
+    ],
+  },
+  'Trichechus senegalensis': {
+    status: {
+      skeleton: S('partial', 'هيكل عظمي كامل وجمجمة لعينة واحدة بلا تسميات؛ لم نعثر في بحثنا حتى الآن على رسم هيكل موسوم حر الترخيص'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة أثر حرة الترخيص ومؤكدة النوع'),
+    },
+    figures: [
+      {
+        img: anatImg4,
+        cap: 'هيكل عظمي كامل: خروف البحر الأفريقي Trichechus senegalensis، منظر جانبي، بتاريخ 2017-08-18 (وصف الملف بالياباني: هيكل عظمي لعينة من مناتي أفريقي). المصدر لا يذكر المتحف، ولم نضف أي تسميات للعظام. هيكل واحد فقط.',
+        credit: 'Daiju Azuma', lic: 'CC BY-SA 4.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Trichechus_senegalensis_full_body_skeletal_specimen.jpg',
+      },
+      {
+        img: anatImg5,
+        cap: 'جمجمة: خروف البحر الأفريقي Trichechus senegalensis، منظر جانبي، بتاريخ 2017-08-18 (وصف الملف بالياباني: جمجمة المناتي الأفريقي). الصورة مقصوصة جزئياً عند الحافة اليمنى، ولم نضف أي تسميات للعظام. جمجمة واحدة فقط.',
+        credit: 'Daiju Azuma', lic: 'CC BY-SA 4.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Trichechus_senegalensis_skull.jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/African_manatee' },
+      { label: 'ملف الصورة على ويكيميديا كومنز (CC BY-SA 4.0)', href: 'https://commons.wikimedia.org/wiki/File:Trichechus_senegalensis_full_body_skeletal_specimen.jpg' },
+    ],
+  },
+  'Loxodonta cyclotis': {
+    status: {
+      skeleton: S('partial', 'جمجمة فقط لعينة واحدة بلا تسميات؛ لم نعثر في بحثنا حتى الآن على رسم هيكل موسوم حر الترخيص'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة أثر حرة الترخيص ومؤكدة النوع'),
+    },
+    figures: [
+      {
+        img: anatImg6,
+        cap: 'جمجمة بأنياب قياسية: فيل الغابات الأفريقي Loxodonta cyclotis في متحف أفريقيا الملكي (Musée royal de l’Afrique centrale)، بتاريخ 2012-07-03. وصف الملف: المنشأ كابي (إقليم لويزا، كاساي)، طول الأنياب 2.53 م ووزنها 36 و38 كغ. الصورة بلا تسميات من المصدر ولم نضف عليها تسميات. جمجمة واحدة فقط.',
+        credit: 'Ji-Elle', lic: 'CC BY-SA 3.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Cr%C3%A2ne_de_Loxodonta_cyclotis-Mus%C3%A9e_royal_de_l%27Afrique_centrale.jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/African_forest_elephant' },
+      { label: 'ملف الصورة على ويكيميديا كومنز (CC BY-SA 3.0)', href: 'https://commons.wikimedia.org/wiki/File:Cr%C3%A2ne_de_Loxodonta_cyclotis-Mus%C3%A9e_royal_de_l%27Afrique_centrale.jpg' },
+    ],
+  },
+  'Leptoptilos crumenifer': {
+    status: {
+      skeleton: S('partial', 'هيكل عظمي مركّب لعينة واحدة بلا تسميات؛ لم نعثر في بحثنا حتى الآن على رسم هيكل موسوم حر الترخيص'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة أثر حرة الترخيص ومؤكدة النوع'),
+    },
+    figures: [
+      {
+        img: anatImg7,
+        cap: 'هيكل عظمي مركّب: اللقلق المرابو Leptoptilos crumenifer في متحف التشريح التابع للكلية البيطرية الملكية (Royal Veterinary College) في لندن، بتاريخ 2013-11-20، كما يذكر وصف الملف. الصورة بلا تسميات من المصدر ولم نضف عليها تسميات. هيكل واحد فقط.',
+        credit: 'Mrjohncummings', lic: 'CC BY-SA 3.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Marabou_Stork_(Leptoptilos_crumeniferus)_skeleton_at_the_Royal_Veterinary_College_anatomy_museum.JPG',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Marabou_stork' },
+      { label: 'ملف الصورة على ويكيميديا كومنز (CC BY-SA 3.0)', href: 'https://commons.wikimedia.org/wiki/File:Marabou_Stork_(Leptoptilos_crumeniferus)_skeleton_at_the_Royal_Veterinary_College_anatomy_museum.JPG' },
     ],
   },
 };
