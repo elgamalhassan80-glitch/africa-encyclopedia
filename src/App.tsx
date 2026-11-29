@@ -124,93 +124,13 @@ const continentStatSources = [
     { label: 'UNECA - Africa land area 30,065,000 km2 (2024)', href: 'https://archive.uneca.org/archive2/eca-events/sites/default/files/resources/documents/acs/un-ggm/tenth-meeting_2024/en_overarching_geospatial_information_governance_for_africa.pdf' },
 ];
 
-const videoCredits = [
-    'اهرامات الجيزة (عند الغروب) — Spottedviper · CC BY-SA 4.0',
-    'أبو الهول (هضبة الجيزة) — Petar Milošević · CC BY-SA 4.0',
-    'معابد الكرنك (الأقصر) — Diego Delso · CC BY-SA 4.0',
-    'أعمدة الكرنك (حجر ونقوش) — Diego Delso · CC BY-SA 4.0',
-    'معبد الأقصر (على ضفاف النيل) — Diego Delso · CC BY-SA 4.0',
-    'أبو سمبل (معبد رمسيس الثاني) — Diego Delso · CC BY-SA 4.0',
-    'أبو سمبل (نقوش من الحجر) — Diego Delso · CC BY-SA 4.0',
-    'معبد فيلة (جزيرة إيزيس) — Marc Ryckaert · CC BY 3.0',
-    'معبد حتشبسوت (الدير البحري) — Vyacheslav Argenberg · CC BY 4.0',
-    'وادي الملوك (البر الغربي) — Vyacheslav Argenberg · CC BY 4.0',
-    'النيل (أسوان) — Vyacheslav Argenberg · CC BY 4.0',
-    'القناع الذهبي (توت عنخ آمون) — Dawid Wdowczyk · CC BY 4.0',
-    'الصحراء الكبرى (من المحيط إلى البحر الأحمر) — Thomas Fuhrmann · CC BY-SA 4.0',
-    'الساحل (بوركينا فاسو) — Adam Jones, Ph.D. · CC BY-SA 3.0',
-    'النيل (أطول أنهار القارة) — Fiktube · CC BY-SA 4.0',
-    'دلتا النيل (صورة من الفضاء) — NASA · Public domain',
-    'نهر الكونغو (قرب كيسانغاني) — MONUSCO/Myriam Asmani · CC BY-SA 2.0',
-    'مصريون — Hippolyte Arnoux · Rijksmuseum · Public domain',
-    'أمازيغ — Wikimedia Commons · CC0',
-    'يوروبا — Braimah Abdulrasak · CC BY-SA 4.0',
-    'أمهرة — Rod Waddington · CC BY-SA 2.0',
-    'سان — Andy Maano · CC BY-SA 4.0',
-    'لاغوس — Tofunmi24 · CC BY-SA 4.0',
-    'نيروبي — This Photo was taken by Timothy A. Gonsa · CC BY-SA 4.0',
-    'جوهانسبرغ — Nick Jackson · CC BY-SA 3.0',
-    'القاهرة — Staeiou · CC BY-SA 2.0',
-    'الكنتي — Kwameghana · CC BY-SA 4.0',
-    'مسجد جينيه — Ruud Zwart · CC BY-SA 3.0',
-    'لاليبيلا — Adam Jones from Kelowna, BC, Canada · CC BY-SA 2.0',
-    'عمارة الطين — Fortune Archi · CC BY-SA 4.0',
-    'غابة الكونغو (رئة القارة) — MONUSCO Photos · CC BY-SA 2.0',
-    'الأخدود العظيم (كينيا) — Tony0991 · CC BY-SA 4.0',
-    'كيليمنجارو (أعلى قمم القارة) — Sergey Pesterev · CC BY-SA 4.0',
-    'شلالات فيكتوريا (على الزمبيزي) — Diego Delso · CC BY-SA 4.0',
-    'دلتا أوكافانجو (بوتسوانا) — Joachim Huber · CC BY-SA 2.0',
-    'صحراء ناميب (سوسوسفلاي) — Giles Laurent · CC BY-SA 4.0',
-    'مدغشقر (غابات الأشواك) — JialiangGao www.peace-on-earth.org · CC BY-SA 4.0',
-    'السافانا (منتزه تارانغيري) — ProfessorX · Public domain',
-    'الماساي (كينيا) — Nagarjun (CC BY 2.0) + Ondrej Havelka (CC BY 4.0)',
-    'قناع الماكوندي (موزمبيق) — Ji-Elle · CC BY-SA 4.0',
-    'درع ماساي (المتحف الأمريكي للتاريخ الطبيعي) — Daderot · CC0',
-    'درع غاندا (أوغندا) — Ji-Elle · CC BY-SA 4.0',
-    'سكين أزندي (متحف هونولولو للفنون) — Hiart · CC0',
-    'شفشاون (شمال القارة) — Badr Rachadi · CC BY-SA 4.0',
-    'غابات المانغروف (غامبيا) — Katim Seringe Touray · CC BY-SA 4.0',
-    'صخرة زوما (نيجيريا) — Jeff Attaway · CC BY 2.0',
-    'الأسد (سيرينغيتي) — Giles Laurent · CC BY-SA 4.0',
-    'فيل السافانا (إيتوشا) — Giles Laurent · CC BY-SA 4.0',
-    'وحيد القرن الأبيض (كالاهاري، ناميبيا) — Giles Laurent · CC BY-SA 4.0',
-    'الزرافة (ميكومي) — Muhammad Mahdi Karim Facebook · GFDL 1.2',
-    'الفهد (جنوب أفريقيا) — AfricanConservation · CC BY-SA 4.0',
-    'غوريلا الجبال (غابات الضباب) — d_proffer · CC BY 2.0',
-    'الشمبانزي (كيبالي) — Giles Laurent · CC BY-SA 4.0',
-    'الأوكابي (غابة إيتوري) — Daniel Jolivet · CC BY 2.0',
-    'الليمور (مدغشقر) — Charles J. Sharp · CC BY-SA 4.0',
-    'تمساح النيل (المياه العذبة) — Dewet · CC BY-SA 2.0',
-    'فرس النهر (الأنهار والبحيرات) — Muhammad Mahdi Karim · CC BY-SA 4.0',
-    'الفلامنجو الكبير (البحيرات المالحة) — Giles Laurent · CC BY-SA 4.0',
-    'نسر السمك الأفريقي (تشوبي) — Derek Keats · CC BY 2.0',
-    'أهرامات مروي (مملكة كوش) — Wufei07 · Public domain',
-    'كنائس لاليبيلا (إثيوبيا) — Sailko · CC BY 3.0',
-    'جامع جينيه الكبير (مالي) — Ruud Zwart · CC BY-SA 3.0',
-    'زيمبابوي العظمى (حجر بلا ملاط) — Andrew Moore from Johannesburg, South Africa · CC BY-SA 2.0',
-    'مدرج الجم (تونس) — Carole Raddato · CC BY-SA 2.0',
-    'ساحل السواحيلية (زنجبار) — Matt Kieffer from London, United Kingdom · CC BY-SA 2.0',
-    'نهر النيجر (نيامي) — NigerTZai · CC BY-SA 4.0',
-    'الزمبيزي (أربع دول) — Brian McMorrow · CC BY-SA 2.5',
-    'بحيرة فيكتوريا (البحيرات الكبرى) — Jiame Josh · CC BY-SA 4.0',
-    'سيرينغيتي (الهجرة الكبرى) — Wolves201 · CC BY-SA 4.0',
-    'ماساي مارا (كينيا) — Daniel Case · GFDL',
-    'الماساي (كينيا) — Nagarjun (CC BY 2.0) + Ondrej Havelka (CC BY 4.0)',
-    'شلالات فيكتوريا (على الزمبيزي) — Diego Delso · CC BY-SA 4.0',
-];
-
 function Overview() {
     return <>
         <BigFiveStrip />
         <Group label="فيديو" heading="ملخص فيديو للموسوعة">
-            <video controls preload="none" poster="./video_poster.jpg" style={{ width: '100%', borderRadius: 8 }} src="./africa_summary.mp4" />
-            <Caption>فيديو من خمس دقائق بالضبط: يبدأ من مصر ثم يمتد إلى القارة كلها. كل صورة بترخيص حر ومكتوب عليها اسم مصورها وترخيصها، والتعليق الصوتي مولّد آليًا من نص كتبته الموسوعة. قائمة المصورين والتراخيص كاملة في الأسفل.</Caption>
-            <details style={{ marginTop: 12 }}>
-                <summary style={{ cursor: 'pointer' }}>المصورون والتراخيص ({videoCredits.length} صورة)</summary>
-                <div className="fauna-refs" style={{ marginTop: 8 }}>
-                    {videoCredits.map((c, i) => <p key={i} style={{ margin: '2px 0' }}><bdi dir="ltr">{i + 1}. {c}</bdi></p>)}
-                </div>
-            </details>
+            <video controls preload="none" poster="./video_poster.jpg" style={{ width: '100%', borderRadius: 8 }} src="https://github.com/elgamalhassan80-glitch/africa-encyclopedia/releases/download/film-africa-1800-v1/africa_1800_master.mp4" />
+            <Caption>فيلم من ثلاثين دقيقة بالضبط (30:00): يبدأ من مصر ثم يمتد إلى القارة كلها في 160 لقطة. كل صورة بترخيص حر ومكتوب عليها اسم مصورها وترخيصها، والتعليق الصوتي مولّد آليًا من نص كتبته الموسوعة، وبطاقات الختام بلا تعليق قصدًا. يُبث الفيلم عبر الإنترنت من إصدار المشروع على GitHub (حجم الملف 201.5 ميجابايت) ولا يدخل في الحزمة دون إنترنت لحجمه. قائمة المصورين والتراخيص كاملة في ملف الحقوق المرافق للإصدار.</Caption>
+            <p className="fauna-refs"><strong>الحقوق والإصدار: </strong><TextLink href="https://github.com/elgamalhassan80-glitch/africa-encyclopedia/releases/download/film-africa-1800-v1/credits_30min.md"><bdi dir="ltr">ملف الحقوق والمصادر (160 لقطة)</bdi></TextLink>{' · '}<TextLink href="https://github.com/elgamalhassan80-glitch/africa-encyclopedia/releases/tag/film-africa-1800-v1"><bdi dir="ltr">صفحة الإصدار على GitHub</bdi></TextLink></p>
         </Group>
         <Callout title="ما المقصود بالشمول هنا" tone="warning">قائمة فيها كل نوع حرفيًا غير ممكنة: الحشرات وحدها عشرات الآلاف من الأنواع، ويُكتشف منها الجديد كل سنة. هذا التصنيف يغطي كل المجموعات الكبرى دون استثناء، ويذكر لكل رتبة فصائلها وأشهر أنواعها. الأرقام تقديرات تقريبية وتختلف حسب المصدر وحسب هل تحسب مدغشقر.</Callout>
         <Group label="الحجم التقريبي" heading="كم نوع في أفريقيا">
