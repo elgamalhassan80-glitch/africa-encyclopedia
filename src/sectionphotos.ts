@@ -231,6 +231,44 @@ import sp228 from './photos/sp-228.jpg';
 import sp229 from './photos/sp-229.jpg';
 import sp230 from './photos/sp-230.jpg';
 import sp231 from './photos/sp-231.jpg';
+import sp232 from './photos/sp-232.jpg';
+import sp233 from './photos/sp-233.jpg';
+import sp234 from './photos/sp-234.jpg';
+import sp235 from './photos/sp-235.jpg';
+import sp236 from './photos/sp-236.jpg';
+import sp237 from './photos/sp-237.jpg';
+import sp238 from './photos/sp-238.jpg';
+import sp239 from './photos/sp-239.jpg';
+import sp240 from './photos/sp-240.jpg';
+import sp241 from './photos/sp-241.jpg';
+import sp242 from './photos/sp-242.jpg';
+import sp243 from './photos/sp-243.jpg';
+import sp244 from './photos/sp-244.jpg';
+import sp245 from './photos/sp-245.jpg';
+import sp246 from './photos/sp-246.jpg';
+import sp247 from './photos/sp-247.jpg';
+import sp248 from './photos/sp-248.jpg';
+import sp249 from './photos/sp-249.jpg';
+import sp250 from './photos/sp-250.jpg';
+import sp251 from './photos/sp-251.jpg';
+import sp252 from './photos/sp-252.jpg';
+import sp253 from './photos/sp-253.jpg';
+import sp254 from './photos/sp-254.jpg';
+import sp255 from './photos/sp-255.jpg';
+import sp256 from './photos/sp-256.jpg';
+import sp257 from './photos/sp-257.jpg';
+import sp258 from './photos/sp-258.jpg';
+import sp259 from './photos/sp-259.jpg';
+import sp260 from './photos/sp-260.jpg';
+import sp261 from './photos/sp-261.jpg';
+import sp262 from './photos/sp-262.jpg';
+import sp263 from './photos/sp-263.jpg';
+import sp264 from './photos/sp-264.jpg';
+import sp265 from './photos/sp-265.jpg';
+import sp266 from './photos/sp-266.jpg';
+import sp267 from './photos/sp-267.jpg';
+import sp268 from './photos/sp-268.jpg';
+import sp269 from './photos/sp-269.jpg';
 export type SectionPhoto = { id: number; img: string; note: string; credit: string; file: string; contain?: boolean };
 export const sectionPhotos: Record<string, { heading: string; items: SectionPhoto[] }> = {
   geo: { heading: "صور الأنهار والبحيرات والتضاريس", items: [
@@ -346,11 +384,17 @@ export const sectionPhotos: Record<string, { heading: string; items: SectionPhot
     { id: 63, img: sp63, note: "رأس حجري من كهف بلومبوس", credit: "Vincent Mourre / Inrap · CC BY-SA 3.0", file: "Blombos point.JPG" },
     { id: 64, img: sp64, note: "نسخة (قالب) من «فتى توركانا» في متحف", credit: "Photograph by Mike Peel ( www.mikepeel.net). · CC BY-SA 4.0", file: "Turkana Boy at the American Museum of Natural History.jpg" }
   ] },
-  regional: { heading: "صور من التراث الإقليمي (المغرب والسودان)", items: [
+  regional: { heading: "صور من التراث الإقليمي (إثيوبيا والسودان وتمبكتو وزيمبابوي وتنزانيا)", items: [
     { id: 196, img: sp196, note: "القرويين في فاس", credit: "Abdel Hassouni · CC BY-SA 4.0", file: "University of Al Qaraouiyine.jpg" },
     { id: 197, img: sp197, note: "جامع القرويين في فاس", credit: "Jorge Franganillo · CC BY 2.0", file: "Fez Al-Qarawiyyin mosque (54247785576).jpg" },
     { id: 198, img: sp198, note: "مئذنة القرويين", credit: "R Prazeres · CC BY-SA 4.0", file: "Qarawiyyin minaret DSCF6640.jpg" },
-    { id: 199, img: sp199, note: "نهر الديندر من الجو (دقة منخفضة 800 بكسل)", credit: "محسن الفكي · CC BY-SA 3.0", file: "نهر الدندر من الطائرة.JPG" }
+    { id: 199, img: sp199, note: "نهر الديندر من الجو (دقة منخفضة 800 بكسل)", credit: "محسن الفكي · CC BY-SA 3.0", file: "نهر الدندر من الطائرة.JPG" },
+    { id: 244, img: sp244, note: "كنيسة بيت جيورجيس المنحوتة في الصخر في لاليبيلا، إثيوبيا", credit: "Bernard Gagnon · CC BY-SA 3.0", file: "Bete Giyorgis 01.jpg" },
+    { id: 245, img: sp245, note: "أهرامات مروي في السودان", credit: "Fabrizio Demartis · CC BY-SA 2.0", file: "Sudan Meroe Pyramids 30sep2005.jpg" },
+    { id: 246, img: sp246, note: "صفحة من مخطوطة تمبكتو", credit: "Mark Fischer · CC BY-SA 2.0", file: "Timbuktu Manuscript (48522180467).jpg" },
+    { id: 247, img: sp247, note: "الأسوار الخارجية لأطلال زيمبابوي العظيمة", credit: "Edwin Smith and Andrew Dale · CC BY-SA 4.0", file: "Great-Zimbabwe-ruins-outer-walls-3-1200.jpg" },
+    { id: 248, img: sp248, note: "أطلال قصر حسوني كوبوا في كيلوا كيسيواني بتنزانيا (صورة عام 2016؛ منظر بعيد للأطلال وليس لقطة معمارية قريبة)", credit: "Mateo.Mfalme · CC BY-SA 4.0", file: "Magofu ya Husuni Mkubwa - Kilwa Kisiwani 2016.jpg" },
+    { id: 249, img: sp249, note: "المسلة والكنيسة في أكسوم، مطبوعة عن رسم هنري سولت (رسم تاريخي وليس صورة فوتوغرافية)", credit: "Charles Heath / After Henry Salt · Public domain", file: "Henry Salt - View of the Obelisk and Church at Axum 1248719.jpg", contain: true }
   ] },
   slavery: { heading: "صور عصر الاستعباد: قلاع وموانئ ومخططات", items: [
     { id: 65, img: sp65, note: "مخطط سفينة الرقيق «بروكس» (1788)", credit: "Printed by James Phillips, George Yard, Lomba · Public domain", file: "Brookes slave ship, British Library.jpg", contain: true },
@@ -395,20 +439,34 @@ export const sectionPhotos: Record<string, { heading: string; items: SectionPhot
     { id: 98, img: sp98, note: "هنري مورتون ستانلي (صورة واليري)", credit: "Stanisław Julian Ostroróg (1834-1890) · Public domain", file: "Henry Morton Stanley, by Walery.jpg" },
     { id: 99, img: sp99, note: "مونغو بارك", credit: " · Public domain", file: "Mungo Park portrait.jpg" },
     { id: 100, img: sp100, note: "مونغو بارك والملك الأفريقي (مطبوعة 1892)", credit: "Robert Brown · CC0", file: "Mungo Park and the African King, from 1892 book The Story of Africa and its Explorers.jpg" },
-    { id: 101, img: sp101, note: "المواجهة الأخيرة لمونغو بارك (مطبوعة 1892)", credit: "Robert Brown · CC0", file: "Mungo Park's last stand, from 1892 book The Story of Africa and its Explorers.jpg" }
+    { id: 101, img: sp101, note: "المواجهة الأخيرة لمونغو بارك (مطبوعة 1892)", credit: "Robert Brown · CC0", file: "Mungo Park's last stand, from 1892 book The Story of Africa and its Explorers.jpg" },
+    { id: 250, img: sp250, note: "مونغو بارك ينطلق من بيسانيا (رسم توضيحي من كتاب صدر عام 1892)", credit: "Robert Brown · CC0", file: "Mungo Park sets out from Pisania, from 1892 book The Story of Africa and its Explorers.png", contain: true },
+    { id: 251, img: sp251, note: "رينيه كاييه، مستكشف تمبكتو (صورة شخصية من زمنه)", credit: "Amélie Legrand de Saint-Aubin · Public domain", file: "René Caillié.jpg" },
+    { id: 252, img: sp252, note: "هاينريش بارث، مستكشف السودان الأوسط (صورة شخصية من زمنه)", credit: "Hermann Günter (?) Upload, stitch and restoration by Jebulon · Public domain", file: "Heinrich Barth H.Günter BNF Gallica.jpg" }
   ] },
-  hunters: { heading: "صور تاريخية للصيادين والسفاري (سياق تاريخي)", items: [
+  hunters: { heading: "صور تاريخية للصيادين والسفاري (سياق تاريخي؛ أغلبها عن سيلوس ولا تمثل تنوع الصيادين)", items: [
     { id: 102, img: sp102, note: "فريدريك سيلوس يحمل بندقية (صورة تاريخية)", credit: "Frederick Courtenay Selous · Public domain", file: "Frederick Courteney Selous with rifle.jpg" },
     { id: 103, img: sp103, note: "رحلة سفاري لثيودور روزفلت عام 1909 (صورة تاريخية)", credit: "Van Altena, Edward · Public domain", file: "Roosevelt safari elephant.jpg" },
     { id: 104, img: sp104, note: "أسد من سفاري روزفلت عام 1909 (صورة تاريخية)", credit: "Roosevelt, Kermit, 1889-1943, photographer · Public domain", file: "Col. Roosevelt, Tarlton, and the big lion LCCN2013649459.jpg" },
     { id: 105, img: sp105, note: "فريق روزفلت في السفاري (صورة تاريخية)", credit: "Roosevelt, Kermit, 1889-1943, photographer · Public domain", file: "Theodore Roosevelt with members of his party on safari in Africa LCCN2013649468.jpg" },
-    { id: 106, img: sp106, note: "صورة فريدريك سيلوس (مجلة 1899)", credit: "Unknown author Unknown author · Public domain", file: "PSM V56 D0154 Frederick C Selus.png" }
+    { id: 106, img: sp106, note: "صورة فريدريك سيلوس (مجلة 1899)", credit: "Unknown author Unknown author · Public domain", file: "PSM V56 D0154 Frederick C Selus.png" },
+    { id: 253, img: sp253, note: "فريدريك كورتني سيلوس (صورة شخصية، وكالة بين للأخبار)", credit: "George Grantham Bain · Public domain", file: "Frederick Courteney Selous portrait.jpg" },
+    { id: 254, img: sp254, note: "سيلوس ببندقيته وطيور الحبارى (صورة من زمنه)", credit: "Frederick Selous · Public domain", file: "Selous-Rifle-And-Bustards.jpg" },
+    { id: 255, img: sp255, note: "لوحة من كتاب «In wildest Africa» عن رحلة صيد واستكشاف (موضوع اللوحة الدقيق يُراجع في المصدر)", credit: "Internet Archive Book Images · No restrictions", file: "In wildest Africa - the record of a hunting and exploration trip through Uganda, Victoria Nyanza, the Kilimanjaro region and British East Africa, with an account of an ascent of the snowfields of (14779839891).jpg", contain: true },
+    { id: 256, img: sp256, note: "فريدريك كورتني سيلوس في تسعينيات القرن التاسع عشر (صورة من زمنها)", credit: "Frederick Selous · Public domain", file: "Frederick Courteney Selous 1890s.jpg" },
+    { id: 257, img: sp257, note: "فرقة H التابعة لسيلوس في بولاوايو (لقطة عسكرية تاريخية، لا تُحتسب أسلوب صيد)", credit: "F.C.Selous · Public domain", file: "Bulawayo-H-Troop-Selous.jpg" }
   ] },
   colonial: { heading: "خرائط تاريخية وأرشيفية", items: [
     { id: 107, img: sp107, note: "خريطة جدارية لأفريقيا عام 1794 (بولتون/دانفيل)", credit: "Solomon Boulton / Jean Baptiste Bourguig · Public domain", file: "1794 Boulton and Anville Wall Map of Africa (most important 18th cntry map of Africa) - Geographicus - Africa2-boulton-1794.jpg", contain: true },
     { id: 108, img: sp108, note: "خريطة الاستعمار عام 1800", credit: "Jluisrs · Public domain", file: "Colonisation 1800.png", contain: true },
     { id: 109, img: sp109, note: "خريطة الاستعمار عام 1945 (وسيلة الإيضاح بلغة غير العربية)", credit: "Colonization_1945.png: en:User:Aris Katsaris · CC BY-SA 3.0", file: "Colonization 1945 as.png", contain: true },
-    { id: 110, img: sp110, note: "خريطة تاريخية لأفريقيا (أرشيفية)", credit: " · Public domain", file: "Afrika BV043434157.jpg", contain: true }
+    { id: 110, img: sp110, note: "خريطة تاريخية لأفريقيا (أرشيفية)", credit: " · Public domain", file: "Afrika BV043434157.jpg", contain: true },
+    { id: 238, img: sp238, note: "خريطة المستعمرات الأوروبية في أفريقيا عام 1914", credit: "ГУГК при СНК СССР. Original uploader was Nicolay Sidorov at  · Public domain", file: "Map of Africa 1914.jpg", contain: true },
+    { id: 239, img: sp239, note: "خريطة أفريقيا بعد مؤتمر برلين (يوستوس بيرتس)", credit: "Justus Perthes · Public domain", file: "Africa after the Berlin Conference.jpg", contain: true },
+    { id: 240, img: sp240, note: "خريطة أفريقيا قبل مؤتمر برلين (ميتشل)", credit: "Samuel A. Mitchell, American Cartographer · Public domain", file: "Africa Map pre-Berlin Conference.jpg", contain: true },
+    { id: 241, img: sp241, note: "خريطة عام 1884 للممتلكات الأوروبية في أفريقيا (رافنشتاين)", credit: "Ravenstein, E. G. (Ernest George), 1834-1913 · Public domain", file: "1884 map - The graphic map of European possessions in Africa by E.G. Ravenstein.tif", contain: true },
+    { id: 242, img: sp242, note: "رسم ساخر من الحقبة يصوّر ليوبولد الثاني والقوى الأوروبية في مؤتمر برلين (مادة أرشيفية وليست خريطة)", credit: "François Maréchal · Public domain", file: "Cartoon depicting Leopold 2 and other emperial powers at Berlin conference 1884.jpg", contain: true },
+    { id: 243, img: sp243, note: "خريطة تغيّر الأراضي في «التدافع على أفريقيا» بين 1880 و1913", credit: "davidjl123 / Somebody500 · CC BY-SA 4.0", file: "Scramble-for-Africa-1880-1913.png", contain: true }
   ] },
   habitats: { heading: "صور البيئات الطبيعية", items: [
     { id: 111, img: sp111, note: "غابة الكونغو المطيرة في إيتوري", credit: "MONUSCO Photos · CC BY-SA 2.0", file: "Rainforest - Ituri (20874628148).jpg" },
@@ -486,6 +544,18 @@ export const sectionPhotos: Record<string, { heading: string; items: SectionPhot
     { id: 194, img: sp194, note: "ممر مدخل مقبرة رمسيس الرابع (KV2) في وادي الملوك", credit: "Strike28 · CC BY-SA 4.0", file: "Entrance of Ramses IV tomb in the Valley of the Kings (KV2).jpg" },
     { id: 195, img: sp195, note: "صحن الجامع الأزهر بالقاهرة", credit: "Vyacheslav Argenberg · CC BY 4.0", file: "The Courtyard of Al-Azhar Mosque, Cairo, Egypt.jpg" }
   ] },
+  future: { heading: "صور من الطاقة الشمسية والمال المحمول والتقنية", items: [
+    { id: 260, img: sp260, note: "برج «نور 3» للطاقة الشمسية في محطة ورزازات، المغرب", credit: "Richard Allaway · CC BY 2.0", file: "Noor 3 - Ouarzazate Solar Power Station (48985145947).jpg" },
+    { id: 261, img: sp261, note: "لوح شمسي مركّب على منزل في قرية", credit: "Fatakaya · CC BY-SA 4.0", file: "Panneau solaire installé dans une maison, dans un village près de Mongo au Tchad.jpg" },
+    { id: 262, img: sp262, note: "مصباح شمسي في قرية", credit: "Adoscam · CC BY-SA 4.0", file: "Lampe sollaire au village.jpg" },
+    { id: 263, img: sp263, note: "وكيل إم-بيسا للمال المحمول في نيروبي، كينيا", credit: "Fiona Graham · CC BY-SA 2.0", file: "M-PESA mobile money and Equity agent, Nairobi, Kenya.jpg" },
+    { id: 264, img: sp264, note: "قائمة إم-بيسا على هاتف نوكيا 1100", credit: "Rosenfeld Media · CC BY 2.0", file: "M-Pesa on Nokia 1100 20120430.jpg" },
+    { id: 265, img: sp265, note: "نقطة دفع إم-بيسا", credit: "Raidarmax · CC BY-SA 3.0", file: "An M-Pesa Payment Till.JPG" },
+    { id: 266, img: sp266, note: "بطولة إنتل كينيا للألعاب في آي-هَب بنيروبي (حدث بعينه)", credit: "Hilary Murugu · CC BY-SA 4.0", file: "Intel Kenya Gaming Championship by Nexgen at the iHub Nairobi.jpg" },
+    { id: 267, img: sp267, note: "شحن الهواتف ومصابيح الإضاءة كعمل صغير في موقع «UN House» (صورة أوكسفام)", credit: "Oxfam East Africa · CC BY 2.0", file: "Charging mobile phones and light bulbs is a business inside UN House, Juba (12317290513).jpg" },
+    { id: 268, img: sp268, note: "مركز ويكي بجامعة نيروبي", credit: "Communista · CC BY 4.0", file: "University of Nairobi Wiki Hub.jpg" },
+    { id: 269, img: sp269, note: "افتتاح محطة «نور 1»، منظر فضائي (ناسا)", credit: "NASA Earth Observatory · Public domain", file: "Ouarzazate - Noor 1 inauguration - NASA.jpg" }
+  ] },
   safari: { heading: "صور مناطق السفاري", items: [
     { id: 200, img: sp200, note: "منظر سيرينجيتي", credit: "Bjørn Christian Tørrissen · CC BY-SA 3.0", file: "Serengeti-Landscape-2012.JPG" },
     { id: 201, img: sp201, note: "كوبجي (صخور) سيرينجيتي (هيئة الأسماك والحياة البرية الأمريكية)", credit: "Stolz Gary M, U.S. Fish and Wildlife Ser · Public domain", file: "Kopjes on the serengeti national park tanzania africa landscape.jpg" },
@@ -505,12 +575,20 @@ export const sectionPhotos: Record<string, { heading: string; items: SectionPhot
     { id: 213, img: sp213, note: "لوحة خريطة من كتاب 1908 «في سفاري: صيد الطرائد الكبيرة في شرق أفريقيا البريطاني» (خريطة وليست مشهد صيد)", credit: "Internet Archive Book Images · No restrictions", file: "On safari - big game hunting in British East Africa, with studies in bird-life (1908) (14747865291).jpg", contain: true },
     { id: 214, img: sp214, note: "صياد من الهادزا (صيد تقليدي بالقوس)", credit: "Erasmus Kamugisha · CC BY-SA 4.0", file: "Hadzabe hunter standing in front of his house.jpg" },
     { id: 215, img: sp215, note: "صياد شبكات من البا-أكا في دزانغا-سانغا", credit: "JosepMGracia · CC BY-SA 4.0", file: "BaAka hunter carrying a traditional hunting net in Dzanga-Sangha National Park, Central African Republic.jpg" },
-    { id: 216, img: sp216, note: "رجل من السان يعرض الصيد بالقوس في مقاطعة الكيب الشمالية بجنوب أفريقيا (عرض فردي)", credit: "South African Tourism from South Africa · CC BY 2.0", file: "Bushman demostrating bow hunting, Northern Cape (6252672423).jpg" }
+    { id: 216, img: sp216, note: "رجل من السان يعرض الصيد بالقوس في مقاطعة الكيب الشمالية بجنوب أفريقيا (عرض فردي)", credit: "South African Tourism from South Africa · CC BY 2.0", file: "Bushman demostrating bow hunting, Northern Cape (6252672423).jpg" },
+    { id: 258, img: sp258, note: "صيادون من الهادزابي عائدون من الصيد", credit: "Andreas Lederer · CC BY 2.0", file: "Hadazbe returning from hunt.jpg" },
+    { id: 259, img: sp259, note: "نصل أسيجاي، سجل صورة لقطعة أثرية من معهد كورنوال الملكي (موقع العثور غير مذكور هنا، فلا تدل على أسلوب صيد معين)", credit: "Royal Institution of Cornwall, Anna Tyacke, 2010-09-19 22:54 · CC BY-SA 2.0", file: "Assegai blade (blade) (FindID 406883).jpg", contain: true }
   ] },
-  lang: { heading: "خرائط اللغات", items: [
+  lang: { heading: "خرائط وخطوط اللغات", items: [
     { id: 228, img: sp228, note: "خريطة العائلات اللغوية في أفريقيا (تعكس تصنيفًا واحدًا؛ تجميعات الخويسان والنيلية-الصحراوية محل نقاش، فيُرجع إلى مصدر الخريطة وتاريخها)", credit: "Seb az86556 · CC BY 3.0", file: "Languages of Africa map.svg", contain: true },
     { id: 229, img: sp229, note: "خريطة مناطق الناطقين بالسواحيلية", credit: "Map: Canuckguy, Lokal Profil, et al. · Public domain", file: "Swahili-speaking Africa.png", contain: true },
     { id: 230, img: sp230, note: "خريطة اللغات الأمازيغية 2024 (تعكس تصنيفًا واحدًا؛ ويُرجع إلى مصدر الخريطة وتاريخها)", credit: "WiMahrez · CC0", file: "Map of Berber Languages 2024.png", contain: true },
-    { id: 231, img: sp231, note: "خريطة فروع لغات النيجر-الكونغو (تصنيف واحد؛ ويُرجع إلى مصدر الخريطة)", credit: "Niger-Congo.svg: Kimdime Niger-Congo_map.png: Ulamm derivati · CC BY-SA 3.0", file: "Niger-Congo map with delimitation.png", contain: true }
+    { id: 231, img: sp231, note: "خريطة فروع لغات النيجر-الكونغو (تصنيف واحد؛ ويُرجع إلى مصدر الخريطة)", credit: "Niger-Congo.svg: Kimdime Niger-Congo_map.png: Ulamm derivati · CC BY-SA 3.0", file: "Niger-Congo map with delimitation.png", contain: true },
+    { id: 232, img: sp232, note: "عيّنة من خط الفاي (ليبيريا): لوحة حروف، ملكية عامة", credit: "No machine-readable author provided. KillOrDie assumed (base · Public domain", file: "Vai-script.jpg", contain: true },
+    { id: 233, img: sp233, note: "رموز النسيبيدي (رسوم تعبيرية) على لفافة من الخيزران", credit: "Jujuman778 · CC BY-SA 4.0", file: "Bamboo Nsibidi Scroll.jpg" },
+    { id: 234, img: sp234, note: "رسالة من منليك الثاني بالأمهرية (الخط الإثيوبي)، وثيقة تاريخية", credit: "Ménélik II roi du Choa · Public domain", file: "Lettre de Ménélik II à Rimbaud.jpg" },
+    { id: 235, img: sp235, note: "خريطة توزيع الأسرة اللغوية الأفروآسيوية (تصنيف واحد من عدة تصنيفات؛ يُرجع إلى مصدرها)", credit: "Anak 1 · CC BY-SA 3.0", file: "Afroasiatic-en.png", contain: true },
+    { id: 236, img: sp236, note: "خريطة نطاقات اللغات البانتوية (تصنيف فيليبسون، مخطط علمي واحد من عدة مخططات)", credit: " · Public domain", file: "Bantu Phillipson.png", contain: true },
+    { id: 237, img: sp237, note: "جدول أبجدية التيفيناغ (خط الأمازيغ)", credit: "User:Kwamikagami · Public domain", file: "Tifinagh abjad.png", contain: true }
   ] },
 };
