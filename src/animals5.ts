@@ -627,8 +627,8 @@ const raw:Animal2[]=[
  "diet": "نمل ونمل أبيض يقتنصها بلسانه اللزج الطويل",
  "note": "آكل النمل الحرشفي الأكثر شيوعًا في أفريقيا؛ ليلي يعيش غالبًا على الأشجار ويتدحرج كرةً عند الخطر، وهو مهدد بالانقراض بسبب الصيد والاتجار، ومدرج في الملحق الأول من CITES.",
  "lic": "CC BY-SA 4.0",
- "artist": "Charles J. Sharp",
- "file": "tree-pangolin.jpg",
+ "artist": "EdgeOfMidnight",
+ "file": "Phataginus tricuspis.jpg",
  "wiki": "Tree_pangolin"
 },{
  "n": 382,
@@ -647,7 +647,7 @@ const raw:Animal2[]=[
  "note": "يرافق قطعان الماشية والجاموس ليقتنص ما تثيره من حشرات، ويُعرف في مصر بأبي قردان؛ الصورة من المكسيك لطائر عالمي الانتشار.",
  "lic": "CC BY-SA 4.0",
  "artist": "Charles J. Sharp",
- "file": "cattle-egret.jpg",
+ "file": "Cattle egret (Bubulcus ibis) Almoloya.jpg",
  "wiki": "Cattle_egret"
 },{
  "n": 383,
@@ -663,10 +663,10 @@ const raw:Animal2[]=[
  "hab": "سافانا وأراضٍ عشبية وشجرية وغابات؛ حفّار يقضي معظم حياته تحت الأرض",
  "size": "ثعبان أسود بني يقارب نصف متر طولًا ببطن فاتح",
  "diet": "سحالي وثعابين صغيرة وقوارض يقتنصها في الجحور",
- "note": "سمّه قوي التأثير الخلوي: ألم شديد وتورم وقد يسبب تقرحات ونخرًا ولا يوجد مضاد سم له، ويُعد من أكثر الثعابين تسببًا للدغات الخطيرة في جنوب أفريقيا رغم أن الوفيات نادرة؛ لا يمكن الإمساك به خلف الرأس لأنه يطعن بأنيابه جانبًا.",
+ "note": "سمّه قوي التأثير الخلوي: ألم شديد وتورم وقد يسبب تقرحات ونخرًا، ولا يوجد مضاد سم متاح له؛ ويُعد من أكثر الثعابين تسببًا للدغات الخطيرة في جنوب أفريقيا بحسب معهد اللدغات الأفريقي، ولا يمكن الإمساك به خلف الرأس لأنه يطعن بأنيابه جانبًا.",
  "lic": "CC BY-SA 4.0",
  "artist": "Matt Muir",
- "file": "bibrons-stiletto-snake.jpg",
+ "file": "Atractaspis bibronii 1.jpg",
  "wiki": "Atractaspis_bibronii"
 },{
  "n": 384,
@@ -685,7 +685,7 @@ const raw:Animal2[]=[
  "note": "يضع بيضه في أوراق يطويها فوق الماء، ويتحمل الجفاف بدفن نفسه في حالة سبات؛ ألوانه تتبدل بين الليل والنهار.",
  "lic": "CC BY-SA 4.0",
  "artist": "Dylan Leonard",
- "file": "fornasinis-reed-frog.jpg",
+ "file": "Afrixalus fornasini 359226071.jpg",
  "wiki": "Afrixalus_fornasini"
 },{
  "n": 385,
@@ -704,7 +704,7 @@ const raw:Animal2[]=[
  "note": "تتألق أجنحتها العلوية ببقع زرقاء معدنية تختلف شدتها بين الفصول؛ الذكور إقليمية تطارد ما يمر بجوارها.",
  "lic": "CC BY-SA 4.0",
  "artist": "Charles J. Sharp",
- "file": "blue-pansy.jpg",
+ "file": "Blue pansy (Junonia oenone oenone).jpg",
  "wiki": "Junonia_oenone"
 }
 ];
