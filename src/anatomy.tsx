@@ -58,6 +58,12 @@ import wildebeestSkeleton from './photos/anatomy/wildebeest-skeleton.jpg';
 import chimpanzeeSkeleton from './photos/anatomy/chimpanzee-skeleton.jpg';
 import elandSkeleton from './photos/anatomy/eland-skeleton.jpg';
 
+import zebraGrevySkeleton from './photos/anatomy/zebra-skeleton.jpg';
+import kuduSkeleton from './photos/anatomy/kudu-skeleton.jpg';
+import impalaSkeleton from './photos/anatomy/impala-skeleton.jpg';
+import gemsbokSkeleton from './photos/anatomy/gemsbok-skeleton.jpg';
+import sableSkeleton from './photos/anatomy/sable-skeleton.jpg';
+
 export type AnatLabel = { x: number; y: number; ar: string; la: string; tx?: number; ty?: number };
 export type AnatFigure = { img: string; cap: string; credit: string; lic: string; src: string; labels?: AnatLabel[] };
 export type AnatState = 'ok' | 'partial' | 'pending';
@@ -879,6 +885,162 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
       { label: 'صورة الهيكل (ويكيميديا كومنز)', href: 'https://commons.wikimedia.org/wiki/File:Eland_skeleton_at_MAV-USP.jpg' },
       { label: 'مرجع التسميات: هيكل البقرة المصنّف (Cutter 1875، ملك عام)', href: 'https://etc.usf.edu/clipart/50500/50510/50510_cow.htm' },
       { label: 'الاسم المعتمد (IUCN)', href: 'https://www.iucnredlist.org/species/22055/115166135/pdf' },
+    ],
+  },
+  'Equus grevyi': {
+    status: {
+      skeleton: S('partial', 'صورة هيكل واحد كامل (منظر جانبي) لعينة معروضة بمتحف التشريح البيطري (FMVZ USP) وتسمّي الصورة النوع؛ لم نضف صور عظام منفردة'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي حرة الترخيص موسومة لهذا النوع'),
+      external: S('pending', 'لم نضف صورة تشريح خارجي موسومة بعد'),
+      tracks: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة أثر حرة الترخيص ومؤكدة النوع'),
+    },
+    figures: [
+      {
+        img: zebraGrevySkeleton,
+        cap: 'هيكل حمار غريفي الوحشي (Equus grevyi) محضّر بتقنية نقع العظام (bone maceration، بحسب وصف الصورة) ومعروض في متحف التشريح البيطري، جامعة ساو باولو (FMVZ USP). النقاط المرقمة موضحة في القائمة أسفل الصورة. الصورة الأصلية من المتحف بلا أي تسميات؛ الأرقام والأسماء إضافة تحريرية على مناطق ظاهرة بوضوح فقط ولم توضع تسميات لعظام فردية لأنها لم تُتحقق. أُسندت إلى لوحة هيكل حصان مصنّفة (Equus caballus، Vaughn 1904، مرجع مقارن لفصيلة الخيليات وليس لهذا النوع)؛ الصفيحة العريضة خلف الخطم هي فرع الفك السفلي (الحرف B في لوحة Vaughn). مسطرة القياس 50 سم من الصورة الأصلية.',
+        credit: 'Museum of Veterinary Anatomy FMVZ USP', lic: 'CC BY-SA 4.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Zebra_skeleton_at_MAV-USP.jpg',
+        labels: [
+          L(5, 14.0, 'الحوض', 'Pelvis', 21.3, 34.1),
+          L(5, 86.0, 'الأضلاع', 'Costae', 36.8, 38.5),
+          L(95, 14.0, 'الجمجمة', 'Cranium', 72.3, 11.0),
+          L(95, 38.0, 'الفك السفلي', 'Mandibula', 68.1, 17.6),
+          L(95, 62.0, 'الفقرات العنقية (منطقة)', 'Vv. cervicales', 57.9, 17.6),
+          L(95, 86.0, 'لوح الكتف', 'Scapula', 45.9, 29.7),
+        ],
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Grévy%27s_zebra' },
+      { label: 'صورة الهيكل (ويكيميديا كومنز)', href: 'https://commons.wikimedia.org/wiki/File:Zebra_skeleton_at_MAV-USP.jpg' },
+      { label: 'مرجع التسميات: هيكل الحصان المصنّف (Vaughn 1904، ملك عام)', href: 'https://etc.usf.edu/clipart/57400/57402/57402_horse.htm' },
+    ],
+  },
+
+  'Tragelaphus strepsiceros': {
+    status: {
+      skeleton: S('partial', 'صورة هيكل واحد كامل (منظر جانبي) لعينة معروضة بمتحف التشريح البيطري (FMVZ USP) وتسمّي الصورة النوع؛ لم نضف صور عظام منفردة'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي حرة الترخيص موسومة لهذا النوع'),
+      external: S('pending', 'لم نضف صورة تشريح خارجي موسومة بعد'),
+      tracks: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة أثر حرة الترخيص ومؤكدة النوع'),
+    },
+    figures: [
+      {
+        img: kuduSkeleton,
+        cap: 'هيكل الكودو الكبير (Tragelaphus strepsiceros) محضّر بتقنية نقع العظام (bone maceration، بحسب وصف الصورة) ومعروض في متحف التشريح البيطري، جامعة ساو باولو (FMVZ USP). النقاط المرقمة موضحة في القائمة أسفل الصورة. الصورة الأصلية من المتحف بلا أي تسميات؛ الأرقام والأسماء إضافة تحريرية على مناطق ظاهرة بوضوح فقط ولم توضع تسميات لعظام فردية لأنها لم تُتحقق. أُسندت إلى لوحة هيكل بقرة مصنّفة (Bos taurus، Cutter 1875، مرجع مقارن عام لحوافر مشقوقة وليس لهذا النوع). مسطرة القياس 50 سم من الصورة الأصلية.',
+        credit: 'Museum of Veterinary Anatomy FMVZ USP / Wagner Souza e Silva', lic: 'CC BY-SA 4.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Greater_kudu_skeleton_at_MAV-USP.jpg',
+        labels: [
+          L(5, 14.0, 'الجمجمة', 'Cranium', 21.5, 9.5),
+          L(5, 38.0, 'الفك السفلي', 'Mandibula', 19.1, 16.0),
+          L(5, 62.0, 'الفقرات العنقية (منطقة)', 'Vv. cervicales', 32.8, 23.7),
+          L(5, 86.0, 'لوح الكتف', 'Scapula', 43.6, 27.2),
+          L(95, 14.0, 'الحوض', 'Pelvis', 76.1, 30.8),
+          L(95, 86.0, 'الأضلاع', 'Costae', 52.0, 36.7),
+        ],
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Greater_kudu' },
+      { label: 'صورة الهيكل (ويكيميديا كومنز)', href: 'https://commons.wikimedia.org/wiki/File:Greater_kudu_skeleton_at_MAV-USP.jpg' },
+      { label: 'مرجع التسميات: هيكل البقرة المصنّف (Cutter 1875، ملك عام)', href: 'https://etc.usf.edu/clipart/50500/50510/50510_cow.htm' },
+    ],
+  },
+
+  'Aepyceros melampus': {
+    status: {
+      skeleton: S('partial', 'صورة هيكل واحد كامل (منظر جانبي) لعينة معروضة بمتحف التشريح البيطري (FMVZ USP) وتسمّي الصورة النوع؛ لم نضف صور عظام منفردة'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي حرة الترخيص موسومة لهذا النوع'),
+      external: S('pending', 'لم نضف صورة تشريح خارجي موسومة بعد'),
+      tracks: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة أثر حرة الترخيص ومؤكدة النوع'),
+    },
+    figures: [
+      {
+        img: impalaSkeleton,
+        cap: 'هيكل الإمبالا (Aepyceros melampus) محضّر بتقنية نقع العظام (bone maceration، بحسب وصف الصورة) ومعروض في متحف التشريح البيطري، جامعة ساو باولو (FMVZ USP). النقاط المرقمة موضحة في القائمة أسفل الصورة. الصورة الأصلية من المتحف بلا أي تسميات؛ الأرقام والأسماء إضافة تحريرية على مناطق ظاهرة بوضوح فقط ولم توضع تسميات لعظام فردية لأنها لم تُتحقق. أُسندت إلى لوحة هيكل بقرة مصنّفة (Bos taurus، Cutter 1875، مرجع مقارن عام لحوافر مشقوقة وليس لهذا النوع). مسطرة القياس 50 سم من الصورة الأصلية.',
+        credit: 'Museum of Veterinary Anatomy FMVZ USP / Wagner Souza e Silva', lic: 'CC BY-SA 4.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Impala_skeleton_at_MAV-USP.jpg',
+        labels: [
+          L(5, 14.0, 'الجمجمة', 'Cranium', 33.6, 27.2),
+          L(5, 38.0, 'الفقرات العنقية (منطقة)', 'Vv. cervicales', 44.0, 30.1),
+          L(5, 62.0, 'الفك السفلي', 'Mandibula', 32.8, 34.1),
+          L(5, 86.0, 'لوح الكتف', 'Scapula', 53.6, 40.5),
+          L(95, 14.0, 'الحوض', 'Pelvis', 81.6, 40.5),
+          L(95, 86.0, 'الأضلاع', 'Costae', 60.8, 46.3),
+        ],
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Impala' },
+      { label: 'صورة الهيكل (ويكيميديا كومنز)', href: 'https://commons.wikimedia.org/wiki/File:Impala_skeleton_at_MAV-USP.jpg' },
+      { label: 'مرجع التسميات: هيكل البقرة المصنّف (Cutter 1875، ملك عام)', href: 'https://etc.usf.edu/clipart/50500/50510/50510_cow.htm' },
+    ],
+  },
+
+  'Oryx gazella': {
+    status: {
+      skeleton: S('partial', 'صورة هيكل واحد كامل (منظر جانبي) لعينة معروضة بمتحف التشريح البيطري (FMVZ USP) وتسمّي الصورة النوع؛ لم نضف صور عظام منفردة'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي حرة الترخيص موسومة لهذا النوع'),
+      external: S('pending', 'لم نضف صورة تشريح خارجي موسومة بعد'),
+      tracks: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة أثر حرة الترخيص ومؤكدة النوع'),
+    },
+    figures: [
+      {
+        img: gemsbokSkeleton,
+        cap: 'هيكل المها الأفريقي (Oryx gazella) محضّر بتقنية نقع العظام (bone maceration، بحسب وصف الصورة) ومعروض في متحف التشريح البيطري، جامعة ساو باولو (FMVZ USP). النقاط المرقمة موضحة في القائمة أسفل الصورة. الصورة الأصلية من المتحف بلا أي تسميات؛ الأرقام والأسماء إضافة تحريرية على مناطق ظاهرة بوضوح فقط ولم توضع تسميات لعظام فردية لأنها لم تُتحقق. أُسندت إلى لوحة هيكل بقرة مصنّفة (Bos taurus، Cutter 1875، مرجع مقارن عام لحوافر مشقوقة وليس لهذا النوع). مسطرة القياس 50 سم من الصورة الأصلية.',
+        credit: 'Museum of Veterinary Anatomy FMVZ USP / Wagner Souza e Silva', lic: 'CC BY-SA 4.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Oryx_skeleton_at_MAV-USP.jpg',
+        labels: [
+          L(5, 14.0, 'القرن', 'Cornu', 34.6, 15.1),
+          L(5, 38.0, 'الجمجمة', 'Cranium', 22.6, 33.0),
+          L(5, 62.0, 'الفقرات العنقية (منطقة)', 'Vv. cervicales', 33.7, 36.8),
+          L(5, 86.0, 'الفك السفلي', 'Mandibula', 21.2, 38.4),
+          L(95, 14.0, 'لوح الكتف', 'Scapula', 41.8, 41.6),
+          L(95, 50.0, 'الحوض', 'Pelvis', 76.9, 46.5),
+          L(95, 86.0, 'الأضلاع', 'Costae', 51.0, 47.6),
+        ],
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Gemsbok' },
+      { label: 'صورة الهيكل (ويكيميديا كومنز)', href: 'https://commons.wikimedia.org/wiki/File:Oryx_skeleton_at_MAV-USP.jpg' },
+      { label: 'مرجع التسميات: هيكل البقرة المصنّف (Cutter 1875، ملك عام)', href: 'https://etc.usf.edu/clipart/50500/50510/50510_cow.htm' },
+    ],
+  },
+
+  'Hippotragus niger': {
+    status: {
+      skeleton: S('partial', 'صورة هيكل واحد كامل (منظر جانبي) لعينة معروضة بمتحف التشريح البيطري (FMVZ USP) وتسمّي الصورة النوع عبر وصفها وتصنيفها لا اسمها اللاتيني في الوصف؛ لم نضف صور عظام منفردة'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي حرة الترخيص موسومة لهذا النوع'),
+      external: S('pending', 'لم نضف صورة تشريح خارجي موسومة بعد'),
+      tracks: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة أثر حرة الترخيص ومؤكدة النوع'),
+    },
+    figures: [
+      {
+        img: sableSkeleton,
+        cap: 'هيكل ظبي السيبل (Hippotragus niger؛ ينص وصف الصورة على "Sable antelope" ويحمل تصنيف Hippotragus niger) محضّر بتقنية نقع العظام (bone maceration، بحسب وصف الصورة) ومعروض في متحف التشريح البيطري، جامعة ساو باولو (FMVZ USP). النقاط المرقمة موضحة في القائمة أسفل الصورة. الصورة الأصلية من المتحف بلا أي تسميات؛ الأرقام والأسماء إضافة تحريرية على مناطق ظاهرة بوضوح فقط ولم توضع تسميات لعظام فردية لأنها لم تُتحقق. أُسندت إلى لوحة هيكل بقرة مصنّفة (Bos taurus، Cutter 1875، مرجع مقارن عام لحوافر مشقوقة وليس لهذا النوع). مسطرة القياس 50 سم من الصورة الأصلية.',
+        credit: 'Museum of Veterinary Anatomy FMVZ USP / Wagner Souza e Silva', lic: 'CC BY-SA 4.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Sable_antelope_skeleton_at_MAV-USP.jpg',
+        labels: [
+          L(5, 14.0, 'القرن', 'Cornu', 28.0, 4.7),
+          L(5, 32.0, 'الجمجمة', 'Cranium', 20.3, 23.4),
+          L(5, 50.0, 'الفقرات العنقية (منطقة)', 'Vv. cervicales', 32.2, 24.6),
+          L(5, 68.0, 'الفك السفلي', 'Mandibula', 21.2, 28.7),
+          L(5, 86.0, 'لوح الكتف', 'Scapula', 43.6, 31.6),
+          L(95, 14.0, 'الحوض', 'Pelvis', 75.4, 36.3),
+          L(95, 86.0, 'الأضلاع', 'Costae', 52.5, 39.8),
+        ],
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Sable_antelope' },
+      { label: 'صورة الهيكل (ويكيميديا كومنز)', href: 'https://commons.wikimedia.org/wiki/File:Sable_antelope_skeleton_at_MAV-USP.jpg' },
+      { label: 'مرجع التسميات: هيكل البقرة المصنّف (Cutter 1875، ملك عام)', href: 'https://etc.usf.edu/clipart/50500/50510/50510_cow.htm' },
     ],
   },
 };
