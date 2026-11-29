@@ -268,6 +268,8 @@ import sp266 from './photos/sp-266.jpg';
 import sp267 from './photos/sp-267.jpg';
 import sp268 from './photos/sp-268.jpg';
 import sp269 from './photos/sp-269.jpg';
+import sp270 from './photos/sp-270.jpg';
+import sp271 from './photos/sp-271.jpg';
 export type SectionPhoto = { id: number; img: string; note: string; credit: string; file: string; contain?: boolean };
 export const sectionPhotos: Record<string, { heading: string; items: SectionPhoto[] }> = {
   geo: { heading: "صور الأنهار والبحيرات والتضاريس", items: [
@@ -452,7 +454,8 @@ export const sectionPhotos: Record<string, { heading: string; items: SectionPhot
     { id: 253, img: sp253, note: "فريدريك كورتني سيلوس (صورة شخصية، وكالة بين للأخبار)", credit: "George Grantham Bain · Public domain", file: "Frederick Courteney Selous portrait.jpg" },
     { id: 254, img: sp254, note: "سيلوس ببندقيته وطيور الحبارى (صورة من زمنه)", credit: "Frederick Selous · Public domain", file: "Selous-Rifle-And-Bustards.jpg" },
     { id: 256, img: sp256, note: "فريدريك كورتني سيلوس في تسعينيات القرن التاسع عشر (صورة من زمنها)", credit: "Frederick Selous · Public domain", file: "Frederick Courteney Selous 1890s.jpg" },
-    { id: 257, img: sp257, note: "فرقة H التابعة لسيلوس في بولاوايو (لقطة عسكرية تاريخية، لا تُحتسب أسلوب صيد)", credit: "F.C.Selous · Public domain", file: "Bulawayo-H-Troop-Selous.jpg" }
+    { id: 257, img: sp257, note: "فرقة H التابعة لسيلوس في بولاوايو (لقطة عسكرية تاريخية، لا تُحتسب أسلوب صيد)", credit: "F.C.Selous · Public domain", file: "Bulawayo-H-Troop-Selous.jpg" },
+    { id: 270, img: sp270, note: "فهد صياد يحمله رجلان على عصا إلى معسكر الصيد في ماكيندو بكينيا، يناير 1910 (صورة سفاري من متحف غالن-كاليلا؛ اقتُطع النصف الأيسر من بطاقة مجسّمة)", credit: "متحف غالن-كاليلا · لا قيود معروفة لحقوق النسخ (إصدار المتحف، يُذكر المتحف مصدرًا)", file: "A cheetah is carried into the camp in Makindu in January 1910. (24689508005).jpg", contain: true },
   ] },
   colonial: { heading: "خرائط تاريخية وأرشيفية", items: [
     { id: 107, img: sp107, note: "خريطة جدارية لأفريقيا عام 1794 (بولتون/دانفيل)", credit: "Solomon Boulton / Jean Baptiste Bourguig · Public domain", file: "1794 Boulton and Anville Wall Map of Africa (most important 18th cntry map of Africa) - Geographicus - Africa2-boulton-1794.jpg", contain: true },
@@ -575,7 +578,8 @@ export const sectionPhotos: Record<string, { heading: string; items: SectionPhot
     { id: 215, img: sp215, note: "صياد شبكات من البا-أكا في دزانغا-سانغا", credit: "JosepMGracia · CC BY-SA 4.0", file: "BaAka hunter carrying a traditional hunting net in Dzanga-Sangha National Park, Central African Republic.jpg" },
     { id: 216, img: sp216, note: "رجل من السان يعرض الصيد بالقوس في مقاطعة الكيب الشمالية بجنوب أفريقيا (عرض فردي)", credit: "South African Tourism from South Africa · CC BY 2.0", file: "Bushman demostrating bow hunting, Northern Cape (6252672423).jpg" },
     { id: 258, img: sp258, note: "صيادون من الهادزابي عائدون من الصيد", credit: "Andreas Lederer · CC BY 2.0", file: "Hadazbe returning from hunt.jpg" },
-    { id: 259, img: sp259, note: "نصل أسيجاي، سجل صورة لقطعة أثرية من معهد كورنوال الملكي (موقع العثور غير مذكور هنا، فلا تدل على أسلوب صيد معين)", credit: "Royal Institution of Cornwall, Anna Tyacke, 2010-09-19 22:54 · CC BY-SA 2.0", file: "Assegai blade (blade) (FindID 406883).jpg", contain: true }
+    { id: 259, img: sp259, note: "نصل أسيجاي، سجل صورة لقطعة أثرية من معهد كورنوال الملكي (موقع العثور غير مذكور هنا، فلا تدل على أسلوب صيد معين)", credit: "Royal Institution of Cornwall, Anna Tyacke, 2010-09-19 22:54 · CC BY-SA 2.0", file: "Assegai blade (blade) (FindID 406883).jpg", contain: true },
+    { id: 271, img: sp271, note: "صناعة رماح عند الدينكا في واو (وصف الملف: Wau, Sudan): ورشة حدادة بنار وقطع معدنية، والصورة لا تُظهر صيدًا", credit: "Bertramz · CC BY-SA 3.0", file: "Dinka spear manufacturing.jpg" },
   ] },
   lang: { heading: "خرائط وخطوط اللغات", items: [
     { id: 228, img: sp228, note: "خريطة العائلات اللغوية في أفريقيا (تعكس تصنيفًا واحدًا؛ تجميعات الخويسان والنيلية-الصحراوية محل نقاش، فيُرجع إلى مصدر الخريطة وتاريخها)", credit: "Seb az86556 · CC BY 3.0", file: "Languages of Africa map.svg", contain: true },
