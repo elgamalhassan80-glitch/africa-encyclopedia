@@ -1136,7 +1136,7 @@ const raw:Omit<Animal,'photo'>[]=[
 "hab": "غابات وسافانا",
 "size": "نحو 8 إلى 17 ملم",
 "diet": "دم الفقاريات",
-"note": "تنقل طفيل مرض النوم، وتؤثر على الماشية والسكان. هذه بطاقة عامة للجنس، وللنوع Glossina morsitans منه بطاقة مستقلة (رقم 360)."
+"note": "تنقل طفيل مرض النوم، وتؤثر على الماشية والسكان. هذه بطاقة عامة للجنس، وللنوع Glossina morsitans منه بطاقة مستقلة (رقم 360).",
 "lic": "CC BY-SA 3.0",
 "artist": "Alan R Walker",
 "file": "Glossina-morsitans.jpg",
