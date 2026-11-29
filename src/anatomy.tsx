@@ -13,6 +13,7 @@ import leopardStructure from './photos/anatomy/leopard-structure.png';
 import leopardStomach from './photos/anatomy/leopard-stomach-buffon.jpg';
 import leopardUrogenital from './photos/anatomy/leopard-urogenital-buffon.jpg';
 import elephantSkeleton from './photos/anatomy/elephant-skeleton.jpg';
+import elephantExternal from './photos/anatomy/elephant-external.jpg';
 import elephantHeart from './photos/anatomy/elephant-heart.jpg';
 import elephantSkulls from './photos/anatomy/elephant-skulls.jpg';
 import elephantSpoor from './photos/anatomy/elephant-spoor.jpg';
@@ -202,10 +203,22 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
     status: {
       skeleton: S('ok', 'هيكل كامل موسوم أدناه'),
       internal: S('ok', 'قلب حقيقي محفوظ + لوحة مقارنة الجماجم'),
-      external: S('pending', 'لم يُضف بعد — يُكتفى حاليًا بالهيكل الموسوم'),
+      external: S('partial', 'صورة خارجية موسومة (ماساي مارا): أذن وعين وناب وخرطوم وذيل'),
       tracks: S('ok', 'صورة أثر قدم (تسافو)'),
     },
     figures: [
+      {
+        img: elephantExternal,
+        cap: 'فيل سافانا أفريقي (محمية ماساي مارا، كينيا) في وضعية جانبية. النقاط المرقمة على ملامح خارجية ظاهرة في الصورة نفسها وأسماؤها بالعربية واللاتينية في القائمة أسفل الصورة؛ الأقدام مستترة بالعشب الطويل فلم تُوسم',
+        credit: 'Diego Delso (delso.photo)', lic: 'CC BY-SA 4.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Elefante_africano_de_sabana_(Loxodonta_africana),_reserva_natural_Mas%C3%A1i_Mara,_Kenia,_2024-05-20,_DD_44.jpg',
+        labels: [
+          L(44, 42, 'الأذن الكبيرة المثلثة الشكل', 'Auricula'), L(35.2, 47.5, 'العين', 'Oculus'),
+          L(30.5, 63.3, 'الناب (عاج)', 'Dens eburneus'),
+          L(32.5, 55, 'الخرطوم', 'Proboscis'),
+          L(88, 52, 'الذيل', 'Cauda'),
+        ],
+      },
       {
         img: elephantSkeleton,
         cap: 'هيكل فيل السافانا «مارينا» (متنزه تورينغن للحيوان، إرفورت). النقاط المرقمة على أهم العظام وأسماؤها بالعربية واللاتينية في القائمة أسفل الصورة',
