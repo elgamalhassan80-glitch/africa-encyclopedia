@@ -89,9 +89,14 @@ function fileToSmallDataUrl(file: File): Promise<string> {
 
 export function SettingsDock() {
     const [open, setOpen] = useState(() => {
-        try { return new URLSearchParams(location.search).get('settings') === 'open'; } catch { return false; }
+        try { return new URLSearchParams(location.search).get('settings') !== null; } catch { return false; }
     });
-    const [view, setView] = useState<View>('root');
+    const [view, setView] = useState<View>(() => {
+        try {
+            const v = new URLSearchParams(location.search).get('settings');
+            return v === 'theme' || v === 'font' || v === 'profile' ? v : 'root';
+        } catch { return 'root'; }
+    });
     const [theme, setTheme] = useState<Theme>(() => readPref(T_KEY, 'natural', ['natural', 'day', 'night'] as const));
     const [fs, setFs] = useState<FontSize>(() => readPref(F_KEY, 'normal', ['small', 'normal', 'large'] as const));
     const [profile, setProfile] = useState<Profile | null>(readProfile);
@@ -139,8 +144,7 @@ export function SettingsDock() {
         setView('profile');
         setConfirmDelete(false);
         setPhotoErr(false);
-        if (!profile) { setDraft(EMPTY_PROFILE); setEditing(true); }
-        else setEditing(false);
+        setEditing(false);
     };
 
     const saveProfile = () => {
@@ -222,7 +226,7 @@ export function SettingsDock() {
                     ? <button type="button" className="sm-row sm-danger" onClick={() => setConfirmDelete(true)}><span className="sm-row-label">حذف الملف من هذا الجهاز</span></button>
                     : <button type="button" className="sm-row sm-danger" onClick={() => { persistProfile(null); setOut(false); setConfirmDelete(false); setDraft(EMPTY_PROFILE); setEditing(true); }}><span className="sm-row-label">تأكيد الحذف نهائيًا</span></button>}
             </>}
-            {view === 'profile' && editing && <>
+            {view === 'profile' && (editing || !profile) && <>
                 <button type="button" className="sm-back" onClick={() => profile ? setEditing(false) : setView('root')}>‹ {profile ? 'تعديل الملف' : 'إنشاء الملف الشخصي'}</button>
                 <div className="sm-form">
                     <div className="sm-photo-row">
