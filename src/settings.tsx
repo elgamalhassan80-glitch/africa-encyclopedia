@@ -240,9 +240,15 @@ export function SettingsDock() {
                     {field('age', 'العمر', 'numeric')}
                     <div className="sm-field">
                         <span>النوع</span>
-                        <div className="settings-opts">
-                            <button type="button" className="settings-opt" aria-pressed={draft.sex === 'male'} onClick={() => setDraft(d => ({ ...d, sex: 'male' }))}>ذكر</button>
-                            <button type="button" className="settings-opt" aria-pressed={draft.sex === 'female'} onClick={() => setDraft(d => ({ ...d, sex: 'female' }))}>أنثى</button>
+                        <div className="sm-opts" role="radiogroup" aria-label="النوع">
+                            <button type="button" role="radio" aria-checked={draft.sex === 'male'} className="sm-opt" onClick={() => setDraft(d => ({ ...d, sex: 'male' }))}>
+                                <span className="sm-radio" aria-hidden="true">{draft.sex === 'male' ? '✓' : ''}</span>
+                                <span>ذكر</span>
+                            </button>
+                            <button type="button" role="radio" aria-checked={draft.sex === 'female'} className="sm-opt" onClick={() => setDraft(d => ({ ...d, sex: 'female' }))}>
+                                <span className="sm-radio" aria-hidden="true">{draft.sex === 'female' ? '✓' : ''}</span>
+                                <span>أنثى</span>
+                            </button>
                         </div>
                     </div>
                     {field('phone', 'رقم الهاتف', 'tel')}
