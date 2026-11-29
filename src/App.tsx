@@ -24,7 +24,7 @@ import { rivers, lakes, seas, waterfalls, habIntro, habitats } from './nature';
 import { geoIntro, terrain, climate, geoRegions, coasts, islands, geoRefs } from './geography';
 import { plantsIntro, plantsNote, wildPlants, crops, fertileLands, fertileNote, Plant } from './plants';
 import { medIntro, medNote, meds, medSafety, medSources } from './medicine';
-import { langIntro, langNote, langFamilies, langMajor, langRows, langSources } from './languages';
+import { langIntro, langNote, langFamilies, langMajor, langRows, langSources, langOfficial, langOfficialNote } from './languages';
 import { conflictsIntro, conflictsNote, conflictRefs, ongoing, civilWars, interstate, revolts, revoltsNote } from './conflicts';
 import { portraits } from './portraits';
 import { explorers, modern, hunters, huntersNote, colonialIntro, colonial, colonialMaps } from './history';
@@ -517,6 +517,15 @@ function LanguagesPage() {
             <Paragraph>{e.body}</Paragraph>
             <p className="fauna-refs">{e.refs.map((r, i) => <span key={i}>{i > 0 && ' · '}<TextLink href={r.url}>{r.label}</TextLink></span>)}</p>
         </div>)}
+        <Heading sub="Official, working and widely spoken languages by country">اللغات الرسمية ولغات العمل والشائعة حسب الدولة</Heading>
+        <Callout title="منهجية القراءة" tone="warning">{langOfficialNote}</Callout>
+        {langOfficial.map(e => <div className="fauna-order" key={e.ar}>
+            <Heading sub={e.en}>{e.ar}</Heading>
+            <Paragraph><b>الرسمية: </b>{e.official}</Paragraph>
+            {e.working && <Paragraph><b>لغة العمل: </b>{e.working}</Paragraph>}
+            {e.widely && <Paragraph><b>الشائعة: </b>{e.widely}</Paragraph>}
+            <p className="fauna-refs">{e.refs.map((r, i) => <span key={i}>{i > 0 && ' · '}<TextLink href={r.url}>{r.label}</TextLink></span>)}</p>
+        </div>)}
         <Heading sub="Education, endangerment and scripts">التعليم والخطر والكتابة</Heading>
         {langRows.map(s => <Row key={s.title} title={s.title}><Paragraph>{s.body}</Paragraph></Row>)}
         <Refs items={langSources} />
@@ -725,6 +734,7 @@ const baseIndex: Hit[] = [
     ...[...wildPlants, ...crops, ...fertileLands].map(e => ({ sec: 'النباتات والزراعة', to: '/plants', title: e.ar, sub: e.en, text: e.body, ref: e.refs[e.refs.length - 1].url })),
     ...meds.map(e => ({ sec: 'الطب التقليدي', to: '/medicine', title: e.ar, sub: e.lat, text: e.trad + ' ' + e.evid, ref: e.refs[0].url })),
     ...[...langFamilies, ...langMajor].map(e => ({ sec: 'اللغات', to: '/languages', title: e.ar, sub: e.en, text: e.body, ref: e.refs[0].url })),
+    ...langOfficial.map(e => ({ sec: 'اللغات', to: '/languages', title: e.ar, sub: e.en, text: e.official, ref: e.refs[0].url })),
     ...[...regionsS, ...resist, ...abolition].map(e => ({ sec: 'عصر الرق', to: '/slavery', title: e.ar, sub: e.en, text: e.body, ref: e.ref })),
     ...[...straits, ...ports, ...rails.map(r => r.e), ...orgs].map(e => ({ sec: 'الممرات والمنظمات', to: '/transport', title: e.ar, sub: e.en, text: e.body, ref: e.ref })),
     ...basins.map(e => ({ sec: 'صراعات الأنهار', to: '/rivers', title: e.ar, sub: e.en, text: e.body, ref: e.ref })),
