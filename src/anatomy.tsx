@@ -19,6 +19,7 @@ import elephantSkulls from './photos/anatomy/elephant-skulls.jpg';
 import elephantSpoor from './photos/anatomy/elephant-spoor.jpg';
 import whiterhinoSkulls from './photos/anatomy/whiterhino-skulls.jpg';
 import blackrhinoOrgans from './photos/anatomy/black-rhino-organs.jpg';
+import blackrhinoSpoor from './photos/anatomy/black-rhino-spoor-eye.jpg';
 import blackrhinoSkeleton from './photos/anatomy/blackrhino-skeleton.jpg';
 import blackrhinoSkull from './photos/anatomy/blackrhino-skull.jpg';
 import blackrhinoHornsPage from './photos/anatomy/blackrhino-horns-page.png';
@@ -323,8 +324,8 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
     status: {
       skeleton: S('ok', 'هيكل كامل موسوم أدناه + جمجمة بقرنيها'),
       internal: S('partial', 'رسم أعضاء بتعليقات غوردون اليدوية (تشريح 1778): كبد ومعدة ولسان وطحال؛ بقية الأعضاء قيد الإضافة'),
-      external: S('partial', 'جمجمة بقرنيها الكيراتينيين + لوحة قرون موصوفة في نص صفحتها (PZSL 1889) + لوحة Lydekker المقارنة للشفة القابضة'),
-      tracks: S('partial', 'لوحة Stigand (أثر «وحيد قرن» ذكر في رمل صلب؛ النوع من سياق فصل الكتاب)'),
+      external: S('partial', 'جمجمة بقرنيها الكيراتينيين + لوحة قرون موصوفة في نص صفحتها (PZSL 1889) + لوحة Lydekker المقارنة للشفة القابضة + دراسة عين بالحجم الطبيعي (غوردون 1778)'),
+      tracks: S('ok', 'رسم أثر بمقاسات بخط غوردون (تشريح 1778، رايكس) + لوحة Stigand'),
     },
     figures: [
       {
@@ -335,6 +336,15 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
         labels: [
           L(71.1, 23.4, 'الكبد (من الجهة السفلى)', 'Hepar'), L(71.1, 67.6, 'المعدة (الكرش الأول)', 'Gaster'),
           L(25, 68.5, 'اللسان', 'Lingua'), L(53.3, 89.2, 'الطحال', 'Splen'),
+        ],
+      },
+      {
+        img: blackrhinoSpoor,
+        cap: 'الجزء الأيمن من ورقة أخرى لروبرت ياكوب غوردون من التشريح نفسه (الكاب، 1778؛ أطلس غوردون، رايكس RP-T-1914-17-211): العين مرسومة بالحجم الطبيعي وبتعليقه اليدوي «het auge» وملاحظته اللونية («أزرق فاتح بحافة سوداء وخارجها البني الأسود، والبياض بعروق حمراء»)، وأثر القدم بتعليقه «de spoor» وبقياسات مدوّنة بالقدم الراينلندي. قُصّ هذا الجزء من الورقة الأصلية وتظهر عند حافته اليسرى خصلات حبر من دراسة أخرى على الورقة نفسها (خارج القص). النقطتان واسمتاهما في القائمة أسفل الصورة',
+        credit: 'R. J. Gordon (1778), Gordon Atlas, Rijksmuseum RP-T-1914-17-211', lic: 'ملك عام',
+        src: 'https://www.rijksmuseum.nl/en/collection/object/Diceros-bicornis-bicornis-Rhinoceros--41bb9163cde1337a4732a07534d65fbc',
+        labels: [
+          L(56.7, 44.3, 'العين (بالحجم الطبيعي)', 'Oculus'), L(41.4, 85.4, 'أثر القدم', 'Vestigium'),
         ],
       },
       {
