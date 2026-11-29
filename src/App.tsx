@@ -28,6 +28,7 @@ import { whRows, whIntro, whSrc, whListSrc } from './worldheritage';
 import { geoIntro, terrain, climate, climateNow, climateNowIntro, geoRegions, coasts, islands, geoRefs } from './geography';
 import { plantsIntro, plantsNote, wildPlants, crops, fertileLands, fertileNote, Plant } from './plants';
 import { medIntro, medNote, meds, medSafety, medSources } from './medicine';
+import { diseases, diseasesIntro, diseasesNote } from './diseases';
 import { langIntro, langNote, langFamilies, langMajor, langRows, langSources, langOfficial, langOfficialNote } from './languages';
 import { econIntro, econNote, econSSA, econCountries, econRows, econSources, debtIntro, debtNote, debtCountries, debtSources } from './economy';
 import { eduIntro, eduNote, eduSSA, eduCountries, eduRows, eduSources, compIntro, compNote, eduComp } from './education';
@@ -617,6 +618,19 @@ function MedicinePage() {
 }
 
 
+function DiseasesPage() {
+    return <Group label="الأسباب والنواقل والوقاية والعلاج ومضادات السموم" heading="الأمراض والسموم">
+        <Callout title="للتثقيف العام فقط" tone="warning">{diseasesIntro}</Callout>
+        <Paragraph>{diseasesNote}</Paragraph>
+        {diseases.map(d => <div className="fauna-order" key={d.title}>
+            <Heading>{d.title}</Heading>
+            {d.blocks.map(b => <Paragraph key={b.label}><strong>{b.label}: </strong>{b.text}</Paragraph>)}
+            <p className="fauna-refs"><TextLink href={d.source.url}>{d.source.label}</TextLink></p>
+        </div>)}
+        <SectionPhotos k="diseases" />
+    </Group>;
+}
+
 const mapImg: Record<string, string> = { map1913, map1914, berlin1884, loc1914 };
 function RiverConflicts() {
     return <Group label="المياه المشتركة" heading="صراعات الأنهار بين المنبع والمصب">
@@ -783,6 +797,7 @@ const baseIndex: Hit[] = [
     ...waterfalls.map(e => ({ sec: 'المسطحات المائية', to: '/waters', title: e.ar, sub: e.en, text: e.body, ref: e.ref })),
     ...[...wildPlants, ...crops, ...fertileLands].map(e => ({ sec: 'النباتات والزراعة', to: '/plants', title: e.ar, sub: e.en, text: e.body, ref: e.refs[e.refs.length - 1].url })),
     ...meds.map(e => ({ sec: 'الطب التقليدي', to: '/medicine', title: e.ar, sub: e.lat, text: e.trad + ' ' + e.evid, ref: e.refs[0].url })),
+    ...diseases.map(d => ({ sec: 'الأمراض والسموم', to: '/diseases', title: d.title, sub: '', text: d.blocks.map(b => b.text).join(' '), ref: d.source.url })),
     ...[...langFamilies, ...langMajor].map(e => ({ sec: 'اللغات', to: '/languages', title: e.ar, sub: e.en, text: e.body, ref: e.refs[0].url })),
     ...langOfficial.map(e => ({ sec: 'اللغات', to: '/languages', title: e.ar, sub: e.en, text: e.official, ref: e.refs[0].url })),
     ...econCountries.map(e => ({ sec: 'الاقتصاد والعمل', to: '/economy', title: e.ar, sub: e.en, text: `زراعة ${e.agr.value}٪ صناعة ${e.ind.value}٪ خدمات ${e.srv.value}٪ بطالة ${e.uem.value}٪`, ref: econSources[0].href })),
@@ -893,6 +908,7 @@ const sections: { to: string; label: string; end?: boolean }[] = [
     { to: '/invertebrates', label: 'اللافقاريات' },
     { to: '/plants', label: 'النباتات والزراعة' },
     { to: '/medicine', label: 'الطب التقليدي' },
+    { to: '/diseases', label: 'الأمراض والسموم' },
     { to: '/languages', label: 'اللغات' },
     { to: '/economy', label: 'الاقتصاد والعمل' },
     { to: '/education', label: 'التعليم' },
@@ -1116,6 +1132,7 @@ export function App() {
             <Route path="/plants" element={<PlantsPage />} />
             <Route path="/egypt" element={<EgyptPage />} />
             <Route path="/medicine" element={<MedicinePage />} />
+            <Route path="/diseases" element={<DiseasesPage />} />
             <Route path="/languages" element={<LanguagesPage />} />
             <Route path="/economy" element={<EconomyPage />} />
             <Route path="/education" element={<EducationPage />} />
