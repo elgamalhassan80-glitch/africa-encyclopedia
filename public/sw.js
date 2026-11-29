@@ -323,7 +323,7 @@ async function mediaSources() {
     try { t = await jr.text(); } catch (e) { continue; }
     for (const m of t.matchAll(re)) { try { out.add(new URL(m[1], /^\.?\//.test(m[1]) ? INDEX_URL : req.url).href); } catch (e) {} }
   }
-  return Array.from(out).filter((u) => { try { return new URL(u).origin === self.location.origin; } catch (e) { return false; } });
+  return Array.from(out).filter((u) => { try { const x = new URL(u); return x.origin === self.location.origin && !isFilmUrl(x); } catch (e) { return false; } });
 }
 
 async function readManifests() {

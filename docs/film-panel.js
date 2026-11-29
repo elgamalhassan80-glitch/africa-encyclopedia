@@ -6,7 +6,7 @@
   var MB = 1048576;
   var T = {
     title: 'الفيلم كاملاً دون اتصال',
-    size: 'الحجم ٢٠١٫٥ ميغابايت (٣٠ دقيقة). الحفظ اختياري ولا يؤثر على المشاهدة عبر الإنترنت.',
+    size: 'الحجم ٢٠١٫٥ ميبيبايت — نحو ٢١١ ميجابايت — (٣٠ دقيقة). الحفظ اختياري ولا يؤثر على المشاهدة عبر الإنترنت.',
     save: 'حفظ الفيلم على الجهاز',
     resume: 'متابعة الحفظ',
     del: 'حذف النسخة المحفوظة',
@@ -81,7 +81,7 @@
     el.save.disabled = running;
     el.pause.hidden = !running;
     var line = note || (status === 'complete' ? T.saved : (running ? T.saving : (status === 'partial' ? T.partial : '')));
-    if (st && st.stored && status !== 'complete') line += ' — المحفوظ ' + (st.stored) + ' ميغابايت من أصل ' + (st.size / MB).toFixed(1) + ' (' + pct + '٪)';
+    if (st && st.stored && status !== 'complete') line += ' — المحفوظ ' + (st.stored) + ' ميبيبايت من أصل ' + (st.size / MB).toFixed(1) + ' (' + pct + '٪)';
     el.msg.textContent = line;
     if (status === 'complete') ensureVideo(); else if (el.pl.firstChild && status === 'none') el.pl.textContent = '';
   }
@@ -128,7 +128,7 @@
     var d = e.data;
     if (!d || d.type !== 'AFRICA_FILM_PROGRESS' || !el.bar || d.status !== 'saving') return;
     el.bar.style.width = Math.round(100 * d.stored / d.pieces) + '%';
-    el.msg.textContent = T.saving + ' — المحفوظ ' + d.stored + ' من أصل ' + (d.size / MB).toFixed(1) + ' ميغابايت (' + Math.round(100 * d.stored / d.pieces) + '٪)';
+    el.msg.textContent = T.saving + ' — المحفوظ ' + d.stored + ' من أصل ' + (d.size / MB).toFixed(1) + ' ميبيبايت (' + Math.round(100 * d.stored / d.pieces) + '٪)';
   });
   function start() {
     build();
