@@ -2,6 +2,7 @@ import React from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Callout, Caption, Closing, Facts, FileCard, Group, Header, NavLink, Paragraph, Photos, Route, Routes, Row, Rows, Heading, TextLink, RecommendationCard, RecommendationGrid } from '@instinct/files';
 import type { Animal } from './animals';
+import { AnatomySection } from './anatomy';
 let animalsCache: Animal[] | null = null;
 function useAnimals(): Animal[] | null {
     const [list, setList] = React.useState<Animal[] | null>(animalsCache);
@@ -257,6 +258,7 @@ function AnimalCard({ a }: { a: Animal }) {
         <Facts items={[{ label: 'الانتشار', value: a.reg }, { label: 'البيئة', value: a.hab }, { label: 'الحجم', value: a.size }, { label: 'الغذاء', value: a.diet }]} />
         <Paragraph>{a.note}</Paragraph>
         {a.n >= 250 && <p className="fauna-refs">تنبيه: الانتشار والبيئة والحجم والغذاء في هذه البطاقة ملخص عام لم يُدقَّق بعد على مصدر لكل نوع، واسم الصورة وترخيصها وحالة IUCN من ويكيبيديا وكومنز.</p>}
+        <AnatomySection a={a} />
     </RecommendationCard>;
 }
 
