@@ -474,7 +474,8 @@ const raw:Omit<Animal,'photo'>[]=[
 "lic": "GFDL 1.2",
 "artist": "Muhammad Mahdi Karim",
 "file": "Blue_Wildebeest,_Ngorongoro.jpg",
-"wiki": "Blue_wildebeest"
+"wiki": "Blue_wildebeest",
+"hunt": { "v": "bS4muQ7-7jg", "y": "2024", "c": "Chris Dorsey's Outdoor World" }
 },
 {
 "iucn": "LC",
@@ -494,7 +495,8 @@ const raw:Omit<Animal,'photo'>[]=[
 "lic": "CC BY-SA 4.0",
 "artist": "Charles J. Sharp",
 "file": "Spotted_hyena_(Crocuta_crocuta).jpg",
-"wiki": "Spotted_hyena"
+"wiki": "Spotted_hyena",
+"hunt": { "v": "9Zu7EC7vCoo", "y": "2024", "c": "Kotzé Adventures" }
 },
 {
 "iucn": "EN",
@@ -1358,7 +1360,8 @@ const raw:Omit<Animal,'photo'>[]=[
 "lic": "CC BY-SA 4.0",
 "artist": "Yathin S Krishnappa",
 "file": "Taurotragus_oryx_-_young_bull_-_Etosha_2015.jpg",
-"wiki": "Common_eland"
+"wiki": "Common_eland",
+"hunt": { "v": "1VIdCOllgxw", "y": "2024", "c": "THE Hunting Channel" }
 },
 {
 "iucn": "LC",
@@ -1461,7 +1464,8 @@ const raw:Omit<Animal,'photo'>[]=[
 "lic": "CC BY-SA 4.0",
 "artist": "Giles Laurent",
 "file": "069_Waterbuck_at_Queen_Elizabeth_National_Park_Photo_by_Giles_Laurent.jpg",
-"wiki": "Waterbuck"
+"wiki": "Waterbuck",
+"hunt": { "v": "trsb5h-rZ5o", "y": "2024", "c": "Getaway To Africa TV Show - By Kaiwhai Safaris" }
 },
 {
 "iucn": "CR",
