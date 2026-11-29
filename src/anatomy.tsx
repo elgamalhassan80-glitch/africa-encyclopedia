@@ -98,6 +98,8 @@ import hyraxSkeleton from './photos/anatomy/rock-hyrax-skeleton-cliff.jpg';
 
 import latimeriaXray from './photos/anatomy/latimeria-xray-raredon.jpg';
 
+import pythonSkull from './photos/anatomy/african-rock-python-skull-gadow-1911.jpg';
+
 export type AnatLabel = { x: number; y: number; ar: string; la: string; tx?: number; ty?: number };
 export type AnatFigure = { img: string; cap: string; credit: string; lic: string; src: string; labels?: AnatLabel[] };
 export type AnatState = 'ok' | 'partial' | 'pending';
@@ -1426,6 +1428,44 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
       { label: 'ملف الصورة على ويكيميديا كومنز (ملكية عامة)', href: 'https://commons.wikimedia.org/wiki/File:Latimeria_chalumnae_X-ray.jpg' },
     ],
   },
+  'Python sebae': {
+    status: {
+      skeleton: S('partial', 'الجمجمة فقط (رسم موسوم من موسوعة بريتانيكا 1911، Gadow)؛ لم نعثر في بحثنا حتى الآن على رسم هيكل كامل حر الترخيص'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة أثر حرة الترخيص ومؤكدة النوع'),
+    },
+    figures: [
+      {
+        img: pythonSkull,
+        cap: 'جمجمة الثعبان الصخري الأفريقي Python sebae، منظر جانبي، رسم هانز فريدريش غادو (Hans Friedrich Gadow) في موسوعة بريتانيكا (الطبعة 11، 1911). الرموز الحرفية المطبوعة في الرسم من المصدر، وقائمة اختصاراته (مع أسمائها بالعربية) في الدليل تحت الصورة؛ لم نضف أي رموز على الصورة نفسها؛ جمجمة فقط، وتسميات 1911 قد تختلف عن المصطلحات الحديثة.',
+        labels: [
+          L(-1,-1,'العظم المفصلي','ar · articular'),
+          L(-1,-1,'عظم العمود الأذني (مكتوب c.a في الرسم)','ca · columella auris'),
+          L(-1,-1,'الحرشفي','s · squamosal'),
+          L(-1,-1,'أمام الأذني','po · proötic'),
+          L(-1,-1,'الجداري','p · parietal'),
+          L(-1,-1,'الرمز موجود في الصورة، وقائمة المصدر تكتبه بخطأ طباعي، فتركناه بلا ترجمة','ps · postiiontal'),
+          L(-1,-1,'الجبهي','f · frontal'),
+          L(-1,-1,'أمام الجبهي','pr · prefrontal'),
+          L(-1,-1,'الفك العلوي','m · maxilla'),
+          L(-1,-1,'الصدفة الأنفية','tb · turbinal'),
+          L(-1,-1,'أمام الفك العلوي','pm · premaxilla'),
+          L(-1,-1,'المربعي','q · quadrate'),
+          L(-1,-1,'الجناحي','pt · pterygoid'),
+          L(-1,-1,'العرضي','t · transversum'),
+          L(-1,-1,'العظم السني','d · dentary'),
+        ],
+        credit: 'Gadow H., Encyclopædia Britannica 11th ed. (1911), v. 23, p. 152, fig. 23', lic: 'Public domain',
+        src: 'https://commons.wikimedia.org/wiki/File:EB1911_Reptiles_-_Skull_of_Python_sebae.jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/African_rock_python' },
+      { label: 'ملف الصورة على ويكيميديا كومنز (ملكية عامة)', href: 'https://commons.wikimedia.org/wiki/File:EB1911_Reptiles_-_Skull_of_Python_sebae.jpg' },
+    ],
+  },
 };
 
 const STATE_TEXT: Record<AnatState, string> = { ok: 'متاح', partial: 'جزئي', pending: 'قيد الإضافة' };
@@ -1465,14 +1505,14 @@ export function AnatomySection({ a }: { a: Animal }) {
                 ))}
               </svg>
             )}
-            {f.labels?.map((l, j) => (
+            {f.labels?.map((l, j) => l.x < 0 ? null : (
               <span key={j} className="anat-dot" style={{ left: l.x + '%', top: l.y + '%' }} aria-hidden="true">
                 {j + 1}
               </span>
             ))}
           </div>
           {f.labels && f.labels.length > 0 && (
-            <ol className="anat-legend" aria-label="دليل النقاط المرقمة على الصورة">
+            <ol className="anat-legend" style={f.labels.every((l) => l.x < 0) ? { listStyle: 'none', paddingInlineStart: 0, columns: 1 } : undefined} aria-label="دليل النقاط المرقمة على الصورة">
               {f.labels.map((l, j) => (
                 <li key={j}><bdi dir="ltr">{l.la}</bdi> — {l.ar}</li>
               ))}
