@@ -613,7 +613,8 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     const meta = await readMeta();
-    const keep = new Set([META_CACHE, RUNTIME, PREFIX + meta.active, MEDIA]);
+    const keep = new Set([META_CACHE, RUNTIME, PREFIX + meta.active, MEDIA, FILM_CACHE]);
+    /* FILM_CACHE is const-declared below but this handler only runs after full script eval, so the reference is safe: the downloaded offline film must survive every update */
     const keys = await caches.keys();
     await Promise.all(keys.filter((k) => !keep.has(k)).map((k) => caches.delete(k)));
     await self.clients.claim();

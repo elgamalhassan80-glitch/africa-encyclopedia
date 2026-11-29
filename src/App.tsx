@@ -931,10 +931,12 @@ function HomeLink() {
     }}>الرئيسية</a>;
 }
 
-export function App() {
-    return <FileCard lang="ar" dir="rtl">
-        <Watermark />
-        <div className="fauna-band" aria-hidden="true" />
+// Home chrome (hero, header, identity strip, section nav) renders ONLY on the
+// home route, exactly as before. Section pages get the compact header instead.
+function HomeChrome() {
+    const loc = useLocation();
+    if (loc.pathname !== '/') return null;
+    return <>
         <Hero />
         <Header title="موسوعة أفريقيا" fact="حيوانات وشعوب وجغرافيا وتاريخ" intro="موسوعة عن القارة: تصنيف علمي لحيوانات القارة: ثدييات وطيور وزواحف وبرمائيات وأسماك وحشرات وكل اللافقاريات، مرتب بالرتب والفصائل، مع أبرز الأنواع وتوزيعها على مناطق القارة." />
         <IdentityStrip />
@@ -943,6 +945,47 @@ export function App() {
             {sections.map(s => s.to === '/' ? <OverviewLink key={s.to + s.label} label={s.label} /> : <NavLink key={s.to + s.label} to={s.to} end={s.end}>{s.label}</NavLink>)}
         </nav>
         <div id="overview-content" aria-hidden="true" />
+    </>;
+}
+
+// Compact section header (approved mockup v3): section name inside the site's own
+// decorated cartouche, back arrow in a small circle at the upper LEFT pointing
+// outward left, sitting below the fixed language menu. Language control and the
+// original bottom nav stay untouched and appear on every page.
+function SectionHeader() {
+    const loc = useLocation();
+    const nav = useNavigate();
+    if (loc.pathname === '/') return null;
+    const sec = sections.find(s => s.to === loc.pathname);
+    /* the topbar cartouche is the page title now: hide the in-content heading only when
+       it repeats the section name word for word (e.g. a single-List page) */
+    React.useEffect(() => {
+        if (!sec) return;
+        const hs = document.querySelectorAll('.kit-group .kit-cartouche-wrap h2.kit-cartouche');
+        for (const h of hs) {
+            if (h.textContent && h.textContent.trim() === sec.label) {
+                const w = h.closest('.kit-cartouche-wrap');
+                if (w) w.classList.add('sec-dup');
+                break;
+            }
+        }
+        return () => { document.querySelectorAll('.sec-dup').forEach(e => e.classList.remove('sec-dup')); };
+    }, [loc.pathname]);
+    if (!sec) return null;
+    return <div className="section-topbar">
+        <button type="button" className="section-back" aria-label="العودة إلى الرئيسية" title="العودة إلى الرئيسية" onClick={() => nav('/')}>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z" fill="currentColor"/></svg>
+        </button>
+        <h1 className="kit-cartouche is-md section-cartouche">{sec.label}</h1>
+    </div>;
+}
+
+export function App() {
+    return <FileCard lang="ar" dir="rtl">
+        <Watermark />
+        <div className="fauna-band" aria-hidden="true" />
+        <HomeChrome />
+        <SectionHeader />
         <HomeSelReset />
         <ScrollToTopOnRoute />
         <Routes>

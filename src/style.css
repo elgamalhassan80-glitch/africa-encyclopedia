@@ -308,3 +308,11 @@ body { padding-bottom: 76px; }
 
 /* clearance for fixed language toggle when scrolling to headings */
 h1, h2, h3 { scroll-margin-top: 64px; }
+
+/* Compact section-page header (approved design): cartouche title + upper-left outward back arrow.
+   Clears the fixed language menu (top:8px) and keeps the original bottom nav untouched. */
+.section-topbar { position: relative; display: flex; align-items: center; justify-content: center; padding: 56px 56px 10px; }
+.section-back { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(232,181,64,.7); background: #12452e; color: #f0c85a; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+.section-back:active { transform: translateY(-50%) scale(.94); }
+.section-cartouche { margin: 0; text-align: center; }
+.sec-dup { display: none; }
