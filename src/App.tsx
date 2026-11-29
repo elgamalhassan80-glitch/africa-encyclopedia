@@ -36,6 +36,7 @@ import ColonialMap from './colmap';
 import { countryPhotos } from './countryphotos';
 import { naturePhotos } from './naturephotos';
 import { huntPhotos } from './huntphotos';
+import { slaveryPhotos } from './slaveryphotos';
 import { riversIntro, riversNote, riverLinks, gerdFacts, sides, timeline, scenarios, basins } from './rivers';
 import { amphibians, birds, fish, insects, mammals, others, regions, reptiles, Order } from './data';
 import { egyptIntro, egyptRefs, egyptGroups, egyptPhotos } from './egypt';
@@ -552,6 +553,12 @@ function Slavery() {
         <Paragraph>{slaveryIntro}</Paragraph>
         <Callout title="تنبيه على الدقة والحياد" tone="warning">{slaveryNote}</Callout>
         <Refs items={slaveryRefs} />
+        <Heading sub="Documents, sites and artifacts">صور: وثيقة تاريخية ومواقع وأدوات أصلية</Heading>
+        <div className="cp-grid">{slaveryPhotos.map(p => <figure className="cp-fig" key={p.file}>
+            <img src={p.img} alt={p.note} loading="lazy" />
+            <figcaption><span>{p.note}</span><small>صورة: {p.credit} · <TextLink href={'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(p.file)}>المصدر</TextLink></small></figcaption>
+        </figure>)}</div>
+        <Caption>الأولى وثيقة تخطيطية تاريخية، والأخيرة أدوات أصلية محفوظة؛ والثلاث الباقية صور حديثة لمواقع مرتبطة بالتجارة، وليست أي منها صورًا لأشخاص مستعبدين.</Caption>
         <Facts items={slaveryFacts} />
         <Heading sub="Trade routes">خريطة طرق التجارة</Heading>
         <RouteMap />
