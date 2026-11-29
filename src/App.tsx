@@ -825,11 +825,35 @@ function SearchPage() {
     </Group>;
 }
 
+const REGION_CODES: Record<number, { code: string; extra?: string[]; note?: string }> = {
+    1: { code: 'N' },
+    2: { code: 'W' },
+    3: { code: 'C' },
+    4: { code: 'E' },
+    5: { code: 'S' },
+    6: { code: 'M', extra: ['COM'], note: 'موريشيوس وسيشل وريونيون ومايوت ليست في بيانات حدود الخريطة بهذا المقياس، فلا تُرسم هنا.' },
+};
+
+function RegionMap({ n, label }: { n: number; label: string }) {
+    const conf = REGION_CODES[n];
+    if (!conf) return null;
+    const set = new Set(countries.filter(c => c.reg === conf.code).map(c => c.iso));
+    (conf.extra || []).forEach(i => set.add(i));
+    const count = set.size;
+    return <figure className="reg-map">
+        <svg viewBox="-58 2 776 852" className="reg-svg" role="img" aria-label={label}>
+            {countries.map(c => <path key={c.iso} d={c.d} className={set.has(c.iso) ? 'reg-on' : 'reg-off'} />)}
+        </svg>
+        <figcaption>الدول الملوّنة بالذهبي هي دول هذه المنطقة، وعددها في بيانات الخريطة: {count}. الحدود من Natural Earth (ملكية عامة).{conf.note ? ' ' + conf.note : ''}</figcaption>
+    </figure>;
+}
+
 function Regions() {
     return <Group label="شمال وغرب ووسط وشرق وجنوب" heading="مناطق توزيع الحيوانات">
         <Paragraph>أمثلة بارزة من كل منطقة، وبعض الأنواع تعيش في أكثر من منطقة.</Paragraph>
         {regions.map(r => <div className="fauna-order" key={r.n}>
             <Heading sub={r.lat}>{r.n}. {r.ar}</Heading>
+            <RegionMap n={r.n} label={`خريطة تحديد موقع: ${r.ar}`} />
             <Paragraph><strong>البيئات: </strong>{r.habitat}.</Paragraph>
             <p className="fauna-label">أمثلة</p>
             <ul className="fauna-sp">{r.sp.split('، ').map((t, i) => <li key={i}><Mixed text={t.replace(/\.$/, '')} /></li>)}</ul>
