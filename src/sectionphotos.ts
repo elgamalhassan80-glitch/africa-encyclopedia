@@ -426,7 +426,7 @@ export const sectionPhotos: Record<string, { heading: string; items: SectionPhot
   ] },
   diseases: { heading: "صور أمراض ومجاعات وتحديات صحية", items: [
     { id: 144, img: sp144, note: "توزيع الناموسيات في مدغشقر (يو إس إيد)", credit: "USAID in Africa · Public domain", file: "USAID in Madagascar Malaria control – bed net continuous distribution launch (30854950843).jpg" },
-    { id: 145, img: sp145, note: "خريطة تطور وباء إيبولا (بالإسبانية)", credit: "Mikael Häggström. · CC0", file: "2014 ebola virus epidemic in West Africa (eo).png", contain: true },
+    { id: 145, img: sp145, note: "خريطة وباء إيبولا في غرب أفريقيا 2014 (وسيلة الإيضاح بالإسبرانتو، وهي ليست بالعربية)", credit: "Mikael Häggström. · CC0", file: "2014 ebola virus epidemic in West Africa (eo).png", contain: true },
     { id: 146, img: sp146, note: "مجاعة القرن الأفريقي 2011 (أوكسفام)", credit: "Oxfam East Africa · CC BY 2.0", file: "Oxfam Horn of Africa famine refugee.jpg" },
     { id: 147, img: sp147, note: "إغاثة المجاعة 2011 (أوكسفام)", credit: "Oxfam East Africa · CC BY 2.0", file: "2011 Horn of Africa famine Oxfam 01.jpg" },
     { id: 148, img: sp148, note: "لاجئة من المجاعة 2011 (أوكسفام)", credit: "Oxfam East Africa · CC BY 2.0", file: "Oxfam Horn of Africa famine refugee 01.jpg" },
