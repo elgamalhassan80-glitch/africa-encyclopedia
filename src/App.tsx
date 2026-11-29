@@ -23,6 +23,7 @@ import { ethnicGroups, ethnicNote } from './ethnic';
 import { peopleIntro, peopleRefs, peoples, civs, relIntro, rels, Entry } from './culture';
 import { BigFiveStrip, Hero, IdentityStrip, Watermark } from './motifs';
 import { rivers, lakes, seas, waterfalls, habIntro, habitats } from './nature';
+import { whRows, whIntro, whSrc, whListSrc } from './worldheritage';
 import { geoIntro, terrain, climate, climateNow, climateNowIntro, geoRegions, coasts, islands, geoRefs } from './geography';
 import { plantsIntro, plantsNote, wildPlants, crops, fertileLands, fertileNote, Plant } from './plants';
 import { medIntro, medNote, meds, medSafety, medSources } from './medicine';
@@ -411,6 +412,9 @@ function Geography() {
         <Heading sub="Terrain">التضاريس</Heading><EntryList items={terrain} />
         <Heading sub="Climate">المناخ</Heading><EntryList items={climate} />
         <Heading sub="Climate now">حالة المناخ في أفريقيا 2025</Heading><Paragraph>{climateNowIntro}</Paragraph><EntryList items={climateNow} />
+        <Heading sub="UNESCO World Heritage">مواقع التراث العالمي في الدول الأفريقية</Heading><Paragraph>{whIntro}</Paragraph>
+        <div className="hl-wrap"><table className="hl-table"><thead><tr><th>الدولة</th><th>عدد المواقع</th></tr></thead><tbody>{whRows.map(r => <tr key={r[1]}><td>{r[0]} <bdi dir="ltr">({r[1]})</bdi></td><td>{r[2]}</td></tr>)}</tbody></table></div>
+        <p className="fauna-refs"><a href={whListSrc} target="_blank" rel="noreferrer">قائمة التراث العالمي (UNESCO)</a> · <a href={whSrc + 'tz'} target="_blank" rel="noreferrer">مثال: صفحة دولة طرف (تنزانيا)</a></p>
         <Heading sub="Regions">الأقاليم</Heading><EntryList items={geoRegions} />
         <Heading sub="Rivers and lakes">الأنهار والبحيرات</Heading>
         <Paragraph>أطوال الأنهار ومساحات البحيرات والبحار والشلالات بالتفصيل في قسم <a href="#/waters">المسطحات المائية</a>، والخلافات حول مياه الأنهار المشتركة وسد النهضة في قسم <a href="#/rivers">صراعات الأنهار</a>.</Paragraph>
