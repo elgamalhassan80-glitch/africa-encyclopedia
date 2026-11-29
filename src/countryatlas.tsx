@@ -57,6 +57,7 @@ import flagBDI from './flags/BDI.png';
 import flagCOM from './flags/COM.png';
 import flagSTP from './flags/STP.png';
 import flagSOL from './flags/SOL.png';
+import flagESH from './flags/ESH.png';
 
 /* ---------- أنواع البيانات ---------- */
 type Status = 'member' | 'disputed' | 'selfdeclared';
@@ -69,7 +70,9 @@ export type AtlasCountry = {
     status: Status;
     statusNote?: string;
     flag?: string;
+    flagNote?: string;
     capital: string;
+    mapLabel?: string;
     capitalCoord: [number, number];
     independence: { label: string; date: string };
     currency: string;
@@ -139,7 +142,7 @@ export const atlasCountries: AtlasCountry[] = [
         known: 'مراكش وفاس والرباط، وجبال الأطلس، وميناء طنجة المتوسط. وتُعرف أيضًا بالصحراء الغربية المتنازع عليها وبمطالبتها بسبتة ومليلية.',
         politics: 'الملك محمد السادس على العرش منذ 1999 وهو رأس الدولة والقائد الأعلى للجيش. فاطمة الزهراء المنصوري رئيسة الحكومة منذ 29 سبتمبر 2026، وهي أول امرأة في المنصب بحسب الموقع الرسمي للحكومة ووكالة أسوشيتد برس.',
         military: 'الإنفاق العسكري 3.54% من الناتج المحلي سنة 2025، وهي من أعلى النسب بين دول القارة في مجموعة بيانات البنك الدولي نفسها.',
-        borders: 'الجزء الجنوبي المظلل على الخريطة هو الصحراء الغربية: إقليم متنازع عليه، تدير معظمه الرباط وتطالب به جبهة البوليساريو، ويُعرض مظللًا ضمن هذه البطاقة لحين إعداد بطاقته المستقلة. وسبتة ومليلية وجزر صغيرة تحت السيادة الإسبانية ويطالب بها المغرب. التظليل تقريبي ولا يحسم السيادة.',
+        borders: 'الجزء الجنوبي المظلل على الخريطة هو الصحراء الغربية: إقليم متنازع عليه، تدير معظمه الرباط وتطالب به جبهة البوليساريو، وله بطاقة مستقلة في هذا الأطلس. وسبتة ومليلية وجزر صغيرة تحت السيادة الإسبانية ويطالب بها المغرب. التظليل تقريبي ولا يحسم السيادة.',
         sources: [
             { label: 'Wikipedia: Morocco', href: W + 'Morocco' },
             { label: 'المملكة المغربية: تعيين رئيسة الحكومة (سبتمبر 2026)', href: 'https://www.cg.gov.ma/en/node/13038' },
@@ -897,6 +900,23 @@ export const atlasCountries: AtlasCountry[] = [
         sources: [{ label: "OpenStreetMap: حدود أرض الصومال", href: "https://www.openstreetmap.org/relation/3586169" }, { label: "EUAA (يونيو 2026): سول وسناج وولاية شمال شرق الصومال", href: "https://www.euaa.europa.eu/somalia-security-situation/27-sool-sanaag-cayn-and-north-eastern-state-nes" }, { label: "وزارة خارجية أرض الصومال: الرئاسة", href: "https://mfagovsomaliland.org/president" }],
     },
 
+    {
+        iso: 'ESH', ar: "الصحراء الغربية", en: "Western Sahara", region: 'N', status: 'disputed', flag: flagESH, flagNote: "العلم: علم الجمهورية الصحراوية (الصحراء الغربية).",
+        statusNote: "إقليم متنازع عليه: المغرب يدير معظمه غرب الجدار الرملي، والجمهورية الصحراوية تدير المنطقة شرقه؛ وخريطته تُظهر مجموع الإقليم كما ترسمه قاعدة OpenStreetMap، لا خطوط السيطرة.",
+        mapLabel: "العيون", capital: "العيون — العاصمة المعلنة للجمهورية الصحراوية، وتديرها المغرب فعليًا", capitalCoord: [-13.1989, 27.15],
+        independence: { label: "إعلان الجمهورية الصحراوية", date: "27 فبراير 1976" },
+        currency: "درهم مغربي (MAD) في المنطقة التي يديرها المغرب", languages: "العربية (رسمية) والإسبانية والفرنسية",
+        offices: [{ title: "رئيس الجمهورية الصحراوية", name: "إبراهيم غالي" }],
+        gov: "إقليم متنازع عليه؛ إدارة مغربية في الغرب وسلطة الجمهورية الصحراوية في الشرق",
+        gni: null, gniPc: null, gdp: null, mil: null,
+        incomeNote: "لا تصدر بيانات البنك الدولي سلسلة دخل قومي أو ناتج محلي لهذا الإقليم المتنازع عليه.",
+        known: "الفوسفات ومخزون السمك قبالة الساحل؛ نزاع على السيادة منذ 1975.",
+        politics: "لم يجد مجلس الأمن ولاية المينورسو في أكتوبر 2026، فتوقفت عمليات البعثة في 1 نوفمبر 2026 بعد 35 عامًا ودخلت مرحلة التصفية (الأمم المتحدة، 1 نوفمبر 2026)؛ ويسيطر المغرب على معظم الإقليم غرب الجدار بينما تدير الجمهورية الصحراوية المنطقة الشرقية.",
+        military: "لا توجد بيانات إنفاق عسكري للبنك الدولي؛ واستأنف الطرفان الأعمال العدائية في 2020 بحسب الأمم المتحدة.",
+        borders: "المغرب شمالًا، والجزائر في مقطع قصير في أقصى الشمال الشرقي، وموريتانيا شرقًا وجنوبًا، والمحيط الأطلسي غربًا.",
+        sources: [{ label: "أرشيف CIA World Factbook: حدود الإقليم (الجزائر 41 كم، موريتانيا 1,564 كم، المغرب 444 كم)", href: "https://thefactbook.org/western-sahara/land-boundaries" }, { label: "OpenStreetMap: حدود الإقليم (relation 2559126)", href: "https://www.openstreetmap.org/relation/2559126" }, { label: "الأمم المتحدة (1 نوفمبر 2026): انتهاء ولاية المينورسو", href: "https://www.un.org/sg/en/content/sg/statements/2026-11-01/statement-attributable-the-spokesperson-for-the-secretary-general-the-end-of-the-mandate-of-the-united-nations-mission-for-the-referendum-western-sahara-%28minurso%29" }, { label: "بعثة المينورسو: بدء الانسحاب", href: "https://minurso.unmissions.org/en/news/first-group-of-un-military-observers-departs-laayoune-as-minurso-begins-drawdown" }, { label: "وكالة الأنباء الصحراوية (23 أكتوبر 2026): الرئيس إبراهيم غالي", href: "https://www.spsrasd.info/en/2026/10/23/18483.html" }],
+    },
+
 ];
 
 /* ---------- صياغة الأرقام ---------- */
@@ -913,7 +933,8 @@ function CountryMap({ c }: { c: AtlasCountry }) {
     if (!m) return null;
     const color = REGION[c.region].color;
     const [cx, cy] = m.cap;
-    const tw = c.capital.length * 13 + 30;
+    const capLabel = c.mapLabel || c.capital;
+    const tw = capLabel.length * 13 + 30;
     const cands: [number, number][] = [[cx + 40, cy - 52], [cx - 40 - tw, cy - 52], [cx + 40, cy + 30], [cx - 40 - tw, cy + 30]];
     const ok = ([x, y]: [number, number]) => x > 6 && x + tw < m.w - 6 && y > 6 && y + 34 < m.h - 6;
     const [lx, ly] = cands.find(ok) || [Math.min(Math.max(cx + 34, 6), m.w - tw - 6), Math.max(Math.min(cy - 44, m.h - 40), 6)];
@@ -931,7 +952,7 @@ function CountryMap({ c }: { c: AtlasCountry }) {
         return { sc, tx, ty, win: [wx0 * sc + tx, wy0 * sc + ty, (wx1 - wx0) * sc, (wy1 - wy0) * sc] as [number, number, number, number] };
     })() : null;
     return <div className="atlas-mapwrap">
-        <svg className="atlas-map" viewBox={`0 0 ${m.w} ${m.h}`} role="img" aria-label={`خريطة ${c.ar} وعاصمتها ${c.capital}`} dir="ltr" style={{ direction: 'ltr' }}>
+        <svg className="atlas-map" viewBox={`0 0 ${m.w} ${m.h}`} role="img" aria-label={`خريطة ${c.ar} وعاصمتها ${capLabel}`} dir="ltr" style={{ direction: 'ltr' }}>
             <rect width={m.w} height={m.h} fill="#08251a" />
             <g stroke="rgba(232,181,64,.10)" strokeWidth=".8">
                 {Array.from({ length: Math.floor(m.h / 50) }, (_, i) => <line key={'h' + i} x1="0" y1={(i + 1) * 50} x2={m.w} y2={(i + 1) * 50} />)}
@@ -948,7 +969,7 @@ function CountryMap({ c }: { c: AtlasCountry }) {
             <line x1={cx} y1={cy} x2={lx > cx ? lx : lx + tw} y2={ly + 17} stroke="#fbf0d6" strokeWidth="1" strokeDasharray="3 3" opacity=".8" />
             <circle cx={cx} cy={cy} r="5.5" fill="#c8312b" stroke="#fbf0d6" strokeWidth="2" />
             <rect x={lx} y={ly} width={tw} height="34" rx="17" fill="#08251a" stroke="#e8b540" strokeWidth="1.4" />
-            <text x={lx + tw / 2} y={ly + 24} textAnchor="middle" fontFamily="inherit" fontSize="21" fill="#fbf0d6">{c.capital}</text>
+            <text x={lx + tw / 2} y={ly + 24} textAnchor="middle" fontFamily="inherit" fontSize="21" fill="#fbf0d6">{capLabel}</text>
             {isl ? <g>
                 <rect x={ix} y={iy} width={iw} height={ih} rx="8" fill="rgba(10,40,26,.9)" stroke="rgba(232,181,64,.45)" />
                 <g transform={`translate(${isl.tx},${isl.ty}) scale(${isl.sc})`}>
@@ -981,6 +1002,7 @@ function CountryCard({ c }: { c: AtlasCountry }) {
                 <p className="atlas-sub"><bdi dir="ltr">{c.en}</bdi> · {REGION[c.region].ar}</p>
             </div>
         </header>
+        {c.flagNote && <p className="atlas-src">{c.flagNote}</p>}
         <CountryMap c={c} />
         <Facts items={[
             { label: 'العاصمة', value: c.capital },
@@ -1010,7 +1032,7 @@ export function AtlasPage() {
     return <Group label="أطلس الدول" heading="أطلس دول أفريقيا">
         <Paragraph>لكل دولة في هذا الأطلس خريطتها الخاصة بحدودها، وعاصمتها موسومة على الخريطة، مع العلم والاستقلال والعملة واللغات والحاكم ونظام الحكم والدخل القومي والحيوان الوطني، وسطرين عن الوضع السياسي والعسكري. الأرقام الاقتصادية من البنك الدولي بمؤشر واحد لكل الدول، وكل رقم مقترن بسنتِه. الدخل القومي الإجمالي والدخل القومي للفرد بطريقة أطلس (المؤشرَان NY.GNP.ATLS.CD و NY.GNP.PCAP.CD)، والناتج المحلي الإجمالي مؤشر منفصل (NY.GDP.MKTP.CD)، والإنفاق العسكري نسبة من الناتج المحلي (MS.MIL.XPND.GD.ZS).</Paragraph>
         <Callout title="حدود الخريطة">
-            الخطوط مرسومة من بيانات geoBoundaries المبسطة. المنطقة المتنازع عليها تُظلَّل بخط متقطع داخل شكل الدولة عندما تتوفر لها بيانات حدودية مستقلة، كما في بطاقة المغرب. وحيث لا تتوفر حدود منفصلة، يُذكر النزاع في نص البطاقة بمصدره. وحدود أرض الصومال تُظهر الامتداد المُعلن لا خط السيطرة الفعلية، ويُشرح الفرق في نص البطاقة. والدول غير المعترف بها أو المتنازع عليها تُعرض منفصلة عن الدول الأعضاء في الأمم المتحدة، دون حسم سيادة.
+            الخطوط مرسومة من بيانات geoBoundaries المبسطة. المنطقة المتنازع عليها تُظلَّل بخط متقطع داخل شكل الدولة عندما تتوفر لها بيانات حدودية مستقلة، كما في بطاقة المغرب. وحيث لا تتوفر حدود منفصلة، يُذكر النزاع في نص البطاقة بمصدره. وحدود الإقليمين المتنازع عليهما (الصحراء الغربية وأرض الصومال) تُظهر الامتداد المُعلن لا خط السيطرة الفعلية، ويُشرح الفرق في نص كل بطاقة. والدول غير المعترف بها أو المتنازع عليها تُعرض منفصلة عن الدول الأعضاء في الأمم المتحدة، دون حسم سيادة.
         </Callout>
         <div className="fauna-filter" role="group" aria-label="المنطقة">
             <button type="button" className="fauna-chip" aria-pressed={reg === 'all'} onClick={() => setReg('all')}>كل الأقاليم<span>{atlasCountries.length}</span></button>
@@ -1020,6 +1042,6 @@ export function AtlasPage() {
             })}
         </div>
         <div className="atlas-grid">{list.map(c => <CountryCard key={c.iso} c={c} />)}</div>
-        <Caption>54 دولة عضوًا في الأمم المتحدة، ومعها بطاقة منفصلة لأرض الصومال كإقليم أعلن استقلاله من جانب واحد — 55 بطاقة في الأطلس، والإقليم لا يُحتسب ضمن الخمسين والأربع. آخر تحديث للبيانات: نوفمبر 2026.</Caption>
+        <Caption>54 دولة عضوًا في الأمم المتحدة، ومعها بطاقتان منفصلتان للأقاليم المتنازع عليها أو المعلنة ذاتيًا (الصحراء الغربية وأرض الصومال) — 56 بطاقة في الأطلس، ولا تُحتسب هاتان البطاقتان ضمن الخمسين والأربع. آخر تحديث للبيانات: نوفمبر 2026.</Caption>
     </Group>;
 }
