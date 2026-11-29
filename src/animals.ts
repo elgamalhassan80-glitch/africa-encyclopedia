@@ -2706,7 +2706,8 @@ const raw:Omit<Animal,'photo'>[]=[
 "lic": "CC BY-SA 4.0",
 "artist": "Charles J. Sharp",
 "file": "Bohor_reedbuck_(Redunca_redunca_wardi)_male_Serengeti.jpg",
-"wiki": "Bohor_reedbuck"
+"wiki": "Bohor_reedbuck",
+"hunt": { "v": "YUkyJDB8rlY", "y": "2023", "c": "Mark V Peterson Hunting" }
 },
 {
 "iucn": "LC",
@@ -2788,7 +2789,8 @@ const raw:Omit<Animal,'photo'>[]=[
 "lic": "CC BY 2.0",
 "artist": "Tony Hisgett",
 "file": "Kob_Antelope.jpg",
-"wiki": "Kafue_lechwe"
+"wiki": "Kafue_lechwe",
+"hunt": { "v": "0reR6KfiwxY", "y": "2026", "c": "Wintershoek Safaris" }
 },
 {
 "iucn": "VU",

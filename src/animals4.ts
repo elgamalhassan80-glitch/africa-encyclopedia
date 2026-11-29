@@ -188,7 +188,8 @@ const raw:Animal2[]=[
  "lic": "CC BY-SA 4.0",
  "artist": "Charles J. Sharp",
  "file": "Mountain nyala (Tragelaphus buxtoni) male.jpg",
- "wiki": "Mountain_nyala"
+ "wiki": "Mountain_nyala",
+ "hunt": { "v": "YUkyJDB8rlY", "y": "2023", "c": "Mark V Peterson Hunting" }
 },
 {
  "n": 308,
@@ -688,7 +689,8 @@ const raw:Animal2[]=[
  "lic": "CC BY 4.0",
  "artist": "William Stephens",
  "file": "Ourebia_ourebi_63262996.jpg",
- "wiki": "Oribi"
+ "wiki": "Oribi",
+ "hunt": { "v": "YgK3VICfXJI", "y": "2024", "c": "Danie Geel - African Bowhunting Adventures" }
 },
 {
  "n": 333,
