@@ -18,6 +18,7 @@ import { ethnicGroups, ethnicNote } from './ethnic';
 import { peopleIntro, peopleRefs, peoples, civs, relIntro, rels, Entry } from './culture';
 import { BigFiveStrip, Hero, IdentityStrip, Watermark } from './motifs';
 import { rivers, lakes, seas, waterfalls, habIntro, habitats } from './nature';
+import { geoIntro, terrain, climate, geoRegions, coasts, islands, geoRefs } from './geography';
 import { plantsIntro, plantsNote, wildPlants, crops, fertileLands, fertileNote, Plant } from './plants';
 import { medIntro, medNote, meds, medSafety, medSources } from './medicine';
 import { langIntro, langNote, langFamilies, langMajor, langRows, langSources } from './languages';
@@ -332,6 +333,21 @@ function Habitats() {
         <EntryList items={habitats} />
     </Group>;
 }
+function Geography() {
+    return <Group label="تضاريس ومناخ وأقاليم وسواحل وجزر" heading="جغرافيا أفريقيا">
+        <Paragraph>{geoIntro}</Paragraph>
+        <Heading sub="Terrain">التضاريس</Heading><EntryList items={terrain} />
+        <Heading sub="Climate">المناخ</Heading><EntryList items={climate} />
+        <Heading sub="Regions">الأقاليم</Heading><EntryList items={geoRegions} />
+        <Heading sub="Rivers and lakes">الأنهار والبحيرات</Heading>
+        <Paragraph>أطوال الأنهار ومساحات البحيرات والبحار والشلالات بالتفصيل في قسم <a href="#/waters">المسطحات المائية</a>، والخلافات حول مياه الأنهار المشتركة وسد النهضة في قسم <a href="#/rivers">صراعات الأنهار</a>.</Paragraph>
+        <Heading sub="Coasts">السواحل</Heading><EntryList items={coasts} />
+        <Paragraph>المضايق الكبرى مثل باب المندب وجبل طارق وقناة السويس ودورها في التجارة في قسم <a href="#/transport">الممرات والسكك والمنظمات</a>.</Paragraph>
+        <Heading sub="Islands">الجزر</Heading><EntryList items={islands} />
+        <Paragraph>صور وحدود كل دولة وجزيرة في قسمَي <a href="#/countries">صور الدول</a> و<a href="#/map">الخريطة</a>.</Paragraph>
+        <p className="fauna-refs">{geoRefs.map((r, i) => <span key={i}>{i > 0 && ' · '}<TextLink href={r.href}>{r.label}</TextLink></span>)}</p>
+    </Group>;
+}
 function PlantList({ items }: { items: Plant[] }) {
     return <>{items.map(e => <div className="fauna-order" key={e.en}>
         <Heading sub={e.when ? `${e.en} · ${e.when}` : e.en}>{e.ar}</Heading>
@@ -530,6 +546,7 @@ const baseIndex: Hit[] = [
     ...lakes.map(e => ({ sec: 'المسطحات المائية', to: '/waters', title: e.ar, sub: e.en, text: e.body, ref: e.ref })),
     ...seas.map(e => ({ sec: 'المسطحات المائية', to: '/waters', title: e.ar, sub: e.en, text: e.body, ref: e.ref })),
     ...habitats.map(e => ({ sec: 'البيئات', to: '/habitats', title: e.ar, sub: e.en, text: e.body, ref: e.ref })),
+    ...[...terrain, ...climate, ...geoRegions, ...coasts, ...islands].map(e => ({ sec: 'جغرافيا أفريقيا', to: '/geography', title: e.ar, sub: e.en, text: e.body, ref: e.ref })),
     ...explorers.map(e => ({ sec: 'المستكشفون', to: '/explorers', title: e.ar, sub: e.en, text: e.body, ref: e.ref })),
     ...modern.map(e => ({ sec: 'المستكشفون', to: '/explorers', title: e.ar, sub: e.en, text: e.body, ref: e.ref })),
     ...[...ongoing, ...civilWars, ...interstate].map(e => ({ sec: 'الصراعات', to: '/conflicts', title: e.ar, sub: e.en, text: e.body, ref: e.ref })),
@@ -591,6 +608,7 @@ const sections: { to: string; label: string; end?: boolean }[] = [
     { to: '/animals', label: 'بطاقات تعريف الحيوانات' },
     { to: '/map', label: 'الخريطة' },
     { to: '/countries', label: 'صور الدول' },
+    { to: '/geography', label: 'جغرافيا أفريقيا' },
     { to: '/peoples', label: 'الشعوب' },
     { to: '/civilizations', label: 'الحضارات' },
     { to: '/religions', label: 'الأديان' },
@@ -678,6 +696,7 @@ export function App() {
             <Route path="/animals" element={<Gallery />} />
             <Route path="/map" element={<MapView />} />
             <Route path="/countries" element={<CountryGallery />} />
+            <Route path="/geography" element={<Geography />} />
             <Route path="/peoples" element={<Peoples />} />
             <Route path="/civilizations" element={<Civs />} />
             <Route path="/religions" element={<Religions />} />
