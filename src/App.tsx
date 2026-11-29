@@ -26,7 +26,7 @@ import { geoIntro, terrain, climate, geoRegions, coasts, islands, geoRefs } from
 import { plantsIntro, plantsNote, wildPlants, crops, fertileLands, fertileNote, Plant } from './plants';
 import { medIntro, medNote, meds, medSafety, medSources } from './medicine';
 import { langIntro, langNote, langFamilies, langMajor, langRows, langSources, langOfficial, langOfficialNote } from './languages';
-import { econIntro, econNote, econSSA, econCountries, econRows, econSources } from './economy';
+import { econIntro, econNote, econSSA, econCountries, econRows, econSources, debtIntro, debtNote, debtCountries, debtSources } from './economy';
 import { eduIntro, eduNote, eduSSA, eduCountries, eduRows, eduSources } from './education';
 import { conflictsIntro, conflictsNote, conflictRefs, ongoing, civilWars, interstate, revolts, revoltsNote } from './conflicts';
 import { portraits } from './portraits';
@@ -467,6 +467,14 @@ function EconStatCard({ e }: { e: import('./economy').EconCountry }) {
     </div>;
 }
 
+function DebtStatCard({ e }: { e: import('./economy').DebtCountry }) {
+    return <div className="fauna-order">
+        <Heading sub={e.en}>{e.ar}</Heading>
+        <Paragraph><b>رصيد الدين الخارجي الكلي: </b>{e.usd.value} مليار دولار ({e.usd.year})</Paragraph>
+        <Paragraph><b>نسبته إلى الدخل القومي: </b>{e.gni.value}٪ ({e.gni.year})</Paragraph>
+    </div>;
+}
+
 function EconomyPage() {
     return <Group label="نصف العاملين في الزراعة جنوب الصحراء" heading="الاقتصاد والعمل">
         <Paragraph>{econIntro}</Paragraph>
@@ -475,6 +483,11 @@ function EconomyPage() {
         <EconStatCard e={econSSA} />
         <Heading sub="Top 15 by population (World Bank, 2024)">أكبر 15 دولة سكانًا (ترتيب 2024، البنك الدولي)</Heading>
         {econCountries.map(e => <EconStatCard key={e.en} e={e} />)}
+        <Heading sub="External debt stocks (World Bank IDS, 2025)">ديون الدول: رصيد الدين الخارجي الكلي (2025، البنك الدولي)</Heading>
+        <Paragraph>{debtIntro}</Paragraph>
+        <Callout title="تنبيه منهجي" tone="warning">{debtNote}</Callout>
+        {debtCountries.map(e => <DebtStatCard key={e.en} e={e} />)}
+        <Refs items={debtSources} />
         <Heading sub="Reading the numbers">قراءة في الأرقام</Heading>
         {econRows.map(s => <Row key={s.title} title={s.title}><Paragraph>{s.body}</Paragraph></Row>)}
         <Refs items={econSources} />

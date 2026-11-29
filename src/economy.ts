@@ -27,6 +27,35 @@ export const econCountries: EconCountry[] = [
  { ar: 'مدغشقر', en: 'Madagascar', agr: { year: 2024, value: 69.5 }, ind: { year: 2024, value: 9.9 }, srv: { year: 2024, value: 20.6 }, uem: { year: 2024, value: 3.1 } },
 ];
 
+export type DebtCountry = { ar: string; en: string; usd: EconStat; gni: EconStat };
+
+export const debtIntro = 'رصيد الدين الخارجي الكلي لكل دولة من الدول الخمس عشرة نفسها: المبلغ بالدولار الجاري ونسبته إلى الدخل القومي الإجمالي. المصدر إحصاءات الدين الدولية (IDS) عبر واجهة البنك الدولي، مؤشرا DT.DOD.DECT.CD وDT.DOD.DECT.GN.ZS، وسنة كل الأرقام أدناه 2025 (جُمعت 29 نوفمبر 2026).';
+
+export const debtNote = 'تنبيه منهجي: «الدين الخارجي الكلي» هنا يشمل الدين طويل الأجل وقصير الأجل وائتمان صندوق النقد، للقطاعين العام والخاص (بما فيه الخاص غير المضمون حكوميًا)؛ لذلك يختلف عن أرقام «دين الحكومة العامة» المتداولة إخباريًا، ولا يقيس وحده القدرة على السداد. نسبة موزمبيق (366٪ من الدخل القومي) متسقة مع أرقام البنك نفسها: رصيدها الكلي يقاس بدخل قومي صغير نسبيًا.';
+
+export const debtCountries: DebtCountry[] = [
+ { ar: 'جنوب أفريقيا', en: 'South Africa', usd: { year: 2025, value: 206.3 }, gni: { year: 2025, value: 49.2 } },
+ { ar: 'مصر', en: 'Egypt', usd: { year: 2025, value: 164.3 }, gni: { year: 2025, value: 47.0 } },
+ { ar: 'نيجيريا', en: 'Nigeria', usd: { year: 2025, value: 145.0 }, gni: { year: 2025, value: 51.5 } },
+ { ar: 'المغرب', en: 'Morocco', usd: { year: 2025, value: 80.5 }, gni: { year: 2025, value: 44.8 } },
+ { ar: 'موزمبيق', en: 'Mozambique', usd: { year: 2025, value: 74.4 }, gni: { year: 2025, value: 366.4 } },
+ { ar: 'أنغولا', en: 'Angola', usd: { year: 2025, value: 63.7 }, gni: { year: 2025, value: 54.4 } },
+ { ar: 'كينيا', en: 'Kenya', usd: { year: 2025, value: 46.3 }, gni: { year: 2025, value: 34.6 } },
+ { ar: 'إثيوبيا', en: 'Ethiopia', usd: { year: 2025, value: 40.0 }, gni: { year: 2025, value: 31.7 } },
+ { ar: 'غانا', en: 'Ghana', usd: { year: 2025, value: 38.8 }, gni: { year: 2025, value: 36.2 } },
+ { ar: 'تنزانيا', en: 'Tanzania', usd: { year: 2025, value: 38.7 }, gni: { year: 2025, value: 44.0 } },
+ { ar: 'السودان', en: 'Sudan', usd: { year: 2025, value: 24.2 }, gni: { year: 2025, value: 41.3 } },
+ { ar: 'أوغندا', en: 'Uganda', usd: { year: 2025, value: 23.9 }, gni: { year: 2025, value: 39.5 } },
+ { ar: 'جمهورية الكونغو الديمقراطية', en: 'DR Congo', usd: { year: 2025, value: 15.3 }, gni: { year: 2025, value: 17.5 } },
+ { ar: 'مدغشقر', en: 'Madagascar', usd: { year: 2025, value: 7.8 }, gni: { year: 2025, value: 40.5 } },
+ { ar: 'الجزائر', en: 'Algeria', usd: { year: 2025, value: 7.7 }, gni: { year: 2025, value: 2.7 } },
+];
+
+export const debtSources: { label: string; href: string }[] = [
+ { label: 'World Bank IDS - External debt stocks, total (DT.DOD.DECT.CD)', href: WB + 'DT.DOD.DECT.CD' },
+ { label: 'World Bank IDS - External debt stocks (% of GNI) (DT.DOD.DECT.GN.ZS)', href: WB + 'DT.DOD.DECT.GN.ZS' },
+];
+
 export const econRows: { title: string; body: string }[] = [
  { title: 'الزراعة أكبر مشغّل جنوب الصحراء', body: 'نصف العاملين تقريبًا في أفريقيا جنوب الصحراء يعملون في الزراعة (49.8٪ في 2024)، وترتفع الحصة في الدول الأقل دخلًا: موزمبيق 73.1٪ وأوغندا 65.4٪ وتنزانيا 65.1٪ وإثيوبيا 61.0٪. وتنخفض الحصة بوضوح في الاقتصادات الأكثر تصنيعًا ونفطًا: جنوب أفريقيا 5.4٪ والجزائر 9.7٪ ومصر 18.0٪.' },
  { title: 'الخدمات تتقدم في الشمال والجنوب', body: 'قطاع الخدمات هو الأكبر في شمال القارة وجنوب أفريقيا: 73.8٪ من العاملين في جنوب أفريقيا و58.2٪ في الجزائر و52.8٪ في مصر و48.1٪ في المغرب (2024). وفي جنوب الصحراء تبلغ حصة الخدمات 38.1٪ في المتوسط، أغلبها تجارة وخدمات صغيرة غير رسمية لا شركات كبرى.' },
