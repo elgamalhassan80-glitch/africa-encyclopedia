@@ -78,7 +78,7 @@ document.addEventListener("click",function(e){if(!document.getElementById("lang-
 document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
 render(cur());
 window.googleTranslateElementInit=function(){new google.translate.TranslateElement({pageLanguage:"ar",includedLanguages:"en,fr,es,de,pt,it,tr,ru,zh-CN,sw,ha,am"},"google_translate_element")};})()</script><script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script><script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(){})})}</script><script>
-/* build 2026-11-29T02:29 */
+/* build 2026-11-29T02:30 */
 /* موسوعة أفريقيا — الحفظ على الجهاز، التحديثات، السحب للتحديث.
    - يعرض آخر تحديث ناجح داخل التطبيق.
    - يخبر المستخدم عند تحديث المحتوى أو فشل التحديث (النسخة المحفوظة تفضل شغالة).
@@ -354,10 +354,8 @@ window.googleTranslateElementInit=function(){new google.translate.TranslateEleme
       var d = e.data || {};
       if (d.type !== 'AFRICA_STATE') return;
       navigator.serviceWorker.removeEventListener('message', onMsg);
-      if (d.updated) finish('تم تنزيل تحديث جديد — الصفحة بتتحدث');
       else if (d.offline) finish('مفيش نت — بنعيد تحميل النسخة المحفوظة');
       else if (d.failed) finish('تعذّر تنزيل التحديث — النسخة المحفوظة شغالة زي ما هي');
-      else finish('الصفحة محدَّثة بالفعل');
     };
     navigator.serviceWorker.addEventListener('message', onMsg);
     w.postMessage({ type: 'AFRICA_REFRESH' });
@@ -390,10 +388,8 @@ window.googleTranslateElementInit=function(){new google.translate.TranslateEleme
       var d = e.data || {};
       if (d.type !== 'AFRICA_STATE') return;
       navigator.serviceWorker.removeEventListener('message', onMsg);
-      if (d.updated) finish('تم تنزيل تحديث جديد — الصفحة بتتحدث');
       else if (d.offline) finish('مفيش نت — بنعيد تحميل النسخة المحفوظة');
       else if (d.failed) finish('تعذّر تنزيل التحديث — النسخة المحفوظة شغالة زي ما هي');
-      else finish('الصفحة محدَّثة بالفعل');
     };
     navigator.serviceWorker.addEventListener('message', onMsg);
     w.postMessage({ type: 'AFRICA_REFRESH' });
@@ -436,11 +432,10 @@ window.googleTranslateElementInit=function(){new google.translate.TranslateEleme
       if (!d.first && !reloadedOnce()) {
         markReload();
         try { sessionStorage.setItem('africa_scroll', String(window.scrollY || 0)); } catch (e) {}
-        try { localStorage.setItem(KEY, JSON.stringify(Object.assign({}, state, { pending: 'تم تنزيل نسخة أحدث — بنعيد التحميل' }))); } catch (e) {}
         setTimeout(function () { location.reload(); }, 350);
         return;
       }
-      toast(d.first ? 'تم حفظ الموسوعة على جهازك — تقدر تقراها من غير إنترنت' : 'تم تنزيل تحديث جديد — اسحب لأسفل أو اقفل التطبيق وافتحه عشان يظهر');
+      if (d.first) toast('تم حفظ الموسوعة على جهازك — تقدر تقراها من غير إنترنت');
     } else if (d.type === 'AFRICA_UPDATE_FAILED') {
       toast('تعذّر تنزيل التحديث — النسخة المحفوظة شغالة زي ما هي', 7000);
     } else if (d.type === 'AFRICA_PHOTO_PROGRESS') {
