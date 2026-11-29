@@ -2726,7 +2726,8 @@ const raw:Omit<Animal,'photo'>[]=[
 "lic": "CC BY-SA 4.0",
 "artist": "Farid AMADOU BAHLEMAN",
 "file": "Céphalophe_de_grimm,_crop.jpg",
-"wiki": "Common_duiker"
+"wiki": "Common_duiker",
+"hunt": { "v": "ommmaHpqQH8", "y": "2009", "c": "Outdoor Channel" }
 },
 {
 "iucn": "LC",
