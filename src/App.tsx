@@ -955,12 +955,13 @@ function HomeChrome() {
 function SectionHeader() {
     const loc = useLocation();
     const nav = useNavigate();
-    if (loc.pathname === '/') return null;
+    const onHome = loc.pathname === '/';
     const sec = sections.find(s => s.to === loc.pathname);
     /* the topbar cartouche is the page title now: hide the in-content heading only when
-       it repeats the section name word for word (e.g. a single-List page) */
+       it repeats the section name word for word (e.g. a single-List page).
+       The effect stays unconditional: early returns above hooks crash route transitions */
     React.useEffect(() => {
-        if (!sec) return;
+        if (onHome || !sec) return;
         const hs = document.querySelectorAll('.kit-group .kit-cartouche-wrap h2.kit-cartouche');
         for (const h of hs) {
             if (h.textContent && h.textContent.trim() === sec.label) {
@@ -971,7 +972,7 @@ function SectionHeader() {
         }
         return () => { document.querySelectorAll('.sec-dup').forEach(e => e.classList.remove('sec-dup')); };
     }, [loc.pathname]);
-    if (!sec) return null;
+    if (onHome || !sec) return null;
     return <div className="section-topbar">
         <button type="button" className="section-back" aria-label="العودة إلى الرئيسية" title="العودة إلى الرئيسية" onClick={() => nav('/')}>
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z" fill="currentColor"/></svg>
