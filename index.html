@@ -352,8 +352,9 @@ window.googleTranslateElementInit=function(){new google.translate.TranslateEleme
       var d = e.data || {};
       if (d.type !== 'AFRICA_STATE') return;
       navigator.serviceWorker.removeEventListener('message', onMsg);
-      else if (d.offline) finish('مفيش نت — بنعيد تحميل النسخة المحفوظة');
+      if (d.offline) finish('مفيش نت — بنعيد تحميل النسخة المحفوظة');
       else if (d.failed) finish('تعذّر تنزيل التحديث — النسخة المحفوظة شغالة زي ما هي');
+      else finish('');
     };
     navigator.serviceWorker.addEventListener('message', onMsg);
     w.postMessage({ type: 'AFRICA_REFRESH' });
@@ -386,8 +387,9 @@ window.googleTranslateElementInit=function(){new google.translate.TranslateEleme
       var d = e.data || {};
       if (d.type !== 'AFRICA_STATE') return;
       navigator.serviceWorker.removeEventListener('message', onMsg);
-      else if (d.offline) finish('مفيش نت — بنعيد تحميل النسخة المحفوظة');
+      if (d.offline) finish('مفيش نت — بنعيد تحميل النسخة المحفوظة');
       else if (d.failed) finish('تعذّر تنزيل التحديث — النسخة المحفوظة شغالة زي ما هي');
+      else finish('');
     };
     navigator.serviceWorker.addEventListener('message', onMsg);
     w.postMessage({ type: 'AFRICA_REFRESH' });
