@@ -6,6 +6,12 @@ import r404 from './photos/homes-hinge-back-tortoise.jpg';
 import r405 from './photos/angulate-tortoise.jpg';
 import r406 from './photos/loggerhead-sea-turtle.jpg';
 import r407 from './photos/olive-ridley-sea-turtle.jpg';
+import r408 from './photos/common-chameleon.jpg';
+import r409 from './photos/naja-annulifera.jpg';
+import r410 from './photos/forest-cobra.jpg';
+import r411 from './photos/sahara-frog.jpg';
+import r412 from './photos/algerian-ribbed-newt.jpg';
+import r413 from './photos/forskals-sand-snake.jpg';
 const raw:Animal2[]=[
  {
   "n": 401,
@@ -151,7 +157,133 @@ const raw:Animal2[]=[
   "artist": "USFWS Pacific Southwest Region",
   "file": "Coral is an endangered olive ridley sea turtle.jpg",
   "wiki": "Olive_ridley_sea_turtle"
- }
+ },
+{
+ "n": 408,
+ "g": "reptiles",
+ "ar": "حرباء شائعة",
+ "en": "Common chameleon",
+ "lat": "Chamaeleo chamaeleon",
+ "cap": "فرد في متنزه بوهدمة الوطني بتونس",
+ "codes": "N",
+ "dg": 0,
+ "iucn": "LC",
+ "cites": "II",
+ "reg": "حوض المتوسط وأطراف البحر الأحمر؛ في شمال أفريقيا: المغرب والجزائر وتونس وليبيا ومصر والصحراء الغربية، وفي أوروبا جنوب البرتغال وإسبانيا",
+ "hab": "أغصان الأشجار والشجيرات (حياة شجرية)",
+ "size": "متوسط الطول 20 إلى 40 سم",
+ "diet": "آكلة حشرات: ذباب وزنابير وبق وصراصير وجنادب وخنافس",
+ "note": "تقول ويكيبيديا إنها النوع الوحيد من الحرباويات الذي يمتد انتشارها الطبيعي إلى أوروبا، وإن تغيّر لونها استجابة للضوء والحرارة وللحالة الانفعالية لا للتمويه فقط.",
+ "lic": "CC BY-SA 4.0",
+ "artist": "Slim Alileche",
+ "file": "Caméléon commun 1.jpg",
+ "wiki": "Chamaeleo_chamaeleon"
+},
+{
+ "n": 409,
+ "g": "reptiles",
+ "ar": "ناشر أخطم",
+ "en": "Snouted cobra",
+ "lat": "Naja annulifera",
+ "cap": "فرد جنوب فالابورا في ليمبوبو بجنوب أفريقيا",
+ "codes": "S",
+ "dg": 4,
+ "iucn": "LC",
+ "cites": "",
+ "reg": "شمال شرق جنوب أفريقيا وجنوب موزمبيق وشرق بوتسوانا وملاوي وزيمبابوي وأجزاء من إسواتيني",
+ "hab": "سافانا جافة ورطبة، خصوصًا مناطق البوشفلد واللوفلد، ولا توجد في الغابات",
+ "size": "المتوسط من 1.2 إلى 1.8 م، وقد تبلغ 2.5 م",
+ "diet": "ضفادع وقوارض وطيور وبيضها وسحالي وثعابين أخرى، خصوصًا الأفعى النافخة",
+ "note": "تتخذ في العادة وكرًا في تل نمل أبيض مهجور، وتنشط ليلًا، وتصفها ويكيبيديا بأنها شديدة السم.",
+ "lic": "CC0",
+ "artist": "Marius Burger",
+ "file": "Naja annulifera 97088204.jpg",
+ "wiki": "Naja_annulifera"
+},
+{
+ "n": 410,
+ "g": "reptiles",
+ "ar": "ناشر الغابات",
+ "en": "Forest cobra",
+ "lat": "Naja melanoleuca",
+ "cap": "فرد في الأسر بحديقة حيوان فيلادلفيا",
+ "codes": "CW",
+ "dg": 4,
+ "iucn": "LC",
+ "cites": "",
+ "reg": "وسط أفريقيا وغربها: بنين ونيجيريا وغينيا الاستوائية والكاميرون والغابون وجمهورية الكونغو وجمهورية الكونغو الديمقراطية وأفريقيا الوسطى وشمال أنغولا",
+ "hab": "غابات الأراضي المنخفضة وسافانا رطبة، ويتكيّف مع مناخات أجف وهو سبّاح ماهر",
+ "size": "المتوسط من 1.4 إلى 2.2 م، وسُجّل أقصى طول 3.2 م",
+ "diet": "قارت عام التغذية: من الحشرات الكبيرة إلى الثدييات الصغيرة والزواحف",
+ "note": "تصفه ويكيبيديا بأنه أكبر كوبرا حقيقية في أفريقيا، وتذكر أن دراسة حديثة ترجّح أن الاسم يضم عدة أنواع منفصلة.",
+ "lic": "CC BY-SA 2.5",
+ "artist": "Mark Pellegrini",
+ "file": "MP-Naja melanoleuca 1.jpg",
+ "wiki": "Forest_cobra"
+},
+{
+ "n": 411,
+ "g": "amphibians",
+ "ar": "جزاع صحراوي",
+ "en": "Sahara frog",
+ "lat": "Pelophylax saharicus",
+ "cap": "فرد في متنزه بوهدمة الوطني بتونس",
+ "codes": "N",
+ "dg": 0,
+ "iucn": "LC",
+ "cites": "",
+ "reg": "شمال أفريقيا: الصحراء الغربية والمغرب والجزائر وتونس وليبيا ومصر، وأُدخلت إلى غران كناريا",
+ "hab": "مائية: قرب الجداول وبرك الواحات وقنوات الري والبحيرات",
+ "size": "كبيرة؛ سُجّلت أنثى من المغرب بطول رأس-جسم 104.5 مم",
+ "diet": "لم يوثق هنا",
+ "note": "تقول ويكيبيديا إنها وفيرة حيث توجد أراضٍ رطبة مناسبة، وإن تجمعًا لها اكتُشف في 2021 في جنوب فرنسا ويُعدّ هناك غازيًا.",
+ "lic": "CC BY-SA 4.0",
+ "artist": "Slim Alileche",
+ "file": "GRENOUILLE DU SAHARA.jpg",
+ "wiki": "Sahara_frog"
+},
+{
+ "n": 412,
+ "g": "amphibians",
+ "ar": "نيوط مضلع جزائري",
+ "en": "Algerian ribbed newt",
+ "lat": "Pleurodeles nebulosus",
+ "cap": "فرد بري في شمال تونس",
+ "codes": "N",
+ "dg": 0,
+ "iucn": "LC",
+ "cites": "",
+ "reg": "شمال شرق الجزائر وغرب تونس",
+ "hab": "أنهار وجداول ومستنقعات وبرك وصهاريج مياه عذبة",
+ "size": "يصل طوله إلى نحو 23 سم",
+ "diet": "لم يوثق هنا",
+ "note": "كان يُخلط قديمًا مع Pleurodeles poireti، ومن تهديداته التلوث وفقد الموائل بسبب الزراعة والرعي.",
+ "lic": "CC BY-SA 4.0",
+ "artist": "Karim Chouchane",
+ "file": "Pleurodeles nebulosus.jpg",
+ "wiki": "Algerian_ribbed_newt"
+},
+{
+ "n": 413,
+ "g": "reptiles",
+ "ar": "شقاري عداء الرمال",
+ "en": "Schokari sand racer",
+ "lat": "Psammophis schokari",
+ "cap": "فرد في مجموعة خاصة (بحسب وصف الملف)",
+ "codes": "NWE",
+ "dg": 1,
+ "iucn": "LC",
+ "cites": "",
+ "reg": "شمال أفريقيا (الصحراء الغربية والمغرب والجزائر وتونس وليبيا ومصر) ومالي وموريتانيا ونيجيريا والسودان وإثيوبيا وإريتريا والصومال وكينيا، وتمتد إلى آسيا",
+ "hab": "لم يوثق هنا",
+ "size": "لم يوثق هنا",
+ "diet": "لم يوثق هنا",
+ "note": "تفصل ويكيبيديا Psammophis aegyptius نوعًا مستقلًا بعد أن عُدّ زمنًا نوعًا فرعيًا منه.",
+ "lic": "CC BY-SA 3.0",
+ "artist": "Chmee2",
+ "file": "Psammophis schokari (1).JPG",
+ "wiki": "Psammophis_schokari"
+}
 ];
-const photos:Record<number,string>={401:r401,402:r402,403:r403,404:r404,405:r405,406:r406,407:r407};
+const photos:Record<number,string>={401:r401,402:r402,403:r403,404:r404,405:r405,406:r406,407:r407,408:r408,409:r409,410:r410,411:r411,412:r412,413:r413};
 export const animals6=raw.map((o)=>({...o,photo:photos[o.n],v:1 as const}));
