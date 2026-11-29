@@ -47,7 +47,7 @@ function Mixed({ text }: { text: string }) {
 function OrderBlock({ o, n }: { o: Order; n: number }) {
     return <div className="fauna-order">
         <Heading sub={o.lat}>{n}. {o.ar}</Heading>
-        <Paragraph><strong>الفصائل: </strong><Mixed text={o.fam.replace(/\.$/, '')} /></Paragraph>
+                <Paragraph><strong>الفصائل: </strong><Mixed text={o.fam.replace(/\.$/, '')} /></Paragraph>
         <p className="fauna-label">أبرز الأنواع</p>
         <ul className="fauna-sp">{o.sp.split('، ').map((t, i) => <li key={i}><Mixed text={t.replace(/\.$/, '')} /></li>)}</ul>
     </div>;
@@ -748,9 +748,10 @@ function BottomNav() {
 function HomeLink() {
     const nav = useNavigate();
     const loc = useLocation();
-    return <a href="#/" onClick={e => {
+    const onHome = loc.pathname === '/';
+    return <a href="#/" className={onHome ? 'active' : undefined} aria-current={onHome ? 'page' : undefined} onClick={e => {
         e.preventDefault();
-        if (loc.pathname !== '/') nav('/');
+        if (!onHome) nav('/');
     }}>الرئيسية</a>;
 }
 

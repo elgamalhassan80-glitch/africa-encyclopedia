@@ -34,7 +34,20 @@
   </div>
   <div class="as-line"><i></i></div>
 </div>
+<div id="google_translate_element" class="gt-hidden" dir="ltr"></div><div id="lang-menu" class="lang-menu notranslate" translate="no" dir="ltr"><button id="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lang-panel"><span class="lang-ico" aria-hidden="true">A/ع</span><span id="lang-cur">العربية</span></button><ul id="lang-panel" role="menu" hidden></ul></div>
 <div id="root"></div><script type="module" src="/src/main.tsx"></script>
+<script>(function(){var L=[["ar","العربية","Arabic"],["en","English","الإنجليزية"],["fr","Français","الفرنسية"],["es","Español","الإسبانية"],["pt","Português","البرتغالية"],["de","Deutsch","الألمانية"],["it","Italiano","الإيطالية"],["tr","Türkçe","التركية"],["ru","Русский","الروسية"],["zh-CN","中文","الصينية"],["sw","Kiswahili","السواحيلية"],["ha","Hausa","الهوسا"],["am","አማርኛ","الأمهرية"]];
+function cur(){var m=document.cookie.match(/googtrans=\/ar\/([^;]+)/);return m?decodeURIComponent(m[1]):"ar"}
+function clr(){var d=location.hostname,x="googtrans=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/";document.cookie=x;document.cookie=x+";domain="+d;document.cookie=x+";domain=."+d}
+function pick(c){if(c==="ar"){clr();location.reload();return}clr();var v="/ar/"+c;document.cookie="googtrans="+v+";path=/";document.cookie="googtrans="+v+";path=/;domain="+location.hostname;var s=document.querySelector(".goog-te-combo");if(s){s.value=c;s.dispatchEvent(new Event("change"));render(c);close()}else{location.reload()}}
+var b=document.getElementById("lang-btn"),p=document.getElementById("lang-panel"),n=document.getElementById("lang-cur");
+function close(){p.hidden=true;b.setAttribute("aria-expanded","false")}
+function render(c){n.textContent=(L.filter(function(x){return x[0]===c})[0]||L[0])[1];p.innerHTML="";L.forEach(function(x){var li=document.createElement("li");li.setAttribute("role","none");var a=document.createElement("button");a.type="button";a.setAttribute("role","menuitemradio");a.setAttribute("aria-checked",x[0]===c?"true":"false");a.className=x[0]===c?"on":"";a.innerHTML="<b translate=\"no\">"+x[1]+"</b><i>"+x[2]+"</i>";a.onclick=function(){pick(x[0])};li.appendChild(a);p.appendChild(li)})}
+b.onclick=function(e){e.stopPropagation();var o=p.hidden;p.hidden=!o;b.setAttribute("aria-expanded",String(o))};
+document.addEventListener("click",function(e){if(!document.getElementById("lang-menu").contains(e.target))close()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
+render(cur());
+window.googleTranslateElementInit=function(){new google.translate.TranslateElement({pageLanguage:"ar",includedLanguages:"en,fr,es,de,pt,it,tr,ru,zh-CN,sw,ha,am"},"google_translate_element")};})()</script><script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
 <script>
 /* مالك واحد لإطار الخمسة الكبار: بيظهر مع السحب للتحديث فقط */
 (function () {
