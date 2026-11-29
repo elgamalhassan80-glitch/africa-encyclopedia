@@ -5234,4 +5234,5 @@ const photos=[p1,p2,p3,p4,p5,p6,p7,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,p18,p19
 const base:Animal[]=raw.map((o,i)=>({...o,photo:photos[i]}));
 import { animals2 } from './animals2';
 import { animals3 } from './animals3';
-export const animals:Animal[]=[...base,...animals2,...animals3];
+import { animals4 } from './animals4';
+export const animals:Animal[]=[...base,...animals2,...animals3,...animals4];
