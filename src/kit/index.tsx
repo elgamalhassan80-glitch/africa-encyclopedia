@@ -18,10 +18,28 @@ export function Header({ title, fact, intro }: { title: string; fact?: string; i
         {intro && <p className="kit-intro">{intro}</p>}
     </header>;
 }
-export function Group({ label, heading, children }: { label?: string; heading?: string; children?: React.ReactNode }) {
+export function Cartouche({ children, size = 'md', light = false }: {
+    children: React.ReactNode;
+    size?: 'sm' | 'md' | 'lg';
+    light?: boolean;
+}) {
+    return <span className={'kit-cartouche is-' + size + (light ? ' is-light' : '')}>{children}</span>;
+}
+
+export function Group({ label, heading, children, cartouche = true, headingSize = 'md' }: {
+    label?: string;
+    heading?: string;
+    children?: React.ReactNode;
+    cartouche?: boolean;
+    headingSize?: 'sm' | 'md' | 'lg';
+}) {
     return <section className="kit-group">
         {label && <p className="kit-label">{label}</p>}
-        {heading && <h2>{heading}</h2>}
+        {heading && (cartouche
+            ? <div className="kit-cartouche-wrap">
+                  <h2 className={'kit-cartouche is-' + headingSize}>{heading}</h2>
+              </div>
+            : <h2>{heading}</h2>)}
         {children}
     </section>;
 }

@@ -617,8 +617,14 @@ const sections: { to: string; label: string; end?: boolean }[] = [
 
 function BottomNav() {
     const [open, setOpen] = React.useState(false);
+    const [hidden, setHidden] = React.useState(false);
+    const startY = React.useRef<number | null>(null);
+    const handleY = React.useRef<number | null>(null);
     return <>
-        <nav className="bottom-nav" aria-label="شريط الأقسام السريع">
+        <nav className={'bottom-nav' + (hidden ? ' nav-hidden' : '')} aria-label="شريط الأقسام السريع"
+            onTouchStart={e => { startY.current = e.touches[0].clientY; }}
+            onTouchMove={e => { if (startY.current != null && e.touches[0].clientY - startY.current > 50) { setHidden(true); setOpen(false); startY.current = null; } }}
+            onTouchEnd={() => { startY.current = null; }}>
             <NavLink to="/" end>الرئيسية</NavLink>
             <NavLink to="/animals">الحيوانات</NavLink>
             <NavLink to="/search">البحث</NavLink>
@@ -635,6 +641,11 @@ function BottomNav() {
                 </div>)}
             </div>
         </div>}
+        {hidden && <button type="button" className="bottom-nav-handle" aria-label="إظهار شريط الأقسام"
+            onClick={() => setHidden(false)}
+            onTouchStart={e => { handleY.current = e.touches[0].clientY; }}
+            onTouchMove={e => { if (handleY.current != null && handleY.current - e.touches[0].clientY > 30) { setHidden(false); handleY.current = null; } }}
+            onTouchEnd={() => { handleY.current = null; }} />}
     </>;
 }
 
