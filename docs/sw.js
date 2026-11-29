@@ -101,12 +101,20 @@ async function installVersion(html) {
   const cache = await caches.open(name);
   await cache.put(INDEX_URL, new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8' } }));
   const urls = assetUrls(html);
-  let ok = await storeAll(cache, urls);
-  if (ok) ok = await storeAll(cache, await chunkUrls(cache, urls.filter((u) => /\.js($|\?)/.test(u))));
+  /* essential app shell: the versioned JS/CSS (and the chunks they name). Every one must be
+     stored before this version may activate, or an offline launch could mix builds */
+  const isShell = (u) => /\.(js|css|mjs)($|\?)/i.test(u);
+  const shell = urls.filter(isShell);
+  const optional = urls.filter((u) => !isShell(u));
+  let ok = await storeAll(cache, shell);
+  if (ok) ok = await storeAll(cache, await chunkUrls(cache, shell));
   if (!ok) {
     await caches.delete(name);
     return null;
   }
+  /* optional imagery and icons are best-effort: a miss falls back to the network at fetch time
+     and lands in the runtime cache, so one bad image can no longer abort a whole build install */
+  await storeAll(cache, optional);
   return { key, name };
 }
 
