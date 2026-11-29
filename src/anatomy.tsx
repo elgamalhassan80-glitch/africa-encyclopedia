@@ -220,6 +220,7 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
       { label: 'لوحة معدة النمر، بوفون 1761 (ويكيميديا كومنز/جامعة أمستردام)', href: 'https://commons.wikimedia.org/wiki/File:Felis_pardus_-_anatomie_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ22100137.tif' },
       { label: 'نص بوفون «التاريخ الطبيعي» المجلد التاسع - مفتاح اللوحة ص 180 (أرشيف الإنترنت)', href: 'https://archive.org/details/BIUSante_pharma_006262x09' },
       { label: 'لوحة الحويصلة الصفراوية والجهاز الأنثوي، بوفون 1761 (ويكيميديا كومنز/جامعة أمستردام)', href: 'https://commons.wikimedia.org/wiki/File:Felis_pardus_-_anatomie_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ22100139.tif' },
+      { label: 'صور دماغ نمر Panthera pardus (عينة جامعة ويسكونسن، مرجع خارجي فقط؛ سلالة العينة غير مذكورة)', href: 'https://brainmuseum.org/specimens/carnivora/leopard/index.html' },
     ],
   },
   'Loxodonta africana': {
