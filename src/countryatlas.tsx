@@ -5,6 +5,7 @@ import { atlasMaps } from './atlasmaps';
 import { countryProfiles } from './countryprofiles';
 import { capitalProfiles } from './capitalprofiles';
 import { osmInsets } from './osminsets';
+import { countryTaste } from './countrytaste';
 import flagEGY from './flags/EGY.svg';
 import flagNGA from './flags/NGA.svg';
 import flagKEN from './flags/KEN.svg';
@@ -1032,6 +1033,19 @@ function ProfileBlock({ iso }: { iso: string }) {
     </div>;
 }
 
+function TasteBlock({ iso }: { iso: string }) {
+    const t = countryTaste[iso];
+    if (!t) return null;
+    return <div className="atlas-prof">
+        <h4 className="atlas-prof-h">من المطبخ</h4>
+        <ul className="atlas-prof-list">{t.dishes.map((d, i) => <li key={i}><b>{d.ar}</b> (<bdi dir="ltr">{d.en}</bdi>): {d.note}.</li>)}</ul>
+        <SrcLine pre="مصادر المطبخ:" items={t.dishSources} />
+        <h4 className="atlas-prof-h">معالم مسجلة في التراث العالمي <span className="atlas-asof">(بالاسم وسنة التسجيل، كما في صفحات مركز التراث العالمي وويكيبيديا في 30 نوفمبر 2026)</span></h4>
+        <ul className="atlas-prof-list">{t.landmarks.map((l, i) => <li key={i}>{l.ar} ({l.year})</li>)}</ul>
+        <SrcLine pre="مصادر المعالم:" items={t.landmarkSources} />
+    </div>;
+}
+
 function CountryCard({ c }: { c: AtlasCountry }) {
     return <article className="atlas-card" id={'atlas-' + c.iso}>
         <header className="atlas-head">
@@ -1061,6 +1075,7 @@ function CountryCard({ c }: { c: AtlasCountry }) {
         <p className="atlas-pol"><b>الوضع العسكري: </b>{c.military}</p>
         {c.borders && <p className="atlas-pol"><b>الحدود: </b>{c.borders}</p>}
         <ProfileBlock iso={c.iso} />
+        <TasteBlock iso={c.iso} />
         <p className="atlas-src">المصادر: {c.sources.map((s, i) => <React.Fragment key={s.href}>{i > 0 && ' · '}<TextLink href={s.href}>{s.label}</TextLink></React.Fragment>)}</p>
     </article>;
 }
