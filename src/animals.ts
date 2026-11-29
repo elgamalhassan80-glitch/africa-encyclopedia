@@ -3108,7 +3108,8 @@ const raw:Omit<Animal,'photo'>[]=[
 "lic": "CC BY-SA 2.0",
 "artist": "Bernard DUPONT",
 "file": "Black_Wildebeest_(Connochaetes_gnou)_(31746882054).jpg",
-"wiki": "Black_wildebeest"
+"wiki": "Black_wildebeest",
+"hunt": { "v": "009AsvUuE_g", "y": "2023", "c": "Percy's Fishing & Hunting Adventures" }
 },
 {
 "iucn": "VU",

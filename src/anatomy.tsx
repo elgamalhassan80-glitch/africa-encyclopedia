@@ -33,6 +33,7 @@ import hippoSpoorPlate from './photos/anatomy/hippo-spoor-plate.jpg';
 import hippoExternal from './photos/anatomy/hippo-external.jpg';
 import hippoKidneys from './photos/anatomy/hippo-kidneys.jpg';
 import hippoStomach from './photos/anatomy/hippo-stomach.jpg';
+import hippoStomachBuffonExt from './photos/anatomy/hippo-stomach-buffon-ext.jpg';
 import hippoSkinExudate from './photos/anatomy/hippo-skin-exudate.png';
 import crocodileSkeleton from './photos/anatomy/crocodile-skeleton.jpg';
 import crocodileSpoorPlate from './photos/anatomy/crocodile-spoor-plate.jpg';
@@ -428,7 +429,7 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
   'Hippopotamus amphibius': {
     status: {
       skeleton: S('ok', 'هيكل كامل موسوم أدناه'),
-      internal: S('partial', 'معدة وكليتان موسومتان؛ بقية الأعضاء قيد الإضافة'),
+      internal: S('partial', 'معدة من الداخل والخارج وكليتان؛ مفتاح نص الطبعة للوجه الخارجي الجديد، والداخلية تفسير مقارن؛ بقية الأعضاء قيد الإضافة'),
       external: S('partial', 'صورة جانبية موسومة + لوحة إفراز الجلد؛ رسوم تشريح خارجية مفصلة قيد الإضافة'),
       tracks: S('ok', 'صورة أثر (روندفلاي) + لوحة Stigand'),
     },
@@ -486,6 +487,19 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
         src: 'https://commons.wikimedia.org/wiki/File:Hippopotamus_amphibius_-_maag_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ21900029.tif',
         labels: [
           L(50, 45, 'الحجرة الرئيسية (المتوسطة)', 'Ventriculus'), L(38, 17, 'ردب المعدة', 'Diverticulum ventriculi'),
+        ],
+      },
+      {
+        img: hippoStomachBuffonExt,
+        cap: 'معدة فرس النهر من الخارج، بوجهيها السفلي (شكل 1) والعلوي (شكل 2): نقش أصلي برسم De Sève من الطبعة الأولى للمجلد الثاني عشر من تاريخ بوفون الطبيعي. في نص المجلد نفسه (ص 55-56) يصف دوبانتون معدة جنين فرس نهر — ويوضح أنه لم يرَ فرس نهر بالغًا — بأنها تبدو من الخارج ثلاثة أجزاء: أعمى كبير قاعه عند A وقاعدته بجوار المريء، وجزء رئيسي مطوّل يشبه قطعة من الأمعاء يمتد من A إلى البواب D، واستطالتان تشبهان الأعور: طويلة (G-H-I) تنشأ يمين المريء وتلتف إلى الخلف، وقصيرة (F-K) تخرج من مؤخر قاعدة الأعمى. التسميات مأخوذة من مفتاح نص الطبعة نفسها لحروف اللوحة (الأصل موسوم Pl. V بينما يشير النص إلى هذين الشكلين pl. IV، والمطابقة بالمحتوى). النقاط المرقمة وأسماؤها في القائمة أسفل الصورة',
+        credit: 'De Sève / Buffon, Hist. nat. t.XII (Iconographia Zoologica, UvA)', lic: 'ملك عام',
+        src: 'https://commons.wikimedia.org/wiki/File:Hippopotamus_amphibius_-_ingewanden_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ21900015.tif',
+        labels: [
+          L(23.7, 7.9, 'المريء (E)', 'Œsophagus'),
+          L(8.3, 10.7, 'قاع الأعمى الكبير (A)', 'Fundus caeci magni'),
+          L(89.1, 17.4, 'الجزء الرئيسي المطوّل كالأمعاء (C)', 'Pars principalis'),
+          L(27.2, 35.9, 'الاستطالة القصيرة الشبيهة بالأعور (F-K)', 'Prolongement court'),
+          L(52.8, 42.1, 'الاستطالة الطويلة الشبيهة بالأعور (G-H-I)', 'Prolongement long'),
         ],
       },
       {
