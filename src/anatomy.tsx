@@ -120,6 +120,9 @@ import anatImg7 from './photos/anatomy/marabou-stork-skeleton-rvc.jpg';
 import ostrichSkel from './photos/anatomy/somali-ostrich-skeleton-gnm.jpg';
 import macaqueSkull from './photos/anatomy/barbary-macaque-skull-brain-gervais.png';
 
+import anatImgW42x1 from './photos/anatomy/bat-eared-fox-skeleton-blainville.jpg';
+import anatImgW42x2 from './photos/anatomy/bat-eared-fox-skull-mwnh.jpg';
+
 export type AnatLabel = { x: number; y: number; ar: string; la: string; tx?: number; ty?: number };
 export type AnatFigure = { img: string; cap: string; credit: string; lic: string; src: string; labels?: AnatLabel[] };
 export type AnatState = 'ok' | 'partial' | 'pending';
@@ -1761,6 +1764,33 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
     refs: [
       { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Marabou_stork' },
       { label: 'ملف الصورة على ويكيميديا كومنز (CC BY-SA 3.0)', href: 'https://commons.wikimedia.org/wiki/File:Marabou_Stork_(Leptoptilos_crumeniferus)_skeleton_at_the_Royal_Veterinary_College_anatomy_museum.JPG' },
+    ],
+  },
+  'Otocyon megalotis': {
+    status: {
+      skeleton: S('partial', 'رسم هيكل عظمي كامل وجمجمة بلا تسميات؛ لم نعثر في بحثنا حتى الآن على رسم هيكل موسوم حر الترخيص'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة أثر حرة الترخيص ومؤكدة النوع'),
+    },
+    figures: [
+      {
+        img: anatImgW42x1,
+        cap: 'هيكل عظمي كامل: ثعلب الخفافيش (بات إير) Otocyon megalotis، منظر جانبي، رسم هنري ماري دوكروتاي دو بلانفيل (Blainville) من كتاب «وصف مصوَّر مقارن لهيكل وأسنان الثدييات الحديثة والأحفورية»، بين 1839 و1864 (وصف الملف: Bat-eared fox skeleton). الرسم بلا تسميات من المصدر ولم نضف عليه تسميات. رسم واحد فقط.',
+        credit: 'H.-M. Ducrotay de Blainville (1839–1864)', lic: 'Public domain',
+        src: 'https://commons.wikimedia.org/wiki/File:Description_iconographique_compar%C3%A9e_du_squelette_et_du_syst%C3%A8me_dentaire_des_mammif%C3%A8res_r%C3%A9cents_et_fossiles_(Otocyon_megalotis).jpg',
+      },
+      {
+        img: anatImgW42x2,
+        cap: 'جمجمة: ثعلب الخفافيش (بات إير) Otocyon megalotis، منظر جانبي أيمن، من المجموعات الطبيعية لمتحف فيسبادن (Museum Wiesbaden)، بتاريخ 2011-03-10. المصدر لا يذكر عمر العينة ولا جنسها، ولم نضف أي تسميات للعظام. جمجمة واحدة فقط.',
+        credit: 'Klaus Rassinger und Gerhard Cammerer (Museum Wiesbaden)', lic: 'CC BY-SA 3.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Otocyon_megalotis_01_MWNH.JPG',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Bat-eared_fox' },
+      { label: 'ملف الصورة على ويكيميديا كومنز (Public domain)', href: 'https://commons.wikimedia.org/wiki/File:Description_iconographique_compar%C3%A9e_du_squelette_et_du_syst%C3%A8me_dentaire_des_mammif%C3%A8res_r%C3%A9cents_et_fossiles_(Otocyon_megalotis).jpg' },
     ],
   },
 };
