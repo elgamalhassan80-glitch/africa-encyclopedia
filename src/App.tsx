@@ -46,6 +46,7 @@ import { relPhotos } from './relphotos';
 import { riversIntro, riversNote, riverLinks, gerdFacts, sides, timeline, scenarios, basins } from './rivers';
 import { amphibians, birds, fish, insects, mammals, others, regions, reptiles, Order } from './data';
 import { egyptIntro, egyptRefs, egyptGroups, egyptPhotos } from './egypt';
+import { DamiettaSection } from './damietta';
 import { EgyptAnthem } from './egypt_anthem';
 import { EgyptRulers, EgyptAncientRulersList } from './egypt_rulers';
 
@@ -533,6 +534,7 @@ function EgyptPage() {
                 <Paragraph><Mixed text={e.body} /></Paragraph>
             </div>)}
         </Group>)}
+        <DamiettaSection />
     </Group>;
 }
 function MedicinePage() {
