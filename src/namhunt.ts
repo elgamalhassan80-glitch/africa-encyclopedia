@@ -1,0 +1,22 @@
+// Namibia 2026 hunting-season reference (GN 145, Gazette 8899, 30 Apr 2026). Historical season reference only; read against the gazette text.
+export const namHunt = [
+ {"en": "Greater kudu (Kudu)", "sci": "Tragelaphus strepsiceros", "t": "game", "season": "", "limit": "", "note": "ضمن «الطرائد الكبيرة» في الإشعار؛ لا يزيد المسموح على كودو واحد في الموسم"},
+ {"en": "Gemsbok / oryx (Oryx)", "sci": "Oryx gazella", "t": "game", "season": "", "limit": "", "note": "ضمن «الطرائد الكبيرة»"},
+ {"en": "Springbok", "sci": "Antidorcas marsupialis", "t": "game", "season": "", "limit": "", "note": "ضمن «الطرائد الصغيرة»"},
+ {"en": "Warthog", "sci": "Phacochoerus africanus", "t": "game", "season": "", "limit": "", "note": "الإشعار يطبع Phacochoerus africanus، بينما يطبع جدول الأمر التشريعي الخامس اسمًا آخر هو aethiopicus الذي تعدّه IUCN نوعًا مختلفًا (خنزير الصحراء)؛ لم يُحسم هنا، والاسم الشائع «Warthog» هو المذكور في الصكين"},
+ {"en": "Helmeted guinea fowl", "sci": "Numida meleagris", "t": "bird", "season": "1 June to 30 September", "limit": "10", "note": ""},
+ {"en": "Kurrichane buttonquail", "sci": "Turnix sylvatica", "t": "bird", "season": "1 May to 31 July", "limit": "10", "note": "الاسم المقبول في GBIF: Turnix sylvaticus"},
+ {"en": "Harlequin quail", "sci": "Cortunix delegorguei", "t": "bird", "season": "1 June to 31 August", "limit": "5", "note": "هكذا طُبع الاسم؛ يبدو خطأ إملائيًا لـ Coturnix delegorguei"},
+ {"en": "Red-billed francolin", "sci": "Francolinus adspersis", "t": "bird", "season": "1 May to 31 August", "limit": "10", "note": "هكذا طُبع؛ الاسم المقبول في GBIF: Pternistis adspersus"},
+ {"en": "Swainson's francolin", "sci": "Francolinus swainsonii", "t": "bird", "season": "1 May to 31 August", "limit": "5", "note": "الاسم المقبول في GBIF: Pternistis swainsonii"},
+ {"en": "Orange River francolin", "sci": "Francolinus levaillantoides", "t": "bird", "season": "1 May to 31 August", "limit": "10", "note": "قاعدة التنوع الحيوي الناميبية تستعمل Scleroptila levaillantoides وتذكر أن مصادر منها IUCN تعدّه تحت S. gutturalis؛ خلاف لم يُحسم"},
+ {"en": "Egyptian goose", "sci": "Alopochen aegyptiacus", "t": "bird", "season": "1 January to 31 March", "limit": "5", "note": "العمود معنون «للعام 2026» فانتهت نافذة 2026 في 31 مارس 2026؛ النافذة التالية غير مذكورة"},
+ {"en": "Cape teal", "sci": "Anas capensis", "t": "bird", "season": "1 August to 31 October", "limit": "10", "note": ""},
+ {"en": "Red-billed teal", "sci": "Anas erythrorhyncha", "t": "bird", "season": "1 August to 31 October", "limit": "10", "note": ""},
+ {"en": "Cape turtle dove", "sci": "Streptopelia capicola", "t": "bird", "season": "1 May to 31 October", "limit": "10", "note": ""},
+ {"en": "Laughing dove", "sci": "Streptopelia senegalensis", "t": "bird", "season": "1 May to 31 October", "limit": "10", "note": "الاسم المقبول في GBIF: Spilopelia senegalensis"},
+ {"en": "Rock pigeon", "sci": "Columba guinea", "t": "bird", "season": "1 July to 31 October", "limit": "10", "note": ""},
+ {"en": "Namaqua sandgrouse", "sci": "Pterocles namaqua", "t": "bird", "season": "1 September to 30 November", "limit": "10", "note": ""},
+ {"en": "Double-banded sandgrouse", "sci": "Pterocles bicinctus", "t": "bird", "season": "1 September to 30 November", "limit": "5", "note": ""},
+ {"en": "Burchell's sandgrouse", "sci": "Pterocles burchelli", "t": "bird", "season": "1 October to 30 November", "limit": "5", "note": ""},
+];
