@@ -4411,7 +4411,7 @@ const raw:Omit<Animal,'photo'>[]=[
 "hab": "سافانا وغابات",
 "size": "نحو 1.5 إلى 4 كجم",
 "diet": "ثدييات وطيور",
-"note": "من أكبر بوم أفريقيا، وله جفون وردية.",
+"note": "من أكبر بوم أفريقيا، وله جفون وردية. الاسم العلمي الحالي Ketupa lactea بعد نقله من جنس Bubo، وللنوع نفسه بطاقة أقدم بالاسم السابق Bubo lacteus (رقم 313).",
 "lic": "CC BY-SA 3.0",
 "artist": "Yathin S Krishnappa",
 "file": "2012-giant-eagle-owl.jpg",
