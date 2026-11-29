@@ -601,10 +601,11 @@ async function packState() {
   };
 }
 
+let justUpdated = false;
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const r = await checkForUpdate();
-    if (r.updated) await notify({ type: 'AFRICA_UPDATED', at: r.updatedAt, first: r.first });
+    if (r.updated) { justUpdated = !r.first; await notify({ type: 'AFRICA_UPDATED', at: r.updatedAt, first: r.first }); }
     await self.skipWaiting();
   })());
 });
@@ -616,6 +617,15 @@ self.addEventListener('activate', (event) => {
     const keys = await caches.keys();
     await Promise.all(keys.filter((k) => !keep.has(k)).map((k) => caches.delete(k)));
     await self.clients.claim();
+    /* recovery for pages too old to listen for AFRICA_UPDATED: when this worker just installed a
+       newer build, reload every controlled page once so the user actually sees it */
+    if (justUpdated) {
+      justUpdated = false;
+      try {
+        const cls = await self.clients.matchAll({ type: 'window' });
+        for (const c of cls) { try { if (c.url.startsWith(self.location.origin)) await c.navigate(c.url); } catch (e) {} }
+      } catch (e) {}
+    }
     /* first activation makes a start on the pack even if no page drives it yet; the step is
        bounded and resumable, so being cut off here costs nothing */
     try { await runPackStep('activate', ACTIVATE_BUDGET_MS, ACTIVATE_BUDGET_MS); } catch (e) {}
