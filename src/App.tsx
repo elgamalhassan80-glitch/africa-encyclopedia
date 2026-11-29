@@ -858,6 +858,27 @@ function BottomNav() {
     </>;
 }
 
+// Small floating arrow on the right that appears after scrolling down and
+// returns to the very top in one press. Sits above the bottom nav, below the
+// more-sheet, and never covers them.
+function BackToTop() {
+    const [show, setShow] = React.useState(false);
+    React.useEffect(() => {
+        let raf = 0;
+        const onScroll = () => {
+            cancelAnimationFrame(raf);
+            raf = requestAnimationFrame(() => setShow(window.scrollY > 600));
+        };
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        return () => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(raf); };
+    }, []);
+    return <button type="button" className={'to-top' + (show ? ' show' : '')} aria-label="العودة إلى أعلى الصفحة" title="العودة إلى أعلى الصفحة"
+        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 4l-7 8h4v8h6v-8h4z" fill="currentColor"/></svg>
+    </button>;
+}
+
 // Which root-aliasing chip is selected: الرئيسية (default) or الملخص. Never both.
 let homeSel: 'home' | 'overview' = 'home';
 const homeSelSubs: Array<() => void> = [];
@@ -960,6 +981,7 @@ export function App() {
             <Route path="/education" element={<EducationPage />} />
         </Routes>
         <BottomNav />
+        <BackToTop />
         <div className="fauna-band" aria-hidden="true" />
         <Closing>أنواع كل مجموعة تقديرية وغير حصرية. بطاقات الحيوانات مراجعة على ويكيبيديا، وصورها من ويكيميديا كومنز بتراخيصها، وحدود الدول من Natural Earth. درجة الخطر تقدير عام وليست تصنيفًا رسميًا. راجع قوائم الاتحاد الدولي لحماية الطبيعة (IUCN) لحالة كل نوع، ومصادر أكاديمية أخرى ستُضاف في الدفعات التالية.</Closing>
     </FileCard>;
