@@ -1785,7 +1785,7 @@ const raw:Omit<Animal,'photo'>[]=[
 "note": "ضبع صغير يأكل الأرضة، وقد يأكل مئات الآلاف منها في الليلة. وللنوع نفسه بطاقة أحدث بتفاصيل موسعة (رقم 356).",
 "lic": "CC BY 4.0",
 "artist": "Stefan Haag",
-"file": "Aardwolf,_Buffalo_Springs_National_Park,_Kenya_1_(cropped).jpg",
+"file": "Aardwolf, Buffalo Springs National Park, Kenya 1.jpg",
 "wiki": "Aardwolf"
 },
 {

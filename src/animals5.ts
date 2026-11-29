@@ -167,7 +167,7 @@ const raw:Animal2[]=[
  "note": "يلتقط النمل الأبيض بلسانه الطويل اللزج ولا يهاجم الماشية خلافًا للشائع. وللنوع نفسه بطاقة أقدم مختصرة (رقم 76).",
  "lic": "CC BY 4.0",
  "artist": "Stefan Haag",
- "file": "Aardwolf, Buffalo Springs National Park, Kenya 1 (cropped).jpg",
+ "file": "Aardwolf, Buffalo Springs National Park, Kenya 1.jpg",
  "wiki": "Aardwolf"
 },{
  "n": 357,
