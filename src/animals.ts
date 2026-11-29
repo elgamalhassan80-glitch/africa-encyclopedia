@@ -2747,7 +2747,8 @@ const raw:Omit<Animal,'photo'>[]=[
 "lic": "CC BY-SA 4.0",
 "artist": "Charles J. Sharp",
 "file": "Maasai_klipspringer_(Oreotragus_oreotragus_schillingsi)_male_Serengeti.jpg",
-"wiki": "Klipspringer"
+"wiki": "Klipspringer",
+"hunt": { "v": "nOWq0zuAMUw", "y": "2023", "c": "Tollie's African Safaris" }
 },
 {
 "iucn": "",
