@@ -876,6 +876,14 @@ function BackToTop() {
     </button>;
 }
 
+// Every section link opens its section from the top, like its own page,
+// instead of keeping the old scroll position mid-page.
+function ScrollToTopOnRoute() {
+    const loc = useLocation();
+    React.useEffect(() => { window.scrollTo({ top: 0, behavior: 'auto' }); }, [loc.pathname]);
+    return null;
+}
+
 // Which root-aliasing chip is selected: الرئيسية (default) or الملخص. Never both.
 let homeSel: 'home' | 'overview' = 'home';
 const homeSelSubs: Array<() => void> = [];
@@ -935,6 +943,7 @@ export function App() {
         </nav>
         <div id="overview-content" aria-hidden="true" />
         <HomeSelReset />
+        <ScrollToTopOnRoute />
         <Routes>
             <Route path="/" element={<Overview />} />
             <Route path="/animals" element={<Gallery />} />
