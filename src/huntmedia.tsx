@@ -34,7 +34,7 @@ const photos: HPhoto[] = [
     { img: m_aim, when: '2015', note: 'صياد محترف وعميله يتصوّبان في صيد ناميبيا', credit: 'Mikael Tham · CC BY 3.0', file: 'Professional hunter with client taking aim Namibia 01.png' },
     { img: m_blesbok, when: '2015', note: 'صياد مع بليسبوك بعد صيده في ناميبيا', credit: 'Mikael Tham · CC BY 3.0', file: 'Hunter with a killed blesbok in Namibia.png' },
     { img: m_jagd, when: '2018', note: 'صيد على مزرعة في ناميبيا: غزلان محمّلة على المركبة بعد الصيد', credit: 'Caspar Steenkamp · CC BY-SA 4.0', file: 'Professionelle Jagd in Namibia (2018).jpg' },
-    { img: m_load, when: '2010', note: 'تحميل خنزير ورم (warthog) بعد صيده في ناميبيا', credit: 'Lord Mountbatten · ملك عام', file: 'Сафари в Намибии; загрузка трофея.JPG' },
+    { img: m_load, when: '2010', note: 'تحميل صيدة (نو أزرق) على مركبة السفاري بعد الصيد في ناميبيا', credit: 'Lord Mountbatten · ملك عام', file: 'Сафари в Намибии; загрузка трофея.JPG' },
 ];
 
 const videos: HVideo[] = [
