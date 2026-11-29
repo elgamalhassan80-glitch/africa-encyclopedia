@@ -469,7 +469,7 @@ function LanguagesPage() {
 }
 
 function EgyptPage() {
-    return <Group label="قسم خاص" heading="مصر">
+    return <Group label="قسم خاص" heading="الحضارة المصرية">
         <Paragraph>{egyptIntro}</Paragraph>
         <Refs items={egyptRefs} />
         {egyptGroups.map(g => <Group key={g.heading} label={g.items.length + ' موضوعات'} heading={g.heading}>
@@ -702,7 +702,7 @@ const sections: { to: string; label: string; end?: boolean }[] = [
     { to: '/animals', label: 'بطاقات تعريف الحيوانات' },
     { to: '/map', label: 'الخريطة' },
     { to: '/countries', label: 'صور الدول' },
-    { to: '/egypt', label: 'مصر' },
+    { to: '/egypt', label: 'الحضارة المصرية' },
     { to: '/geography', label: 'جغرافيا أفريقيا' },
     { to: '/peoples', label: 'الشعوب' },
     { to: '/civilizations', label: 'الحضارات' },
