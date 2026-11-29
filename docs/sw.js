@@ -4,14 +4,24 @@
      the active offline version when every file is stored. A failed download discards the partial copy
      and the previous complete version keeps working.
    - Offline: the active complete version is served.
-   - Photos are cached as they are viewed; an opt-in message caches all of them.
-   - The intro video is never cached. */
+   - Photos and the narrated video are packed for the current build automatically, in short resumable
+     steps driven by the page, so a long download never depends on one service-worker lifetime.
+   - The pack is remembered as complete only when every photo and the whole video are stored. */
 const SCOPE = self.registration.scope;
 const META_CACHE = 'africa-meta';
 const META_URL = new URL('__africa_meta__', SCOPE).href;
 const PREFIX = 'africa-ver-';
 const RUNTIME = 'africa-runtime';
+const MEDIA = 'africa-media';
+const MEDIA_MANIFEST = new URL('__africa_media_manifest__', SCOPE).href;
 const INDEX_URL = new URL('index.html', SCOPE).href;
+
+/* one pack step never holds a service-worker event open longer than this */
+const PHOTO_BUDGET_MS = 12000;
+const MEDIA_BUDGET_MS = 90000;
+const ACTIVATE_BUDGET_MS = 6000;
+/* the video is stored as fixed-size pieces so an interrupted download resumes instead of restarting */
+const MEDIA_CHUNK = 1 << 20;
 
 async function readMeta() {
   try {
@@ -19,15 +29,24 @@ async function readMeta() {
     const r = await c.match(META_URL);
     if (!r) return { active: null, updatedAt: 0 };
     const j = await r.json();
-    return { active: j.active || null, updatedAt: j.updatedAt || 0 };
+    /* the whole record: dropping packBuild here made the done latch and the state report read
+       null forever, so the pack re-ran on every launch and never reported itself packed */
+    return Object.assign({}, j, { active: j.active || null, updatedAt: j.updatedAt || 0 });
   } catch (e) {
     return { active: null, updatedAt: 0 };
   }
 }
 
-async function writeMeta(meta) {
+/* merge, so writing the build key never drops the active version and vice versa */
+async function writeMeta(patch) {
   const c = await caches.open(META_CACHE);
-  await c.put(META_URL, new Response(JSON.stringify(meta), { headers: { 'content-type': 'application/json' } }));
+  let cur = {};
+  try {
+    const r = await c.match(META_URL);
+    if (r) cur = (await r.json()) || {};
+  } catch (e) {}
+  const next = Object.assign({}, cur, patch || {});
+  await c.put(META_URL, new Response(JSON.stringify(next), { headers: { 'content-type': 'application/json' } }));
 }
 
 function versionKey(text) {
@@ -103,11 +122,31 @@ async function notify(msg) {
   } catch (e) {}
 }
 
+/* a stalled connection must never leave the app waiting: every update check is bounded */
+function fetchBounded(url, opts, ms) {
+  const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const timer = setTimeout(() => { try { if (ctrl) ctrl.abort(); } catch (e) {} }, ms);
+  const o = Object.assign({}, opts || {});
+  if (ctrl) o.signal = ctrl.signal;
+  return fetch(url, o).then(
+    (r) => { clearTimeout(timer); return r; },
+    (e) => { clearTimeout(timer); throw e; }
+  );
+}
+
+function online() {
+  try { return self.navigator.onLine !== false; } catch (e) { return true; }
+}
+
 async function checkForUpdate() {
   const meta = await readMeta();
+  /* offline: answer from the saved build at once instead of waiting on a network that is not there */
+  if (!online()) {
+    return { ok: false, offline: true, updatedAt: meta.updatedAt, active: meta.active };
+  }
   let html;
   try {
-    const res = await fetch(INDEX_URL, { cache: 'reload' });
+    const res = await fetchBounded(INDEX_URL, { cache: 'reload' }, 8000);
     if (!res.ok) throw new Error('http ' + res.status);
     html = await res.text();
   } catch (e) {
@@ -142,7 +181,7 @@ async function photoSources() {
   if (!meta.active) return [];
   const vc = await caches.open(PREFIX + meta.active);
   const jsUrls = (await vc.keys()).map((r) => r.url).filter((u) => /\.js($|\?)/.test(u));
-  const photoRe = /["'`]([^"'`\s]{0,140}\.(?:jpe?g|png|webp))["'`]/g;
+  const photoRe = /new URL\(\s*[`"']([^`"'\s]{1,140}\.(?:jpe?g|png|webp))[`"']|["'`](?:\.\/)?assets\/([^"'`\s]{1,140}\.(?:jpe?g|png|webp))["'`]/g;
   const seen = new Set();
   for (const u of jsUrls) {
     const r = await vc.match(u);
@@ -150,59 +189,12 @@ async function photoSources() {
     let text = '';
     try { text = await r.text(); } catch (e) { continue; }
     for (const m of text.matchAll(photoRe)) {
-      const c = m[1];
-      if (/^https?:/.test(c)) continue;
-      if (!HASHED_PHOTO.test(c.split('?')[0])) continue;
+      const c = m[1] || m[2];
+      if (!c || /^https?:/.test(c)) continue;
       try { seen.add(new URL(c, u).href); } catch (e) {}
     }
   }
   return Array.from(seen).map((u) => ({ url: u, size: 0 }));
-}
-
-async function cacheAllPhotos() {
-  const list = await photoSources();
-  const cache = await caches.open(RUNTIME);
-  let done = 0;
-  let stored = 0;
-  let skipped = 0;
-  let failed = 0;
-  let bytes = 0;
-  for (const item of list) {
-    try {
-      const have = await cache.match(item.url);
-      if (have) {
-        stored++;
-        const cl = have.headers.get('content-length');
-        bytes += cl ? parseInt(cl, 10) : (item.size || 0);
-      } else {
-        const r = await fetch(new Request(item.url, { cache: 'reload' }));
-        if (r && r.ok) {
-          await cache.put(item.url, r.clone());
-          stored++;
-          const cl = r.headers.get('content-length');
-          bytes += cl ? parseInt(cl, 10) : (item.size || 0);
-        } else {
-          skipped++;
-        }
-      }
-    } catch (e) {
-      failed++;
-    }
-    done++;
-    if (done % 25 === 0) await notify({ type: 'AFRICA_PHOTO_PROGRESS', done, total: list.length, stored, skipped, failed, bytes });
-  }
-  // keep one copy per photo name, even after a rebuild gives it a new hash
-  try {
-    const keys = await cache.keys();
-    const keep = new Map();
-    for (const item of list) keep.set(stemOf(item.url), item.url);
-    for (const req of keys) {
-      if (!HASHED_PHOTO.test(new URL(req.url).pathname)) continue;
-      const want = keep.get(stemOf(req.url));
-      if (want && want !== req.url) await cache.delete(req);
-    }
-  } catch (e) {}
-  await notify({ type: 'AFRICA_PHOTO_DONE', done, total: list.length, stored, skipped, failed, bytes });
 }
 
 /* the five photos shown on pull are kept on the device, unlike the optional full photo download */
@@ -251,6 +243,359 @@ async function presaveBigFive() {
   } catch (e) {}
 }
 
+/* ---------------- photos ---------------- */
+
+async function packPhotos(budgetMs) {
+  const meta = await readMeta();
+  const list = await photoSources();
+  const total = list.length;
+  if (!total) return { total: 0, resolved: 0, complete: false, note: 'no build' };
+  const cache = await caches.open(RUNTIME);
+  const missing = [];
+  let resolved = 0, fetched = 0, failed = 0, bytes = 0, remaining = 0;
+  const t0 = Date.now();
+  for (let i = 0; i < list.length; i++) {
+    const url = list[i].url;
+    let have = null;
+    try { have = await cache.match(url); } catch (e) {}
+    if (have) {
+      resolved++;
+      const cl = have.headers.get('content-length');
+      bytes += cl ? parseInt(cl, 10) : 0;
+      continue;
+    }
+    if (Date.now() - t0 > budgetMs) { remaining = total - i; break; }
+    try {
+      const r = await fetch(new Request(url, { cache: 'reload' }));
+      if (r && r.status === 404) {
+        /* a real image the build references but does not ship: reported, never counted as stored,
+           so the pack stays incomplete until the build carries it */
+        missing.push(url.split('/').pop());
+        continue;
+      }
+      if (!r || !r.ok) { failed++; continue; }
+      const cl = r.headers.get('content-length');
+      await cache.put(url, r.clone());
+      resolved++;
+      fetched++;
+      bytes += cl ? parseInt(cl, 10) : 0;
+    } catch (e) {
+      failed++;
+    }
+  }
+  /* keep one copy per photo name, even after a rebuild gives it a new hash */
+  try {
+    const keys = await cache.keys();
+    const keep = new Map();
+    for (const item of list) keep.set(stemOf(item.url), item.url);
+    for (const req of keys) {
+      if (!HASHED_PHOTO.test(new URL(req.url).pathname)) continue;
+      const want = keep.get(stemOf(req.url));
+      if (want && want !== req.url) await cache.delete(req);
+    }
+  } catch (e) {}
+  const complete = resolved === total && missing.length === 0 && failed === 0;
+  await notify({ type: 'AFRICA_PHOTO_PROGRESS', done: resolved, total, fetched, failed, bytes, complete, missing: missing.slice(0, 20) });
+  return { total, resolved, fetched, failed, bytes, remaining, complete, missing: missing.slice(0, 20) };
+}
+
+/* ---------------- the narrated video ---------------- */
+
+async function mediaSources() {
+  const meta = await readMeta();
+  if (!meta.active) return [];
+  const vc = await caches.open(PREFIX + meta.active);
+  const out = new Set();
+  const re = /["'`]([^"'`\s]{0,160}\.(?:mp4|webm|m4v))["'`]/g;
+  const ir = await vc.match(INDEX_URL);
+  if (ir) {
+    let html = '';
+    try { html = await ir.text(); } catch (e) {}
+    for (const m of html.matchAll(re)) { try { out.add(new URL(m[1], INDEX_URL).href); } catch (e) {} }
+  }
+  for (const req of await vc.keys()) {
+    if (!/\.js($|\?)/.test(req.url)) continue;
+    const jr = await vc.match(req);
+    if (!jr) continue;
+    let t = '';
+    try { t = await jr.text(); } catch (e) { continue; }
+    for (const m of t.matchAll(re)) { try { out.add(new URL(m[1], INDEX_URL).href); } catch (e) {} }
+  }
+  return Array.from(out);
+}
+
+async function readManifests() {
+  try {
+    const c = await caches.open(MEDIA);
+    const r = await c.match(MEDIA_MANIFEST);
+    if (!r) return {};
+    const j = await r.json();
+    if (j && j.files) return j.files;
+    if (j && j.url) return { [j.url]: j };   /* a single-file manifest from an earlier version */
+    return {};
+  } catch (e) {
+    return {};
+  }
+}
+
+async function writeManifests(files) {
+  const c = await caches.open(MEDIA);
+  await c.put(MEDIA_MANIFEST, new Response(JSON.stringify({ files }), { headers: { 'content-type': 'application/json' } }));
+}
+
+function chunkKey(url, i) {
+  return url + (url.indexOf('?') >= 0 ? '&' : '?') + '__pack=' + i;
+}
+
+async function fileState(url, files) {
+  const man = files[url];
+  if (!man) return { url, size: 0, chunks: 0, stored: 0, complete: false };
+  const cache = await caches.open(MEDIA);
+  let stored = 0;
+  for (let i = 0; i < man.chunks; i++) if (await cache.match(chunkKey(url, i))) stored++;
+  return { url, size: man.size, chunks: man.chunks, stored, complete: !!man.complete && stored === man.chunks };
+}
+
+/* stores one media file in pieces; a piece already on the device is never fetched twice, so an
+   interrupted run continues where it stopped instead of starting over */
+async function packFile(url, budgetMs, files) {
+  const cache = await caches.open(MEDIA);
+  const man = files[url];
+  if (man && man.complete) {
+    const st = await fileState(url, files);
+    if (st.complete) return { url, complete: true, cached: true, size: man.size, chunks: man.chunks, stored: st.stored };
+  }
+
+  /* one ranged probe gives the exact size and whether the server honours ranges */
+  let size = 0, ranged = false, first = null;
+  try {
+    first = await fetchBounded(url, { cache: 'reload', headers: { Range: 'bytes=0-0' } }, 30000);
+  } catch (e) {
+    return { url, complete: false, error: 'probe failed' };
+  }
+  if (!first) return { url, complete: false, error: 'probe failed' };
+  if (first.status === 206) {
+    const cr = first.headers.get('content-range') || '';
+    const m = /\/(\d+)\s*$/.exec(cr);
+    if (!m) return { url, complete: false, error: 'no size in 206' };
+    size = parseInt(m[1], 10);
+    ranged = true;
+  } else if (first.ok) {
+    size = parseInt(first.headers.get('content-length') || '0', 10);
+  } else if (first.status === 404) {
+    return { url, complete: false, missing: true, error: 'media file not on the server' };
+  } else {
+    return { url, complete: false, error: 'http ' + first.status };
+  }
+  if (!size) return { url, complete: false, error: 'no size' };
+
+  const type = (first.headers.get('content-type') || 'video/mp4');
+  const chunks = ranged ? Math.max(1, Math.ceil(size / MEDIA_CHUNK)) : 1;
+  const entry = { url, size, chunk: ranged ? MEDIA_CHUNK : size, chunks, complete: false, type, ranged, at: Date.now() };
+  let stored = 0, bytes = 0, failed = 0, remaining = 0;
+  const t0 = Date.now();
+  for (let i = 0; i < chunks; i++) {
+    const key = chunkKey(url, i);
+    const have = await cache.match(key);
+    if (have) {
+      stored++;
+      const cl = have.headers.get('content-length');
+      bytes += cl ? parseInt(cl, 10) : 0;
+      continue;
+    }
+    if (Date.now() - t0 > budgetMs) { remaining = chunks - i; break; }
+    try {
+      let r;
+      if (ranged) {
+        const start = i * MEDIA_CHUNK;
+        const end = Math.min(size - 1, start + MEDIA_CHUNK - 1);
+        r = await fetchBounded(url, { cache: 'reload', headers: { Range: 'bytes=' + start + '-' + end } }, 60000);
+      } else if (i === 0 && first && first.ok) {
+        r = first;
+      } else {
+        failed++;
+        break;
+      }
+      if (!r || (!r.ok && r.status !== 206)) { failed++; break; }
+      const buf = await r.arrayBuffer();
+      if (!buf || !buf.byteLength) { failed++; break; }
+      await cache.put(key, new Response(buf, { headers: { 'content-type': type, 'content-length': String(buf.byteLength) } }));
+      stored++;
+      bytes += buf.byteLength;
+      if (i % 4 === 0) await notify({ type: 'AFRICA_MEDIA_PROGRESS', url, stored, chunks, bytes, size });
+    } catch (e) {
+      failed++;
+      break;
+    }
+  }
+  const complete = stored === chunks && failed === 0;
+  entry.complete = complete;
+  entry.stored = stored;
+  files[url] = entry;
+  if (complete) {
+    await notify({ type: 'AFRICA_MEDIA_DONE', url, total: 1, stored, failed, bytes, size, complete: true });
+  } else {
+    await notify({ type: 'AFRICA_MEDIA_DONE', url, total: 1, stored, failed, bytes, size, complete: false, remaining });
+  }
+  return { url, complete, stored, chunks, bytes, size, remaining, failed };
+}
+
+/* every media file the build references is packed, so a split or renamed video still lands whole */
+async function packMedia(budgetMs) {
+  const urls = await mediaSources();
+  if (!urls.length) return { total: 0, complete: true, note: 'no media in this build' };
+  const files = await readManifests();
+  const out = [];
+  const t0 = Date.now();
+  for (const url of urls) {
+    const left = budgetMs - (Date.now() - t0);
+    if (left <= 0) { out.push({ url, complete: false, skipped: true }); continue; }
+    out.push(await packFile(url, left, files));
+  }
+  await writeManifests(files);
+  const complete = urls.every((u) => files[u] && files[u].complete);
+  if (complete) {
+    /* the previous video is dropped only now that every current file is whole and on the device */
+    try {
+      const cache = await caches.open(MEDIA);
+      const keys = await cache.keys();
+      for (const req of keys) {
+        if (req.url === MEDIA_MANIFEST) continue;
+        const base = req.url.split('?__pack=')[0];
+        if (urls.indexOf(base) >= 0) continue;
+        await cache.delete(req);
+      }
+    } catch (e) {}
+  }
+  let chunks = 0, stored = 0, bytes = 0;
+  for (const u of urls) {
+    const f = files[u];
+    if (!f) continue;
+    chunks += f.chunks || 0;
+    stored += f.stored || 0;
+    bytes += f.size || 0;
+  }
+  return { total: urls.length, files: urls.length, chunks, stored, bytes, complete, results: out };
+}
+
+/* serves packed media with real Range answers, so the player can seek and stream offline */
+async function serveMedia(req, url) {
+  const files = await readManifests();
+  const man = files[url.href];
+  if (!man || !man.complete) return null;
+  const head = req.method === 'HEAD';
+  const cache = await caches.open(MEDIA);
+  const size = man.size;
+  let start = 0, end = size - 1, ranged = false;
+  const range = req.headers.get('range');
+  if (range) {
+    const m = /bytes=(\d*)-(\d*)/.exec(range);
+    if (m) {
+      ranged = true;
+      if (!m[1] && m[2]) {
+        start = Math.max(0, size - parseInt(m[2], 10));
+        end = size - 1;
+      } else {
+        start = m[1] ? parseInt(m[1], 10) : 0;
+        end = m[2] ? parseInt(m[2], 10) : size - 1;
+      }
+      if (isNaN(start) || start < 0) start = 0;
+      if (isNaN(end) || end >= size) end = size - 1;
+      if (start > end) {
+        return new Response(null, { status: 416, headers: { 'content-range': 'bytes */' + size, 'accept-ranges': 'bytes' } });
+      }
+    }
+  }
+  const headers = {
+    'content-type': man.type || 'video/mp4',
+    'content-length': String(end - start + 1),
+    'accept-ranges': 'bytes'
+  };
+  if (ranged) headers['content-range'] = 'bytes ' + start + '-' + end + '/' + size;
+  if (head) return new Response(null, { status: ranged ? 206 : 200, headers });
+  const first = Math.floor(start / man.chunk);
+  const last = Math.floor(end / man.chunk);
+  const parts = [];
+  for (let i = first; i <= last; i++) {
+    const r = await cache.match(chunkKey(man.url || url.href, i));
+    if (!r) return null;
+    parts.push(await r.blob());
+  }
+  const whole = parts.length === 1 ? parts[0] : new Blob(parts);
+  const offset = start - first * man.chunk;
+  const body = whole.slice(offset, offset + (end - start + 1));
+  return new Response(body, { status: ranged ? 206 : 200, headers });
+}
+
+/* ---------------- the pack ---------------- */
+
+let packInFlight = null;
+
+/* One step of the pack: photos first, then the video. The build key is remembered only when
+   everything is stored, so an interrupted or partial run is retried on the next launch, and a
+   new build packs its own new assets. Each step is short enough to survive being cut off. */
+async function packStepBody(reason, photoBudget, mediaBudget) {
+  const meta = await readMeta();
+  const buildKey = meta.active || '';
+  if (!buildKey) return { skipped: 'no build' };
+  if (meta.packBuild === buildKey) return { done: true, build: buildKey, already: true };
+  const photos = await packPhotos(typeof photoBudget === 'number' ? photoBudget : PHOTO_BUDGET_MS);
+  let media = { complete: false, skipped: true };
+  if (photos.remaining === 0) {
+    media = await packMedia(typeof mediaBudget === 'number' ? mediaBudget : MEDIA_BUDGET_MS);
+  }
+  const after = await readMeta();
+  const complete = photos.complete && media.complete;
+  if (complete && after.active === buildKey) {
+    await writeMeta({ packBuild: buildKey, packAt: Date.now() });
+    await notify({ type: 'AFRICA_PACK_DONE', build: buildKey, reason: reason || 'auto', photos, media });
+    return { done: true, build: buildKey, photos, media };
+  }
+  await notify({ type: 'AFRICA_PACK_INCOMPLETE', build: buildKey, reason: reason || 'auto', photos, media });
+  return { done: false, build: buildKey, photos, media };
+}
+
+/* only one step runs at a time: a second caller waits and is told to come back, so two drivers
+   never download the same pieces at once */
+function runPackStep(reason, photoBudget, mediaBudget) {
+  if (packInFlight) return packInFlight.then(() => ({ busy: true }), () => ({ busy: true }));
+  packInFlight = packStepBody(reason, photoBudget, mediaBudget);
+  return packInFlight.then(
+    (r) => { packInFlight = null; return r; },
+    (e) => { packInFlight = null; throw e; }
+  );
+}
+
+async function packState() {
+  const meta = await readMeta();
+  const list = await photoSources();
+  const rc = await caches.open(RUNTIME);
+  let stored = 0;
+  for (const item of list) { if (await rc.match(item.url)) stored++; }
+  const urls = await mediaSources();
+  let media = { complete: true, size: 0, chunks: 0, stored: 0, files: 0 };
+  if (urls.length) {
+    const files = await readManifests();
+    const st = [];
+    for (const u of urls) st.push(await fileState(u, files));
+    media = {
+      files: urls.length,
+      complete: st.every((x) => x.complete),
+      size: st.reduce((n, x) => n + (x.size || 0), 0),
+      chunks: st.reduce((n, x) => n + (x.chunks || 0), 0),
+      stored: st.reduce((n, x) => n + (x.stored || 0), 0)
+    };
+  }
+  return {
+    type: 'AFRICA_PACK_STATE_RESULT',
+    build: meta.active,
+    packBuild: meta.packBuild || null,
+    packed: meta.packBuild === meta.active,
+    photos: { total: list.length, stored },
+    media
+  };
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const r = await checkForUpdate();
@@ -262,10 +607,13 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     const meta = await readMeta();
-    const keep = new Set([META_CACHE, RUNTIME, PREFIX + meta.active]);
+    const keep = new Set([META_CACHE, RUNTIME, PREFIX + meta.active, MEDIA]);
     const keys = await caches.keys();
     await Promise.all(keys.filter((k) => !keep.has(k)).map((k) => caches.delete(k)));
     await self.clients.claim();
+    /* first activation makes a start on the pack even if no page drives it yet; the step is
+       bounded and resumable, so being cut off here costs nothing */
+    try { await runPackStep('activate', ACTIVATE_BUDGET_MS, ACTIVATE_BUDGET_MS); } catch (e) {}
   })());
 });
 
@@ -288,17 +636,47 @@ self.addEventListener('message', (event) => {
     })());
     return;
   }
+  if (data.type === 'AFRICA_PACK_STEP' || data.type === 'AFRICA_ENSURE_PACK') {
+    event.waitUntil((async () => {
+      let res = null;
+      try { res = await runPackStep(data.type === 'AFRICA_ENSURE_PACK' ? 'ensure' : 'page'); } catch (e) { res = { error: String(e && e.message || e) }; }
+      if (event.source && res) { try { event.source.postMessage({ type: 'AFRICA_PACK_RESULT', result: res }); } catch (e) {} }
+    })());
+    return;
+  }
+  if (data.type === 'AFRICA_PACK_STATE') {
+    event.waitUntil((async () => {
+      const st = await packState();
+      if (event.source) event.source.postMessage(st);
+    })());
+    return;
+  }
   if (data.type === 'AFRICA_CACHE_PHOTOS') {
-    event.waitUntil(cacheAllPhotos());
+    event.waitUntil(runPackStep('manual'));
+    return;
+  }
+  if (data.type === 'AFRICA_CACHE_MEDIA') {
+    event.waitUntil(packMedia(MEDIA_BUDGET_MS));
   }
 });
 
 self.addEventListener('fetch', (event) => {
   const req = event.request;
-  if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-  if (/\.(mp4|webm|m4v)$/i.test(url.pathname)) return;
+  if (/\.(mp4|webm|m4v)$/i.test(url.pathname)) {
+    if (req.method !== 'GET' && req.method !== 'HEAD') return;
+    event.respondWith((async () => {
+      try {
+        const m = await serveMedia(req, url);
+        if (m) return m;
+      } catch (e) {}
+      if (req.method === 'HEAD') return fetch(req);
+      return fetch(req);
+    })());
+    return;
+  }
+  if (req.method !== 'GET') return;
 
   if (req.mode === 'navigate') {
     /* fast first: answer the launch from the saved copy straight away, so opening the app never
