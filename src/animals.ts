@@ -2960,7 +2960,8 @@ const raw:Omit<Animal,'photo'>[]=[
 "lic": "CC BY-SA 4.0",
 "artist": "Charles J. Sharp",
 "file": "Nyala_(Tragelaphus_angasii)_male_Maputo.jpg",
-"wiki": "Nyala"
+"wiki": "Nyala",
+"hunt": { "v": "AL72zpO3AcI", "y": "2025", "c": "Side by Side Safaris" }
 },
 {
 "iucn": "NT",
