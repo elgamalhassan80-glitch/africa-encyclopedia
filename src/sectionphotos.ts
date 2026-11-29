@@ -1,4 +1,24 @@
 // Section photo groups from the final imagery manifests (2026-11-29). Captions describe only what the manifest/source states; nothing here is a claim of completeness.
+import sp282 from './photos/sp-282.jpg';
+import sp283 from './photos/sp-283.jpg';
+import sp284 from './photos/sp-284.jpg';
+import sp285 from './photos/sp-285.jpg';
+import sp286 from './photos/sp-286.jpg';
+import sp287 from './photos/sp-287.jpg';
+import sp288 from './photos/sp-288.jpg';
+import sp289 from './photos/sp-289.jpg';
+import sp290 from './photos/sp-290.jpg';
+import sp291 from './photos/sp-291.jpg';
+import sp292 from './photos/sp-292.jpg';
+import sp293 from './photos/sp-293.jpg';
+import sp294 from './photos/sp-294.jpg';
+import sp295 from './photos/sp-295.jpg';
+import sp296 from './photos/sp-296.jpg';
+import sp297 from './photos/sp-297.jpg';
+import sp298 from './photos/sp-298.jpg';
+import sp299 from './photos/sp-299.jpg';
+import sp300 from './photos/sp-300.jpg';
+import sp301 from './photos/sp-301.jpg';
 import sp272 from './photos/sp-272.jpg';
 import sp273 from './photos/sp-273.jpg';
 import sp274 from './photos/sp-274.jpg';
@@ -297,7 +317,13 @@ export const sectionPhotos: Record<string, { heading: string; items: SectionPhot
     { id: 11, img: sp11, note: "جبال الأطلس: وادي دادس بالمغرب", credit: "Bikerhiker75 · CC BY-SA 4.0", file: "Gorges du Dadés Atlas Mountains Morocco 2.jpg" },
     { id: 12, img: sp12, note: "حمير وحشية (زيبرا بورشل) واقفة في مياه ضحلة بدلتا أوكافانغو: صورة جوية للحيوانات وليست نظرة عامة على المنظر الطبيعي", credit: "Diego Delso · CC BY-SA 4.0", file: "Cebras de Burchell (Equus quagga burchellii), vista aérea del delta del Okavango, Botsuana, 2018-08-01, DD 30.jpg" },
     { id: 14, img: sp14, note: "بحيرات الوادي المتصدع من القمر الصناعي (ناسا)", credit: "SeaWiFS Project, NASA/Goddard Space Flight Center, and ORBIM · Public domain", file: "NASA - Visible Earth, Lakes of the African Rift Valley.jpg", contain: true },
-    { id: 15, img: sp15, note: "بحيرة ناصر من المدار (ناسا)", credit: "NASA Johnson Space Center · Public domain", file: "Lake Nasser in southern Egypt (iss069e004011).jpg", contain: true }
+    { id: 15, img: sp15, note: "بحيرة ناصر من المدار (ناسا)", credit: "NASA Johnson Space Center · Public domain", file: "Lake Nasser in southern Egypt (iss069e004011).jpg", contain: true },
+    { id: 282, img: sp282, note: "تكوينات صخرية وحقول في متنزه إيسالو الوطني بمدغشقر", credit: "Bernard Gagnon · CC BY-SA 3.0", file: "Isalo National Park 01.jpg" },
+    { id: 283, img: sp283, note: "بركان كارثالا في جزيرة غراند كومور بجزر القمر فوق السحاب", credit: "David Stanley from Nanaimo, Canada · CC BY 2.0", file: "Mount Karthala (11000398163).jpg" },
+    { id: 284, img: sp284, note: "صخور غرانيت على ساحل جزيرة كوريز بسيشل", credit: "NorbertNagel · CC BY-SA 4.0", file: "Granite rocks on the coast of Curieuse Island - Seychelles - 03.jpg" },
+    { id: 285, img: sp285, note: "جبل لو مورن برابان من البحر في موريشيوس", credit: "Benoît Prieur · CC0", file: "Le Morne Brabant depuis l'océan.jpg" },
+    { id: 286, img: sp286, note: "خليج مينديلو ومدينته من حصن فورتيم في جزيرة ساو فيسنتي بالرأس الأخضر", credit: "Manuel de Sousa · CC BY-SA 3.0", file: "Mindelo (S Vicente, Cabo Verde).JPG" },
+    { id: 287, img: sp287, note: "ميناء ستون تاون في زنجبار بتنزانيا", credit: "Diego Delso · CC BY-SA 4.0", file: "Puerto de Stone Town, Zanzíbar, Tanzania, 2024-05-31, DD 01.jpg" }
   ] },
   climate: { heading: "صور المناخ وإزالة الغابات والجفاف", items: [
     { id: 134, img: sp134, note: "تدمير الغابة الشوكية في مدغشقر", credit: "Maky (Alex Dunkel) · CC BY-SA 3.0", file: "Madagascar spiny forest destruction 001.jpg" },
@@ -309,7 +335,9 @@ export const sectionPhotos: Record<string, { heading: string; items: SectionPhot
     { id: 140, img: sp140, note: "منظر من منطقة الساحل في موسم الجفاف", credit: "Adam Jones, Ph.D. · CC BY-SA 3.0", file: "Sahel Scene - Dori - Sahel Region - Burkina Faso.jpg" },
     { id: 141, img: sp141, note: "بقايا بحيرة تشاد 2024 (مودس)", credit: "MODIS Land Rapid Response Team, NASA GSF · Public domain", file: "Lake Chad (MODIS 2024-03-03).jpg", contain: true },
     { id: 142, img: sp142, note: "بحيرة تشاد وسط الغبار 2021 (مودس)", credit: "MODIS Land Rapid Response Team, NASA GSF · Public domain", file: "Lake Chad surrounded by Dust (MODIS 2021-12-05).jpg", contain: true },
-    { id: 143, img: sp143, note: "عواصف الغبار من منخفض بودلي (مودس)", credit: "Jeff Schmaltz, MODIS Land Rapid Response · Public domain", file: "Dust storms from Bodélé Depression, Chad (MODIS 2017-12-29).jpg", contain: true }
+    { id: 143, img: sp143, note: "عواصف الغبار من منخفض بودلي (مودس)", credit: "Jeff Schmaltz, MODIS Land Rapid Response · Public domain", file: "Dust storms from Bodélé Depression, Chad (MODIS 2017-12-29).jpg", contain: true },
+    { id: 300, img: sp300, note: "نهر فورتڤانگلر الجليدي قرب قمة كليمنجارو", credit: "User:Chris 73 · CC BY-SA 3.0", file: "Furtwanler Glacier Mt. Kilimanjaro.JPG" },
+    { id: 301, img: sp301, note: "الإعصار إيداي فوق قناة موزمبيق (صورة موديس، 11 مارس 2019)", credit: "MODIS Land Rapid Response Team, NASA GSFC · Public domain", file: "Tropical Cyclone Idai (MODIS 2019-03-13).jpg", contain: true }
   ] },
   plants: { heading: "صور النباتات والمحاصيل", items: [
     { id: 16, img: sp16, note: "زهرة الباوباب", credit: "Marco Schmidt · CC BY-SA 3.0", file: "Adansonia digitata MS 6682.JPG" },
@@ -539,7 +567,12 @@ export const sectionPhotos: Record<string, { heading: string; items: SectionPhot
     { id: 172, img: sp172, note: "قطار أديس أبابا الخفيف", credit: "Turtlewong · CC0", file: "Addis Ababa Light Rail vehicle, March 2015.jpg" },
     { id: 173, img: sp173, note: "قطار «مادراكا إكسبريس» للسكة الحديدية القياسية في كينيا", credit: "Erasmus Kamugisha · CC BY-SA 4.0", file: "New SGR train Nairobi.jpg" },
     { id: 174, img: sp174, note: "قاطرة DF8B للسكة الحديدية القياسية الكينية", credit: "Erasmus Kamugisha · CC BY-SA 4.0", file: "Kenya Railways DF8B locomotive on the new SGR line, 06-06-2017.jpg" },
-    { id: 175, img: sp175, note: "محطة سكة حديد إلورين بنيجيريا", credit: "Timmylegend · CC BY-SA 4.0", file: "Railway tracks at Ilorin train station.jpg" }
+    { id: 175, img: sp175, note: "محطة سكة حديد إلورين بنيجيريا", credit: "Timmylegend · CC BY-SA 4.0", file: "Railway tracks at Ilorin train station.jpg" },
+    { id: 288, img: sp288, note: "سفن تنتظر العبور عند مدخل قناة السويس في بورسعيد", credit: "Vyacheslav Argenberg · CC BY 4.0", file: "Port Said, Egypt, Suez Canal opening.jpg" },
+    { id: 289, img: sp289, note: "منظر لميناء الإسكندرية سنة 1905 من على ظهر باخرة (صورة أرشيفية، لا حالة الميناء اليوم)", credit: "Archivio fotografico (Commons) · CC0", file: "Alexandria, Landscape, 1905, photo 1 of 2 - Archivio fotografico Museo Egizio, Turin - CEFB, Como F 047.jpg" },
+    { id: 290, img: sp290, note: "رافعات الحاويات في ميناء لومي بتوغو (مصوّرة من خلف زجاج نافذة بحسب وصف الملف)", credit: "Adoscam · CC0", file: "Port de Lomé 01.jpg" },
+    { id: 291, img: sp291, note: "ميناء لوبيتو في أنغولا", credit: "David Stanley from Nanaimo, Canada · CC BY 2.0", file: "Porto do Lobito - Angola 2015.jpg" },
+    { id: 292, img: sp292, note: "محطة الحاويات في ميناء جيبوتي (الملف يسمّي ميناء جيبوتي ولا يحدد رصيف دوراليه)", credit: "Skilla1st · CC BY-SA 4.0", file: "The container terminal at the Port of Djibouti.jpg" }
   ] },
   egypt: { heading: "صور من مصر", items: [
     { id: 186, img: sp186, note: "حديقة حيوان الجيزة: مبنى المدخل تظهر خلفه أبراج سكنية", credit: "Hatem Moushir · CC BY-SA 3.0", file: "Giza Zoo by Hatem Moushir 35.JPG" },
@@ -611,6 +644,15 @@ export const sectionPhotos: Record<string, { heading: string; items: SectionPhot
     { id: 234, img: sp234, note: "رسالة من منليك الثاني بالأمهرية (الخط الإثيوبي)، وثيقة تاريخية", credit: "Ménélik II roi du Choa · Public domain", file: "Lettre de Ménélik II à Rimbaud.jpg" },
     { id: 235, img: sp235, note: "خريطة توزيع الأسرة اللغوية الأفروآسيوية (تصنيف واحد من عدة تصنيفات؛ يُرجع إلى مصدرها)", credit: "Anak 1 · CC BY-SA 3.0", file: "Afroasiatic-en.png", contain: true },
     { id: 236, img: sp236, note: "خريطة نطاقات اللغات البانتوية (تصنيف فيليبسون، مخطط علمي واحد من عدة مخططات)", credit: " · Public domain", file: "Bantu Phillipson.png", contain: true },
-    { id: 237, img: sp237, note: "جدول أبجدية التيفيناغ (خط الأمازيغ)", credit: "User:Kwamikagami · Public domain", file: "Tifinagh abjad.png", contain: true }
+    { id: 237, img: sp237, note: "جدول أبجدية التيفيناغ (خط الأمازيغ)", credit: "User:Kwamikagami · Public domain", file: "Tifinagh abjad.png", contain: true },
+    { id: 297, img: sp297, note: "جدول يقارن التقويم المصري القديم (بأسماء أشهره المعروفة مثل Thoth وPaophi) بالروماني واليولياني والعبري والهجري؛ الجدول بالإسبانية وتواريخ البدء فيه كما كتبها مؤلفه", credit: "Fernando de Gorocica · CC BY-SA 3.0", file: "Calendarios Egipcio, Juliano, Gregoriano, Hebreo y Musulmán.png", contain: true },
+    { id: 298, img: sp298, note: "صلاة عيد الفطر في ساحة جامعة سوميت بأوفا بنيجيريا (2026)", credit: "Kossy2020 · CC BY-SA 4.0", file: "Eid al fitr 2026 prayer at Summit university praying ground, Offa, Nigeria 11.jpg" },
+    { id: 299, img: sp299, note: "احتفال رأس السنة الأمازيغية (ينيير) في تليغمّة بالجزائر: عازفون بلباس تقليدي (2023)", credit: "Rachid Hamatou · CC BY-SA 4.0", file: "Amazigh New Year, Yennayer Teleghma19.jpg" }
+  ] },
+  religions: { heading: "صور أديان وشعائر في أفريقيا (مشاهد بعينها، لا تمثل كل ممارسي دين)", items: [
+    { id: 293, img: sp293, note: "كهنة يحملون التابوت في احتفال التمكات بغوندار بإثيوبيا", credit: "Jialiang Gao www.peace-on-earth.org · CC BY-SA 3.0", file: "Timket Ceremony Gondar Ethio.jpg" },
+    { id: 294, img: sp294, note: "الجامع الكبير في كانو بنيجيريا", credit: "Usmanmaifada · CC0", file: "The Kano Central Mosque.jpg" },
+    { id: 295, img: sp295, note: "أتباع إله النار «زو» في مهرجان الفودون بأوييدا ببنين، يناير 2022", credit: "Justin ABADJAYE · CC BY-SA 4.0", file: "ZO Vodun.jpg" },
+    { id: 296, img: sp296, note: "صلاة في المغال الكبير بالطوبة بالسنغال (2020)", credit: "Malickdieye38 · CC BY-SA 4.0", file: "Magal touba.jpg" }
   ] },
 };

@@ -345,6 +345,7 @@ function Religions() {
         </figure>)}</div>
         <Caption>خمس صور لمواقع قائمة يزورها الناس اليوم: كنيستان (إثيوبيا ومصر)، ومسجدان (مالي وتونس)، وموقع مقدس لديانة تقليدية (نيجيريا). ليست تغطية لكل ديانات القارة ومواقعها.</Caption>
         <EntryList items={rels} />
+        <SectionPhotos k="religions" />
     </Group>;
 }
 
