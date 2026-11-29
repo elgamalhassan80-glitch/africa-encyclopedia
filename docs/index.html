@@ -113,6 +113,8 @@
    - السحب لأسفل من أعلى الصفحة يعيد تحميلها مثل المتصفح، ويشتغل من غير نت. */
 (function () {
   if (!('serviceWorker' in navigator)) return;
+  /* تسجيل عامل الخدمة — بدونه التثبيت الجديد يفقد الأوفلاين والتحديث التلقائي */
+  try { window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js').catch(function () {}); }); } catch (e) {}
   var KEY = 'africa_offline_state';
   var inApp = /AfricaEncyclopediaApp/.test(navigator.userAgent);
   var state = read();
