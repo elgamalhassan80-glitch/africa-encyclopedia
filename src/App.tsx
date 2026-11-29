@@ -38,6 +38,7 @@ import { naturePhotos } from './naturephotos';
 import { huntPhotos } from './huntphotos';
 import { slaveryPhotos } from './slaveryphotos';
 import { peoplesPhotos } from './peoplesphotos';
+import { civPhotos } from './civphotos';
 import { riversIntro, riversNote, riverLinks, gerdFacts, sides, timeline, scenarios, basins } from './rivers';
 import { amphibians, birds, fish, insects, mammals, others, regions, reptiles, Order } from './data';
 import { egyptIntro, egyptRefs, egyptGroups, egyptPhotos } from './egypt';
@@ -359,6 +360,12 @@ function Peoples() {
 function Civs() {
     return <Group label="من النيل إلى زيمبابوي" heading="الحضارات والممالك">
         <Paragraph>أمثلة بارزة مرتبة تقريبًا حسب القدم. التواريخ تقريبية وتختلف بين المراجع.</Paragraph>
+        <Heading sub="Sites, documents and artifacts">صور من ست حضارات: مواقع ووثيقة وقطعة أصلية</Heading>
+        <div className="cp-grid">{civPhotos.map(p => <figure className="cp-fig" key={p.file}>
+            <img src={p.img} alt={p.note} loading="lazy" />
+            <figcaption><span>{p.note}</span><small>صورة: {p.credit} · <TextLink href={'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(p.file)}>المصدر</TextLink></small></figcaption>
+        </figure>)}</div>
+        <Caption>ست صور مخصصة لست من الحضارات المذكورة: مواقع أثرية مصورة حديثًا، ووثيقة تاريخية (أطلس 1375)، وقطعة برونزية أصلية محفوظة بمتحف. لا تغطي بقية الحضارات في القائمة بعد.</Caption>
         <EntryList items={civs} />
     </Group>;
 }
