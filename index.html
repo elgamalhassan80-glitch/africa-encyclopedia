@@ -4,13 +4,15 @@
 <meta property="og:title" content="موسوعة أفريقيا"><meta property="og:type" content="website"><meta property="og:image" content="https://elgamalhassan80-glitch.github.io/africa-encyclopedia/og.jpg"><meta property="og:description" content="موسوعة عن أفريقيا: الحيوانات والشعوب والجغرافيا والتاريخ"><meta name="twitter:card" content="summary_large_image"></head>
 <body>
 <style id="africa-splash-css">
-  #africa-splash{position:fixed;inset:0;pointer-events:none;z-index:2147483002;background:#0a2a1c;color:#fbf0d6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;}
-  #africa-splash .as-title{font-size:22px;font-weight:700;color:#e8b540;letter-spacing:0}
-  #africa-splash .as-sub{font-size:13px;color:#fbf0d6;opacity:.85}
-  #africa-splash .as-row{display:flex;gap:10px;direction:rtl;margin-top:6px}
-  #africa-splash .as-cell{width:60px;display:flex;flex-direction:column;align-items:center;gap:6px}
-  #africa-splash .as-img{width:60px;height:60px;border-radius:50%;background:#123c29;border:2px solid #e8b540;object-fit:cover;display:block}
-  #africa-splash .as-name{font-size:10px;line-height:1.2;color:#fbf0d6;text-align:center;opacity:.9}
+  #africa-splash{position:fixed;inset:0;pointer-events:none;z-index:2147483002;background:#0a2a1c;color:#fbf0d6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-family:system-ui,"Segoe UI",Tahoma,sans-serif}
+  #africa-splash .as-title{font-size:22px;font-weight:700;color:#e8b540}
+  #africa-splash .as-sub{font-size:13px;opacity:.85;margin-bottom:4px}
+  #africa-splash .as-grid{display:grid;grid-template-columns:88px 108px 88px;grid-template-rows:88px 108px 88px;gap:14px;direction:rtl}
+  #africa-splash .as-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+  #africa-splash .as-img{width:66px;height:66px;border-radius:50%;background:#123c29;border:2px solid #e8b540;object-fit:cover;display:block}
+  #africa-splash .as-cell.as-lion .as-img{width:96px;height:96px;border-width:3px}
+  #africa-splash .as-name{font-size:10px;line-height:1.15;text-align:center;opacity:.9}
+  #africa-splash .as-cell.as-lion .as-name{font-size:12px;color:#e8b540;font-weight:700}
   #africa-splash .as-line{position:absolute;bottom:0;left:0;right:0;height:3px;background:rgba(232,181,64,.18);overflow:hidden}
   #africa-splash .as-line i{position:absolute;top:0;height:100%;width:38%;background:#e8b540;animation:as-slide 1.15s ease-in-out infinite}
   @keyframes as-slide{0%{right:100%}50%{right:31%}100%{right:-38%}}
@@ -19,17 +21,21 @@
 <div id="africa-splash" dir="rtl" role="status" aria-label="جاري فتح الموسوعة">
   <div class="as-title">موسوعة أفريقيا</div>
   <div class="as-sub">الخمسة الكبار</div>
-  <div class="as-row">
-    <div class="as-cell"><img class="as-img" alt="" src="__AS_LION__"><span class="as-name">الأسد</span></div>
-    <div class="as-cell"><img class="as-img" alt="" src="__AS_LEOPARD__"><span class="as-name">النمر الأفريقي</span></div>
-    <div class="as-cell"><img class="as-img" alt="" src="__AS_ELEPHANT__"><span class="as-name">الفيل</span></div>
-    <div class="as-cell"><img class="as-img" alt="" src="__AS_BUFFALO__"><span class="as-name">الجاموس</span></div>
-    <div class="as-cell"><img class="as-img" alt="" src="__AS_RHINO__"><span class="as-name">وحيد القرن</span></div>
+  <div class="as-grid">
+    <div class="as-cell"><img class="as-img" alt="" src="./assets/african-bush-elephant-DTt6PIq2.jpg"><span class="as-name">الفيل</span></div>
+    <div class="as-cell"></div>
+    <div class="as-cell"><img class="as-img" alt="" src="./assets/leopard-DkeB_1EN.jpg"><span class="as-name">النمر الأفريقي</span></div>
+    <div class="as-cell"></div>
+    <div class="as-cell as-lion"><img class="as-img" alt="" src="./assets/lion-cQ3_oXPy.jpg"><span class="as-name">الأسد</span></div>
+    <div class="as-cell"></div>
+    <div class="as-cell"><img class="as-img" alt="" src="./assets/white-rhinoceros-MuXTcoR2.jpg"><span class="as-name">وحيد القرن</span></div>
+    <div class="as-cell"></div>
+    <div class="as-cell"><img class="as-img" alt="" src="./assets/african-buffalo-1oJPn8DV.jpg"><span class="as-name">الجاموس</span></div>
   </div>
   <div class="as-line"><i></i></div>
 </div>
 <script>
-/* شاشة البداية: تفضل ظاهرة لحد ما التطبيق يرسم أول محتوى، وبعدها تختفي فورًا — مفيش انتظار مصطنع */
+/* شاشة البداية: تغطي الصفحة بلون غامق سادة، وتختفي فورًا أول ما التطبيق يرسم محتواه — مفيش انتظار مصطنع */
 (function () {
   var sp = document.getElementById('africa-splash');
   if (!sp) return;
@@ -57,6 +63,7 @@
 })();
 </script>
 
+
 <div id="google_translate_element" class="gt-hidden" dir="ltr"></div><div id="lang-menu" class="lang-menu notranslate" translate="no" dir="ltr"><button id="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lang-panel"><span class="lang-ico" aria-hidden="true">A/ع</span><span id="lang-cur">العربية</span></button><ul id="lang-panel" role="menu" hidden></ul></div><div id="root"></div><script type="module" src="/src/main.tsx"></script><script>(function(){var L=[["ar","العربية","Arabic"],["en","English","الإنجليزية"],["fr","Français","الفرنسية"],["es","Español","الإسبانية"],["pt","Português","البرتغالية"],["de","Deutsch","الألمانية"],["it","Italiano","الإيطالية"],["tr","Türkçe","التركية"],["ru","Русский","الروسية"],["zh-CN","中文","الصينية"],["sw","Kiswahili","السواحيلية"],["ha","Hausa","الهوسا"],["am","አማርኛ","الأمهرية"]];
 function cur(){var m=document.cookie.match(/googtrans=\/ar\/([^;]+)/);return m?decodeURIComponent(m[1]):"ar"}
 function clr(){var d=location.hostname,x="googtrans=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/";document.cookie=x;document.cookie=x+";domain="+d;document.cookie=x+";domain=."+d}
@@ -69,7 +76,7 @@ document.addEventListener("click",function(e){if(!document.getElementById("lang-
 document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
 render(cur());
 window.googleTranslateElementInit=function(){new google.translate.TranslateElement({pageLanguage:"ar",includedLanguages:"en,fr,es,de,pt,it,tr,ru,zh-CN,sw,ha,am"},"google_translate_element")};})()</script><script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script><script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(){})})}</script><script>
-/* build 2026-11-29T02:24 */
+/* build 2026-11-29T02:29 */
 /* موسوعة أفريقيا — الحفظ على الجهاز، التحديثات، السحب للتحديث.
    - يعرض آخر تحديث ناجح داخل التطبيق.
    - يخبر المستخدم عند تحديث المحتوى أو فشل التحديث (النسخة المحفوظة تفضل شغالة).
@@ -96,6 +103,20 @@ window.googleTranslateElementInit=function(){new google.translate.TranslateEleme
     } catch (e) { return ''; }
   }
   function mb(bytes) { return Math.round((bytes || 0) / 1048576); }
+  function startAuto() {
+    var ask = function () {
+      var w = navigator.serviceWorker.controller;
+      if (w) w.postMessage({ type: 'AFRICA_REFRESH' });
+    };
+    setTimeout(ask, 900);
+    setInterval(function () { if (!document.hidden) ask(); }, 90000);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) ask(); });
+  }
+  function restoreScroll() {
+    var y = 0;
+    try { y = Number(sessionStorage.getItem('africa_scroll') || 0); sessionStorage.removeItem('africa_scroll'); } catch (e) {}
+    if (y > 0) setTimeout(function () { try { window.scrollTo(0, y); } catch (e) {} }, 350);
+  }
   function earlyLaunch() {
     try { return performance.now() < 6000; } catch (e) { return false; }
   }
@@ -224,6 +245,7 @@ window.googleTranslateElementInit=function(){new google.translate.TranslateEleme
     ptr.box.appendChild(ptr.spin);
     ptr.label = el('span', '', 'اسحب للتحديث');
     ptr.box.appendChild(ptr.label);
+    ptr.box.id = 'africa-ptr';
     document.body.appendChild(ptr.box);
     return ptr.box;
   }
@@ -409,12 +431,11 @@ window.googleTranslateElementInit=function(){new google.translate.TranslateEleme
       save(Object.assign({}, state, { updatedAt: d.at }));
       /* فتح التطبيق بيبدأ من النسخة المحفوظة على طول؛ لو فيه نسخة أحدث وصلت في أول ثواني الفتح
          بنعيد التحميل مرة واحدة بس عشان المستخدم يشوف الجديد من غير ما يعمل حاجة */
-      var atTop = true;
-      try { atTop = window.scrollY < 40; } catch (e) {}
-      if (!d.first && atTop && earlyLaunch() && !reloadedOnce()) {
+      if (!d.first && !reloadedOnce()) {
         markReload();
+        try { sessionStorage.setItem('africa_scroll', String(window.scrollY || 0)); } catch (e) {}
         try { localStorage.setItem(KEY, JSON.stringify(Object.assign({}, state, { pending: 'تم تنزيل نسخة أحدث — بنعيد التحميل' }))); } catch (e) {}
-        setTimeout(function () { location.reload(); }, 300);
+        setTimeout(function () { location.reload(); }, 350);
         return;
       }
       toast(d.first ? 'تم حفظ الموسوعة على جهازك — تقدر تقراها من غير إنترنت' : 'تم تنزيل تحديث جديد — اسحب لأسفل أو اقفل التطبيق وافتحه عشان يظهر');
@@ -443,7 +464,10 @@ window.googleTranslateElementInit=function(){new google.translate.TranslateEleme
       setTimeout(function () { toast(msg, 6000); }, 400);
     }
     render();
-    initPull();
+    var stale = document.getElementById('africa-ptr');
+    if (stale && stale.parentNode) stale.parentNode.removeChild(stale);
+    restoreScroll();
+    startAuto();
     if (!requestBigFive()) {
       try { navigator.serviceWorker.addEventListener('controllerchange', function () { requestBigFive(); }); } catch (e) {}
     }
