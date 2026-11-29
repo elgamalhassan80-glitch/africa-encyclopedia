@@ -51,6 +51,7 @@ import flagRWA from './flags/RWA.png';
 import flagTZA from './flags/TZA.png';
 import flagUGA from './flags/UGA.png';
 import flagZMB from './flags/ZMB.png';
+import flagMUS from './flags/MUS.png';
 
 /* ---------- أنواع البيانات ---------- */
 type Status = 'member' | 'disputed' | 'selfdeclared';
@@ -808,6 +809,19 @@ export const atlasCountries: AtlasCountry[] = [
         politics: "أُعلن فوز هاكيندي هيشيليما في 18 أغسطس 2026 بنحو 60% مقابل نحو 38% لمنافسه براين موندوبيلي، بعد انتخابات توقف فيها فرز الأصوات مؤقتًا بسبب أعمال عنف واحتُجز 11 من مسؤولي المعارضة في مداهمة ليلية (AP، 18 أغسطس 2026)، وأدى اليمين لولاية ثانية في 1 سبتمبر 2026 (AP).", military: "الإنفاق العسكري 1.3% من الناتج المحلي سنة 2025 (البنك الدولي).",
         borders: "حدود مع الكونغو الديمقراطية وتنزانيا وملاوي وموزمبيق وزيمبابوي وبوتسوانا وناميبيا وأنغولا.",
         sources: [{ label: "AP (18 أغسطس 2026): إعلان الفوز", href: "https://apnews.com/article/zambia-election-hichilema-victory-562c0ee56653c8dc835af7556c913aab" }, { label: "AP (1 سبتمبر 2026): أداء اليمين لولاية ثانية", href: "https://apnews.com/article/zambia-president-hichilema-sworn-second-term-election-46980a97a67477f92f15a0c48ff3547b" }, { label: "Wikipedia: Zambia", href: "https://en.wikipedia.org/wiki/Zambia" }, { label: "البنك الدولي: الدخل القومي الإجمالي (طريقة أطلس)", href: "https://data.worldbank.org/indicator/NY.GNP.ATLS.CD" }],
+    },
+    {
+        iso: 'MUS', ar: "موريشيوس", en: "Mauritius", region: 'E', status: 'member', flag: flagMUS,
+        capital: "بورت لويس", capitalCoord: [57.5042, -20.1644],
+        independence: { label: "الاستقلال عن بريطانيا", date: "12 مارس 1968" },
+        currency: "روبية موريشيوسية (MUR)", languages: "الإنجليزية (رسمية) والكريول الموريشيوسي والفرنسية",
+        offices: [{ title: "رئيس الجمهورية", name: "دارامبير غوكول" }, { title: "رئيس الوزراء", name: "نافين رامغولام" }],
+        gov: "جمهورية برلمانية",
+        gni: { year: 2025, value: 17464550912.80 }, gniPc: { year: 2025, value: 14040 }, gdp: { year: 2025, value: 16157804491.76 }, mil: { year: 2025, value: 0.15 },
+        known: "قصب السكر والسياحة والخدمات المالية؛ رودريغيز وأغاليغا ضمن الجمهورية.",
+        politics: "تطالب موريشيوس بريطانيا باستكمال نقل سيادة أرخبيل تشاغوس، وأعلن رئيس الوزراء في قمة الكومنولث (CHOGM) في نوفمبر 2026 أنه دفع الملف قدمًا (حكومة موريشيوس، 5 نوفمبر 2026).", military: "الإنفاق العسكري 0.15% من الناتج المحلي سنة 2025 (البنك الدولي).",
+        borders: "جزر في المحيط الهندي، بلا حدود برية.",
+        sources: [{ label: "حكومة موريشيوس: بيان رئيس الوزراء عن تشاغوس (5 نوفمبر 2026)", href: "https://gisnews.govmu.org/GalleryFile/GetCommuniqueDocument?communiquesFileName=PMO+Communiqu%C3%A9+5.11.2026%281%29.pdf&newsId=2892" }, { label: "رئاسة الجمهورية: الرئيس دارامبير غوكول", href: "https://president.govmu.org/president/mission-vision/" }, { label: "البنك الدولي: الدخل القومي الإجمالي (طريقة أطلس)", href: "https://data.worldbank.org/indicator/NY.GNP.ATLS.CD" }],
     },
 ];
 
