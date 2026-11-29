@@ -167,6 +167,9 @@ window.googleTranslateElementInit=function(){new google.translate.TranslateEleme
   }
   function mb(bytes) { return Math.round((bytes || 0) / 1048576); }
   function startAuto() {
+    /* force the browser to re-check the worker itself (bypasses the 24h update cap),
+       so a new sw.js — and with it the newest build — reaches the device on every open */
+    try { navigator.serviceWorker.getRegistration().then(function (r) { if (r) r.update(); }); } catch (e) {}
     var ask = function () {
       var w = navigator.serviceWorker.controller;
       if (w) w.postMessage({ type: 'AFRICA_REFRESH' });

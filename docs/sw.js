@@ -913,7 +913,14 @@ self.addEventListener('fetch', (event) => {
       if (meta.active) {
         const cache = await caches.open(PREFIX + meta.active);
         const hit = (await cache.match(INDEX_URL)) || (await cache.match(req));
-        if (hit) return hit;
+        if (hit) {
+          /* self-heal: every navigation re-checks for a newer build in the background, so a page
+             too old to ask for updates still reaches the latest build after one reload */
+          event.waitUntil((async () => {
+            try { const r = await checkForUpdate(); if (r && r.updated) await notify({ type: 'AFRICA_UPDATED', at: r.updatedAt, first: r.first }); } catch (e) {}
+          })());
+          return hit;
+        }
       }
       try {
         return await fetch(new Request(req, { cache: 'reload' }));

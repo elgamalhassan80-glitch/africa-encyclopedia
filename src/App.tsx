@@ -1,4 +1,5 @@
 import React from 'react';
+declare const __BUILD_STAMP__: string;
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Callout, Caption, Closing, Facts, FileCard, Group, Header, NavLink, Paragraph, Photos, Route, Routes, Row, Rows, Heading, TextLink, RecommendationCard, RecommendationGrid } from '@instinct/files';
 import type { Animal } from './animals';
@@ -989,6 +990,6 @@ export function App() {
         <BottomNav />
         <BackToTop />
         <div className="fauna-band" aria-hidden="true" />
-        <Closing>أنواع كل مجموعة تقديرية وغير حصرية. بطاقات الحيوانات مراجعة على ويكيبيديا، وصورها من ويكيميديا كومنز بتراخيصها، وحدود الدول من Natural Earth. درجة الخطر تقدير عام وليست تصنيفًا رسميًا. راجع قوائم الاتحاد الدولي لحماية الطبيعة (IUCN) لحالة كل نوع، ومصادر أكاديمية أخرى ستُضاف في الدفعات التالية.</Closing>
+        <Closing>إصدار {new Date(__BUILD_STAMP__).toLocaleString('ar-EG',{day:'2-digit',month:'long',hour:'2-digit',minute:'2-digit'})} — أنواع كل مجموعة تقديرية وغير حصرية. بطاقات الحيوانات مراجعة على ويكيبيديا، وصورها من ويكيميديا كومنز بتراخيصها، وحدود الدول من Natural Earth. درجة الخطر تقدير عام وليست تصنيفًا رسميًا. راجع قوائم الاتحاد الدولي لحماية الطبيعة (IUCN) لحالة كل نوع، ومصادر أكاديمية أخرى ستُضاف في الدفعات التالية.</Closing>
     </FileCard>;
 }
