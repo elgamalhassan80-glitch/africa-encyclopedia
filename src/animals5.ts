@@ -19,6 +19,11 @@ import r367 from './photos/white-faced-whistling-duck.jpg';
 import r368 from './photos/brown-snake-eagle.jpg';
 import r369 from './photos/square-marked-toad.jpg';
 import r370 from './photos/knob-billed-duck.jpg';
+import r371 from './photos/mascarene-grass-frog.jpg';
+import r372 from './photos/white-barred-charaxes.jpg';
+import r373 from './photos/emperor-dragonfly.jpg';
+import r374 from './photos/nile-labeo.jpg';
+import r375 from './photos/spur-winged-lapwing.jpg';
 
 const raw:Animal2[]=[
 {
@@ -405,7 +410,102 @@ const raw:Animal2[]=[
  "artist": "Charles J. Sharp",
  "file": "knob-billed-duck.jpg",
  "wiki": "Knob-billed_duck"
+},{
+ "n": 371,
+ "g": "amphibians",
+ "ar": "ضفدع العشب المسكاريني",
+ "en": "Mascarene grass frog",
+ "lat": "Ptychadena mascareniensis",
+ "codes": "WCESM",
+ "dg": 0,
+ "iucn": "LC",
+ "cites": "",
+ "reg": "أفريقيا جنوب الصحراء من السنغال إلى إثيوبيا وجنوبًا إلى جنوب أفريقيا ومدغشقر، وأُدخل إلى جزر مسكارين",
+ "hab": "سافانا وأراضٍ عشبية قرب المياه والبرك المؤقتة",
+ "size": "نحو 4 إلى 6 سم",
+ "diet": "حشرات ولافقاريات صغيرة",
+ "note": "من أقوى الضفادع قفزًا بفضل قوائمه الخلفية الطويلة؛ يضع بيضه في مياه ضحلة مؤقتة بعد الأمطار.",
+ "lic": "CC BY-SA 4.0",
+ "artist": "Charles J. Sharp",
+ "file": "mascarene-grass-frog.jpg",
+ "wiki": "Ptychadena_mascareniensis"
+},{
+ "n": 372,
+ "g": "invertebrates",
+ "ar": "فراشة شاراكسيس بيضاء الأشرطة",
+ "en": "White-barred emperor",
+ "lat": "Charaxes brutus",
+ "codes": "WCES",
+ "dg": 0,
+ "iucn": "LC",
+ "cites": "",
+ "reg": "أفريقيا جنوب الصحراء من السنغال إلى السودان وإثيوبيا وجنوبًا إلى جنوب أفريقيا",
+ "hab": "غابات وأحراج وسافانا شجرية",
+ "size": "باع جناحيها 6 إلى 9 سم",
+ "diet": "اليرقات على أوراق أشجار متنوعة منها الغروية (Grewia)",
+ "note": "تنجذب البالغات إلى الفاكهة المتخمرة أكثر من الأزهار؛ شريطها الأبيض العريض يميزها عن قريناتها.",
+ "lic": "CC0",
+ "artist": "NSG group",
+ "file": "white-barred-charaxes.jpg",
+ "wiki": "Charaxes_brutus"
+},{
+ "n": 373,
+ "g": "invertebrates",
+ "ar": "اليعسوب الإمبراطور",
+ "en": "Emperor dragonfly",
+ "lat": "Anax imperator",
+ "codes": "NWCESM",
+ "dg": 0,
+ "iucn": "LC",
+ "cites": "",
+ "reg": "كل أقاليم أفريقيا ومدغشقر، ومعظم أوروبا وغرب آسيا ووسطها",
+ "hab": "برك وبحيرات وأنهار بطيئة ذات نباتات مائية",
+ "size": "طوله 7 إلى 8 سم وباع جناحيه نحو 10.5 سم",
+ "diet": "حشرات طائرة يصطادها في الجو، ويرقاته المائية تفترس اللافقاريات المائية",
+ "note": "بطن الذكر أزرق سماوي بخط ظهري أسود مميز؛ من كبار اليعاسيب وتوسع مداه شمالًا في أوروبا منذ التسعينيات.",
+ "lic": "CC BY 3.0",
+ "artist": "Quartl",
+ "file": "emperor-dragonfly.jpg",
+ "wiki": "Emperor_dragonfly"
+},{
+ "n": 374,
+ "g": "fish",
+ "ar": "لبيس النيل",
+ "en": "Nile labeo",
+ "lat": "Labeo niloticus",
+ "codes": "NE",
+ "dg": 0,
+ "iucn": "LC",
+ "cites": "",
+ "reg": "حوض نهر النيل: مصر والسودان وجنوب السودان وإثيوبيا",
+ "hab": "قاع النيل والمجاري المائية ذات التيار",
+ "size": "يصل إلى نحو 63 سم",
+ "diet": "طحالب وبقايا عضوية يلتقطها من القاع",
+ "note": "من أسماك النيل المعروفة ويُصطاد للغذاء؛ فمه السفلي ملائم للرعي على القاع. الصورة لوحة تاريخية من وصف مصر (الطبعة الإمبراطورية).",
+ "lic": "Public domain",
+ "artist": "Description de l'Égypte",
+ "file": "nile-labeo.jpg",
+ "wiki": "Labeo_niloticus"
+},{
+ "n": 375,
+ "g": "birds",
+ "ar": "الزقزاق شوكي الجناح",
+ "en": "Spur-winged lapwing",
+ "lat": "Vanellus spinosus",
+ "codes": "NWCE",
+ "dg": 0,
+ "iucn": "LC",
+ "cites": "",
+ "reg": "أفريقيا جنوب الصحراء من السنغال إلى السودان وشرق أفريقيا، ووادي النيل في مصر، والشرق الأوسط",
+ "hab": "ضفاف الأنهار والقنوات والحقول والأراضي الرطبة المفتوحة",
+ "size": "نحو 25 إلى 27 سم",
+ "diet": "حشرات ولافقاريات صغيرة يلتقطها من الأرض",
+ "note": "شائع في مصر على ضفاف النيل والترع؛ يدافع بجرأة عن عشه، ولجناحه نتوء شوكي يقاتل به.",
+ "lic": "CC BY-SA 4.0",
+ "artist": "Charles J. Sharp",
+ "file": "spur-winged-lapwing.jpg",
+ "wiki": "Spur-winged_lapwing"
 }
 ];
-const photos=[r351,r352,r353,r354,r355,r356,r357,r358,r359,r360,r361,r362,r363,r364,r365,r366,r367,r368,r369,r370];
+const photos=[r351,r352,r353,r354,r355,r356,r357,r358,r359,r360,r361,r362,r363,r364,r365,r366,r367,r368,r369,r370,r371,r372,r373,r374,r375];
 export const animals5=raw.map((o,i)=>({...o,photo:photos[i]}));
