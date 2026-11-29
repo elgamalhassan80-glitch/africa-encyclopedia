@@ -46,6 +46,7 @@ import { huntPhotos } from './huntphotos';
 import { HuntMedia } from './huntmedia';
 import { slaveryPhotos } from './slaveryphotos';
 import { conflictPhotos } from './conflictphotos';
+import { SectionPhotos } from './sectionphotoview';
 import { peoplesPhotos } from './peoplesphotos';
 import { civPhotos } from './civphotos';
 import { relPhotos } from './relphotos';
@@ -310,6 +311,8 @@ function Peoples() {
         <Paragraph>{ethnicNote}</Paragraph>
         {ethnicGroups.map(g => <Group key={g.family} label={g.items.length + ' جماعة'} heading={'عائلة ' + g.family}><EntryList items={g.items} /></Group>)}
         <Callout title="ملاحظة منهجية" tone="warning">هذه أمثلة من مئات الجماعات وليست قائمة كاملة. تصنيف الجماعات العرقية موضع نقاش بين الباحثين، والأرقام تقديرية.</Callout>
+        <SectionPhotos k="peoples" />
+        <SectionPhotos k="culture" />
     </Group>;
 }
 function Civs() {
@@ -322,6 +325,8 @@ function Civs() {
         </figure>)}</div>
         <Caption>ست صور مخصصة لست من الحضارات المذكورة: مواقع أثرية مصورة حديثًا، ووثيقة تاريخية (أطلس 1375)، وقطعة برونزية أصلية محفوظة بمتحف. لا تغطي بقية الحضارات في القائمة بعد.</Caption>
         <EntryList items={civs} />
+        <SectionPhotos k="origins" />
+        <SectionPhotos k="regional" />
     </Group>;
 }
 function Religions() {
@@ -370,6 +375,8 @@ function Hunting() {
         <Heading sub="Debate">الجدل حول الصيد</Heading>
         <ul className="fauna-sp">{H.debate.map((p, i) => <li key={i}>{p}</li>)}</ul>
         <Refs items={[H.debateRef]} />
+        <SectionPhotos k="safari" />
+        <SectionPhotos k="huntmeth" />
     </Group>;
 }
 
@@ -387,6 +394,7 @@ function Habitats() {
     return <Group label="تنوع البيئات" heading="البيئات الأفريقية">
         <Paragraph>{habIntro}</Paragraph>
         <EntryList items={habitats} />
+        <SectionPhotos k="habitats" />
     </Group>;
 }
 function Geography() {
@@ -403,6 +411,8 @@ function Geography() {
         <Paragraph>صور وحدود كل دولة وجزيرة في قسمَي <a href="#/countries">صور الدول</a> و<a href="#/map">الخريطة</a>.</Paragraph>
         <Callout title="أطلس الدول">لكل دولة بطاقة مستقلة في <a href="#/atlas">أطلس الدول</a>: خريطتها بحدودها وعاصمتها موسومة عليها، والعلم والاستقلال والعملة واللغات والحاكم ونظام الحكم والدخل القومي والحيوان الوطني.</Callout>
         <p className="fauna-refs">{geoRefs.map((r, i) => <span key={i}>{i > 0 && ' · '}<TextLink href={r.href}>{r.label}</TextLink></span>)}</p>
+        <SectionPhotos k="geo" />
+        <SectionPhotos k="climate" />
     </Group>;
 }
 function PlantList({ items }: { items: Plant[] }) {
@@ -421,6 +431,7 @@ function PlantsPage() {
         <Heading sub="Crops">محاصيل أساسية</Heading><PlantList items={crops} />
         <Heading sub="Fertile lands">من أخصب الأراضي</Heading><PlantList items={fertileLands} />
         <Callout title="ملاحظة منهجية" tone="warning">{fertileNote}</Callout>
+        <SectionPhotos k="plants" />
     </Group>;
 }
 
@@ -452,6 +463,7 @@ function LanguagesPage() {
         <Heading sub="Education, endangerment and scripts">التعليم والخطر والكتابة</Heading>
         {langRows.map(s => <Row key={s.title} title={s.title}><Paragraph>{s.body}</Paragraph></Row>)}
         <Refs items={langSources} />
+        <SectionPhotos k="lang" />
     </Group>;
 }
 
@@ -489,6 +501,8 @@ function EconomyPage() {
 
         {econRows.map(s => <Row key={s.title} title={s.title}><Paragraph>{s.body}</Paragraph></Row>)}
         <Refs items={econSources} />
+        <SectionPhotos k="economy" />
+        <SectionPhotos k="resources" />
     </Group>;
 }
 
@@ -529,6 +543,7 @@ function EducationPage() {
         <Heading sub="Reading the numbers">قراءة في الأرقام</Heading>        <Heading sub="Reading the numbers">قراءة في الأرقام</Heading>
         {eduRows.map(s => <Row key={s.title} title={s.title}><Paragraph>{s.body}</Paragraph></Row>)}
         <Refs items={eduSources} />
+        <SectionPhotos k="education" />
     </Group>;
 }
 
@@ -553,6 +568,7 @@ function EgyptPage() {
         </Group>)}
         <ReligionsSection />
         <DamiettaSection />
+        <SectionPhotos k="egypt" />
     </Group>;
 }
 function MedicinePage() {
@@ -570,6 +586,8 @@ function MedicinePage() {
         <Heading sub="Safety and regulation">السلامة والتنظيم</Heading>
         {medSafety.map(s => <Row key={s.title} title={s.title}><Paragraph>{s.body}</Paragraph></Row>)}
         <Refs items={medSources} />
+        <SectionPhotos k="diseases" />
+        <SectionPhotos k="medicine" />
     </Group>;
 }
 
@@ -598,6 +616,7 @@ function RiverConflicts() {
         </div>)}
         <Heading sub="Other basins">أحواض أخرى: تعاون وتوتر</Heading>
         <EntryList items={basins} />
+        <SectionPhotos k="rivers" />
     </Group>;
 }
 function RouteMap() {
@@ -646,6 +665,7 @@ function Slavery() {
         <Heading sub="First and last">أول دولة وآخر دولة: يعتمد على التعريف</Heading>
         <Callout title="لماذا لا توجد إجابة واحدة" tone="warning">{firstLastNote}</Callout>
         {firstLast.map(x => <Paragraph key={x.head}><strong>{x.head}: </strong>{x.body} <span className="fl-src">المصادر: <bdi dir="ltr">{x.srcs.map((s, i) => <span key={s.href}>{i > 0 ? ' · ' : ''}<TextLink href={s.href}>{s.label}</TextLink></span>)}</bdi></span></Paragraph>)}
+        <SectionPhotos k="slavery" />
     </Group>;
 }
 
@@ -663,6 +683,7 @@ function Transport() {
         {rails.map(r => <div key={r.e.en}><p className="fauna-label">{r.kind}</p><EntryList items={[r.e]} /></div>)}
         <Heading sub="Organizations">المنظمات الأفريقية</Heading>
         <EntryList items={orgs} />
+        <SectionPhotos k="transport" />
     </Group>;
 }
 
@@ -683,6 +704,7 @@ function Conflicts() {
         <Heading sub="Revolutions against regimes">الثورات والانتفاضات ضد أنظمة الحكم</Heading>
         <Callout title="نطاق هذه الدفعة" tone="warning">{revoltsNote}</Callout>
         {revolts.map(r => <Paragraph key={r.ar}><strong>{r.when} - {r.ar}</strong> <span className="rv-cat">[{r.cat}]</span>: {r.body} <bdi dir="ltr"><TextLink href={r.src.href}>{r.src.label}</TextLink></bdi></Paragraph>)}
+        <SectionPhotos k="conflicts" />
     </Group>;
 }
 function Explorers() {
@@ -691,12 +713,14 @@ function Explorers() {
         <EntryList items={explorers} />
         <Heading sub="Modern researchers">علماء ميدانيون في العصر الحديث</Heading>
         <EntryList items={modern} />
+        <SectionPhotos k="explorers" />
     </Group>;
 }
 function HuntersHistory() {
     return <Group label="سياق تاريخي" heading="أشهر الصيادين في أفريقيا">
         <Callout title="ملاحظة" tone="warning">{huntersNote}</Callout>
         <EntryList items={hunters} />
+        <SectionPhotos k="hunters" />
     </Group>;
 }
 function Colonial() {
@@ -710,6 +734,7 @@ function Colonial() {
             <Caption>{m.ar}. المصدر: {m.credit}. <TextLink href={m.url || 'https://commons.wikimedia.org/wiki/File:' + m.file}>{m.url ? 'صفحة الخريطة في مكتبة الكونغرس' : 'صفحة الملف'}</TextLink></Caption>
         </div>)}
         <Callout title="كيف رُسمت الحدود" tone="warning">رُسمت معظم الحدود في أوروبا بين القوى المتنافسة وبالاتفاقات بينها، لا بحسب الشعوب واللغات، فقسمت جماعات واحدة بين دول، وجمعت جماعات متباينة في دولة واحدة. هذا التفسير عام ومبني على مقالات التدافع ومؤتمر برلين المذكورة، لا على دراسة لكل حدود على حدة.</Callout>
+        <SectionPhotos k="colonial" />
     </Group>;
 }
 
