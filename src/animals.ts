@@ -3252,9 +3252,9 @@ const raw:Omit<Animal,'photo'>[]=[
 "size": "الذكر حتى 200 كجم",
 "diet": "أوراق وسيقان وثمار",
 "note": "أكبر الرئيسيات الحية. ومن سلالتيه غوريلا الجبال (Gorilla beringei beringei) في أوغندا ورواندا والكونغو الديمقراطية: تعيش في مجموعات يقودها ذكر ظهره فضي، وعددها في البرية قليل جدًا، وحالتها مهددة بالانقراض (EN) بينما النوع ككل مهدد بشدة (CR).",
-"lic": "CC BY 3.0",
-"artist": "Daniel Aufgang",
-"file": "Male_Gorilla_(181091305).jpg",
+"lic": "CC BY-SA 4.0",
+"artist": "Charles J. Sharp",
+"file": "Mountain_gorilla_(Gorilla_beringei_beringei)_female_eating_root.jpg",
 "wiki": "Eastern_gorilla"
 },
 {
