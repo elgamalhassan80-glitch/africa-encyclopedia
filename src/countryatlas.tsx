@@ -184,7 +184,7 @@ export const atlasCountries: AtlasCountry[] = [
         gdp: { year: 2025, value: 126358758448 }, mil: { year: 2025, value: 0.49 },
         animal: { ar: 'الأسد', kind: 'symbol', note: 'أسد يهوذا رمز على شعار الدولة؛ رمز وطني لا حيوان وطني مُعلن', src: { label: 'قائمة الحيوانات الوطنية (ويكيبيديا)', href: W + 'List_of_national_animals' } },
         known: 'منشأ الإنسان الحديث (لوسي ووادي أواش)، ومملكة أكسوم، ومنابع النيل الأزرق، والبنّ. وفي أديس أبابا مقر الاتحاد الأفريقي.',
-        politics: 'رئيس الوزراء هو رئيس الحكومة الفعلي، والرئيس منصب رمزي. أُعيد تعيين آبي أحمد رئيسًا للوزراء بعد انتخابات أكتوبر 2026 بحسب وكالة الأنباء الإثيوبية والأناضول.',
+        politics: 'رئيس الوزراء هو رئيس الحكومة الفعلي، والرئيس منصب رمزي. أعاد البرلمان انتخاب آبي أحمد رئيسًا للوزراء في 5 أكتوبر 2026 بعد انتخابات يونيو 2026 بحسب وكالة الأنباء الإثيوبية والأناضول.',
         military: 'الإنفاق العسكري 0.49% من الناتج المحلي سنة 2025 (البنك الدولي).',
         sources: [
             { label: 'Wikipedia: Ethiopia', href: W + 'Ethiopia' },
@@ -340,7 +340,7 @@ export const atlasCountries: AtlasCountry[] = [
         gni: null, gniPc: null, gdp: null, mil: { year: 2025, value: 3.42 },
         incomeNote: 'آخر بيانات متاحة لهذه السلسلة في البنك الدولي تعود إلى 2015، ولا أرقام بعدها؛ لذلك لا أضع رقمًا.',
         known: 'أحدث دولة معترف بها في العالم (2011)؛ وأول مصدّر للنفط يعتمد على أنبوب الشمال عبر السودان للتصدير.',
-        politics: 'كير رئيس منذ الاستقلال. في سبتمبر 2026 حلّ الحكومة الانتقالية وأقال كل نواب الرئيس بمن فيهم ريك ماشار، المحتجز والموجّه إليه تهمة الخيانة، فبقي منصب النائب الأول شاغرًا. أول انتخابات وطنية منذ 2011 محددة في 22 ديسمبر 2026، وحزب ماشار أعلن عدم المشاركة، والأمم المتحدة تحذّر من عنف ونزوح جديدين.', military: 'الإنفاق العسكري 3.4% من الناتج المحلي سنة 2025 (البنك الدولي)؛ والجيش يواجه جماعات مسلحة وتنشر الأمم المتحدة قوة لحفظ السلام.',
+        politics: 'كير رئيس منذ الاستقلال. في سبتمبر 2026 حلّ الحكومة الانتقالية وأقال كل نواب الرئيس بمن فيهم ريك ماشار، المحتجز والموجّه إليه تهمة الخيانة، فبقي منصب النائب الأول شاغرًا. كانت أول انتخابات وطنية منذ الاستقلال مقررة في 22 ديسمبر 2026 ثم أجّلتها اللجنة الوطنية للانتخابات إلى 11 فبراير 2027 (أسوشيتد برس، 14 نوفمبر 2026)، وحزب ماشار أعلن عدم المشاركة، والأمم المتحدة تحذّر من عنف ونزوح جديدين.', military: 'الإنفاق العسكري 3.4% من الناتج المحلي سنة 2025 (البنك الدولي)؛ والجيش يواجه جماعات مسلحة وتنشر الأمم المتحدة قوة لحفظ السلام.',
         borders: 'حدود مع السودان وإثيوبيا وكينيا وأوغندا وجمهورية الكونغو الديمقراطية وجمهورية أفريقيا الوسطى؛ ومنطقة أبيي محل خلاف مع السودان.',
         sources: [{ label: 'Wikipedia: South Sudan', href: 'https://en.wikipedia.org/wiki/South_Sudan' }, { label: 'BBC (23 سبتمبر 2026)', href: 'https://www.bbc.com/news/articles/c8750ykkglq1o' }, { label: 'UN News (10 نوفمبر 2026)', href: 'https://news.un.org/en/story/2026/11/1168774' }, { label: 'OHCHR (27 أكتوبر 2026)', href: 'https://www.ohchr.org/en/press-releases/2026/10/south-sudan-un-commission-calls-general-assembly-take-urgent-collective' }, { label: 'البنك الدولي: الإنفاق العسكري', href: 'https://data.worldbank.org/indicator/MS.MIL.XPND.GD.ZS' }],
     },
@@ -626,7 +626,7 @@ export const atlasCountries: AtlasCountry[] = [
     },
     {
         iso: 'SWZ', ar: "إسواتيني", en: "Eswatini", region: 'S', status: 'member', flag: flagSWZ,
-        capital: "مبابان", capitalCoord: [31.1333, -26.3167],
+        mapLabel: "مبابان", capital: "مبابان (الإدارية)، ولوبامبا (الملكية والتشريعية)", capitalCoord: [31.1333, -26.3167],
         independence: { label: "الاستقلال عن بريطانيا", date: "6 سبتمبر 1968" },
         currency: "ليلانغيني (SZL)", languages: "السوازي والإنجليزية (رسميتان)",
         offices: [{ title: "الملك", name: "مسواتي الثالث" }, { title: "رئيس الوزراء", name: "راسل دلاميني" }],
@@ -848,7 +848,7 @@ export const atlasCountries: AtlasCountry[] = [
     },
     {
         iso: 'BDI', ar: "بوروندي", en: "Burundi", region: 'E', status: 'member', flag: flagBDI,
-        capital: "غيتيغا", capitalCoord: [29.925, -3.4283],
+        mapLabel: "غيتيغا", capital: "غيتيغا (العاصمة السياسية)، وبوجومبورا (العاصمة الاقتصادية)", capitalCoord: [29.925, -3.4283],
         independence: { label: "الاستقلال عن بلجيكا", date: "1 يوليو 1962" },
         currency: "فرنك بوروندي (BIF)", languages: "الكيروندية والفرنسية والإنجليزية والسواحيلية",
         offices: [{ title: "رئيس الجمهورية", name: "إيفاريست نداييشيميي" }, { title: "رئيس الوزراء", name: "نيستور نتاهونتوي" }],
@@ -1000,7 +1000,8 @@ function SrcLine({ items, pre }: { items: { label: string; href: string }[]; pre
 }
 function ProfileBlock({ iso }: { iso: string }) {
     const p = countryProfiles[iso];
-    const cp = capitalProfiles[iso];
+    const cp0 = capitalProfiles[iso];
+    const cp = cp0 && p?.capitalSources ? { ...cp0, sources: [...p.capitalSources, ...cp0.sources.filter(x => !p.capitalSources!.some(y => y.href === x.href))] } : cp0;
     if (!p) return null;
     return <div className="atlas-prof">
         {p.capitalNote && <><p className="atlas-pol"><b>ملاحظة عن العاصمة: </b>{p.capitalNote}</p>{p.capitalSources && <SrcLine pre="مصادر العاصمة:" items={p.capitalSources} />}</>}
@@ -1011,7 +1012,7 @@ function ProfileBlock({ iso }: { iso: string }) {
         <h4 className="atlas-prof-h">نبذة تاريخية</h4>
         <p className="atlas-pol">{p.history.text}</p>
         <SrcLine pre="مصادر التاريخ:" items={p.history.sources} />
-        <h4 className="atlas-prof-h">المشكلات الحالية <span className="atlas-asof">(آخر مصدر مؤرخ: {p.problems.asOf})</span></h4>
+        <h4 className="atlas-prof-h">المشكلات الحالية <span className="atlas-asof">(تاريخ أحدث مصدر في القائمة: {p.problems.asOf}، ولكل بند تاريخه ومصدره)</span></h4>
         <ul className="atlas-prof-list">{p.problems.items.map((t, i) => <li key={i}>{t}</li>)}</ul>
         <SrcLine pre="مصادر المشكلات:" items={p.problems.sources} />
     </div>;
