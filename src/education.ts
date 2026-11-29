@@ -27,29 +27,29 @@ export const eduCountries: EduCountry[] = [
  { ar: 'مدغشقر', en: 'Madagascar', lit: { year: 2021, value: 74.7 }, prm: { year: 2024, value: 132.7 }, sec: { year: 2021, value: 34.1 }, ter: { year: 2023, value: 6.1 }, xpd: { year: 2023, value: 3.0 } },
 ];
 
-export type EduComp = { ar: string; en: string; prm: EduStat; lo: EduStat };
+export type EduComp = { ar: string; en: string; prm: EduStat; lo: EduStat; up: EduStat; ter: EduStat };
 
-export const compIntro = 'معدلات الإتمام الإجمالية: خريجو آخر صف في المرحلة كنسبة من السكان في سن التخرج النظرية، للمرحلتين الابتدائية والدنيا من التعليم الثانوي، لكل دولة من الخمس عشرة ولمتوسط جنوب الصحراء. المصدر معهد اليونسكو للإحصاء عبر البنك الدولي (مؤشرا SE.PRM.CMPT.ZS وSE.SEC.CMPT.LO.ZS)، وأحدث سنة متاحة لكل دولة مكتوبة بجوار رقمها (جُمعت 29 نوفمبر 2026).';
+export const compIntro = 'معدلات الإتمام الإجمالية: خريجو آخر صف في المرحلة كنسبة من السكان في سن التخرج النظرية، للابتدائية والثانوية بمرحلتيها والتخرج من أول درجة جامعية، لكل دولة من الخمس عشرة. المصدر معهد اليونسكو للإحصاء عبر البنك الدولي (الابتدائية والدنيا الثانوية: SE.PRM.CMPT.ZS وSE.SEC.CMPT.LO.ZS؛ العليا الثانوية: UIS.CR.3 من المسوح الأسرية؛ التخرج الجامعي: SE.TER.CMPL.ZS أي نسبة التخرج الإجمالية من برامج الدرجة الأولى ISCED 6-7)، وأحدث سنة متاحة لكل رقم مكتوبة بجواره (جُمعت 29 نوفمبر 2026).';
 
-export const compNote = 'تنبيه منهجي: المعدل «إجمالي» لا يتتبع فوجًا واحدًا من الدخول إلى التخرج، لذا قد يتجاوز 100٪ بوجود خريجين أكبر أو أصغر من السن النظرية (المغرب وكينيا أمثلة). و«المرحلة الدنيا من التعليم الثانوي» هنا بمعيار التصنيف الدولي ISCED 2 لا صفًا دراسيًا واحدًا. سنوات الأرقام متباعدة (2010-2025) لاعتمادها على مسوح وتقارير وطنية غير سنوية، وأرقام نيجيريا 2010 وكينيا 2016 والسودان 2019 قد لا تعكس الوضع الحالي.';
+export const compNote = 'تنبيه منهجي: المعدل «إجمالي» لا يتتبع فوجًا واحدًا من الدخول إلى التخرج، لذا قد يتجاوز 100٪ بوجود خريجين أكبر أو أصغر من السن النظرية (المغرب وكينيا أمثلة). و«المرحلة الدنيا من التعليم الثانوي» هنا بمعيار التصنيف الدولي ISCED 2 لا صفًا دراسيًا واحدًا. سنوات أرقام الابتدائية والدنيا الثانوية متباعدة (2010-2025) وأرقام نيجيريا 2010 وكينيا 2016 والسودان 2019 قد لا تعكس الوضع الحالي. أرقام العليا الثانوية أقدم (2011-2018) لأنها من المسوح الأسرية لا السجلات الإدارية، والتخرج الجامعي نسبة إجمالية إلى سن التخرج النظرية لا نسبة الملتحقين المُنهين. وأُغفلت خانات أحدث أرقامها قبل 2010 في هاتين السلسلتين (الجامعية لنيجيريا وكينيا وأوغندا وتنزانيا وأنغولا، والعليا الثانوية للمغرب) التزامًا بقاعدة الصفحة بعدم نشر رقم قديم جدًا، ولا يتوفر مجمّع جنوب الصحراء في السلسلتين.';
 
 export const eduComp: EduComp[] = [
- { ar: 'المتوسط: أفريقيا جنوب الصحراء', en: 'Sub-Saharan Africa', prm: { year: 2024, value: 68.9 }, lo: { year: 2023, value: 44.4 } },
- { ar: 'نيجيريا', en: 'Nigeria', prm: { year: 2010, value: 70.2 }, lo: { year: 2010, value: 44.2 } },
- { ar: 'إثيوبيا', en: 'Ethiopia', prm: { year: 2024, value: 54.4 }, lo: { year: 2023, value: 21.4 } },
- { ar: 'مصر', en: 'Egypt', prm: { year: 2024, value: 98.2 }, lo: { year: 2024, value: 83.9 } },
- { ar: 'جمهورية الكونغو الديمقراطية', en: 'DR Congo', prm: { year: 2023, value: 75.7 }, lo: { year: 2020, value: 55.9 } },
- { ar: 'تنزانيا', en: 'Tanzania', prm: { year: 2024, value: 77.3 }, lo: { year: 2024, value: 34.2 } },
- { ar: 'جنوب أفريقيا', en: 'South Africa', prm: { year: 2023, value: 95.3 }, lo: { year: 2023, value: 88.3 } },
- { ar: 'كينيا', en: 'Kenya', prm: { year: 2016, value: 102.2 }, lo: { year: 2023, value: 101.2 } },
- { ar: 'السودان', en: 'Sudan', prm: { year: 2019, value: 60.1 }, lo: { year: 2019, value: 47.5 } },
- { ar: 'أوغندا', en: 'Uganda', prm: { year: 2017, value: 53.3 }, lo: { year: 2017, value: 26.3 } },
- { ar: 'الجزائر', en: 'Algeria', prm: { year: 2025, value: 98.2 }, lo: { year: 2025, value: 79.0 } },
- { ar: 'المغرب', en: 'Morocco', prm: { year: 2024, value: 106.4 }, lo: { year: 2024, value: 77.2 } },
- { ar: 'أنغولا', en: 'Angola', prm: { year: 2023, value: 47.9 }, lo: { year: 2023, value: 42.1 } },
- { ar: 'موزمبيق', en: 'Mozambique', prm: { year: 2022, value: 72.4 }, lo: { year: 2019, value: 26.1 } },
- { ar: 'غانا', en: 'Ghana', prm: { year: 2024, value: 97.5 }, lo: { year: 2024, value: 85.1 } },
- { ar: 'مدغشقر', en: 'Madagascar', prm: { year: 2024, value: 60.7 }, lo: { year: 2024, value: 30.9 } },
+ { ar: 'المتوسط: أفريقيا جنوب الصحراء', en: 'Sub-Saharan Africa', prm: { year: 2024, value: 68.9 }, lo: { year: 2023, value: 44.4 }, up: null, ter: null },
+ { ar: 'نيجيريا', en: 'Nigeria', prm: { year: 2010, value: 70.2 }, lo: { year: 2010, value: 44.2 }, up: { year: 2018, value: 49.3 }, ter: null },
+ { ar: 'إثيوبيا', en: 'Ethiopia', prm: { year: 2024, value: 54.4 }, lo: { year: 2023, value: 21.4 }, up: { year: 2016, value: 13.1 }, ter: { year: 2010, value: 4.8 } },
+ { ar: 'مصر', en: 'Egypt', prm: { year: 2024, value: 98.2 }, lo: { year: 2024, value: 83.9 }, up: { year: 2014, value: 41.9 }, ter: { year: 2016, value: 17.7 } },
+ { ar: 'جمهورية الكونغو الديمقراطية', en: 'DR Congo', prm: { year: 2023, value: 75.7 }, lo: { year: 2020, value: 55.9 }, up: { year: 2013, value: 25.5 }, ter: { year: 2016, value: 5.2 } },
+ { ar: 'تنزانيا', en: 'Tanzania', prm: { year: 2024, value: 77.3 }, lo: { year: 2024, value: 34.2 }, up: { year: 2015, value: 8.2 }, ter: null },
+ { ar: 'جنوب أفريقيا', en: 'South Africa', prm: { year: 2023, value: 95.3 }, lo: { year: 2023, value: 88.3 }, up: { year: 2016, value: 48.5 }, ter: { year: 2018, value: 10.9 } },
+ { ar: 'كينيا', en: 'Kenya', prm: { year: 2016, value: 102.2 }, lo: { year: 2023, value: 101.2 }, up: { year: 2014, value: 42.3 }, ter: null },
+ { ar: 'السودان', en: 'Sudan', prm: { year: 2019, value: 60.1 }, lo: { year: 2019, value: 47.5 }, up: { year: 2014, value: 30.7 }, ter: { year: 2012, value: 10.7 } },
+ { ar: 'أوغندا', en: 'Uganda', prm: { year: 2017, value: 53.3 }, lo: { year: 2017, value: 26.3 }, up: { year: 2016, value: 17.6 }, ter: null },
+ { ar: 'الجزائر', en: 'Algeria', prm: { year: 2025, value: 98.2 }, lo: { year: 2025, value: 79.0 }, up: { year: 2013, value: 29.4 }, ter: { year: 2018, value: 29.2 } },
+ { ar: 'المغرب', en: 'Morocco', prm: { year: 2024, value: 106.4 }, lo: { year: 2024, value: 77.2 }, up: null, ter: { year: 2019, value: 18.0 } },
+ { ar: 'أنغولا', en: 'Angola', prm: { year: 2023, value: 47.9 }, lo: { year: 2023, value: 42.1 }, up: { year: 2015, value: 18.8 }, ter: null },
+ { ar: 'موزمبيق', en: 'Mozambique', prm: { year: 2022, value: 72.4 }, lo: { year: 2019, value: 26.1 }, up: { year: 2011, value: 6.7 }, ter: { year: 2018, value: 4.0 } },
+ { ar: 'غانا', en: 'Ghana', prm: { year: 2024, value: 97.5 }, lo: { year: 2024, value: 85.1 }, up: { year: 2018, value: 35.7 }, ter: { year: 2019, value: 10.1 } },
+ { ar: 'مدغشقر', en: 'Madagascar', prm: { year: 2024, value: 60.7 }, lo: { year: 2024, value: 30.9 }, up: { year: 2018, value: 15.3 }, ter: { year: 2018, value: 3.9 } },
 ];
 
 export const eduRows: { title: string; body: string }[] = [
@@ -67,6 +67,8 @@ export const eduSources: { label: string; href: string }[] = [
  { label: 'البنك الدولي/UIS: الالتحاق بالابتدائية (٪ إجمالي)', href: WB + 'SE.PRM.ENRR' },
  { label: 'البنك الدولي/UIS: إتمام الابتدائية (٪ إجمالي)', href: WB + 'SE.PRM.CMPT.ZS' },
  { label: 'البنك الدولي/UIS: إتمام المرحلة الدنيا من التعليم الثانوي (٪ إجمالي)', href: WB + 'SE.SEC.CMPT.LO.ZS' },
+ { label: 'البنك الدولي/UIS: إتمام العليا الثانوية (٪، مسوح أسرية)', href: WB + 'UIS.CR.3' },
+ { label: 'البنك الدولي/UIS: التخرج من أول درجة جامعية ISCED 6-7 (٪ إجمالي)', href: WB + 'SE.TER.CMPL.ZS' },
  { label: 'البنك الدولي/UIS: الالتحاق بالثانوية (٪ إجمالي)', href: WB + 'SE.SEC.ENRR' },
  { label: 'البنك الدولي/UIS: الالتحاق بالجامعية (٪ إجمالي)', href: WB + 'SE.TER.ENRR' },
  { label: 'البنك الدولي/UIS: الإنفاق الحكومي على التعليم (٪ من الناتج المحلي)', href: WB + 'SE.XPD.TOTL.GD.ZS' },

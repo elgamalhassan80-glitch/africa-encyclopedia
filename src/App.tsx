@@ -510,6 +510,8 @@ function EduCompCard({ e }: { e: import('./education').EduComp }) {
         <Heading sub={e.en}>{e.ar}</Heading>
         <Paragraph><b>إتمام الابتدائية: </b>{e.prm ? e.prm.value + '٪ (' + e.prm.year + ')' : 'غير متاح'}</Paragraph>
         <Paragraph><b>إتمام المرحلة الدنيا من الثانوي: </b>{e.lo ? e.lo.value + '٪ (' + e.lo.year + ')' : 'غير متاح'}</Paragraph>
+        <Paragraph><b>إتمام العليا الثانوية: </b>{e.up ? e.up.value + '٪ (' + e.up.year + ')' : 'غير متاح'}</Paragraph>
+        <Paragraph><b>التخرج من أول درجة جامعية: </b>{e.ter ? e.ter.value + '٪ (' + e.ter.year + ')' : 'غير متاح'}</Paragraph>
     </div>;
 }
 
@@ -522,7 +524,7 @@ function EducationPage() {
         <Heading sub="Top 15 by population (World Bank, 2024)">أكبر 15 دولة سكانًا (ترتيب 2024، البنك الدولي)</Heading>
         {eduCountries.map(e => <EduStatCard key={e.en} e={e} />)}
         <Heading sub="Reading the numbers">قراءة في الأرقام</Heading>
-        <Heading sub="Gross completion ratios (UIS via World Bank)">معدلات الإتمام الإجمالية: الابتدائية والمرحلة الدنيا من التعليم الثانوي</Heading>
+        <Heading sub="Gross completion ratios (UIS via World Bank)">معدلات الإتمام الإجمالية: الابتدائية والثانوية بمرحلتيها والتخرج الجامعي</Heading>
         <Paragraph>{compIntro}</Paragraph>
         <Callout title="تنبيه منهجي" tone="warning">{compNote}</Callout>
         {eduComp.map(e => <EduCompCard key={e.en} e={e} />)}
