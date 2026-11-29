@@ -38,6 +38,7 @@ import { naturePhotos } from './naturephotos';
 import { huntPhotos } from './huntphotos';
 import { riversIntro, riversNote, riverLinks, gerdFacts, sides, timeline, scenarios, basins } from './rivers';
 import { amphibians, birds, fish, insects, mammals, others, regions, reptiles, Order } from './data';
+import { egyptIntro, egyptRefs, egyptGroups, egyptPhotos } from './egypt';
 
 function Mixed({ text }: { text: string }) {
     return <>{text.split(/(\{[^}]+\})/).map((part, i) => part.startsWith('{') ? <bdi key={i} dir="ltr"><em>{part.slice(1, -1)}</em></bdi> : <React.Fragment key={i}>{part}</React.Fragment>)}</>;
@@ -450,6 +451,19 @@ function LanguagesPage() {
     </Group>;
 }
 
+function EgyptPage() {
+    return <Group label="قسم خاص" heading="مصر">
+        <Paragraph>{egyptIntro}</Paragraph>
+        <Refs items={egyptRefs} />
+        {egyptGroups.map(g => <Group key={g.heading} label={g.items.length + ' موضوعات'} heading={g.heading}>
+            {g.items.map(e => <div className="fauna-order" key={e.en}>
+                <Heading sub={g.sub}>{e.ar}</Heading>
+                {egyptPhotos[e.en] && <figure className="fauna-portrait cp-nat"><img src={egyptPhotos[e.en].img} alt={e.ar} loading="lazy" /><figcaption>{egyptPhotos[e.en].note ? egyptPhotos[e.en].note + '. ' : ''}صورة: {egyptPhotos[e.en].credit}.{egyptPhotos[e.en].file ? <> <TextLink href={'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(egyptPhotos[e.en].file)}>صفحة الملف</TextLink></> : null}</figcaption></figure>}
+                <Paragraph><Mixed text={e.body} /></Paragraph>
+            </div>)}
+        </Group>)}
+    </Group>;
+}
 function MedicinePage() {
     return <Group label="استخدام تقليدي ودليل علمي وتنبيهات سلامة" heading="الطب التقليدي">
         <Paragraph>{medIntro}</Paragraph>
@@ -671,6 +685,7 @@ const sections: { to: string; label: string; end?: boolean }[] = [
     { to: '/animals', label: 'بطاقات تعريف الحيوانات' },
     { to: '/map', label: 'الخريطة' },
     { to: '/countries', label: 'صور الدول' },
+    { to: '/egypt', label: 'مصر' },
     { to: '/geography', label: 'جغرافيا أفريقيا' },
     { to: '/peoples', label: 'الشعوب' },
     { to: '/civilizations', label: 'الحضارات' },
@@ -784,6 +799,7 @@ export function App() {
             </>} />
             <Route path="/regions" element={<Regions />} />
             <Route path="/plants" element={<PlantsPage />} />
+            <Route path="/egypt" element={<EgyptPage />} />
             <Route path="/medicine" element={<MedicinePage />} />
             <Route path="/languages" element={<LanguagesPage />} />
         </Routes>
