@@ -455,7 +455,7 @@ export const sectionPhotos: Record<string, { heading: string; items: SectionPhot
     { id: 254, img: sp254, note: "سيلوس ببندقيته وطيور الحبارى (صورة من زمنه)", credit: "Frederick Selous · Public domain", file: "Selous-Rifle-And-Bustards.jpg" },
     { id: 256, img: sp256, note: "فريدريك كورتني سيلوس في تسعينيات القرن التاسع عشر (صورة من زمنها)", credit: "Frederick Selous · Public domain", file: "Frederick Courteney Selous 1890s.jpg" },
     { id: 257, img: sp257, note: "فرقة H التابعة لسيلوس في بولاوايو (لقطة عسكرية تاريخية، لا تُحتسب أسلوب صيد)", credit: "F.C.Selous · Public domain", file: "Bulawayo-H-Troop-Selous.jpg" },
-    { id: 270, img: sp270, note: "فهد صياد يحمله رجلان على عصا إلى معسكر الصيد في ماكيندو بكينيا، يناير 1910 (صورة سفاري من متحف غالن-كاليلا؛ اقتُطع النصف الأيسر من بطاقة مجسّمة)", credit: "متحف غالن-كاليلا · لا قيود معروفة لحقوق النسخ (إصدار المتحف، يُذكر المتحف مصدرًا)", file: "A cheetah is carried into the camp in Makindu in January 1910. (24689508005).jpg", contain: true },
+    { id: 270, img: sp270, note: "فهد (ميت) يحمله رجلان على عصا إلى معسكر الصيد في ماكيندو بكينيا، يناير 1910 (صورة سفاري من متحف غالن-كاليلا؛ اقتُطع النصف الأيسر من بطاقة مجسّمة)", credit: "متحف غالن-كاليلا · لا قيود معروفة لحقوق النسخ (إصدار المتحف، يُذكر المتحف مصدرًا)", file: "A cheetah is carried into the camp in Makindu in January 1910. (24689508005).jpg", contain: true },
   ] },
   colonial: { heading: "خرائط تاريخية وأرشيفية", items: [
     { id: 107, img: sp107, note: "خريطة جدارية لأفريقيا عام 1794 (بولتون/دانفيل)", credit: "Solomon Boulton / Jean Baptiste Bourguig · Public domain", file: "1794 Boulton and Anville Wall Map of Africa (most important 18th cntry map of Africa) - Geographicus - Africa2-boulton-1794.jpg", contain: true },
