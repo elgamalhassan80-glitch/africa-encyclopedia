@@ -432,7 +432,8 @@ const raw:Omit<Animal,'photo'>[]=[
 "lic": "CC BY-SA 3.0",
 "artist": "Yathin S Krishnappa",
 "file": "Equus_quagga_burchellii_-_Etosha,_2014.jpg",
-"wiki": "Plains_zebra"
+"wiki": "Plains_zebra",
+"hunt": { "v": "EcmIYU2ERsE", "y": "2026", "c": "FORLOH" }
 },
 {
 "iucn": "NT",
@@ -633,7 +634,8 @@ const raw:Omit<Animal,'photo'>[]=[
 "lic": "CC BY-SA 4.0",
 "artist": "Charles J. Sharp",
 "file": "Southern_warthog_(Phacochoerus_africanus_sundevallii)_male.jpg",
-"wiki": "Common_warthog"
+"wiki": "Common_warthog",
+"hunt": { "v": "26RVL6Aj58E", "y": "2022", "c": "JAGD TOTAL" }
 },
 {
 "iucn": "LC",
@@ -713,7 +715,8 @@ const raw:Omit<Animal,'photo'>[]=[
 "lic": "CC BY-SA 4.0",
 "artist": "Charles J. Sharp",
 "file": "Common_impala_(Aepyceros_melampus_melampus)_male_Serengeti.jpg",
-"wiki": "Impala"
+"wiki": "Impala",
+"hunt": { "v": "EcmIYU2ERsE", "y": "2026", "c": "FORLOH" }
 },
 {
 "iucn": "",
@@ -1334,7 +1337,8 @@ const raw:Omit<Animal,'photo'>[]=[
 "lic": "CC BY-SA 3.0",
 "artist": "L0k1m0nk33 at English Wikipedia",
 "file": "Male_greater_kudu.jpg",
-"wiki": "Greater_kudu"
+"wiki": "Greater_kudu",
+"hunt": { "v": "EcmIYU2ERsE", "y": "2026", "c": "FORLOH" }
 },
 {
 "iucn": "LC",
@@ -1374,7 +1378,8 @@ const raw:Omit<Animal,'photo'>[]=[
 "lic": "CC BY-SA 4.0",
 "artist": "Charles J. Sharp",
 "file": "Gemsbok_(Oryx_gazella)_male.jpg",
-"wiki": "Gemsbok"
+"wiki": "Gemsbok",
+"hunt": { "v": "26RVL6Aj58E", "y": "2022", "c": "JAGD TOTAL" }
 },
 {
 "iucn": "LC",
@@ -2814,7 +2819,8 @@ const raw:Omit<Animal,'photo'>[]=[
 "lic": "CC BY-SA 3.0",
 "artist": "D. Gordon E. Robertson",
 "file": "Coke's_Hartebeest.jpg",
-"wiki": "Hartebeest"
+"wiki": "Hartebeest",
+"hunt": { "v": "EcmIYU2ERsE", "y": "2026", "c": "FORLOH" }
 },
 {
 "iucn": "EN",
