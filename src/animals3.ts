@@ -340,7 +340,8 @@ const raw: Animal2[] = [
   "lic": "CC BY-SA 4.0",
   "artist": "Hans Hillewaert",
   "file": "Tragelaphus scriptus (male).jpg",
-  "wiki": "Bushbuck"
+  "wiki": "Bushbuck",
+  "hunt": { "v": "THWmWJM8JZE", "y": "2019", "c": "Bowmar Bowhunting" }
  },
  {
   "iucn": "CR",
