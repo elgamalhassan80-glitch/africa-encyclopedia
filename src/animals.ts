@@ -1399,7 +1399,8 @@ const raw:Omit<Animal,'photo'>[]=[
 "lic": "CC BY-SA 4.0",
 "artist": "Charles J. Sharp",
 "file": "Sable_antelope_(Hippotragus_niger)_adult_male.jpg",
-"wiki": "Sable_antelope"
+"wiki": "Sable_antelope",
+"hunt": { "v": "KPZ47BwvecU", "y": "2026", "c": "MeatEater" }
 },
 {
 "iucn": "LC",
