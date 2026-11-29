@@ -190,3 +190,12 @@ body { padding-bottom: 76px; }
 #lang-panel button.on{color:#f5cf6a;background:#f0c85a40}
 #lang-panel button.on:after{content:"✓";margin-inline-start:4px}
 .gt-box .goog-te-gadget{color:#fbf0d6}
+
+/* ===== Egypt anthem + flag (egc) ===== */
+.egc-anthem { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin: 18px 0 8px; padding: 14px 16px; border: 1px solid var(--ds-hairline); border-radius: 14px; background: rgba(10,40,26,.55); }
+.egc-flag { width: 96px; height: 64px; object-fit: cover; border-radius: 8px; border: 1px solid var(--ds-hairline); flex: 0 0 auto; }
+.egc-anthem-body { flex: 1 1 260px; }
+.egc-anthem-title { margin: 0; font-weight: 700; font-size: 1.1rem; }
+.egc-anthem-sub { margin: 2px 0 8px; color: var(--ds-ink-2); font-size: .95em; }
+.egc-audio { width: 100%; max-width: 420px; }
+.egc-credit { display: block; margin: 6px 0 0; font-size: .78em; opacity: .72; line-height: 1.6; }

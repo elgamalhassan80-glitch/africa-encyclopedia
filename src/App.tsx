@@ -43,6 +43,7 @@ import { relPhotos } from './relphotos';
 import { riversIntro, riversNote, riverLinks, gerdFacts, sides, timeline, scenarios, basins } from './rivers';
 import { amphibians, birds, fish, insects, mammals, others, regions, reptiles, Order } from './data';
 import { egyptIntro, egyptRefs, egyptGroups, egyptPhotos } from './egypt';
+import { EgyptAnthem } from './egypt_anthem';
 
 function Mixed({ text }: { text: string }) {
     return <>{text.split(/(\{[^}]+\})/).map((part, i) => part.startsWith('{') ? <bdi key={i} dir="ltr"><em>{part.slice(1, -1)}</em></bdi> : <React.Fragment key={i}>{part}</React.Fragment>)}</>;
@@ -492,6 +493,7 @@ function LanguagesPage() {
 
 function EgyptPage() {
     return <Group label="قسم خاص" heading="الحضارة المصرية">
+        <EgyptAnthem />
         <Paragraph>{egyptIntro}</Paragraph>
         <Refs items={egyptRefs} />
         {egyptGroups.map(g => <Group key={g.heading} label={g.items.length + ' موضوعات'} heading={g.heading}>
