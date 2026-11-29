@@ -177,7 +177,8 @@
       if (!on || pullBusy) return;
       dy = e.touches[0].clientY - sy;
       if (dy <= 0 || Math.abs(e.touches[0].clientX - sx) > 50) { reset(); return; }
-      if (e.cancelable) e.preventDefault();
+      /* منع السحب فقط بعد عتبة واضحة — غير كده اهتزاز صباع ٢-٥px وقت الضغط العادي بيلغي الـclick على الموبايل */
+      if (dy > 8 && e.cancelable) e.preventDefault();
     }, { passive: false, capture: true });
     var shownAt = 0;
     function finish() {
@@ -556,7 +557,8 @@
       if (dy <= 0 || dx > 50) { if (ptr.dy > 0) ptrSet(0); ptr.dy = 0; return; }
       ptr.dy = dy;
       ptrSet(Math.min(52, dy * 0.55), dy >= 60 ? 'سيب للتحديث' : 'اسحب للتحديث');
-      if (e.cancelable) e.preventDefault();
+      /* منع السحب فقط بعد عتبة واضحة — غير كده اهتزاز صباع ٢-٥px وقت الضغط العادي بيلغي الـclick على الموبايل */
+      if (dy > 8 && e.cancelable) e.preventDefault();
     }, { passive: false, capture: true });
     document.addEventListener('touchend', release, { passive: true, capture: true });
     document.addEventListener('touchcancel', function () { ptr.on = false; ptr.dy = 0; if (!ptr.busy) ptrSet(0); }, { passive: true, capture: true });
