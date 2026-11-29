@@ -3,6 +3,7 @@ import { Group, Heading, Paragraph, Facts, Caption, Callout, TextLink } from './
 import { countries as mapCountries } from './mapdata';
 import { atlasMaps } from './atlasmaps';
 import { countryProfiles } from './countryprofiles';
+import { capitalProfiles } from './capitalprofiles';
 import flagEGY from './flags/EGY.svg';
 import flagNGA from './flags/NGA.svg';
 import flagKEN from './flags/KEN.svg';
@@ -237,7 +238,7 @@ export const atlasCountries: AtlasCountry[] = [
     },
     {
         iso: 'ZAF', ar: 'جنوب أفريقيا', en: 'South Africa', region: 'S', status: 'member', flag: flagZAF,
-        capital: 'بريتوريا (التنفيذية)، كيب تاون (التشريعية)، بلومفونتين (القضائية)', capitalCoord: [28.1881, -25.7461],
+        capital: 'بريتوريا (الإدارية)، كيب تاون (التشريعية)، بلومفونتين (مقر محكمة الاستئناف العليا)', capitalCoord: [28.1881, -25.7461],
         independence: { label: 'اتحاد جنوب أفريقيا', date: '31 مايو 1910' },
         currency: 'الراند (ZAR)',
         languages: '12 لغة رسمية منها الإنجليزية والأفريكانية والزولو والكوسا',
@@ -854,7 +855,7 @@ export const atlasCountries: AtlasCountry[] = [
         gov: "جمهورية رئاسية",
         gni: { year: 2025, value: 3456259228.57 }, gniPc: { year: 2025, value: 240 }, gdp: { year: 2025, value: 3364713864.08 }, mil: { year: 2025, value: 3.24 },
         known: "بحيرة طنجانيقا والقهوة والشاي؛ كثافة سكانية عالية.",
-        politics: "أعلنت اللجنة الانتخابية المستقلة في 27 نوفمبر 2026 قبول سبع ترشحات لانتخابات 3 مايو 2027 بينها الرئيس نداييشيميي، واستبعدت أبرز قادة المعارضة أغاثون رواسا، والطعون أمام المحكمة الدستورية حتى 6 ديسمبر 2026 (RPA، 27 نوفمبر 2026).", military: "الإنفاق العسكري 3.2% من الناتج المحلي سنة 2025 (البنك الدولي).",
+        politics: "أعلنت اللجنة الانتخابية المستقلة في 27 نوفمبر 2026 قبول سبع ترشحات للانتخابات المقررة في مايو (يوم الاقتراع وسنته غير مؤكدين في مصادرنا) بينها الرئيس نداييشيميي، واستبعدت أبرز قادة المعارضة أغاثون رواسا، والطعون أمام المحكمة الدستورية حتى 6 ديسمبر 2026 (RPA، 27 نوفمبر 2026).", military: "الإنفاق العسكري 3.2% من الناتج المحلي سنة 2025 (البنك الدولي).",
         borders: "حدود مع رواندا وتنزانيا والكونغو الديمقراطية؛ وبحيرة طنجانيقا غربًا.",
         sources: [{ label: "RPA (27 نوفمبر 2026): ترشحات 2027", href: "https://www.rpa.bi/index.php/actualites/politique" }, { label: "رئاسة بوروندي: أعضاء الحكومة", href: "https://presidence.gov.bi/gouvernement/" }, { label: "البنك الدولي: الدخل القومي الإجمالي (طريقة أطلس)", href: "https://data.worldbank.org/indicator/NY.GNP.ATLS.CD" }],
     },
@@ -999,9 +1000,14 @@ function SrcLine({ items, pre }: { items: { label: string; href: string }[]; pre
 }
 function ProfileBlock({ iso }: { iso: string }) {
     const p = countryProfiles[iso];
+    const cp = capitalProfiles[iso];
     if (!p) return null;
     return <div className="atlas-prof">
         {p.capitalNote && <><p className="atlas-pol"><b>ملاحظة عن العاصمة: </b>{p.capitalNote}</p>{p.capitalSources && <SrcLine pre="مصادر العاصمة:" items={p.capitalSources} />}</>}
+        {cp && <><h4 className="atlas-prof-h">تاريخ العاصمة: {cp.name}</h4>
+            {cp.role && <p className="atlas-pol"><b>الدور: </b>{cp.role}</p>}
+            <p className="atlas-pol">{cp.text}</p>
+            <SrcLine pre="مصادر العاصمة:" items={cp.sources} /></>}
         <h4 className="atlas-prof-h">نبذة تاريخية</h4>
         <p className="atlas-pol">{p.history.text}</p>
         <SrcLine pre="مصادر التاريخ:" items={p.history.sources} />
