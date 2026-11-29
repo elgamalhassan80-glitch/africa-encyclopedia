@@ -977,6 +977,14 @@ function CountryMap({ c }: { c: AtlasCountry }) {
                 <g transform={`translate(${isl.tx},${isl.ty}) scale(${isl.sc})`}>
                     <path d={m.ext} fill={color} fillOpacity=".85" stroke="#fbf0d6" strokeWidth={0.6 / isl.sc} />
                 </g>
+                {(() => {
+                    const mx2 = isl.tx + cx * isl.sc, my2 = isl.ty + cy * isl.sc;
+                    const right = mx2 < ix + iw / 2;
+                    return <g>
+                        <circle cx={mx2} cy={my2} r="3.6" fill="#c8312b" stroke="#fbf0d6" strokeWidth="1.3" />
+                        <text x={mx2 + (right ? 7 : -7)} y={my2 + 4} textAnchor={right ? 'start' : 'end'} fontFamily="inherit" fontSize="12" fill="#fbf0d6" stroke="#08251a" strokeWidth="3" paintOrder="stroke">{capLabel}</text>
+                    </g>;
+                })()}
                 {m.mainu ? <rect x={isl.win[0]} y={isl.win[1]} width={Math.max(isl.win[2], 2)} height={Math.max(isl.win[3], 2)} fill="none" stroke="#e8b540" strokeWidth="1.2" strokeDasharray="3 2" /> : null}
                 <text x={ix + iw / 2} y={iy + ih - 4} textAnchor="middle" fontFamily="inherit" fontSize="12" fill="rgba(251,240,214,.75)">{m.insetLabel || 'كامل الأرخبيل'}</text>
             </g> : mx && <g>
