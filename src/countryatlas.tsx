@@ -10,6 +10,14 @@ import flagZAF from './flags/ZAF.svg';
 import flagSYC from './flags/SYC.svg';
 import flagMAR from './flags/MAR.svg';
 import flagETH from './flags/ETH.svg';
+import flagDZA from './flags/DZA.png';
+import flagTUN from './flags/TUN.png';
+import flagLBY from './flags/LBY.png';
+import flagSDN from './flags/SDN.png';
+import flagSSD from './flags/SSD.png';
+import flagSOM from './flags/SOM.png';
+import flagDJI from './flags/DJI.png';
+import flagERI from './flags/ERI.png';
 
 /* ---------- أنواع البيانات ---------- */
 type Status = 'member' | 'disputed' | 'selfdeclared';
@@ -38,6 +46,7 @@ export type AtlasCountry = {
     politics: string;
     military: string;
     borders?: string;
+    incomeNote?: string;
     sources: { label: string; href: string }[];
 };
 
@@ -225,6 +234,114 @@ export const atlasCountries: AtlasCountry[] = [
             { label: 'البنك الدولي: الدخل القومي الإجمالي (طريقة أطلس)', href: WB + 'NY.GNP.ATLS.CD' },
         ],
     },
+    {
+        iso: 'DZA', ar: 'الجزائر', en: 'Algeria', region: 'N', status: 'member', flag: flagDZA,
+        capital: 'الجزائر العاصمة', capitalCoord: [3.0872, 36.7325],
+        independence: { label: 'الاستقلال عن فرنسا', date: '5 يوليو 1962' },
+        currency: 'الدينار الجزائري (DZD)', languages: 'العربية والأمازيغية (رسميتان)، والدارجة الجزائرية في الاستخدام اليومي',
+        offices: [{ title: 'رئيس الجمهورية', name: 'عبد المجيد تبون' }, { title: 'الوزير الأول', name: 'سيفي غريب' }],
+        gov: 'جمهورية شبه رئاسية مركزية',
+        gni: { year: 2025, value: 277628499044 }, gniPc: { year: 2025, value: 5850 }, gdp: { year: 2025, value: 287031225987 }, mil: { year: 2025, value: 8.83 },
+        animal: { ar: 'الفنك', kind: 'symbol', note: 'يُذكر كحيوان وطني في قوائم عامة، ولم أجد إعلانًا حكوميًا جزائريًا يعتمده؛ أذكره كرمز لا كحيوان رسمي.', src: { label: 'قائمة الحيوانات الوطنية', href: 'https://en.wikipedia.org/wiki/List_of_national_animals' } },
+        known: 'أكبر دولة أفريقية مساحةً، والصحراء تغطي نحو أربعة أخماسها، ومن أكبر مصدّري الغاز الطبيعي في القارة.',
+        politics: 'تبون رئيس منذ 2019 وأُعيد انتخابه في 2024، والحكومة يقودها سيفي غريب منذ يوليو 2026. المؤسسة العسكرية مركز ثقل في القرار، والعلاقة مع فرنسا متوترة حول الذاكرة الاستعمارية وملف الصحراء الغربية.', military: 'الإنفاق العسكري 8.8% من الناتج المحلي سنة 2025 (البنك الدولي)، وهي من أعلى النسب في العالم؛ والجيش من أكبر جيوش القارة عددًا وعتادًا.',
+        borders: 'الحدود البرية مع المغرب مغلقة منذ 1994 والخلاف حول الصحراء الغربية قائم؛ وحدود طويلة مع مالي والنيجر وليبيا وتونس وموريتانيا.',
+        sources: [{ label: 'Wikipedia: Algeria', href: 'https://en.wikipedia.org/wiki/Algeria' }, { label: 'البنك الدولي: الدخل القومي الإجمالي (طريقة أطلس)', href: 'https://data.worldbank.org/indicator/NY.GNP.ATLS.CD' }, { label: 'مجلس الوزراء الجزائري (بيان)', href: 'https://news.radioalgerie.dz/en/node/93827' }, { label: 'CIA World Leaders: Algeria', href: 'https://www.cia.gov/resources/world-leaders/foreign-governments/algeria' }, { label: 'حكومة غريب (يوليو 2026)', href: 'https://en.wikipedia.org/wiki/Ghrieb_government' }],
+    },
+    {
+        iso: 'TUN', ar: 'تونس', en: 'Tunisia', region: 'N', status: 'member', flag: flagTUN,
+        capital: 'تونس', capitalCoord: [10.1817, 36.8064],
+        independence: { label: 'الاستقلال عن فرنسا', date: '20 مارس 1956' },
+        currency: 'الدينار التونسي (TND)', languages: 'العربية (رسمية)، والفرنسية واسعة في الإدارة والتعليم',
+        offices: [{ title: 'رئيس الجمهورية', name: 'قيس سعيّد' }, { title: 'رئيسة الحكومة', name: 'سارة الزعفراني الزنزري' }],
+        gov: 'جمهورية رئاسية مركزية',
+        gni: { year: 2025, value: 53039468646 }, gniPc: { year: 2025, value: 4300 }, gdp: { year: 2025, value: 57502836548 }, mil: { year: 2025, value: 2.49 },
+        known: 'دستور 1861 كان أول دستور في العالم العربي؛ واقتصاد يعتمد على السياحة والزيتون والفوسفات ويعاني أزمة مالية منذ 2021.',
+        politics: 'سعيّد رئيس منذ 2019، جمّد البرلمان في 2021 ثم حكم بأوامر رئاسية وأقرّ دستور 2022. سارة الزعفراني الزنزري رئيسة الحكومة، واستقبلها سعيّد في 17 نوفمبر 2026 على خلفية ارتفاع الأسعار والنقل والصحة.', military: 'الإنفاق العسكري 2.5% من الناتج المحلي سنة 2025 (البنك الدولي)؛ جيش صغير مهني وتعاون أمني مع أوروبا في ملف الهجرة.',
+        sources: [{ label: 'Wikipedia: Tunisia', href: 'https://en.wikipedia.org/wiki/Tunisia' }, { label: 'رئاسة الحكومة التونسية (17 نوفمبر 2026)', href: 'https://www.pm.gov.tn/fr/article/le-president-de-la-republique-kais-saied-recu-lundi-au-palais-de-carthage-la-cheffe-du' }, { label: 'Italpress (17 نوفمبر 2026)', href: 'https://www.italpress.com/tunisia-saied-meets-prime-minister-with-rising-prices-transport-and-healthcare-high-on-the-agenda/' }, { label: 'البنك الدولي: الدخل القومي الإجمالي (طريقة أطلس)', href: 'https://data.worldbank.org/indicator/NY.GNP.ATLS.CD' }],
+    },
+    {
+        iso: 'LBY', ar: 'ليبيا', en: 'Libya', region: 'N', status: 'member', flag: flagLBY,
+        capital: 'طرابلس', capitalCoord: [13.1875, 32.8875],
+        independence: { label: 'الاستقلال', date: '24 ديسمبر 1951' },
+        currency: 'الدينار الليبي (LYD)', languages: 'العربية (رسمية)، والأمازيغية والتبو في بعض المناطق',
+        offices: [{ title: 'رئيس المجلس الرئاسي', name: 'محمد المنفي' }, { title: 'رئيس حكومة الوحدة الوطنية', name: 'عبد الحميد الدبيبة' }],
+        gov: 'جمهورية انتقالية مقسمة بين حكومتين',
+        gni: { year: 2025, value: 54068321266 }, gniPc: { year: 2025, value: 7250 }, gdp: { year: 2025, value: 48098909614 }, mil: { year: 2023, value: 3.57 },
+        known: 'أكبر احتياطي نفطي مثبت في أفريقيا؛ وانقسام سياسي بين طرابلس والشرق منذ 2014.',
+        politics: 'لا دستور دائم ولا انتخابات وطنية: حكومة الوحدة الوطنية برئاسة الدبيبة في طرابلس، وحكومة منافسة مدعومة من مجلس النواب في الشرق، والمجلس الرئاسي برئاسة المنفي بينهما. في نوفمبر 2026 حذّر الدبيبة من جرّ ليبيا إلى صراعات خارجية، ووقّعت ليبيا ومصر تسع اتفاقيات في القاهرة.', military: 'الإنفاق العسكري 3.6% من الناتج المحلي سنة 2023، وهي آخر سنة متاحة لهذا المؤشر في مجموعة بيانات البنك الدولي؛ والقوات مقسمة بين تشكيلات رسمية وميليشيات.',
+        borders: 'حدود مع مصر وتونس والجزائر والنيجر وتشاد والسودان، وظهر ملف ترسيم الحدود البحرية مع مصر في محادثات نوفمبر 2026.',
+        sources: [{ label: 'Wikipedia: Libya', href: 'https://en.wikipedia.org/wiki/Libya' }, { label: 'Almarsad (28 نوفمبر 2026)', href: 'https://en.almarsad.co/amgheeb-suspects-understanding-al-menfi-dbeibah-derail-africa-turkey-summit/' }, { label: 'The National (19 نوفمبر 2026)', href: 'https://www.thenationalnews.com/news/mena/2026/11/19/libyan-prime-minister-arrives-in-cairo-for-talks-amid-maritime-dispute/' }, { label: 'The Libya Observer (24 نوفمبر 2026)', href: 'https://libyaobserver.ly/news/pm-dbeibah-warns-against-dragging-libya-foreign-conflicts' }, { label: 'البنك الدولي: الدخل القومي الإجمالي (طريقة أطلس)', href: 'https://data.worldbank.org/indicator/NY.GNP.ATLS.CD' }],
+    },
+    {
+        iso: 'SDN', ar: 'السودان', en: 'Sudan', region: 'N', status: 'member', flag: flagSDN,
+        capital: 'الخرطوم', capitalCoord: [32.5, 15.6],
+        independence: { label: 'الاستقلال عن بريطانيا ومصر', date: '1 يناير 1956' },
+        currency: 'الجنيه السوداني (SDG)', languages: 'العربية والإنجليزية (رسميتان)، وأكثر من مئة لغة محلية',
+        offices: [{ title: 'رئيس مجلس السيادة الانتقالي', name: 'عبد الفتاح البرهان' }, { title: 'رئيس الوزراء', name: 'كامل إدريس' }],
+        gov: 'جمهورية اتحادية تحت حكم عسكري',
+        gni: { year: 2025, value: 46322247659 }, gniPc: { year: 2025, value: 900 }, gdp: { year: 2025, value: 60162634574 }, mil: { year: 2021, value: 0.93 },
+        known: 'أكبر دولة أفريقية مساحةً قبل انفصال الجنوب في 2011؛ والتقاء النيلين عند الخرطوم، وذهب وأرض زراعية واسعة.',
+        politics: 'حرب منذ أبريل 2023 بين الجيش السوداني وقوات الدعم السريع ألحقت دمارًا واسعًا ونزوحًا بملايين. البرهان رئيس مجلس السيادة، وعيّن كامل إدريس رئيسًا للوزراء في 2025، وأكّدت الحكومة في 26 نوفمبر 2026 تفاهمات مع القاهرة لإعادة البناء.', military: 'الإنفاق العسكري 0.9% من الناتج المحلي سنة 2021، آخر سنة متاحة لهذا المؤشر؛ والأرقام الحالية غير موثوقة بسبب الحرب.',
+        borders: 'حدود مع مصر وليبيا وتشاد وجمهورية أفريقيا الوسطى وجنوب السودان وإثيوبيا وإريتريا؛ ومثلث حلايب محل خلاف مع مصر.',
+        sources: [{ label: 'Wikipedia: Sudan', href: 'https://en.wikipedia.org/wiki/Sudan' }, { label: 'حكومة السودان (26 نوفمبر 2026)', href: 'https://sudan.gov.sd/' }, { label: 'Al Jazeera (19 مايو 2025)', href: 'https://www.aljazeera.com/news/2025/5/19/sudans-army-leader-al-burhan-appoints-former-un-official-as-prime-minister' }, { label: 'الرئاسة المصرية (24 نوفمبر 2026)', href: 'https://sis.gov.eg/en/media-center/news/cairo-khartoum-reaffirm-commitment-to-restoring-stability-reject-threats-to-sudans-unity/' }, { label: 'البنك الدولي: الدخل القومي الإجمالي (طريقة أطلس)', href: 'https://data.worldbank.org/indicator/NY.GNP.ATLS.CD' }],
+    },
+    {
+        iso: 'SSD', ar: 'جنوب السودان', en: 'South Sudan', region: 'E', status: 'member', flag: flagSSD,
+        capital: 'جوبا', capitalCoord: [31.5825, 4.8539],
+        independence: { label: 'الاستقلال عن السودان', date: '9 يوليو 2011' },
+        currency: 'الجنيه الجنوب سوداني (SSP)', languages: 'الإنجليزية (رسمية)، والعربية الجوبية لغة تواصل واسعة',
+        offices: [{ title: 'رئيس الجمهورية', name: 'سلفا كير' }, { title: 'النائب الأول للرئيس', name: 'شاغر' }],
+        gov: 'جمهورية رئاسية اتحادية في حكومة انتقالية',
+        gni: null, gniPc: null, gdp: null, mil: { year: 2025, value: 3.42 },
+        incomeNote: 'آخر بيانات متاحة لهذه السلسلة في البنك الدولي تعود إلى 2015، ولا أرقام بعدها؛ لذلك لا أضع رقمًا.',
+        known: 'أحدث دولة معترف بها في العالم (2011)؛ وأول مصدّر للنفط يعتمد على أنبوب الشمال عبر السودان للتصدير.',
+        politics: 'كير رئيس منذ الاستقلال. في سبتمبر 2026 حلّ الحكومة الانتقالية وأقال كل نواب الرئيس بمن فيهم ريك ماشار، المحتجز والموجّه إليه تهمة الخيانة، فبقي منصب النائب الأول شاغرًا. أول انتخابات وطنية منذ 2011 محددة في 22 ديسمبر 2026، وحزب ماشار أعلن عدم المشاركة، والأمم المتحدة تحذّر من عنف ونزوح جديدين.', military: 'الإنفاق العسكري 3.4% من الناتج المحلي سنة 2025 (البنك الدولي)؛ والجيش يواجه جماعات مسلحة وتنشر الأمم المتحدة قوة لحفظ السلام.',
+        borders: 'حدود مع السودان وإثيوبيا وكينيا وأوغندا وجمهورية الكونغو الديمقراطية وجمهورية أفريقيا الوسطى؛ ومنطقة أبيي محل خلاف مع السودان.',
+        sources: [{ label: 'Wikipedia: South Sudan', href: 'https://en.wikipedia.org/wiki/South_Sudan' }, { label: 'BBC (23 سبتمبر 2026)', href: 'https://www.bbc.com/news/articles/c8750ykkglq1o' }, { label: 'UN News (10 نوفمبر 2026)', href: 'https://news.un.org/en/story/2026/11/1168774' }, { label: 'OHCHR (27 أكتوبر 2026)', href: 'https://www.ohchr.org/en/press-releases/2026/10/south-sudan-un-commission-calls-general-assembly-take-urgent-collective' }, { label: 'البنك الدولي: الإنفاق العسكري', href: 'https://data.worldbank.org/indicator/MS.MIL.XPND.GD.ZS' }],
+    },
+    {
+        iso: 'SOM', ar: 'الصومال', en: 'Somalia', region: 'E', status: 'member', flag: flagSOM,
+        capital: 'مقديشو', capitalCoord: [45.3419, 2.0392],
+        independence: { label: 'استقلال واتحاد الشطرين', date: '1 يوليو 1960' },
+        currency: 'الشلن الصومالي (SOS)', languages: 'الصومالية والعربية (رسميتان)',
+        offices: [{ title: 'رئيس الجمهورية', name: 'حسن شيخ محمود' }, { title: 'رئيس الوزراء', name: 'حمزة عبدي بري' }],
+        gov: 'جمهورية برلمانية اتحادية بدستور مؤقت',
+        gni: { year: 2025, value: 12527631434 }, gniPc: { year: 2025, value: 640 }, gdp: { year: 2025, value: 12995200000 }, mil: { year: 2025, value: 1.54 },
+        animal: { ar: 'النمر', kind: 'symbol', note: 'يُذكر كحيوان وطني في قوائم عامة، ولم أجد إعلانًا حكوميًا صوماليًا يعتمده؛ أذكره كرمز لا كحيوان رسمي.', src: { label: 'قائمة الحيوانات الوطنية', href: 'https://en.wikipedia.org/wiki/List_of_national_animals' } },
+        known: 'أطول ساحل في البر الأفريقي؛ ومجتمع رعوي وتجاري، وحركة الشباب تشكّل تحديًا أمنيًا منذ 2006.',
+        politics: 'المحكمة العليا قضت في 5 نوفمبر 2026 بأن ولاية الرئيس انتهت، ورفضت تطبيق تعديل تمديد الولايات من أربع إلى خمس سنوات على شاغلي المناصب الحاليين، وأمرت بانتخابات خلال 90 يومًا وأمهلت القادة السياسيين 30 يومًا للاتفاق على طريقتها، وقصّرت الحكومة على تسيير الأعمال. جاء الحكم بعد يوم من إقالة الرئيس رئيس المحكمة العليا، ورفضت المحكمة الإقالة معتبرةً إياها مخالفة للدستور (أسوشيتد برس، اطّلعت على نص الحكم).', military: 'الإنفاق العسكري 1.5% من الناتج المحلي سنة 2025 (البنك الدولي)؛ والجيش الوطني مدعوم بقوات إقليمية في عمليات ضد حركة الشباب.',
+        borders: 'حدود مع إثيوبيا وكينيا وجيبوتي؛ وأرض الصومال في الشمال الغربي تُدار ككيان منفصل وتُعرض في هذا الأطلس منفصلة.',
+        sources: [{ label: 'Wikipedia: Somalia', href: 'https://en.wikipedia.org/wiki/Somalia' }, { label: 'AP (6 نوفمبر 2026)', href: 'https://apnews.com/article/somalia-elections-security-political-judicial-constitutional-0beacddf6ba0ef748fc99be4b45e0051' }, { label: 'JURIST (9 نوفمبر 2026)', href: 'https://www.jurist.org/news/2026/11/somalia-supreme-court-rules-presidents-term-expired-orders-elections-within-90-days/' }, { label: 'BBC (6 نوفمبر 2026)', href: 'https://www.bbc.com/news/articles/c977ppnezep6o' }, { label: 'البنك الدولي: الدخل القومي الإجمالي (طريقة أطلس)', href: 'https://data.worldbank.org/indicator/NY.GNP.ATLS.CD' }],
+    },
+    {
+        iso: 'DJI', ar: 'جيبوتي', en: 'Djibouti', region: 'E', status: 'member', flag: flagDJI,
+        capital: 'جيبوتي', capitalCoord: [43.1481, 11.5944],
+        independence: { label: 'الاستقلال عن فرنسا', date: '27 يونيو 1977' },
+        currency: 'الفرنك الجيبوتي (DJF)', languages: 'العربية والفرنسية (رسميتان)، والصومالية والعفرية في الاستخدام اليومي',
+        offices: [{ title: 'رئيس الجمهورية', name: 'إسماعيل عمر جيله' }, { title: 'رئيس الوزراء', name: 'عبد القادر كامل محمد' }],
+        gov: 'جمهورية رئاسية مركزية',
+        gni: { year: 2025, value: 4693245133 }, gniPc: { year: 2025, value: 3960 }, gdp: { year: 2025, value: 4624533092 }, mil: null,
+        known: 'موقع على مضيق باب المندب؛ وقواعد عسكرية أجنبية وميناء دورالِه للحاويات والتصدير.',
+        politics: 'جيله رئيس منذ 1999، وأُعيد انتخابه في أبريل 2026، وأعلن المجلس الدستوري فوزه بنسبة 97.01% في النتائج النهائية، بعد أن كانت النتائج الأولية المنقولة عن الإعلام الرسمي قد أشارت إلى 97.8%؛ والمعارضة شكّكت في نزاهة الاقتراع.', military: 'لا تتوفر بيانات للإنفاق العسكري في مجموعة البنك الدولي لهذا البلد؛ والبلد يستضيف قواعد أجنبية ويؤمّن ميناءه للتصدير الإقليمي.',
+        borders: 'حدود مع إريتريا وإثيوبيا والصومال؛ وخلاف حدودي قديم مع إريتريا حول منطقة رأس دوميرة.',
+        sources: [{ label: 'Wikipedia: Djibouti', href: 'https://en.wikipedia.org/wiki/Djibouti' }, { label: 'المجلس الدستوري الجيبوتي (أبريل 2026)', href: 'https://www.conseil-constitutionnel.dj/le-conseil-constitutionnel-proclame-les-resultats-definitifs-de-lelection-presidentielle-2026-ismail-omar-guelleh-reelu-avec-9701-des-suffrages-dans-un-scrutin-a-forte-participation/' }, { label: 'Reuters (11 أبريل 2026)', href: 'https://www.reuters.com/world/africa/djibouti-president-wins-election-with-978-vote-state-media-says-2026-04-11/' }, { label: 'البنك الدولي: الدخل القومي الإجمالي (طريقة أطلس)', href: 'https://data.worldbank.org/indicator/NY.GNP.ATLS.CD' }],
+    },
+    {
+        iso: 'ERI', ar: 'إريتريا', en: 'Eritrea', region: 'E', status: 'member', flag: flagERI,
+        capital: 'أسمرة', capitalCoord: [38.9411, 15.3358],
+        independence: { label: 'الاستقلال عن إثيوبيا', date: '24 مايو 1993' },
+        currency: 'النقفة (ERN)', languages: 'التغرينية والعربية والإنجليزية في العمل الرسمي؛ ولا توجد لغة رسمية معلنة',
+        offices: [{ title: 'رئيس الدولة', name: 'إسياس أفورقي' }],
+        gov: 'جمهورية رئاسية بنظام الحزب الواحد',
+        gni: null, gniPc: null, gdp: null, mil: null,
+        animal: { ar: 'الجمل العربي', kind: 'symbol', note: 'يُذكر كحيوان وطني في قوائم عامة، ولم أجد إعلانًا حكوميًا إريتريًا يعتمده؛ أذكره كرمز لا كحيوان رسمي.', src: { label: 'قائمة الحيوانات الوطنية', href: 'https://en.wikipedia.org/wiki/List_of_national_animals' } },
+        incomeNote: 'آخر بيانات متاحة لهذه السلسلة في البنك الدولي تعود إلى 2011، ولا أرقام بعدها؛ لذلك لا أضع رقمًا.',
+        known: 'استقلت بعد حرب ثلاثين عامًا؛ ومن أكثر الاقتصادات انغلاقًا في العالم، والخدمة الوطنية مفتوحة لأجل غير مسمى.',
+        politics: 'أفورقي في السلطة منذ 1993 ولم تُجرَ انتخابات وطنية؛ والبرلمان عيّنه الحزب الواحد. في أكتوبر 2026 حذّرت بريطانيا من قيود على التأشيرات بسبب ملفات حقوق الإنسان والهجرة.', military: 'لا تتوفر بيانات للإنفاق العسكري في مجموعة البنك الدولي؛ والبلد شديد العسكرة وتُفرض الخدمة الوطنية لأجل غير مسمى.',
+        borders: 'حدود مع السودان وإثيوبيا وجيبوتي؛ وخلاف حدودي مع جيبوتي حول رأس دوميرة، وحدود مع إثيوبيا لم تُرسَّم بالكامل بعد حرب 1998-2000.',
+        sources: [{ label: 'Wikipedia: Eritrea', href: 'https://en.wikipedia.org/wiki/Eritrea' }, { label: 'Shabait (29 أكتوبر 2026)', href: 'https://shabait.com/2026/10/29/sputnik-africa-interview-with-president-isaias/' }, { label: 'The Guardian (15 أكتوبر 2026)', href: 'https://www.theguardian.com/world/2026/oct/15/eritrea-repressive-secretive-uk-asylum-returns' }, { label: 'DFAT: Eritrea heads of government', href: 'https://www.dfat.gov.au/geo/heads-of-government/eritrea' }],
+    },
 ];
 
 /* ---------- صياغة الأرقام ---------- */
@@ -233,7 +350,7 @@ const usd = (v: number) => v >= 1e9
     : (v / 1e6).toFixed(0) + ' مليون دولار';
 const per = (v: number) => Math.round(v).toLocaleString('en-US') + ' دولار';
 const money = (m: Money, f: (v: number) => string, label: string) =>
-    m ? `${f(m.value)} (${label}، ${m.year})` : 'لا توجد بيانات';
+    m ? `${f(m.value)} (${label}، ${m.year})` : 'لا توجد بيانات متاحة لهذا المؤشر في النافذة المطلوبة';
 
 /* ---------- خريطة البلد ---------- */
 function CountryMap({ c }: { c: AtlasCountry }) {
@@ -322,6 +439,7 @@ function CountryCard({ c }: { c: AtlasCountry }) {
             { label: 'الناتج المحلي الإجمالي', value: money(c.gdp, usd, 'قيمة جارية') },
             ...(c.animal ? [{ label: 'الحيوان أو الطائر الوطني', value: <>{c.animal.ar} — {c.animal.note} <TextLink href={c.animal.src.href}>{c.animal.src.label}</TextLink></> }] : []),
         ]} />
+        {c.incomeNote && <p className="atlas-src">{c.incomeNote}</p>}
         <p className="atlas-known"><b>أشهر ما تُعرف به: </b>{c.known}</p>
         <p className="atlas-pol"><b>الوضع السياسي: </b>{c.politics}</p>
         <p className="atlas-pol"><b>الوضع العسكري: </b>{c.military}</p>
