@@ -13,13 +13,13 @@ const labelPos: Record<string, [number, number]> = {};
 neCountries.forEach(c => { labelPos[c.iso] = [c.lx, c.ly]; });
 
 function Frame({ label, children }: { label: string; children: React.ReactNode }) {
-    return <div className="themap-scroll" tabIndex={0} role="group" aria-label={label}>
+    return <><div className="themap-hint">◀ اسحب الخريطة يمينًا ويسارًا لرؤيتها كاملة ▶</div><div className="themap-scroll" tabIndex={0} role="group" aria-label={label}>
         <svg className="themap" viewBox={`0 0 ${NE_W} ${NE_H}`} width={NE_W} height={NE_H} dir="ltr" style={{ direction: 'ltr' }} role="img" aria-label={label}>
             <rect width={NE_W} height={NE_H} fill={SEA} />
             <path d={neLand} fill="#0d3022" stroke="rgba(251,240,214,.2)" strokeWidth=".6" />
             {children}
         </svg>
-    </div>;
+    </div></>;
 }
 
 const rivLabels: [string, string, number, number][] = [
@@ -35,14 +35,15 @@ const regionPos: Record<string, [number, number, string]> = {
 const T = (x: number, y: number, s: string, size = 11, fill = '#fbf0d6', weight = 600) =>
     <text x={x} y={y} fontSize={size} fill={fill} fontWeight={weight} textAnchor="middle" stroke="#08251a" strokeWidth="2.6" paintOrder="stroke" style={{ fontFamily: 'inherit' }}>{s}</text>;
 
+const neIsos = new Set(neCountries.map(c => c.iso));
 export function PoliticalMap() {
     return <>
         <Frame label="خريطة سياسية لأفريقيا بحدود الدول وعلامات العواصم">
             {neCountries.map(c => <path key={c.iso} d={c.d} fill={byIso[c.iso] ? REGION[byIso[c.iso].region].color : LAND} fillOpacity=".55" stroke={EDGE} strokeWidth=".8" />)}
-            {atlasCountries.map(c => <circle key={'k' + c.iso} cx={X(c.capitalCoord[0])} cy={Y(c.capitalCoord[1])} r="2.8" fill="#d6332f" stroke="#fbf0d6" strokeWidth=".8"><title>{c.mapLabel || c.capital}</title></circle>)}
+            {atlasCountries.filter(c => neIsos.has(c.iso)).map(c => <circle key={'k' + c.iso} cx={X(c.capitalCoord[0])} cy={Y(c.capitalCoord[1])} r="2.8" fill="#d6332f" stroke="#fbf0d6" strokeWidth=".8"><title>{c.mapLabel || c.capital}</title></circle>)}
             {neCountries.map(c => { const a = byIso[c.iso]; if (!a || c.d.length < 700) return null; return <g key={'t' + c.iso}>{T(c.lx, c.ly + 14, a.ar, 10)}</g>; })}
         </Frame>
-        <Caption>خريطة سياسية مبسطة من Natural Earth 50m (ملكية عامة)، ألوان الدول حسب أقاليم الموسوعة. النقاط الحمراء عواصم الدول من بيانات الأطلس (نقطة واحدة لكل دولة، والأدوار المتعددة في بطاقة الدولة). الأسماء مكتوبة للدول الأوسع مساحة فقط وتُترك الدول الضيقة بلا اسم على الخريطة. جزيرتا موريشيوس وسيشل غير مرسومتين بالمقياس هذا فتظهر عاصمتاهما نقطتين فقط. الحدود هنا كما ترسمها Natural Earth وتختلف أحيانًا عن حدود مصادر أخرى، والمناطق المتنازع عليها مبيّنة في بطاقات أطلس الدول. مرّر الخريطة أفقيًا على الشاشات الصغيرة.</Caption>
+        <Caption>خريطة سياسية مبسطة من Natural Earth 50m (ملكية عامة)، ألوان الدول حسب أقاليم الموسوعة. النقاط الحمراء عواصم الدول من بيانات الأطلس (نقطة واحدة لكل دولة، والأدوار المتعددة في بطاقة الدولة). الأسماء مكتوبة للدول الأوسع مساحة فقط وتُترك الدول الضيقة بلا اسم على الخريطة. الدول الجزرية التي لا يرسمها هذا المقياس (موريشيوس وسيشل والرأس الأخضر وساو تومي وبرينسيب) بلا نقطة هنا حتى لا تظهر علامة في عرض البحر، وعواصمها في بطاقاتها بالأطلس. الحدود هنا كما ترسمها Natural Earth وتختلف أحيانًا عن حدود مصادر أخرى، والمناطق المتنازع عليها مبيّنة في بطاقات أطلس الدول. مرّر الخريطة أفقيًا على الشاشات الصغيرة.</Caption>
     </>;
 }
 

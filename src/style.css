@@ -326,3 +326,5 @@ h1, h2, h3 { scroll-margin-top: 64px; }
 
 .themap-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--ds-hairline); border-radius: 14px; margin: 10px 0 4px; }
 .themap { display: block; max-width: none; }
+.themap-hint { display: none; text-align: center; font-size: 13px; font-weight: 600; color: #f0c35a; margin-top: 8px; }
+@media (max-width: 760px) { .themap-hint { display: block; } }
