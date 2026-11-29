@@ -622,6 +622,220 @@ self.addEventListener('activate', (event) => {
   })());
 });
 
+/* ---------------- optional offline film (separate from the main pack) ----------------
+   The film is hosted as same-origin byte parts (film/film.json lists them). It is saved on request
+   in 1 MiB pieces into its own cache, so it never touches the pack latch, and it is served back as
+   ONE file at film/africa_1800_master.mp4 with real Range answers (seek works across part borders). */
+
+const FILM_CACHE = 'africa-film';
+const FILM_PATH = 'film/africa_1800_master.mp4';
+const FILM_JSON = new URL('film/film.json', SCOPE).href;
+const FILM_STATE = new URL('__africa_film_state__', SCOPE).href;
+const FILM_PIECE = 1 << 20;
+const FILM_RANGE_CAP = 8 << 20;
+const FILM_BUDGET_MS = 60000;
+const FILM_MARGIN = 64 << 20;
+
+let filmInFlight = null;
+
+function isFilmUrl(url) {
+  return url.pathname.endsWith('/' + FILM_PATH) || url.pathname === '/' + FILM_PATH;
+}
+
+function filmKey(id, i) { return new URL('__film__/' + id + '/' + i, SCOPE).href; }
+
+async function filmReadState() {
+  try {
+    const c = await caches.open(FILM_CACHE);
+    const r = await c.match(FILM_STATE);
+    return r ? await r.json() : null;
+  } catch (e) { return null; }
+}
+
+async function filmWriteState(st) {
+  const c = await caches.open(FILM_CACHE);
+  await c.put(FILM_STATE, new Response(JSON.stringify(st), { headers: { 'content-type': 'application/json' } }));
+}
+
+async function filmCount(st) {
+  if (!st) return 0;
+  const c = await caches.open(FILM_CACHE);
+  let n = 0;
+  for (let i = 0; i < st.pieces; i++) if (await c.match(filmKey(st.id, i))) n++;
+  return n;
+}
+
+async function filmEstimate() {
+  try {
+    if (self.navigator.storage && self.navigator.storage.estimate) {
+      const e = await self.navigator.storage.estimate();
+      return { quota: e.quota || 0, usage: e.usage || 0 };
+    }
+  } catch (e) {}
+  return null;
+}
+
+async function filmStateReport() {
+  const st = await filmReadState();
+  const stored = await filmCount(st);
+  const est = await filmEstimate();
+  const complete = !!(st && st.complete && stored === st.pieces);
+  return {
+    type: 'AFRICA_FILM_STATE_RESULT',
+    status: !st ? 'none' : (complete ? 'complete' : (stored ? 'partial' : 'none')),
+    id: st && st.id, size: st ? st.size : 0, pieces: st ? st.pieces : 0, stored,
+    bytes: st ? Math.min(st.size, stored * FILM_PIECE) : 0,
+    last: st && st.last || null, estimate: est
+  };
+}
+
+async function filmLoadManifest() {
+  const r = await fetchBounded(FILM_JSON, { cache: 'reload' }, 20000);
+  if (!r || !r.ok) throw new Error('film manifest http ' + (r && r.status));
+  const m = await r.json();
+  if (!m || !m.size || !m.parts || !m.parts.length) throw new Error('bad film manifest');
+  return m;
+}
+
+/* one piece is one 1 MiB range of one part; parts are a whole number of pieces, so a piece never
+   straddles two files. */
+async function filmFetchPiece(man, i) {
+  const off = i * FILM_PIECE;
+  const part = Math.floor(off / man.partSize);
+  const p = man.parts[part];
+  const inPart = off - part * man.partSize;
+  const end = Math.min(p.size, inPart + FILM_PIECE) - 1;
+  const r = await fetchBounded(new URL(p.path, SCOPE).href, { cache: 'reload', headers: { Range: 'bytes=' + inPart + '-' + end } }, 60000);
+  if (!r || r.status !== 206) throw new Error('part ' + part + ' answered ' + (r && r.status) + ' to a range request');
+  const buf = await r.arrayBuffer();
+  if (buf.byteLength !== end - inPart + 1) throw new Error('short piece ' + i);
+  return buf;
+}
+
+async function filmSaveBody(budgetMs) {
+  let man;
+  try { man = await filmLoadManifest(); } catch (e) {
+    const st0 = await filmReadState();
+    return { status: st0 ? 'partial' : 'none', error: 'manifest', detail: String(e && e.message || e) };
+  }
+  const pieces = Math.ceil(man.size / FILM_PIECE);
+  let st = await filmReadState();
+  const stale = st && st.id && st.id !== man.id;
+  if (!st || stale) {
+    st = { id: man.id, size: man.size, pieces, complete: false, type: man.type || 'video/mp4', prev: stale ? st : null };
+    await filmWriteState(st);
+  }
+  const have = await filmCount(st);
+  const need = (pieces - have) * FILM_PIECE;
+  const est = await filmEstimate();
+  if (est && est.quota && est.quota - est.usage < need + FILM_MARGIN) {
+    const r = { status: 'no-space', need, free: est.quota - est.usage, stored: have, pieces };
+    st.last = r; await filmWriteState(st);
+    await notify({ type: 'AFRICA_FILM_PROGRESS', status: 'no-space', stored: have, pieces, size: man.size, need, free: est.quota - est.usage });
+    return r;
+  }
+  const c = await caches.open(FILM_CACHE);
+  const t0 = Date.now();
+  let stored = have, status = 'saving', err = null;
+  for (let i = 0; i < pieces; i++) {
+    if (await c.match(filmKey(st.id, i))) continue;
+    if (Date.now() - t0 > budgetMs) break;
+    try {
+      const buf = await filmFetchPiece(man, i);
+      await c.put(filmKey(st.id, i), new Response(buf, { headers: { 'content-type': st.type, 'content-length': String(buf.byteLength) } }));
+      stored++;
+      if (stored % 8 === 0) await notify({ type: 'AFRICA_FILM_PROGRESS', status: 'saving', stored, pieces, size: man.size });
+    } catch (e) {
+      const name = e && e.name || '';
+      status = /quota/i.test(name) || /quota/i.test(String(e && e.message)) ? 'quota' : 'error';
+      err = String(e && e.message || e).slice(0, 120);
+      break;
+    }
+  }
+  const complete = stored === pieces;
+  if (complete) {
+    status = 'complete';
+    st.complete = true;
+    /* the previous film is removed only now that the new one is whole */
+    if (st.prev && st.prev.id) {
+      for (let i = 0; i < st.prev.pieces; i++) await c.delete(filmKey(st.prev.id, i));
+    }
+    st.prev = null;
+  }
+  st.last = { status, err, at: Date.now() };
+  await filmWriteState(st);
+  const res = { status, stored, pieces, size: man.size, error: err };
+  await notify(Object.assign({ type: 'AFRICA_FILM_PROGRESS' }, res));
+  return res;
+}
+
+function filmSave(budgetMs) {
+  if (filmInFlight) return filmInFlight.then(() => ({ status: 'busy' }), () => ({ status: 'busy' }));
+  const run = filmSaveBody(typeof budgetMs === 'number' ? budgetMs : FILM_BUDGET_MS);
+  filmInFlight = run;
+  const clear = () => { if (filmInFlight === run) filmInFlight = null; };
+  run.then(clear, clear);
+  return run;
+}
+
+async function filmDelete() {
+  try { await caches.delete(FILM_CACHE); } catch (e) {}
+  return await filmStateReport();
+}
+
+/* one logical file out of the stored pieces; an open-ended range is answered in slices of at most
+   8 MiB, so a phone never has to hold the whole film in memory */
+async function serveFilm(req) {
+  const st = await filmReadState();
+  if (!st || !st.complete) return null;
+  const c = await caches.open(FILM_CACHE);
+  const size = st.size;
+  let start = 0, end = size - 1, ranged = false;
+  const range = req.headers.get('range');
+  if (range) {
+    const m = /bytes=(\d*)-(\d*)/.exec(range);
+    if (m) {
+      ranged = true;
+      if (!m[1] && m[2]) { start = Math.max(0, size - parseInt(m[2], 10)); end = size - 1; }
+      else { start = m[1] ? parseInt(m[1], 10) : 0; end = m[2] ? parseInt(m[2], 10) : size - 1; }
+      if (isNaN(start) || start < 0) start = 0;
+      if (isNaN(end) || end >= size) end = size - 1;
+      if (start >= size || start > end) {
+        return new Response(null, { status: 416, headers: { 'content-range': 'bytes */' + size, 'accept-ranges': 'bytes' } });
+      }
+      if (end - start + 1 > FILM_RANGE_CAP) end = start + FILM_RANGE_CAP - 1;
+    }
+  }
+  const headers = { 'content-type': st.type || 'video/mp4', 'content-length': String(end - start + 1), 'accept-ranges': 'bytes' };
+  if (ranged) headers['content-range'] = 'bytes ' + start + '-' + end + '/' + size;
+  if (req.method === 'HEAD') return new Response(null, { status: ranged ? 206 : 200, headers });
+  const first = Math.floor(start / FILM_PIECE), last = Math.floor(end / FILM_PIECE);
+  const parts = [];
+  for (let i = first; i <= last; i++) {
+    const r = await c.match(filmKey(st.id, i));
+    if (!r) return null;
+    parts.push(await r.blob());
+  }
+  const whole = parts.length === 1 ? parts[0] : new Blob(parts);
+  const off = start - first * FILM_PIECE;
+  return new Response(whole.slice(off, off + (end - start + 1)), { status: ranged ? 206 : 200, headers });
+}
+
+self.addEventListener('message', (event) => {
+  const data = event.data || {};
+  if (data.type === 'AFRICA_FILM_SAVE') {
+    event.waitUntil((async () => {
+      let res;
+      try { res = await filmSave(data.budgetMs); } catch (e) { res = { status: 'error', error: String(e && e.message || e) }; }
+      if (event.source) { try { event.source.postMessage({ type: 'AFRICA_FILM_RESULT', result: res }); } catch (e) {} }
+    })());
+  } else if (data.type === 'AFRICA_FILM_STATE') {
+    event.waitUntil((async () => { const r = await filmStateReport(); if (event.source) event.source.postMessage(r); })());
+  } else if (data.type === 'AFRICA_FILM_DELETE') {
+    event.waitUntil((async () => { const r = await filmDelete(); if (event.source) event.source.postMessage(r); })());
+  }
+});
+
 self.addEventListener('message', (event) => {
   const data = event.data || {};
   if (data.type === 'AFRICA_REFRESH') {
@@ -669,6 +883,13 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (isFilmUrl(url) && (req.method === 'GET' || req.method === 'HEAD')) {
+    event.respondWith((async () => {
+      try { const f = await serveFilm(req); if (f) return f; } catch (e) {}
+      return fetch(req);
+    })());
+    return;
+  }
   if (/\.(mp4|webm|m4v|mp3|m4a|aac|ogg|wav|opus)$/i.test(url.pathname)) {
     if (req.method !== 'GET' && req.method !== 'HEAD') return;
     event.respondWith((async () => {

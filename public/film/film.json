@@ -1,0 +1,26 @@
+{
+ "id": "film-africa-1800-v1",
+ "url": "film/africa_1800_master.mp4",
+ "size": 211303918,
+ "type": "video/mp4",
+ "piece": 1048576,
+ "partSize": 67108864,
+ "parts": [
+  {
+   "path": "film/africa_1800_master.p0",
+   "size": 67108864
+  },
+  {
+   "path": "film/africa_1800_master.p1",
+   "size": 67108864
+  },
+  {
+   "path": "film/africa_1800_master.p2",
+   "size": 67108864
+  },
+  {
+   "path": "film/africa_1800_master.p3",
+   "size": 9977326
+  }
+ ]
+}
