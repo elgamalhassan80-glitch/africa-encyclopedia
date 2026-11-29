@@ -3069,7 +3069,8 @@ const raw:Omit<Animal,'photo'>[]=[
 "lic": "CC BY-SA 4.0",
 "artist": "Charles J. Sharp",
 "file": "Roan_antelope_(Hippotragus_equinus_equinus)_Mlilwane.jpg",
-"wiki": "Roan_antelope"
+"wiki": "Roan_antelope",
+"hunt": { "v": "hK3ffDHRo7Y", "y": "2025", "c": "Bone Cold Media" }
 },
 {
 "iucn": "VU",
