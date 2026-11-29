@@ -4,6 +4,11 @@ import r352 from './photos/greek-tortoise.jpg';
 import r353 from './photos/kirks-dik-dik.jpg';
 import r354 from './photos/verreauxs-eagle.jpg';
 import r355 from './photos/red-billed-hornbill.jpg';
+import r356 from './photos/aardwolf.jpg';
+import r357 from './photos/yellow-billed-oxpecker.jpg';
+import r358 from './photos/african-chameleon.jpg';
+import r359 from './photos/senegal-running-frog.jpg';
+import r360 from './photos/tsetse-fly.jpg';
 
 const raw:Animal2[]=[
 {
@@ -105,7 +110,102 @@ const raw:Animal2[]=[
  "artist": "Rod Waddington",
  "file": "Hornbill, Ethiopia (47971177468).jpg",
  "wiki": "Northern_red-billed_hornbill"
+},{
+ "n": 356,
+ "g": "mammals",
+ "ar": "ذئب الأرض",
+ "en": "Aardwolf",
+ "lat": "Proteles cristatus",
+ "codes": "ES",
+ "dg": 0,
+ "iucn": "LC",
+ "cites": "III",
+ "reg": "شرق أفريقيا وجنوبها: من إثيوبيا وتنزانيا إلى جنوب أفريقيا، وسُجل في مصر",
+ "hab": "سافانا وأراضٍ عشبية مفتوحة",
+ "size": "55 إلى 80 سم و8 إلى 14 كجم",
+ "diet": "حشرات: النمل الأبيض أساسًا حتى 300 ألف في الليلة",
+ "note": "يلتقط النمل الأبيض بلسانه الطويل اللزج ولا يهاجم الماشية خلافًا للشائع.",
+ "lic": "CC BY 4.0",
+ "artist": "Stefan Haag",
+ "file": "Aardwolf, Buffalo Springs National Park, Kenya 1 (cropped).jpg",
+ "wiki": "Aardwolf"
+},{
+ "n": 357,
+ "g": "birds",
+ "ar": "صقر البقر أصفر المنقار",
+ "en": "Yellow-billed oxpecker",
+ "lat": "Buphagus africanus",
+ "codes": "WCES",
+ "dg": 0,
+ "iucn": "LC",
+ "cites": "",
+ "reg": "أفريقيا جنوب الصحراء من السنغال إلى إثيوبيا وجنوبًا إلى جنوب أفريقيا",
+ "hab": "سافانا ومراعٍ قرب الثدييات الكبيرة",
+ "size": "نحو 20 سم",
+ "diet": "قراد وطفيليات جلد الثدييات الكبيرة",
+ "note": "ينظف ظهور الجاموس والزراف من القراد ويصدر نداء تحذيريًا ينبه مضيفه للخطر.",
+ "lic": "CC BY-SA 2.0",
+ "artist": "Steve Garvie",
+ "file": "Flickr - Rainbirder - Yellow-billed Oxpecker (Buphagus africanus).jpg",
+ "wiki": "Yellow-billed_oxpecker"
+},{
+ "n": 358,
+ "g": "reptiles",
+ "ar": "الحرباء الأفريقية",
+ "en": "African chameleon",
+ "lat": "Chamaeleo africanus",
+ "codes": "NWC",
+ "dg": 0,
+ "iucn": "LC",
+ "cites": "II",
+ "reg": "حزام الساحل: من موريتانيا إلى مصر والسودان وإثيوبيا",
+ "hab": "سافانا وأحراش وأطراف الأراضي الرطبة",
+ "size": "حتى نحو 30 إلى 45 سم",
+ "diet": "حشرات وصغار اللافقاريات",
+ "note": "من أكبر حرباوات أفريقيا؛ تغير لونها حسب حالتها وتتحرك ببطء بين الأغصان.",
+ "lic": "CC BY 3.0",
+ "artist": "Benny Trapp",
+ "file": "Benny Trapp Chamaeleo africanus sitzt auf fertigem Nest.jpg",
+ "wiki": "African_chameleon"
+},{
+ "n": 359,
+ "g": "amphibians",
+ "ar": "ضفدع كاسينا السنغالي",
+ "en": "Senegal running frog",
+ "lat": "Kassina senegalensis",
+ "codes": "WCES",
+ "dg": 0,
+ "iucn": "LC",
+ "cites": "",
+ "reg": "أفريقيا جنوب الصحراء من السنغال إلى إثيوبيا وجنوبًا إلى جنوب أفريقيا",
+ "hab": "سافانا وأراضٍ عشبية قرب مياه ضحلة موسمية",
+ "size": "نحو 4 إلى 4.5 سم",
+ "diet": "حشرات صغيرة ويرقات",
+ "note": "يمشي ويركض أكثر مما يقفز، وينشط في موسم الأمطار عند البرك المؤقتة.",
+ "lic": "CC BY 2.0",
+ "artist": "Brian Gratwicke",
+ "file": "Kassina senegalensis.jpg",
+ "wiki": "Kassina_senegalensis"
+},{
+ "n": 360,
+ "g": "invertebrates",
+ "ar": "ذبابة التسي تسي",
+ "en": "Tsetse fly",
+ "lat": "Glossina morsitans",
+ "codes": "WCES",
+ "dg": 1,
+ "iucn": "",
+ "cites": "",
+ "reg": "أفريقيا جنوب الصحراء في نحو ثلاثين دولة",
+ "hab": "سافانا وأحراش وضفاف الأنهار",
+ "size": "نحو 6 إلى 14 ملم",
+ "diet": "دم الثدييات",
+ "note": "تنقل طفيلي مرض النوم للإنسان ومرض الناجانا للماشية؛ الأنثى تلد يرقة واحدة مكتملة النمو.",
+ "lic": "CC BY-SA 3.0",
+ "artist": "Alan R Walker",
+ "file": "Glossina-morsitans.jpg",
+ "wiki": "Tsetse_fly"
 }
 ];
-const photos=[r351,r352,r353,r354,r355];
+const photos=[r351,r352,r353,r354,r355,r356,r357,r358,r359,r360];
 export const animals5=raw.map((o,i)=>({...o,photo:photos[i]}));
