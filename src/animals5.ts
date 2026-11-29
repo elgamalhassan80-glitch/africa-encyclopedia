@@ -39,6 +39,11 @@ import r387 from './photos/lesser-egyptian-jerboa.jpg';
 import r388 from './photos/zanzibar-red-colobus.jpg';
 import r389 from './photos/greater-cane-rat.jpg';
 import r390 from './photos/marsh-mongoose.jpg';
+import r391 from './photos/bush-hyrax.jpg';
+import r392 from './photos/common-kusimanse.jpg';
+import r393 from './photos/northern-talapoin.jpg';
+import r394 from './photos/suni.jpg';
+import r395 from './photos/dibatag.jpg';
 
 const raw:Animal2[]=[
 {
@@ -809,6 +814,103 @@ const raw:Animal2[]=[
  "fit": "contain",
  "wiki": "Marsh_mongoose"
 }
+,{
+ "n": 391,
+ "g": "mammals",
+ "ar": "الوبر أصفر البقعة",
+ "en": "Bush hyrax",
+ "lat": "Heterohyrax brucei",
+ "codes": "NCES",
+ "dg": 0,
+ "iucn": "LC",
+ "cites": "",
+ "reg": "السودان وشرق ووسط وجنوب أفريقيا: من السودان وإريتريا إلى ملاوي وأنغولا وجنوب أفريقيا",
+ "hab": "تكوينات صخرية وتلال جرانيتية في السافانا والأراضي الجافة",
+ "size": "بحجم الأرنب تقريبًا؛ نحو 32 إلى 60 سم و1.3 إلى 4.5 كجم",
+ "diet": "أعشاب في الأساس، مع أوراق وبراعم",
+ "note": "أقرب أقارب الوبر الصخري، لكنه يرعى أكثر منه وأسنانه أشبه بأسنان الحيوانات الراعية؛ يعيش في مستعمرات على الصخور ويتميز ببقعة شاحبة فوق الظهر.",
+ "lic": "CC BY-SA 3.0",
+ "artist": "D. Gordon E. Robertson",
+ "file": "Yellow-spotted Rock Hyrax.jpg",
+ "wiki": "Heterohyrax"
+},{
+ "n": 392,
+ "g": "mammals",
+ "ar": "الكوسيمانس الشائع",
+ "en": "Common kusimanse",
+ "lat": "Crossarchus obscurus",
+ "codes": "W",
+ "dg": 0,
+ "iucn": "LC",
+ "cites": "",
+ "reg": "غرب أفريقيا: من سيراليون وغينيا وليبيريا إلى ساحل العاج وغانا",
+ "hab": "غابات الأراضي العالية الرطبة وأحراشها وأطرافها",
+ "size": "نمس صغير نحو 33 سم بذيل قصير نسبيًا",
+ "diet": "حشرات وديدان وقواقع وفقاريات صغيرة وفاكهة",
+ "note": "من أكثر النموس اجتماعية؛ يعيش في مجموعات عائلية قد تبلغ عشرين فردًا تتعاون في الحراسة والإنذار وترعى الصغار معًا.",
+ "lic": "CC BY-SA 3.0",
+ "artist": "Николай Усик",
+ "file": "Crossarchus obscurus Plzen zoo 02.2011.jpg",
+ "wiki": "Common_kusimanse"
+},{
+ "n": 393,
+ "g": "mammals",
+ "ar": "تالابوان الغابون",
+ "en": "Northern talapoin monkey",
+ "lat": "Miopithecus ogouensis",
+ "codes": "C",
+ "dg": 0,
+ "iucn": "NT",
+ "cites": "II",
+ "reg": "وسط أفريقيا: الغابون والكونغو والكاميرون وغينيا الاستوائية وإقليم كابيندا الأنغولي",
+ "hab": "غابات مطيرة قريبة من الأنهار والمستنقعات وأحراج نهرية",
+ "size": "أصغر قرد في أفريقيا؛ نحو 32 إلى 45 سم وأقل من كيلوغرامين",
+ "diet": "فاكهة وحشرات وبراعم وأوراق فتية",
+ "note": "يعيش شمال نهر الكونغو بخلاف قريبه التالابوان الأنغولي؛ تقييمه العالمي «قريب من التهديد» بضغط الصيد وفقدان الموائل، وجميع الرئيسيات مدرجة في ملاحق سايتس (الثاني ما لم تُدرج في الأول).",
+ "lic": "CC BY 4.0",
+ "artist": "Tony King",
+ "file": "Miopithecus ogouensis (Batéké Plateau National Park).jpg",
+ "wiki": "Northern_talapoin"
+},{
+ "n": 394,
+ "g": "mammals",
+ "ar": "السوني",
+ "en": "Suni",
+ "lat": "Neotragus moschatus",
+ "codes": "ES",
+ "dg": 0,
+ "iucn": "LC",
+ "cites": "",
+ "reg": "شرق وجنوب شرق أفريقيا: من كينيا وتنزانيا إلى موزمبيق وزيمبابوي وملاوي وجنوب أفريقيا",
+ "hab": "أحراش كثيفة جافة وغابات ساحلية ومتدهورة",
+ "size": "من أصغر الظباء؛ ارتفاع الكتف نحو 33 إلى 38 سم ووزن 4 إلى 6 كجم",
+ "diet": "أوراق متساقطة وفاكهة وبراعم منخفضة",
+ "note": "ظبي صغير خجول ينشط في الشفق والليل، ويعتمد على التمويه والسكون ثم يفرّ بقفزات قصيرة بين الأحراش الكثيفة.",
+ "lic": "CC BY-SA 4.0",
+ "artist": "Diego Delso",
+ "file": "Suni (Nesotragus moschatus), isla Changuu, Tanzania, 2024-05-31, DD 17.jpg",
+ "wiki": "Suni"
+},{
+ "n": 395,
+ "g": "mammals",
+ "ar": "الديباتاغ",
+ "en": "Dibatag",
+ "lat": "Ammodorcas clarkei",
+ "codes": "E",
+ "dg": 0,
+ "iucn": "VU",
+ "cites": "",
+ "reg": "متوطن في القرن الأفريقي: إثيوبيا (أوغادين) والصومال",
+ "hab": "أحراش شبه صحراوية كثيفة على ترب رملية",
+ "size": "ظبي متوسط نحيف؛ ارتفاع الكتف نحو 80 إلى 88 سم",
+ "diet": "يقترع الأوراق والبراعم من الشجيرات، ويقف على قائمتيه الخلفيتين ليبلغ الأغصان الأعلى",
+ "note": "اسمه الصومالي يعني «منتصب الذيل» لرفعه ذيله الأسود الطويل عند الفرار؛ تقييمه العالمي «معرض للانقراض» بضغط الصيد والرعي الجائر في نطاقه الضيق. الصورة لوحة تاريخية من «كتاب الظباء» 1894 (ملكية عامة) لعدم العثور على صورة حديثة حرة في بحثنا.",
+ "lic": "Public domain",
+ "artist": "Joseph Smit",
+ "file": "Ammodorcas clarkei The book of antelopes (1894).jpg",
+ "fit": "contain",
+ "wiki": "Dibatag"
+}
 ];
-const photos=[r351,r352,r353,r354,r355,r356,r357,r358,r359,r360,r361,r362,r363,r364,r365,r366,r367,r368,r369,r370,r371,r372,r373,r374,r375,r376,r377,r378,r379,r380,r381,r382,r383,r384,r385,r386,r387,r388,r389,r390];
+const photos=[r351,r352,r353,r354,r355,r356,r357,r358,r359,r360,r361,r362,r363,r364,r365,r366,r367,r368,r369,r370,r371,r372,r373,r374,r375,r376,r377,r378,r379,r380,r381,r382,r383,r384,r385,r386,r387,r388,r389,r390,r391,r392,r393,r394,r395];
 export const animals5=raw.map((o,i)=>({...o,photo:photos[i]}));
