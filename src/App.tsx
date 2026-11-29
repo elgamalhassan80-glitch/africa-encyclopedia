@@ -190,8 +190,6 @@ function Gallery() {
     const animals = loaded ?? [];
     const [g, setG] = React.useState('all');
     const [q, setQ] = React.useState('');
-    const [lim, setLim] = React.useState(12);
-    React.useEffect(() => setLim(12), [g, q]);
     const qq = q.trim().toLowerCase();
     const list = animals.filter(a => (g === 'all' || a.g === g) && (!qq || [a.ar, a.en, a.lat, a.hab, a.reg, a.note, a.diet].join(' ').toLowerCase().includes(qq)));
     return <Group label={loaded ? `${animals.length} حيوانًا حتى الآن` : 'جارٍ تحميل البطاقات…'} heading="بطاقات تعريف الحيوانات">
@@ -201,8 +199,7 @@ function Gallery() {
             {groups.map(x => <button type="button" key={x.id} className="fauna-chip" aria-pressed={g === x.id} onClick={() => setG(x.id)}>{x.label}<span>{x.id === 'all' ? animals.length : animals.filter(a => a.g === x.id).length}</span></button>)}
         </div>
         {list.length === 0 && <Paragraph>لا توجد نتائج. جرّب كلمة أخرى.</Paragraph>}
-        <RecommendationGrid>{list.slice(0, lim).map(a => <AnimalCard key={a.n} a={a} />)}</RecommendationGrid>
-        {list.length > lim && <button type="button" className="fauna-chip" onClick={() => setLim(lim + 12)}>عرض المزيد ({list.length - lim} متبقية)</button>}
+        <RecommendationGrid>{list.map(a => <AnimalCard key={a.n} a={a} />)}</RecommendationGrid>
     </Group>;
 }
 
