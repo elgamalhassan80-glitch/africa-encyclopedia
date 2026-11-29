@@ -123,6 +123,11 @@ import macaqueSkull from './photos/anatomy/barbary-macaque-skull-brain-gervais.p
 import anatImgW42x1 from './photos/anatomy/bat-eared-fox-skeleton-blainville.jpg';
 import anatImgW42x2 from './photos/anatomy/bat-eared-fox-skull-mwnh.jpg';
 
+import anatImgW43x1 from './photos/anatomy/fossa-skull-descouens.jpg';
+import anatImgW43x2 from './photos/anatomy/helmeted-guineafowl-skulls-mav-usp.jpg';
+import anatImgW43x3 from './photos/anatomy/common-warthog-skull-lateral-mwnh.jpg';
+import anatImgW43x4 from './photos/anatomy/common-warthog-skull-anterior-mwnh.jpg';
+
 export type AnatLabel = { x: number; y: number; ar: string; la: string; tx?: number; ty?: number };
 export type AnatFigure = { img: string; cap: string; credit: string; lic: string; src: string; labels?: AnatLabel[] };
 export type AnatState = 'ok' | 'partial' | 'pending';
@@ -1791,6 +1796,75 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
     refs: [
       { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Bat-eared_fox' },
       { label: 'ملف الصورة على ويكيميديا كومنز (Public domain)', href: 'https://commons.wikimedia.org/wiki/File:Description_iconographique_compar%C3%A9e_du_squelette_et_du_syst%C3%A8me_dentaire_des_mammif%C3%A8res_r%C3%A9cents_et_fossiles_(Otocyon_megalotis).jpg' },
+    ],
+  },
+  'Cryptoprocta ferox': {
+    status: {
+      skeleton: S('partial', 'جمجمة فقط لعينة واحدة بلا تسميات؛ لم نعثر في بحثنا حتى الآن على رسم هيكل موسوم حر الترخيص'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة أثر حرة الترخيص ومؤكدة النوع'),
+    },
+    figures: [
+      {
+        img: anatImgW43x1,
+        cap: 'جمجمة: الفوسا Cryptoprocta ferox، منظر جانبي، ذكر من جنوب مدغشقر، من مجموعة متحف تولوز للتاريخ الطبيعي (Muséum de Toulouse)، رقم العينة MNHT.OST.47 كما يكتبه المصدر، بتاريخ 2012-06-03. الصورة بلا تسميات من المصدر ولم نضف عليها تسميات. جمجمة واحدة فقط.',
+        credit: 'Didier Descouens (Muséum de Toulouse)', lic: 'CC BY-SA 3.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Cryptoprocta_ferox_MHNT.OST.47_Crane_profil.jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Fossa_(animal)' },
+      { label: 'ملف الصورة على ويكيميديا كومنز (CC BY-SA 3.0)', href: 'https://commons.wikimedia.org/wiki/File:Cryptoprocta_ferox_MHNT.OST.47_Crane_profil.jpg' },
+    ],
+  },
+  'Numida meleagris': {
+    status: {
+      skeleton: S('partial', 'جمجمتان فقط بلا تسميات؛ لم نعثر في بحثنا حتى الآن على رسم هيكل موسوم حر الترخيص'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة أثر حرة الترخيص ومؤكدة النوع'),
+    },
+    figures: [
+      {
+        img: anatImgW43x2,
+        cap: 'جمجمتان: الدجاج الحبشي (الغينيا) Numida meleagris، منظر جانبي، من متحف التشريح البيطري في كلية الطب البيطري بجامعة ساو باولو (MAV FMVZ USP)، بتاريخ 2016-01-08. الصورة تُظهر جمجمتين لعينتين مختلفتين وبجانبهما مقياس 5 سم، بلا تسميات من المصدر ولم نضف عليها تسميات.',
+        credit: 'Museum of Veterinary Anatomy FMVZ USP / Wagner Souza e Silva', lic: 'CC BY-SA 4.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Helmeted_Guineafowl_skulls_%E2%80%9CNumida_meleagris%E2%80%9D_at_MAV_USP.jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Helmeted_guineafowl' },
+      { label: 'ملف الصورة على ويكيميديا كومنز (CC BY-SA 4.0)', href: 'https://commons.wikimedia.org/wiki/File:Helmeted_Guineafowl_skulls_%E2%80%9CNumida_meleagris%E2%80%9D_at_MAV_USP.jpg' },
+    ],
+  },
+  'Phacochoerus africanus': {
+    status: {
+      skeleton: S('partial', 'جمجمة فقط بلا تسميات؛ لم نعثر في بحثنا حتى الآن على رسم هيكل موسوم حر الترخيص'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة أثر حرة الترخيص ومؤكدة النوع'),
+    },
+    figures: [
+      {
+        img: anatImgW43x3,
+        cap: 'جمجمة: الخنزير الثؤلولي Phacochoerus africanus، منظر جانبي أيمن، من المجموعات الطبيعية لمتحف فيسبادن (Museum Wiesbaden)، بتاريخ 2011-03-10. المصدر لا يذكر عمر العينة ولا جنسها، ولم نضف أي تسميات للعظام. جمجمة واحدة فقط.',
+        credit: 'Klaus Rassinger und Gerhard Cammerer (Museum Wiesbaden)', lic: 'CC BY-SA 3.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Phacochoerus_africanus_02_MWNH_714.jpg',
+      },
+      {
+        img: anatImgW43x4,
+        cap: 'جمجمة: الخنزير الثؤلولي Phacochoerus africanus، منظر أمامي، من المصدر نفسه (متحف فيسبادن)، بتاريخ 2011-03-10. المصدر لا يذكر عمر العينة ولا جنسها ولا هل هي العينة نفسها في الصورة السابقة، ولم نضف أي تسميات للعظام.',
+        credit: 'Klaus Rassinger und Gerhard Cammerer (Museum Wiesbaden)', lic: 'CC BY-SA 3.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Phacochoerus_africanus_01_MWNH_714.jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Common_warthog' },
+      { label: 'ملف الصورة على ويكيميديا كومنز (CC BY-SA 3.0)', href: 'https://commons.wikimedia.org/wiki/File:Phacochoerus_africanus_02_MWNH_714.jpg' },
     ],
   },
 };
