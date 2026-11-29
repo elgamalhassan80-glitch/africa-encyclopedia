@@ -4,6 +4,7 @@ import { countries as mapCountries } from './mapdata';
 import { atlasMaps } from './atlasmaps';
 import { countryProfiles } from './countryprofiles';
 import { capitalProfiles } from './capitalprofiles';
+import { osmInsets } from './osminsets';
 import flagEGY from './flags/EGY.svg';
 import flagNGA from './flags/NGA.svg';
 import flagKEN from './flags/KEN.svg';
@@ -944,8 +945,9 @@ function CountryMap({ c }: { c: AtlasCountry }) {
     const barPx = bar / m.kmpp;
     const mx = mapCountries.find(x => x.iso === c.iso);
     const iw = (m.mode === 'islands' ? 216 : 96), ih = (m.mode === 'islands' ? 150 : 92), ix = m.w - iw - 10, iy = m.h - ih - 8;
-    const isl = m.mode === 'islands' && m.ext && m.extu ? (() => {
-        const [ex0, ey0, ex1, ey1] = m.extu!;
+    const osm = osmInsets[c.iso];
+    const isl = m.mode === 'islands' && ((m.ext && m.extu) || osm) ? (() => {
+        const [ex0, ey0, ex1, ey1] = osm ? [0, 0, osm.w, osm.h] : m.extu!;
         const ew = Math.max(ex1 - ex0, 1e-6), eh = Math.max(ey1 - ey0, 1e-6);
         const LC = 92; // عمود التسمية على اليسار
         const sc = Math.min((iw - 10 - LC) / ew, (ih - 28) / eh);
@@ -976,10 +978,10 @@ function CountryMap({ c }: { c: AtlasCountry }) {
             {isl ? <g>
                 <rect x={ix} y={iy} width={iw} height={ih} rx="8" fill="rgba(10,40,26,.9)" stroke="rgba(232,181,64,.45)" />
                 <g transform={`translate(${isl.tx},${isl.ty}) scale(${isl.sc})`}>
-                    <path d={m.ext} fill={color} fillOpacity=".85" stroke="#fbf0d6" strokeWidth={0.6 / isl.sc} />
+                    <path d={osm ? osm.d : m.ext} fill={color} fillOpacity=".85" stroke="#fbf0d6" strokeWidth={0.6 / isl.sc} strokeLinejoin="round" />
                 </g>
                 {(() => {
-                    const mx2 = isl.tx + cx * isl.sc, my2 = isl.ty + cy * isl.sc;
+                    const mx2 = isl.tx + (osm ? osm.cap[0] : cx) * isl.sc, my2 = isl.ty + (osm ? osm.cap[1] : cy) * isl.sc;
                     const lw = Math.max(capLabel.length * 10 + 16, 60), lh = 26, lx2 = ix + 6, ly2 = iy + 10;
                     return <g>
                         <line x1={lx2 + lw} y1={ly2 + lh / 2} x2={mx2} y2={my2} stroke="#fbf0d6" strokeWidth="1" strokeDasharray="3 2" opacity=".85" />
@@ -989,7 +991,7 @@ function CountryMap({ c }: { c: AtlasCountry }) {
                     </g>;
                 })()}
                 {m.mainu ? <rect x={isl.win[0]} y={isl.win[1]} width={Math.max(isl.win[2], 2)} height={Math.max(isl.win[3], 2)} fill="none" stroke="#e8b540" strokeWidth="1.2" strokeDasharray="3 2" /> : null}
-                <text x={ix + iw / 2} y={iy + ih - 4} textAnchor="middle" fontFamily="inherit" fontSize="14" fill="rgba(251,240,214,.8)">{m.insetLabel || 'كامل الأرخبيل'}</text>
+                <text x={ix + iw / 2} y={iy + ih - 4} textAnchor="middle" fontFamily="inherit" fontSize="14" fill="rgba(251,240,214,.8)">{osm ? osm.scope : (m.insetLabel || 'كامل الأرخبيل')}</text>
             </g> : mx && <g>
                 <rect x={ix} y={iy} width={iw} height={ih} rx="8" fill="rgba(10,40,26,.85)" stroke="rgba(232,181,64,.35)" />
                 <g transform={`translate(${ix + 4},${iy + 2}) scale(${(iw - 8) / 750},${(ih - 4) / 740})`}>
@@ -1002,6 +1004,7 @@ function CountryMap({ c }: { c: AtlasCountry }) {
                 <text x={18 + barPx / 2} y="26" textAnchor="middle">{bar} كم</text>
             </g>
         </svg>
+        {osm && <p className="atlas-src" style={{ margin: '4px 8px 6px' }}>إطار الجزيرة: {osm.scope}. حدود الساحل: © <TextLink href="https://www.openstreetmap.org/copyright">مساهمو OpenStreetMap</TextLink> (رخصة ODbL 1.0، جُلبت من Overpass في 29 نوفمبر 2026) ومبسّطة. الخريطة الكبيرة من Natural Earth.</p>}
     </div>;
 }
 
