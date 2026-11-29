@@ -44,19 +44,36 @@ function Mixed({ text }: { text: string }) {
     return <>{text.split(/(\{[^}]+\})/).map((part, i) => part.startsWith('{') ? <bdi key={i} dir="ltr"><em>{part.slice(1, -1)}</em></bdi> : <React.Fragment key={i}>{part}</React.Fragment>)}</>;
 }
 
-function OrderBlock({ o, n }: { o: Order; n: number }) {
+function orderPhoto(o: Order, map: Map<string, Animal> | null): Animal | undefined {
+    if (!map) return undefined;
+    const toks = [...o.sp.matchAll(/\{([^}]+)\}/g)].map(m => m[1]);
+    for (const t of toks) { const hit = map.get(t); if (hit) return hit; }
+    for (const t of toks) { for (const a of map.values()) { if (a.lat.startsWith(t + ' ')) return a; } }
+    return undefined;
+}
+
+function OrderBlock({ o, n, photoMap }: { o: Order; n: number; photoMap: Map<string, Animal> | null }) {
+    const p = orderPhoto(o, photoMap);
     return <div className="fauna-order">
         <Heading sub={o.lat}>{n}. {o.ar}</Heading>
-                <Paragraph><strong>الفصائل: </strong><Mixed text={o.fam.replace(/\.$/, '')} /></Paragraph>
+        {p && <figure className="fauna-portrait cp-nat"><img src={p.photo} alt={p.ar} loading="lazy" /><figcaption>{p.ar}. صورة: {p.artist}، {p.lic}.{p.file ? <> <TextLink href={'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(p.file)}>صفحة الملف</TextLink></> : null}</figcaption></figure>}
+        <Paragraph><strong>الفصائل: </strong><Mixed text={o.fam.replace(/\.$/, '')} /></Paragraph>
         <p className="fauna-label">أبرز الأنواع</p>
         <ul className="fauna-sp">{o.sp.split('، ').map((t, i) => <li key={i}><Mixed text={t.replace(/\.$/, '')} /></li>)}</ul>
     </div>;
 }
 
 function List({ label, intro, orders }: { label: string; intro: string; orders: Order[] }) {
+    const [photoMap, setPhotoMap] = React.useState<Map<string, Animal> | null>(animalsCache ? new Map(animalsCache.map(a => [a.lat, a])) : null);
+    React.useEffect(() => {
+        if (photoMap) return;
+        let live = true;
+        import('./animals').then(m => { animalsCache = m.animals; if (live) setPhotoMap(new Map(m.animals.map(a => [a.lat, a]))); });
+        return () => { live = false; };
+    }, []);
     return <Group label={`${orders.length} مجموعات`} heading={label}>
         <Paragraph><Mixed text={intro} /></Paragraph>
-        {orders.map((o, i) => <OrderBlock key={o.lat} o={o} n={i + 1} />)}
+        {orders.map((o, i) => <OrderBlock key={o.lat} o={o} n={i + 1} photoMap={photoMap} />)}
     </Group>;
 }
 
