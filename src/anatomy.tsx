@@ -33,6 +33,7 @@ import hippoStomach from './photos/anatomy/hippo-stomach.jpg';
 import hippoSkinExudate from './photos/anatomy/hippo-skin-exudate.png';
 import crocodileSkeleton from './photos/anatomy/crocodile-skeleton.jpg';
 import crocodileSpoorPlate from './photos/anatomy/crocodile-spoor-plate.jpg';
+import crocodileViscera from './photos/anatomy/crocodile-viscera-geoffroy.jpg';
 
 export type AnatLabel = { x: number; y: number; ar: string; la: string };
 export type AnatFigure = { img: string; cap: string; credit: string; lic: string; src: string; labels?: AnatLabel[] };
@@ -467,7 +468,7 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
   'Crocodylus niloticus': {
     status: {
       skeleton: S('ok', 'هيكل كامل موسوم أدناه'),
-      internal: S('pending', 'لم يُضف بعد'),
+      internal: S('partial', 'لوحة أحشاء بمفتاح Geoffroy (1803): رئتان وتأمور وكبد ومعدة وأمعاء؛ القلب وبقية الأعضاء قيد الإضافة'),
       external: S('pending', 'لم يُضف بعد — يُكتفى حاليًا بالهيكل الموسوم'),
       tracks: S('ok', 'لوحة Stigand (أثر القدم الخلفية)'),
     },
@@ -486,6 +487,18 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
         ],
       },
       {
+        img: crocodileViscera,
+        cap: 'أحشاء تمساح النيل — اللوحة XXXVI من مقالة Étienne Geoffroy Saint-Hilaire «ملاحظات تشريحية على تمساح النيل» (حوليات متحف التاريخ الطبيعي، المجلد الثاني، 1803)؛ الحيوان المشرَّح تمساح نيل أُحضر من مصر. مفتاح الحروف من نص المقالة نفسها (ص 52): الرئتان (A)، التأمور أي غلاف القلب (B)، فصّا الكبد (C)، العضلات الحجابية (D)، المعدة (E)، القناة المعوية (F)، عظمة القص وعضلاتها مرئية من الداخل (G). حرف H («الأعضاء نفسها من الأعلى») لم يُوسم لأن المفتاح لا يحدد له بنية مستقلة. النقاط المرقمة وأسماؤها بالعربية واللاتينية في القائمة أسفل الصورة',
+        credit: 'E. Geoffroy, Ann. Mus. Hist. Nat. t. II (1803), pl. XXXVI', lic: 'ملك عام',
+        src: 'https://archive.org/details/annalesdumusum02mus/page/n66/mode/2up',
+        labels: [
+          L(41.0, 33.2, 'الرئتان (A)', 'Pulmones'), L(49.4, 31.3, 'التأمور (B)', 'Pericardium'),
+          L(40.0, 47.2, 'فصّا الكبد (C)', 'Lobi hepatis'), L(33.6, 56.8, 'العضلات الحجابية (D)', 'Mm. diaphragmatici'),
+          L(48.7, 61.1, 'المعدة (E)', 'Gaster'), L(51.4, 76.4, 'القناة المعوية (F)', 'Canalis intestinalis'),
+          L(66.0, 26.8, 'القص وعضلاته من الداخل (G)', 'Sternum'),
+        ],
+      },
+      {
         img: crocodileSpoorPlate,
         cap: 'لوحة أثر القدم الخلفية للتمساح «في الرمل الرطب الناعم» من كتاب Stigand (1909)، ويذكر نصًا: خمس أصابع في الأمامية وأربع في الخلفية، والخارجية أقصر',
         credit: 'C. H. Stigand (1909)', lic: 'ملك عام',
@@ -500,6 +513,7 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
     refs: [
       { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Nile_crocodile' },
       { label: 'صورة الهيكل (ويكيميديا كومنز)', href: 'https://commons.wikimedia.org/wiki/File:Nile_crocodile_skeleton.jpg' },
+      { label: 'لوحة الأحشاء (Geoffroy 1803، archive.org)', href: 'https://archive.org/details/annalesdumusum02mus/page/n66/mode/2up' },
     ],
   },
 };
