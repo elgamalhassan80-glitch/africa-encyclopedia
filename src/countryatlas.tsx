@@ -45,6 +45,12 @@ import flagTCD from './flags/TCD.png';
 import flagCOG from './flags/COG.png';
 import flagGAB from './flags/GAB.png';
 import flagGNQ from './flags/GNQ.png';
+import flagMDG from './flags/MDG.png';
+import flagMWI from './flags/MWI.png';
+import flagRWA from './flags/RWA.png';
+import flagTZA from './flags/TZA.png';
+import flagUGA from './flags/UGA.png';
+import flagZMB from './flags/ZMB.png';
 
 /* ---------- أنواع البيانات ---------- */
 type Status = 'member' | 'disputed' | 'selfdeclared';
@@ -724,6 +730,84 @@ export const atlasCountries: AtlasCountry[] = [
         politics: "أوبيانغ في السلطة منذ 1979. أعلن في يناير 2026 بمرسوم قانوني أن «مدينة السلام» (أويالا سابقًا) عاصمة البلاد (الحكومة، 2 يناير 2026)؛ وأعيد تعيين مانويل أوسا نسويه نسوا رئيسًا للوزراء بالمرسوم 59/2026 في 19 يونيو 2026 (مكلفًا بالتنسيق الإداري).", military: "الإنفاق العسكري 0.9% من الناتج المحلي سنة 2025 (البنك الدولي).",
         borders: "حدود مع الكاميرون والغابون، وجزر في خليج غينيا.",
         sources: [{ label: "حكومة غينيا الاستوائية (2 يناير 2026): مدينة السلام عاصمة", href: "https://www.guineaecuatorialpress.com/noticias/el_presidente_de_la_republica_proclama_la_ciudad_de_la_paz_como_capital_de_la_republica_de_guinea_ecuatorial_con_la_firma_de_un_decreto_ley" }, { label: "حكومة غينيا الاستوائية (19 يونيو 2026): إعادة تعيين رئيس الوزراء", href: "https://www.guineaecuatorialpress.com/noticias/manuel_osa_nsue_nsua_ha_sido_nombrado_nuevamente_primer_ministro_por_el_jefe_de_estado" }, { label: "Wikipedia: Equatorial Guinea", href: "https://en.wikipedia.org/wiki/Equatorial_Guinea" }, { label: "البنك الدولي: الدخل القومي الإجمالي (طريقة أطلس)", href: "https://data.worldbank.org/indicator/NY.GNP.ATLS.CD" }],
+    },
+    {
+        iso: 'MDG', ar: "مدغشقر", en: "Madagascar", region: 'E', status: 'member', flag: flagMDG,
+        capital: "أنتاناناريفو", capitalCoord: [47.525, -18.91],
+        independence: { label: "الاستقلال عن فرنسا", date: "26 يونيو 1960" },
+        currency: "أرياري (MGA)", languages: "الملغاشية والفرنسية (رسميتان)",
+        offices: [{ title: "رئيس إعادة تأسيس الجمهورية", name: "ميشيل راندريانيرينا" }, { title: "رئيس الوزراء", name: "ماميتيانا راجاوناريسون" }],
+        gov: "جمهورية شبه رئاسية تحت قيادة عسكرية انتقالية",
+        gni: { year: 2025, value: 18200845480.27 }, gniPc: { year: 2025, value: 560 }, gdp: { year: 2025, value: 19620352035.79 }, mil: { year: 2025, value: 0.62 },
+        known: "الفانيليا والقرنفل والتعدين؛ تنوع بيولوجي فريد لا يوجد إلا فيها.",
+        politics: "أطاحت احتجاجات الشباب (جيل زد) بالرئيس راجولينا في أكتوبر 2025، وأدّى العقيد ميشيل راندريانيرينا اليمين رئيسًا في 17 أكتوبر 2025 (Reuters)، ويقود سلطة انتقالية نحو انتخابات؛ ولقبه الرسمي «رئيس إعادة تأسيس الجمهورية» (الأمم المتحدة، 24 سبتمبر 2026). وأقال رئيس الوزراء والحكومة في 9 مارس 2026 (Reuters)، ثم عيّن راجاوناريسون رئيسًا للوزراء في 15 مارس 2026. وانتخب البرلمان ماركو تساراديا رئيسًا له في 25 نوفمبر 2026 بـ129 صوتًا من 130 بعد إقصاء سيتيني راندرياناسولونياكو، قبل انتخابات متوقعة العام المقبل (Bloomberg، 26 نوفمبر 2026).", military: "الإنفاق العسكري 0.6% من الناتج المحلي سنة 2025 (البنك الدولي).",
+        borders: "جزيرة في المحيط الهندي، بلا حدود برية.",
+        sources: [{ label: "Reuters (17 أكتوبر 2025): أداء اليمين رئيسًا", href: "https://www.reuters.com/world/africa/madagascar-military-ruler-randrianirina-sworn-president-reuters-witness-2025-10-17/" }, { label: "Reuters (9 مارس 2026): إقالة رئيس الوزراء والحكومة", href: "https://www.reuters.com/world/africa/madagascars-president-randrianirina-dismisses-prime-minister-cabinet-2026-03-09/" }, { label: "الأمم المتحدة (24 سبتمبر 2026): اللقب الرسمي", href: "https://gadebate.un.org/en/81/madagascar" }, { label: "Reuters (15 مارس 2026): تعيين رئيس الوزراء", href: "https://www.reuters.com/world/africa/madagascar-president-names-mamitiana-rajaonarison-prime-minister-2026-03-15/" }, { label: "Bloomberg (26 نوفمبر 2026)", href: "https://www.bloomberg.com/news/articles/2026-11-26/madagascar-names-new-speaker-as-parties-realign-before-election" }, { label: "Amnesty International (2 نوفمبر 2026): عام على الانقلاب", href: "https://www.amnesty.org/en/latest/campaigns/2026/11/a-year-after-the-military-coup-authoritarian-practices-dash-gen-z-aspirations-for-a-new-madagascar/" }, { label: "البنك الدولي: الدخل القومي الإجمالي (طريقة أطلس)", href: "https://data.worldbank.org/indicator/NY.GNP.ATLS.CD" }],
+    },
+    {
+        iso: 'MWI', ar: "ملاوي", en: "Malawi", region: 'E', status: 'member', flag: flagMWI,
+        capital: "ليلونغوي", capitalCoord: [33.7681, -13.9864],
+        independence: { label: "الاستقلال عن بريطانيا", date: "6 يوليو 1964" },
+        currency: "كواشا ملاوي (MWK)", languages: "الشيشيوا والإنجليزية (رسميتان)",
+        offices: [{ title: "رئيس الجمهورية", name: "بيتر موثاريكا" }, { title: "نائبة الرئيس", name: "جين أنساه" }],
+        gov: "جمهورية رئاسية",
+        gni: { year: 2025, value: 13395537252.06 }, gniPc: { year: 2025, value: 600 }, gdp: { year: 2025, value: 14918276698.30 }, mil: { year: 2025, value: 1.15 },
+        known: "بحيرة ملاوي والتبغ والشاي؛ كثافة سكانية عالية.",
+        politics: "عاد بيتر موثاريكا إلى الرئاسة في 4 أكتوبر 2025 بعد فوزه على الرئيس السابق تشاكويرا، وأدى اليمين وعمره 85 عامًا (Reuters وAP).", military: "الإنفاق العسكري 1.1% من الناتج المحلي سنة 2025 (البنك الدولي).",
+        borders: "حدود مع تنزانيا وموزمبيق وزامبيا.",
+        sources: [{ label: "Reuters (4 أكتوبر 2025): أداء اليمين", href: "https://www.reuters.com/world/africa/malawis-mutharika-sworn-second-term-president-2025-10-04/" }, { label: "Mail & Guardian (5 أكتوبر 2025): جين أنساه نائبة للرئيس", href: "https://mg.co.za/news/africa/2025-10-05-malawi-s-mutharika-sworn-in-after-rare-comeback-vows-to-end-honeymoon-of-looting/" }, { label: "حكومة ملاوي: نائبة الرئيس جين أنساه", href: "https://www.malawi.gov.mw/" }, { label: "AP (4 أكتوبر 2025)", href: "https://apnews.com/article/malawi-peter-mutharika-president-inauguration-23ca3ea49c9fce6f3564af5e2a86bb16" }, { label: "Wikipedia: Malawi", href: "https://en.wikipedia.org/wiki/Malawi" }, { label: "البنك الدولي: الدخل القومي الإجمالي (طريقة أطلس)", href: "https://data.worldbank.org/indicator/NY.GNP.ATLS.CD" }],
+    },
+    {
+        iso: 'RWA', ar: "رواندا", en: "Rwanda", region: 'E', status: 'member', flag: flagRWA,
+        capital: "كيغالي", capitalCoord: [30.115, -1.9525],
+        independence: { label: "الاستقلال عن بلجيكا", date: "1 يوليو 1962" },
+        currency: "فرنك رواندي (RWF)", languages: "الكينيارواندا والفرنسية والإنجليزية والسواحيلية",
+        offices: [{ title: "رئيس الجمهورية", name: "بول كاغامي" }, { title: "رئيس الوزراء", name: "جاستن نسينغيومفا" }],
+        gov: "جمهورية شبه رئاسية",
+        gni: { year: 2025, value: 16684518087.59 }, gniPc: { year: 2025, value: 1150 }, gdp: { year: 2025, value: 16372132990.23 }, mil: { year: 2025, value: 1.29 },
+        known: "بلاد التلال الألف؛ خدمات وتكنولوجيا؛ إعادة إعمار بعد الإبادة الجماعية 1994.",
+        politics: "كاغامي في السلطة منذ 2000 وأعيد انتخابه في 2024؛ وعيّن جاستن نسينغيومفا، محافظ البنك المركزي السابق، رئيسًا للوزراء في 24 يوليو 2025 خلفًا لإدوارد نغيرينتي (Reuters).", military: "الإنفاق العسكري 1.3% من الناتج المحلي سنة 2025 (البنك الدولي)؛ ووجود عسكري رواندي في شرق الكونغو الديمقراطية محل خلاف دولي.",
+        borders: "حدود مع أوغندا وتنزانيا وبوروندي والكونغو الديمقراطية.",
+        sources: [{ label: "Reuters (24 يوليو 2025): رئيس الوزراء الجديد", href: "https://www.reuters.com/world/africa/rwandas-kagame-appoints-central-banker-new-prime-minister-2025-07-24/" }, { label: "Primature.gov.rw", href: "https://www.primature.gov.rw/news-detail/pm-nsengiyumva-officially-sworn-in-as-prime-minister" }, { label: "Wikipedia: Rwanda", href: "https://en.wikipedia.org/wiki/Rwanda" }, { label: "البنك الدولي: الدخل القومي الإجمالي (طريقة أطلس)", href: "https://data.worldbank.org/indicator/NY.GNP.ATLS.CD" }],
+    },
+    {
+        iso: 'TZA', ar: "تنزانيا", en: "Tanzania", region: 'E', status: 'member', flag: flagTZA,
+        capital: "دودوما", capitalCoord: [35.7419, -6.1731],
+        independence: { label: "استقلال تنجانيقا عن بريطانيا", date: "9 ديسمبر 1961" },
+        currency: "شيلينغ تنزاني (TZS)", languages: "السواحيلية والإنجليزية",
+        offices: [{ title: "رئيسة الجمهورية", name: "سامية سولوهو حسن" }, { title: "نائب الرئيس", name: "ديوغراتيوس ندجيمبي" }, { title: "رئيس الوزراء", name: "مويغولو نتشمبا" }],
+        gov: "جمهورية رئاسية",
+        gni: { year: 2025, value: 87001412675.63 }, gniPc: { year: 2025, value: 1270 }, gdp: { year: 2025, value: 90143496090.44 }, mil: { year: 2025, value: 1.16 },
+        known: "سيرينغيتي وكليمنجارو وزنجبار؛ التعدين والسياحة.",
+        politics: "أعيد انتخاب سامية سولوهو حسن في 1 نوفمبر 2025 بنسبة نحو 98% كما أعلنت المفوضية، وسط احتجاجات على استبعاد منافسيها (Reuters).", military: "الإنفاق العسكري 1.2% من الناتج المحلي سنة 2025 (البنك الدولي).",
+        borders: "حدود مع كينيا وأوغندا ورواندا وبوروندي والكونغو الديمقراطية وزامبيا وملاوي وموزمبيق.",
+        sources: [{ label: "Reuters (1 نوفمبر 2025): إعلان الفوز", href: "https://www.reuters.com/business/media-telecom/tanzania-president-hassan-wins-re-election-with-98-vote-commission-says-2025-11-01/" }, { label: "الجريدة الرسمية (14 نوفمبر 2025): تعيين مويغولو نتشمبا رئيسًا للوزراء", href: "https://www.pmo.go.tz/uploads/documents/sw-1763794255-Gazeti%2021%20Novemba%2C%202025.pdf" }, { label: "الجريدة الرسمية (11 سبتمبر 2026): تعيين ديوغراتيوس ندجيمبي نائبًا للرئيس", href: "https://www.utumishi.go.tz/uploads/documents/sw-1789997665-GAZETI%20LA%20TAREHE%2011%20SEPTEMBA,%202026.pdf" }, { label: "Wikipedia: Tanzania", href: "https://en.wikipedia.org/wiki/Tanzania" }, { label: "البنك الدولي: الدخل القومي الإجمالي (طريقة أطلس)", href: "https://data.worldbank.org/indicator/NY.GNP.ATLS.CD" }],
+    },
+    {
+        iso: 'UGA', ar: "أوغندا", en: "Uganda", region: 'E', status: 'member', flag: flagUGA,
+        capital: "كامبالا", capitalCoord: [32.5811, 0.3136],
+        independence: { label: "الاستقلال عن بريطانيا", date: "9 أكتوبر 1962" },
+        currency: "شيلينغ أوغندي (UGX)", languages: "الإنجليزية والسواحيلية (رسميتان)",
+        offices: [{ title: "رئيس الجمهورية", name: "يوري موسيفيني" }, { title: "نائبة الرئيس", name: "جيسيكا ألوبو" }, { title: "رئيسة الوزراء", name: "روبيناه نابانجا" }],
+        gov: "جمهورية رئاسية",
+        gni: { year: 2025, value: 57752365612.58 }, gniPc: { year: 2025, value: 1120 }, gdp: { year: 2025, value: 61985829288.15 }, mil: { year: 2025, value: 1.96 },
+        known: "بحيرة فيكتوريا والبن؛ بداية إنتاج النفط من حقل تيلينغا.",
+        politics: "فاز يوري موسيفيني بولايته السابعة بنسبة 71.65% في انتخابات 17 يناير 2026 التي رافقتها ادعاءات تزوير وانقطاع إنترنت لعدة أيام، ورفض بوبي واين (24.72%) النتائج ودعا إلى احتجاجات سلمية (AP، 17 يناير 2026).", military: "الإنفاق العسكري 2.0% من الناتج المحلي سنة 2025 (البنك الدولي)؛ وقوات أوغندية في الصومال ضمن بعثة الاتحاد الأفريقي.",
+        borders: "حدود مع كينيا وتنزانيا ورواندا والكونغو الديمقراطية وجنوب السودان.",
+        sources: [{ label: "AP (17 يناير 2026): الولاية السابعة", href: "https://apnews.com/article/uganda-election-bobi-wine-arrested-yoweri-museveni-7ba4e6d8ecf1eace2cb9c46453594346" }, { label: "Wikipedia: Uganda", href: "https://en.wikipedia.org/wiki/Uganda" }, { label: "البنك الدولي: الدخل القومي الإجمالي (طريقة أطلس)", href: "https://data.worldbank.org/indicator/NY.GNP.ATLS.CD" }],
+    },
+    {
+        iso: 'ZMB', ar: "زامبيا", en: "Zambia", region: 'E', status: 'member', flag: flagZMB,
+        capital: "لوساكا", capitalCoord: [28.2833, -15.4167],
+        independence: { label: "الاستقلال عن بريطانيا", date: "24 أكتوبر 1964" },
+        currency: "كواشا زامبي (ZMW)", languages: "الإنجليزية (رسمية)",
+        offices: [{ title: "رئيس الجمهورية", name: "هاكيندي هيشيليما" }, { title: "نائبة الرئيس", name: "موتالي نالومانغو" }],
+        gov: "جمهورية رئاسية",
+        gni: { year: 2025, value: 26194383694.66 }, gniPc: { year: 2025, value: 1200 }, gdp: { year: 2025, value: 28879806220.13 }, mil: { year: 2025, value: 1.26 },
+        known: "النحاس؛ شلالات فيكتوريا على الحدود مع زيمبابوي.",
+        politics: "أُعلن فوز هاكيندي هيشيليما في 18 أغسطس 2026 بنحو 60% مقابل نحو 38% لمنافسه براين موندوبيلي، بعد انتخابات توقف فيها فرز الأصوات مؤقتًا بسبب أعمال عنف واحتُجز 11 من مسؤولي المعارضة في مداهمة ليلية (AP، 18 أغسطس 2026)، وأدى اليمين لولاية ثانية في 1 سبتمبر 2026 (AP).", military: "الإنفاق العسكري 1.3% من الناتج المحلي سنة 2025 (البنك الدولي).",
+        borders: "حدود مع الكونغو الديمقراطية وتنزانيا وملاوي وموزمبيق وزيمبابوي وبوتسوانا وناميبيا وأنغولا.",
+        sources: [{ label: "AP (18 أغسطس 2026): إعلان الفوز", href: "https://apnews.com/article/zambia-election-hichilema-victory-562c0ee56653c8dc835af7556c913aab" }, { label: "AP (1 سبتمبر 2026): أداء اليمين لولاية ثانية", href: "https://apnews.com/article/zambia-president-hichilema-sworn-second-term-election-46980a97a67477f92f15a0c48ff3547b" }, { label: "Wikipedia: Zambia", href: "https://en.wikipedia.org/wiki/Zambia" }, { label: "البنك الدولي: الدخل القومي الإجمالي (طريقة أطلس)", href: "https://data.worldbank.org/indicator/NY.GNP.ATLS.CD" }],
     },
 ];
 
