@@ -124,6 +124,7 @@ async function checkForUpdate() {
   const at = Date.now();
   await writeMeta({ active: installed.key, updatedAt: at });
   await cleanup(installed.name);
+  await presaveBigFive();
   return { ok: true, updated: true, first: !meta.active, updatedAt: at, active: installed.key };
 }
 
@@ -204,6 +205,52 @@ async function cacheAllPhotos() {
   await notify({ type: 'AFRICA_PHOTO_DONE', done, total: list.length, stored, skipped, failed, bytes });
 }
 
+/* the five photos shown on pull are kept on the device, unlike the optional full photo download */
+const BIGFIVE_STEMS = ['lion', 'leopard', 'african-bush-elephant', 'african-buffalo', 'white-rhinoceros'];
+
+async function resolveStems(stems) {
+  const urls = {};
+  try {
+    const meta = await readMeta();
+    if (meta.active) {
+      const vc = await caches.open(PREFIX + meta.active);
+      const jsUrls = (await vc.keys()).map((r) => r.url).filter((u) => /\.js($|\?)/.test(u));
+      for (const u of jsUrls) {
+        const r = await vc.match(u);
+        if (!r) continue;
+        let text = '';
+        try { text = await r.text(); } catch (e) { continue; }
+        for (const stem of stems) {
+          if (urls[stem]) continue;
+          const m = text.match(new RegExp(stem + '-[A-Za-z0-9_-]{8}\\.(?:jpe?g|png|webp)', 'i'));
+          if (m) urls[stem] = new URL('assets/' + m[0], SCOPE).href;
+        }
+      }
+    }
+    const rc = await caches.open(RUNTIME);
+    for (const req of await rc.keys()) {
+      const st = stemOf(req.url).replace(/\.[a-z0-9]+$/, '');
+      if (stems.indexOf(st) >= 0 && !urls[st]) urls[st] = req.url;
+    }
+  } catch (e) {}
+  return urls;
+}
+
+async function presaveBigFive() {
+  try {
+    const urls = await resolveStems(BIGFIVE_STEMS);
+    const rc = await caches.open(RUNTIME);
+    for (const u of Object.keys(urls)) {
+      const url = urls[u];
+      if (await rc.match(url)) continue;
+      try {
+        const r = await fetch(new Request(url, { cache: 'reload' }));
+        if (r && r.ok) await rc.put(url, r);
+      } catch (e) {}
+    }
+  } catch (e) {}
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const r = await checkForUpdate();
@@ -236,31 +283,7 @@ self.addEventListener('message', (event) => {
   }
   if (data.type === 'AFRICA_RESOLVE_PHOTOS') {
     event.waitUntil((async () => {
-      const urls = {};
-      try {
-        const meta = await readMeta();
-        const stems = (data.stems || []).map((x) => String(x).toLowerCase());
-        if (meta.active) {
-          const vc = await caches.open(PREFIX + meta.active);
-          const jsUrls = (await vc.keys()).map((r) => r.url).filter((u) => /\.js($|\?)/.test(u));
-          for (const u of jsUrls) {
-            const r = await vc.match(u);
-            if (!r) continue;
-            let text = '';
-            try { text = await r.text(); } catch (e) { continue; }
-            for (const stem of stems) {
-              if (urls[stem]) continue;
-              const m = text.match(new RegExp(stem + '-[A-Za-z0-9_-]{8}\\.(?:jpe?g|png|webp)', 'i'));
-              if (m) urls[stem] = new URL('assets/' + m[0], SCOPE).href;
-            }
-          }
-        }
-        const rc = await caches.open(RUNTIME);
-        for (const req of await rc.keys()) {
-          const st = stemOf(req.url).replace(/\.[a-z0-9]+$/, '');
-          if (stems.indexOf(st) >= 0 && !urls[st]) urls[st] = req.url;
-        }
-      } catch (e) {}
+      const urls = await resolveStems((data.stems || []).map((x) => String(x).toLowerCase()));
       if (event.source) event.source.postMessage({ type: 'AFRICA_PHOTOS', urls });
     })());
     return;
