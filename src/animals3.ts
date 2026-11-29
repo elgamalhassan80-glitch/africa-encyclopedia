@@ -464,5 +464,5 @@ const raw: Animal2[] = [
   "wiki": "Western_honey_bee"
  }
 ];
-const photos=[r279,r280,r281,r282,r283,r284,r285,r286,r287,r288,r289,r290,r291,r292,r293,r294,r295,r296,r297,r298,r299,r300];
-export const animals3=raw.map((o)=>({...o,photo:photos[o.n-279]}));
+const photos:Record<number,string>={279:r279,280:r280,281:r281,282:r282,283:r283,284:r284,285:r285,286:r286,287:r287,288:r288,289:r289,290:r290,291:r291,292:r292,293:r293,294:r294,295:r295,296:r296,297:r297,298:r298,299:r299,300:r300};
+export const animals3=raw.map((o)=>({...o,photo:photos[o.n]}));

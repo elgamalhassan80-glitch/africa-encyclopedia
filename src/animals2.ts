@@ -610,5 +610,5 @@ const raw:Animal2[]=[
 "wiki": "Leatherback_sea_turtle"
 }
 ];
-const photos=[q250,q251,q252,q253,q254,q255,q256,q257,q258,q259,q260,q261,q262,q263,q264,q265,q266,q267,q268,q269,q270,q271,q272,q273,q274,q275,q276,q277,q278];
-export const animals2=raw.map((o)=>({...o,photo:photos[o.n-250]}));
+const photos:Record<number,string>={250:q250,251:q251,252:q252,253:q253,254:q254,255:q255,256:q256,257:q257,258:q258,259:q259,260:q260,261:q261,262:q262,263:q263,264:q264,265:q265,266:q266,267:q267,268:q268,269:q269,270:q270,271:q271,272:q272,273:q273,274:q274,275:q275,276:q276,277:q277,278:q278};
+export const animals2=raw.map((o)=>({...o,photo:photos[o.n]}));
