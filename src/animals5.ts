@@ -24,6 +24,11 @@ import r372 from './photos/white-barred-charaxes.jpg';
 import r373 from './photos/emperor-dragonfly.jpg';
 import r374 from './photos/nile-labeo.jpg';
 import r375 from './photos/spur-winged-lapwing.jpg';
+import r376 from './photos/marbled-snout-burrower.jpg';
+import r377 from './photos/senegal-parrot.jpg';
+import r378 from './photos/sixbar-distichodus.jpg';
+import r379 from './photos/striped-sand-snake.jpg';
+import r380 from './photos/pioneer-white.jpg';
 
 const raw:Animal2[]=[
 {
@@ -506,7 +511,102 @@ const raw:Animal2[]=[
  "artist": "Charles J. Sharp",
  "file": "spur-winged-lapwing.jpg",
  "wiki": "Spur-winged_lapwing"
+},{
+ "n": 376,
+ "g": "amphibians",
+ "ar": "حفّار الخطم الرخامي",
+ "en": "Marbled snout-burrower",
+ "lat": "Hemisus marmoratus",
+ "codes": "WCES",
+ "dg": 0,
+ "iucn": "LC",
+ "cites": "",
+ "reg": "أفريقيا جنوب الصحراء من السنغال إلى إريتريا والصومال وجنوبًا إلى جنوب أفريقيا",
+ "hab": "غابات وسافانا وأراضٍ عشبية قرب البرك المؤقتة",
+ "size": "نحو 4 إلى 5 سم",
+ "diet": "نمل ونمل أبيض ولافقاريات صغيرة",
+ "note": "ضفدع حفّار مستدير الجسم بخطم مدبب؛ يبقى مدفونًا في التربة أغلب السنة ويخرج بعد الأمطار ليتكاثر في المياه المؤقتة.",
+ "lic": "CC BY 4.0",
+ "artist": "Kelly Abram",
+ "file": "marbled-snout-burrower.jpg",
+ "wiki": "Hemisus_marmoratus"
+},{
+ "n": 377,
+ "g": "birds",
+ "ar": "ببغاء السنغال",
+ "en": "Senegal parrot",
+ "lat": "Poicephalus senegalus",
+ "codes": "WC",
+ "dg": 0,
+ "iucn": "LC",
+ "cites": "II",
+ "reg": "غرب أفريقيا من السنغال وموريتانيا شرقًا إلى الكاميرون وتشاد",
+ "hab": "سافانا شجرية وأراضٍ زراعية وأطراف الغابات",
+ "size": "نحو 23 سم",
+ "diet": "بذور وفواكه وبراعم",
+ "note": "رأسه رمادي وبطنه صفراء زاهية؛ من الببغاوات الأليفة الشائعة، وجميع الببغاوات مدرجة في الملحق الثاني لسايتس باستثناءات قليلة معروفة.",
+ "lic": "CC BY 4.0",
+ "artist": "Christoph Moning",
+ "file": "senegal-parrot.jpg",
+ "wiki": "Poicephalus_senegalus"
+},{
+ "n": 378,
+ "g": "fish",
+ "ar": "ديستيكودس سداسي الأشرطة",
+ "en": "Sixbar distichodus",
+ "lat": "Distichodus sexfasciatus",
+ "codes": "CES",
+ "dg": 0,
+ "iucn": "LC",
+ "cites": "",
+ "reg": "وسط أفريقيا: حوض نهر الكونغو وأحواض أنهار أنغولا وبوروندي وتنزانيا وزامبيا",
+ "hab": "أنهار وروافد وأهوار",
+ "size": "يصل إلى نحو 50 سم",
+ "diet": "نباتات مائية وطحالب",
+ "note": "جسمه فضي بأشرطة عمودية داكنة وزعانف ضاربة للحمرة؛ من أسماك الزينة المعروفة في الأحواض الكبيرة.",
+ "lic": "CC BY-SA 3.0",
+ "artist": "Hectonichus",
+ "file": "sixbar-distichodus.jpg",
+ "wiki": "Distichodus_sexfasciatus"
+},{
+ "n": 379,
+ "g": "reptiles",
+ "ar": "ثعبان الرمال المخطط",
+ "en": "Striped sand snake",
+ "lat": "Psammophis sibilans",
+ "codes": "NE",
+ "dg": 0,
+ "iucn": "LC",
+ "cites": "",
+ "reg": "شمال شرق أفريقيا: مصر والسودان وإثيوبيا والصومال، وربما جيبوتي وإريتريا وجنوب السودان",
+ "hab": "سافانا وأراضٍ عشبية وشجرية جافة",
+ "size": "ثعبان نحيل يقارب المتر طولًا",
+ "diet": "سحالي وضفادع وقوارض صغيرة",
+ "note": "نهاري سريع الحركة، خلفي الأنياب وغير خطر على الإنسان؛ يمتاز بخطوطه الطولية وعينيه الكبيرتين.",
+ "lic": "CC BY-SA 3.0",
+ "artist": "Mizsei Edvard",
+ "file": "striped-sand-snake.jpg",
+ "wiki": "Psammophis_sibilans"
+},{
+ "n": 380,
+ "g": "invertebrates",
+ "ar": "الفراشة البيضاء الرائدة",
+ "en": "Pioneer white",
+ "lat": "Belenois aurota",
+ "codes": "NWCESM",
+ "dg": 0,
+ "iucn": "LC",
+ "cites": "",
+ "reg": "معظم أفريقيا ومنها مصر ومدغشقر، وتمتد إلى الشرق الأوسط وجنوب آسيا",
+ "hab": "سافانا وأراضٍ مفتوحة وأطراف الغابات",
+ "size": "باع جناحيها نحو 4 إلى 5 سم",
+ "diet": "اليرقات على نباتات فصيلة القبار، والفراشات على رحيق الأزهار",
+ "note": "من الفراشات المهاجرة التي تظهر في أسراب كبيرة بعد الأمطار؛ أفراد الموسم الجاف يختلفون في التلوين عن أفراد موسم الأمطار.",
+ "lic": "CC BY-SA 4.0",
+ "artist": "Diego Delso",
+ "file": "pioneer-white.jpg",
+ "wiki": "Belenois_aurota"
 }
 ];
-const photos=[r351,r352,r353,r354,r355,r356,r357,r358,r359,r360,r361,r362,r363,r364,r365,r366,r367,r368,r369,r370,r371,r372,r373,r374,r375];
+const photos=[r351,r352,r353,r354,r355,r356,r357,r358,r359,r360,r361,r362,r363,r364,r365,r366,r367,r368,r369,r370,r371,r372,r373,r374,r375,r376,r377,r378,r379,r380];
 export const animals5=raw.map((o,i)=>({...o,photo:photos[i]}));
