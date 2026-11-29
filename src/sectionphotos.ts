@@ -254,7 +254,6 @@ import sp251 from './photos/sp-251.jpg';
 import sp252 from './photos/sp-252.jpg';
 import sp253 from './photos/sp-253.jpg';
 import sp254 from './photos/sp-254.jpg';
-import sp255 from './photos/sp-255.jpg';
 import sp256 from './photos/sp-256.jpg';
 import sp257 from './photos/sp-257.jpg';
 import sp258 from './photos/sp-258.jpg';
@@ -452,7 +451,6 @@ export const sectionPhotos: Record<string, { heading: string; items: SectionPhot
     { id: 106, img: sp106, note: "صورة فريدريك سيلوس (مجلة 1899)", credit: "Unknown author Unknown author · Public domain", file: "PSM V56 D0154 Frederick C Selus.png" },
     { id: 253, img: sp253, note: "فريدريك كورتني سيلوس (صورة شخصية، وكالة بين للأخبار)", credit: "George Grantham Bain · Public domain", file: "Frederick Courteney Selous portrait.jpg" },
     { id: 254, img: sp254, note: "سيلوس ببندقيته وطيور الحبارى (صورة من زمنه)", credit: "Frederick Selous · Public domain", file: "Selous-Rifle-And-Bustards.jpg" },
-    { id: 255, img: sp255, note: "لوحة من كتاب «In wildest Africa» عن رحلة صيد واستكشاف (موضوع اللوحة الدقيق يُراجع في المصدر)", credit: "Internet Archive Book Images · No restrictions", file: "In wildest Africa - the record of a hunting and exploration trip through Uganda, Victoria Nyanza, the Kilimanjaro region and British East Africa, with an account of an ascent of the snowfields of (14779839891).jpg", contain: true },
     { id: 256, img: sp256, note: "فريدريك كورتني سيلوس في تسعينيات القرن التاسع عشر (صورة من زمنها)", credit: "Frederick Selous · Public domain", file: "Frederick Courteney Selous 1890s.jpg" },
     { id: 257, img: sp257, note: "فرقة H التابعة لسيلوس في بولاوايو (لقطة عسكرية تاريخية، لا تُحتسب أسلوب صيد)", credit: "F.C.Selous · Public domain", file: "Bulawayo-H-Troop-Selous.jpg" }
   ] },
@@ -545,7 +543,7 @@ export const sectionPhotos: Record<string, { heading: string; items: SectionPhot
     { id: 195, img: sp195, note: "صحن الجامع الأزهر بالقاهرة", credit: "Vyacheslav Argenberg · CC BY 4.0", file: "The Courtyard of Al-Azhar Mosque, Cairo, Egypt.jpg" }
   ] },
   future: { heading: "صور من الطاقة الشمسية والمال المحمول والتقنية", items: [
-    { id: 260, img: sp260, note: "برج «نور 3» للطاقة الشمسية في محطة ورزازات، المغرب", credit: "Richard Allaway · CC BY 2.0", file: "Noor 3 - Ouarzazate Solar Power Station (48985145947).jpg" },
+    { id: 260, img: sp260, note: "برج «نور 3» للطاقة الشمسية في محطة ورزازات، المغرب", credit: "Richard Allaway · CC BY 2.0", file: "Noor 3 - Ouarzazate Solar Power Station (48985145947).jpg", contain: true },
     { id: 261, img: sp261, note: "لوح شمسي مركّب على منزل في قرية", credit: "Fatakaya · CC BY-SA 4.0", file: "Panneau solaire installé dans une maison, dans un village près de Mongo au Tchad.jpg" },
     { id: 262, img: sp262, note: "مصباح شمسي في قرية", credit: "Adoscam · CC BY-SA 4.0", file: "Lampe sollaire au village.jpg" },
     { id: 263, img: sp263, note: "وكيل إم-بيسا للمال المحمول في نيروبي، كينيا", credit: "Fiona Graham · CC BY-SA 2.0", file: "M-PESA mobile money and Equity agent, Nairobi, Kenya.jpg" },
