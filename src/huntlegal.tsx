@@ -43,8 +43,8 @@ export function HuntLegal() {
         <Paragraph>أربعة أنواع من الطرائد وخمسة عشر نوعًا من الطيور. الأسماء العلمية كما طُبعت في الإشعار، وملاحظات التصنيف من مصادر أخرى مذكورة في العمود الأخير. جدول الأمر التشريعي يذكر أنواعًا إضافية (bushpig وbuffalo وeland، وطيورًا منها crested francolin وcommon quail) لم يضع لها إشعار 2026 موسمًا، فلا بطاقات لها هنا. النسخة التي قرأتها من الأمر التشريعي معدّلة حتى 2003 فقط، ولم أتحقق من تعديلات لاحقة للجداول.</Paragraph>
         <div className="hl-rows" dir="ltr" style={{display:'grid',gap:'10px'}}>{namHunt.map(r => <div key={r.en} style={{border:'1px solid rgba(255,255,255,.18)',borderRadius:10,padding:'10px 12px',lineHeight:1.5,overflowWrap:'anywhere'}}>
             <div><b>{r.en}</b> <i>({r.sci})</i></div>
-            <div>2026 season: {r.t === 'game' ? '1 May to 31 Aug*' : r.season}</div>
-            <div>Limit per hunter per day: {r.t === 'game' ? 'season totals*' : r.limit}</div>
+            <div><span dir="rtl">موسم 2026: </span>{r.t === 'game' ? '1 May to 31 Aug*' : r.season}</div>
+            {r.t === 'game' ? <div dir="rtl">الحد: إجماليات للموسم كله وليس لليوم* (Season totals, see note)</div> : <div><span dir="rtl">الحد لكل صياد في اليوم: </span>{r.limit}</div>}
         </div>)}</div>
         <Caption>* الطرائد الأربع: الموسم 1 مايو إلى 31 أغسطس في المحمية أو المزرعة المسيّجة بسياج يمنع الحيوان، و1 يونيو إلى 31 يوليو في مزرعة بسياج كافٍ. الإشعار يضع إجماليات موسمية للشخص (ثلاث كبيرة، أو اثنتان كبيرتان وأربع صغيرة، أو واحدة كبيرة وثمان صغيرة، أو 12 صغيرة؛ وكودو واحد فقط) وهي أعداد حيوانات لا أنواع. الكبيرة: كودو وأوريكس؛ الصغيرة: سبرينغبوك ووارثوغ. موسم الطيور في الجدول بنص الإشعار، والحد المذكور لكل صياد في اليوم. كيف يتفاعل حد المزرعة المسيّجة في المادة 30 مع الإشعار غير محسوم هنا.</Caption>
         <ul className="fauna-sp">{namHunt.filter(r => r.note).map(r => <li key={r.en}><b dir="ltr">{r.en}:</b> {r.note}</li>)}</ul>
