@@ -76,6 +76,11 @@ import ostrichPelvis from './photos/anatomy/ostrich-pelvis-kassem.jpg';
 import ostrichTarso from './photos/anatomy/ostrich-tarsometatarsus-kassem.jpg';
 import ostrichPedal from './photos/anatomy/ostrich-pedal-digits-kassem.jpg';
 
+import wildDogEye from './photos/anatomy/wilddog-eye-orbit-fig1.jpg';
+import wildDogOrbit from './photos/anatomy/wilddog-orbit-skull-fig5.jpg';
+import aardvarkLimb from './photos/anatomy/aardvark-limb-bones-legendre.jpg';
+import aardvarkEye from './photos/anatomy/aardvark-eye-peichl.jpg';
+
 export type AnatLabel = { x: number; y: number; ar: string; la: string; tx?: number; ty?: number };
 export type AnatFigure = { img: string; cap: string; credit: string; lic: string; src: string; labels?: AnatLabel[] };
 export type AnatState = 'ok' | 'partial' | 'pending';
@@ -1115,8 +1120,8 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
   },
   'Lycaon pictus': {
     status: {
-      skeleton: S('pending', 'لم نضف صورة هيكل موسومة لهذا النوع بعد'),
-      internal: S('partial', 'عضلات الكتف والعضد في الطرف الأمامي فقط (Smith وآخرون 2020)، من تشريح ذكر بالغ في الأسر؛ بقية الأعضاء الداخلية لم نعثر لها في بحثنا حتى الآن على صورة موسومة حرة الترخيص'),
+      skeleton: S('partial', 'الحجاج العظمي في الجمجمة فقط (Paszta وآخرون 2021)؛ لم نضف هيكلاً كاملاً بعد'),
+      internal: S('partial', 'عضلات الكتف والعضد في الطرف الأمامي (Smith وآخرون 2020، ذكر بالغ) ثم كرة العين وطبقاتها (Paszta وآخرون 2021، أنثيان في الأسر)؛ بقية الأعضاء الداخلية لم نعثر لها في بحثنا حتى الآن على صورة موسومة حرة الترخيص'),
       external: S('pending', 'لم نضف صورة تشريح خارجي موسومة بعد'),
       tracks: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة أثر حرة الترخيص ومؤكدة النوع'),
     },
@@ -1133,11 +1138,51 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
         credit: 'Smith HF, Adrian B, Koshy R, Alwiel R, Grossman A (2020), PeerJ 8:e9866, Fig. 4', lic: 'CC BY 4.0',
         src: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7482643/',
       },
+      {
+        img: wildDogEye,
+        cap: 'كرة العين لأنثيين من الكلب البري الأفريقي (Lycaon pictus، وتسميه الدراسة السلالة pictus) في الأسر، الشكل 1 من دراسة الحجاج والعين (PLOS ONE 2021). (a) و(b) رأسا الأنثيين، (c) منظر أمامي، (d) منظر جانبي، (e) و(f) السطح الداخلي للكرة. الرموز من المؤلفين: c القرنية، p البؤبؤ، s الصلبة، cb الجسم الهدبي، ch المشيمية، tp الطبقة العاكسة (Tapetum lucidum)، od القرص البصري، al محور، وmac وmic وmat وmit قياسات القرنية والكرة. الرموز مطبوعة في الصورة الأصلية وليست إضافتنا. الصورة تغطي العين فقط.',
+        credit: 'Paszta W, Klećkowska-Nawrot JE, Goździewska-Harłajczuk K (2021), PLOS ONE, Fig. 1', lic: 'CC BY 4.0',
+        src: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8055035/',
+      },
+      {
+        img: wildDogOrbit,
+        cap: 'الحجاج العظمي في جمجمة الكلب البري الأفريقي (Lycaon pictus)، الشكل 5 من الدراسة نفسها. (a-d, f) منظر جانبي للحجاج، (e) منظر ظهري للجمجمة. الرموز من المؤلفين: oc القناة البصرية، ef الثقب الغربالي، fr الثقب المدور، of الشق الحجاجي، raf الثقب الجناحي الأمامي، lf الثقب الدمعي، tf الحفرة البكرية، pc العرف الجناحي؛ والحروف A-I وF1-F3 قياسات المؤلفين. الرموز مطبوعة في الصورة الأصلية وليست إضافتنا. الصورة تغطي الحجاج فقط وليست هيكلاً كاملاً.',
+        credit: 'Paszta W, Klećkowska-Nawrot JE, Goździewska-Harłajczuk K (2021), PLOS ONE, Fig. 5', lic: 'CC BY 4.0',
+        src: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8055035/',
+      },
     ],
     signs: [],
     refs: [
       { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/African_wild_dog' },
       { label: 'دراسة تشريح الطرف الأمامي (Smith وآخرون 2020، PeerJ، CC BY 4.0)', href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7482643/' },
+    ],
+  },
+  'Orycteropus afer': {
+    status: {
+      skeleton: S('partial', 'عظام الطرف فقط (العضد والكعبرة والزند والفخذ والظنبوب والشظية) من عينة دون البلوغ (subadult) بحسب الدراسة (Legendre وBotha-Brink 2018)؛ لم نضف هيكلاً كاملاً بعد'),
+      internal: S('partial', 'العين وكرة العين فقط (Peichl وآخرون 2025)؛ بقية الأعضاء الداخلية لم نعثر لها في بحثنا حتى الآن على صورة موسومة حرة الترخيص'),
+      external: S('pending', 'لم نضف صورة تشريح خارجي موسومة بعد'),
+      tracks: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة أثر حرة الترخيص ومؤكدة النوع'),
+    },
+    figures: [
+      {
+        img: aardvarkLimb,
+        cap: 'عظام الطرف الأيمن للخلد الأفريقي (Orycteropus afer) من عينة دون البلوغ محفوظة (NMBF 12311، subadult بحسب نص الدراسة، منطقة Free State بحسب الجدول فيها)، الشكل 1 من Legendre وBotha-Brink (2018، PeerJ). (A) العضد (Humerus) و(B) الكعبرة (Radius) و(C) الزند (Ulna) و(D) الفخذ (Femur) و(E) الظنبوب والشظية (Tibia وFibula، ملتحمتان قريباً بحسب المؤلفين). كل العظام من الأمام ما عدا الزند من الجانب. أسماء العظام والمعالم مطبوعة في الصورة الأصلية من المؤلفين: Deltoid ridge وPectoral ridge وDeltopectoral tuberosity وRadial tuberosity وThird trochanter وPectineal tuberosity وAnterior crest. المستطيلات الحمراء مواضع أخذ المقاطع النسيجية من المؤلفين، والمقياس 1 سم. الصورة للأطراف فقط.',
+        credit: 'Legendre LJ, Botha-Brink J (2018), PeerJ 6:e5216, Fig. 1', lic: 'CC BY 4.0',
+        src: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6045922/',
+      },
+      {
+        img: aardvarkEye,
+        cap: 'عين الخلد الأفريقي (Orycteropus afer)، الشكل 3 من Peichl وآخرون (2025، PLOS ONE)، من حيوان نُفق في حديقة حيوان فرانكفورت (سمّته الدراسة aardvark 1). (A) العين سليمة من الأمام مع العضلات المستقيمة، (B) الجزء الأمامي مفتوحاً يظهر العدسة والجسم الهدبي، (C) كأس العين مفتوحاً يظهر قاع العين والشبكية، (D) بعد إزالة الشبكية يظهر المشيمية، (E) القرص البصري، (F, G) خلايا الظهارة الصبغية. الرموز مطبوعة من المؤلفين: d ظهري، v بطني، n أنفي، t صدغي، OD القرص البصري (Optic disc)، والمقاييس في الصورة. الصورة للعين فقط.',
+        credit: 'Peichl L, Meimann S, Solovei I, et al. (2025), PLOS ONE, Fig. 3', lic: 'CC BY 4.0',
+        src: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11932471/',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Aardvark' },
+      { label: 'دراسة عظام الطرف (Legendre وBotha-Brink 2018، PeerJ، CC BY 4.0)', href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6045922/' },
+      { label: 'دراسة العين (Peichl وآخرون 2025، PLOS ONE، CC BY 4.0)', href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11932471/' },
     ],
   },
 };
