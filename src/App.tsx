@@ -158,7 +158,7 @@ const groups = [
     { id: 'fish', label: 'الأسماك' },
     { id: 'invertebrates', label: 'اللافقاريات' },
 ];
-const dangerLabels = ['غير خطر على الإنسان', 'خطر منخفض', 'خطر متوسط', 'خطر عالٍ', 'شديد الخطورة'];
+const dangerLabels = ['خطر معتاد منخفض', 'خطر منخفض', 'خطر متوسط', 'خطر عالٍ', 'شديد الخطورة'];
 const regionInfo: Record<string, { ar: string; color: string }> = {
     N: { ar: 'شمال أفريقيا', color: '#d9ab52' },
     W: { ar: 'غرب أفريقيا', color: '#c0603b' },

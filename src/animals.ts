@@ -1136,7 +1136,7 @@ const raw:Omit<Animal,'photo'>[]=[
 "hab": "غابات وسافانا",
 "size": "نحو 8 إلى 17 ملم",
 "diet": "دم الفقاريات",
-"note": "تنقل طفيل مرض النوم، وتؤثر على الماشية والسكان.",
+"note": "تنقل طفيل مرض النوم، وتؤثر على الماشية والسكان. هذه بطاقة عامة للجنس، وللنوع Glossina morsitans منه بطاقة مستقلة (رقم 360)."
 "lic": "CC BY-SA 3.0",
 "artist": "Alan R Walker",
 "file": "Glossina-morsitans.jpg",
@@ -1782,7 +1782,7 @@ const raw:Omit<Animal,'photo'>[]=[
 "hab": "سهول جافة وعشبية",
 "size": "نحو 8 إلى 14 كجم",
 "diet": "أرضة",
-"note": "ضبع صغير يأكل الأرضة، وقد يأكل مئات الآلاف منها في الليلة.",
+"note": "ضبع صغير يأكل الأرضة، وقد يأكل مئات الآلاف منها في الليلة. وللنوع نفسه بطاقة أحدث بتفاصيل موسعة (رقم 356).",
 "lic": "CC BY 4.0",
 "artist": "Stefan Haag",
 "file": "Aardwolf,_Buffalo_Springs_National_Park,_Kenya_1_(cropped).jpg",
