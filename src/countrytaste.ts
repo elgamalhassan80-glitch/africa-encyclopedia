@@ -6,6 +6,8 @@
 // دفعة 30 نوفمبر 2026 الثالثة: بوروندي وأفريقيا الوسطى وجزر القمر وجيبوتي وغينيا بيساو
 // (لا مواقع مسجلة لبوروندي وجزر القمر وجيبوتي وغينيا بيساو، فتظهر بطاقاتها بلا قسم معالم).
 // تُخطى الدول التي لا صفحة مطبخ مستقلة لها (مثل جمهورية الكونغو؛ يحوّل العنوان إلى صفحة الكونغو الديمقراطية).
+// دفعة 30 نوفمبر 2026 الرابعة: ليسوتو وساو تومي وبرينسيبي وليبيريا ومالاوي وسيراليون
+// (لا مواقع مسجلة لساو تومي وبرينسيبي وليبيريا، فتظهر بطاقتاهما بلا قسم معالم).
 // الدول التي لا تظهر هنا لم تُغطَّ بعد؛ لا يعني غيابها غياب الأطباق أو المعالم.
 export type NamedRef = { label: string; href: string };
 export type TasteEntry = {
@@ -924,5 +926,82 @@ export const countryTaste: Record<string, TasteEntry> = {
         landmarks: [],
         dishSources: [{ label: 'Wikipedia: Bissau-Guinean cuisine', href: W + 'Bissau-Guinean_cuisine' }],
         landmarkSources: [],
+    },
+    LSO: {
+        dishes: [
+            { ar: 'البابا', en: 'Papa', note: 'طبق من الذرة، من الأطباق الذرة الأساسية مع الموتوهو' },
+            { ar: 'الموتوهو', en: 'Motoho', note: 'عصيدة الذرة الرفيعة المخمّرة' },
+            { ar: 'الليخوبي', en: 'Likhobe', note: 'يخنة فاصوليا وتوت وذرة رفيعة' },
+            { ar: 'يخنة ذيل الثور', en: 'Oxtail stew', note: 'من الأطباق التقليدية، وتوجد أيضًا الكاري والكباب' },
+            { ar: 'سلطة الشمندر والجزر', en: 'Beetroot and carrot salads', note: 'طبق جانبي شائع، والصلصات في المطبخ الباسوتي أقل حرارة من غيره' },
+        ],
+        landmarks: [
+            { ar: 'منتزه مالوتي-دراكنزبرغ (مشترك مع جنوب أفريقيا)', year: 2000 },
+        ],
+        dishSources: [{ label: 'Wikipedia: Cuisine of Lesotho', href: W + 'Cuisine_of_Lesotho' }],
+        landmarkSources: [
+            { label: 'Wikipedia: List of World Heritage Sites in Lesotho', href: W + 'List_of_World_Heritage_Sites_in_Lesotho' },
+            { label: 'UNESCO: صفحة الدولة لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/ls' },
+        ],
+    },
+    STP: {
+        dishes: [
+            { ar: 'الكالولو', en: 'Calulu', note: 'طبق تقليدي من الهامور أو السمك المدخن مع الروبيان والطماطم والبامية والباذنجان والبصل والتوابل؛ يستغرق إعداده التقليدي نحو خمس ساعات' },
+            { ar: 'الكاتشوبا', en: 'Cachupa', note: 'طبق من الفاصوليا الخضراء والفول العريض والذرة' },
+            { ar: 'الدجاج بصلصة القهوة', en: 'Chicken with coffee sauce', note: 'دجاج مع القهوة والنبيذ الأبيض والكريمة والثوم وحبوب البن والتوابل' },
+            { ar: 'لحم الخنزير المسلوق', en: 'Boiled pork', note: 'يُعد بالطماطم والسبانخ والبصل والثوم والتوابل' },
+            { ar: 'السمك الطائر', en: 'Flying fish', note: 'يؤكل مطهوًّا ومجففًا' },
+        ],
+        landmarks: [],
+        dishSources: [{ label: 'Wikipedia: Santomean cuisine', href: W + 'Santomean_cuisine' }],
+        landmarkSources: [],
+    },
+    LBR: {
+        dishes: [
+            { ar: 'الفوفو والدامبوي', en: 'Fufu and dumboy', note: 'الكسافا تُدق إلى أطباق نشوية: الفوفو من الكسافا المجففة والدامبوي من المسلوقة' },
+            { ar: 'جلي-غبار', en: 'Glea-gbar (GB)', note: 'طبق كسافا مدقوقة من الشمال الشرقي يقدم عادة مع شوربة لحوم مشكلة حارة' },
+            { ar: 'اليخنات الحارة', en: 'Heavy stews', note: 'يخنات متبلة بالهالابينو وفلفل سكوتش بونيه تؤكل مع الفوفو' },
+            { ar: 'أوراق البطاطا الحلوة', en: 'Potato greens', note: 'تُزرع وتؤكل على نطاق واسع' },
+            { ar: 'أرز جولوف', en: 'Jollof rice', note: 'من طرق إعداد الأرز، وهو عماد الغذاء في ليبيريا' },
+        ],
+        landmarks: [],
+        dishSources: [{ label: 'Wikipedia: Liberian cuisine', href: W + 'Liberian_cuisine' }],
+        landmarkSources: [],
+    },
+    MWI: {
+        dishes: [
+            { ar: 'النسيما', en: 'Nsima', note: 'طبق أساسي من الذرة المطحونة يقدم مع أطباق جانبية من اللحم والفاصوليا والخضار، غداءً وعشاءً' },
+            { ar: 'الكاتشومباري', en: 'Kachumbari', note: 'سلطة طماطم وبصل' },
+            { ar: 'الثوبوا', en: 'Thobwa', note: 'مشروب مخمّر من الذرة البيضاء والدخن أو الذرة الرفيعة' },
+            { ar: 'الكوندولي', en: 'Kondowole', note: 'طبق لزج من دقيق الكسافا والماء من شمال البلاد، يؤكل عادة مع السمك' },
+            { ar: 'النتوتشي', en: 'Nthochi', note: 'خبز الموز' },
+        ],
+        landmarks: [
+            { ar: 'منتزه بحيرة مالاوي الوطني', year: 1984 },
+            { ar: 'منطقة الفن الصخري في تشونغوني', year: 2006 },
+            { ar: 'المشهد الثقافي لجبل مولانجي', year: 2025 },
+        ],
+        dishSources: [{ label: 'Wikipedia: Malawian cuisine', href: W + 'Malawian_cuisine' }],
+        landmarkSources: [
+            { label: 'Wikipedia: List of World Heritage Sites in Malawi', href: W + 'List_of_World_Heritage_Sites_in_Malawi' },
+            { label: 'UNESCO: صفحة الدولة لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/mw' },
+        ],
+    },
+    SLE: {
+        dishes: [
+            { ar: 'فوفو الكسافا', en: 'Fufu', note: 'الكسافا تُدق لصنع الفوفو، والأرز أهم غذاء في البلاد' },
+            { ar: 'يخنة أوراق الكسافا', en: 'Cassava leaves', note: 'يخنة خضراء من أوراق الكسافا، مكون مهم في المطبخ السيراليوني' },
+            { ar: 'يخنة الفول السوداني', en: 'Groundnut stew', note: 'تشمل غالبًا الدجاج والخضار وتقدم وجبة كبيرة للعائلة' },
+            { ar: 'صلصة البالافر', en: 'Palaver sauce', note: 'يخنة زيت النخيل الأحمر مع البصل والفلفل والسمك أو اللحم والخضار، ويمكن استخدام زيت جوز الهند بدلًا منه' },
+            { ar: 'الأتشيكي', en: 'Acheke', note: 'من النشويات الشائعة مع الغاري' },
+        ],
+        landmarks: [
+            { ar: 'مجمع غولا-تيواي', year: 2025 },
+        ],
+        dishSources: [{ label: 'Wikipedia: Sierra Leonean cuisine', href: W + 'Sierra_Leonean_cuisine' }],
+        landmarkSources: [
+            { label: 'Wikipedia: List of World Heritage Sites in Sierra Leone', href: W + 'List_of_World_Heritage_Sites_in_Sierra_Leone' },
+            { label: 'UNESCO: صفحة الدولة لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/sl' },
+        ],
     },
 };
