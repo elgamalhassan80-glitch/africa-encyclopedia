@@ -47,4 +47,4 @@ const raw:Animal2[]=[
 ];
 const photos:Record<number,string>={414:b414,415:b415,416:b416,417:b417,418:b418,419:b419,420:b420,421:b421,422:b422,423:b423,424:b424,425:b425,426:b426,427:b427,428:b428,429:b429,430:b430,431:b431,432:b432,433:b433,434:b434,435:b435};
 const arw:Record<number,1>={414:1,415:1,416:1,417:1,418:1,419:1,420:1,421:1,422:1,423:1,424:1,425:1,426:1,427:1,428:1,429:1,430:1,431:1,432:1,433:1,434:1,435:1};
-export const animals7=raw.map((o)=>({...o,photo:photos[o.n],v:1 as const,nodg:1 as const,arw:arw[o.n]}));
+export const animals7=raw.map((o)=>({...o,photo:photos[o.n],v:1 as const,nodg:1 as const,arw:arw[o.n],srcv:2 as const}));
