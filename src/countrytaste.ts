@@ -1,4 +1,4 @@
-// أطباق ومعالم لكل دولة — دفعة شمال أفريقيا (شمال أفريقيا + السنغال ونيجيريا وغانا وكوت ديفوار ومالي وبوركينا فاسو وبنين وتوغو وغامبيا والرأس الأخضر وموريتانيا، 30 نوفمبر 2026).
+// أطباق ومعالم لكل دولة — دفعة شمال أفريقيا (شمال أفريقيا + السنغال ونيجيريا وغانا وكوت ديفوار ومالي وبوركينا فاسو وبنين وتوغو وغامبيا والرأس الأخضر وموريتانيا وإثيوبيا وكينيا وتنزانيا وأوغندا ورواندا، 30 نوفمبر 2026).
 // الأطباق من صفحات المطبخ الوطني في ويكيبيديا الإنجليزية (رابط المصدر مع كل بطاقة).
 // المعالم هي مواقع التراث العالمي المسجلة للدولة، بالاسم وسنة التسجيل، من صفحات
 // «List of World Heritage Sites in <country>» ومقابلها على whc.unesco.org.
@@ -380,6 +380,125 @@ export const countryTaste: Record<string, TasteEntry> = {
         landmarkSources: [
             { label: 'Wikipedia: List of World Heritage Sites in Mauritania', href: W + 'List_of_World_Heritage_Sites_in_Mauritania' },
             { label: 'UNESCO: صفحة الدولة لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/mr' },
+        ],
+    },
+    ETH: {
+        dishes: [
+            { ar: 'الإنجيرا', en: 'Injera', note: 'خبز مسطح حامض ورخو من دقيق التيف، وهو حبّ قديم موطنه إثيوبيا؛ يقدم عليه الوات' },
+            { ar: 'الوات', en: 'Wat', note: 'يخنة سميكة تبدأ بالبصل الأحمر المفروم ثم السمن المتبّل (نيتر كبّه) أو الزيت النباتي ثم البربري' },
+            { ar: 'دورو وات', en: 'Doro wat', note: 'دجاج مطهو مع بيض مسلوق، من أشهر أطباق كسر الصيام الديني في إثيوبيا' },
+            { ar: 'بيّاينتو', en: 'Bäyaynätu', note: 'وجبة من الإنجيرا وأنواع متعددة من الوات، تُعد نموذجية للمطبخ الإثيوبي' },
+        ],
+        landmarks: [
+            { ar: 'منتزه سيمين الوطني', year: 1978 },
+            { ar: 'كنائس لاليبيلا المنحوتة في الصخر', year: 1978 },
+            { ar: 'فاسيل غيبي، منطقة غوندار', year: 1979 },
+            { ar: 'أكسوم', year: 1980 },
+            { ar: 'الوادي الأدنى لنهر أواش', year: 1980 },
+            { ar: 'تيّا', year: 1980 },
+            { ar: 'الوادي الأدنى لنهر أومو', year: 1980 },
+            { ar: 'هرر جوغول، المدينة التاريخية المحصنة', year: 2006 },
+            { ar: 'المنظر الثقافي لكونسو', year: 2011 },
+            { ar: 'منتزه جبال بالي الوطني', year: 2023 },
+            { ar: 'المنظر الثقافي لغيديو', year: 2023 },
+            { ar: 'ميلكا كونتوري وبلتشيت: مواقع أثرية وحفرية في المرتفعات الإثيوبية', year: 2024 },
+        ],
+        dishSources: [
+            { label: 'Wikipedia: Ethiopian cuisine', href: W + 'Ethiopian_cuisine' },
+        ],
+        landmarkSources: [
+            { label: 'Wikipedia: List of World Heritage Sites in Ethiopia', href: W + 'List_of_World_Heritage_Sites_in_Ethiopia' },
+            { label: 'UNESCO: صفحة الدولة لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/et' },
+        ],
+    },
+    KEN: {
+        dishes: [
+            { ar: 'اليوغالي', en: 'Ugali', note: 'عجين ذرة يعد غذاء أساسيًا في منطقة البحيرات الأفريقية العظمى' },
+            { ar: 'نياما تشوما', en: 'Nyama choma', note: 'لحم مشوي على النار، غالبًا ماعز أو غنم؛ تصفه ويكيبيديا بأنه ربما طبق وطني غير رسمي' },
+            { ar: 'سوكوما ويكي', en: 'Sukuma wiki', note: 'طبق خضار ورقية كالكرنب أو أوراق الكسافا أو البطاطا الحلوة' },
+            { ar: 'الماندازي', en: 'Mandazi', note: 'دونات سواحلية تقدم مع الشاي' },
+        ],
+        landmarks: [
+            { ar: 'حصن يسوع، مومباسا', year: 2011 },
+            { ar: 'نظام بحيرات كينيا في الوادي المتصدع العظيم', year: 2011 },
+            { ar: 'منتزهات بحيرة توركانا الوطنية', year: 1997 },
+            { ar: 'مدينة لامو القديمة', year: 2001 },
+            { ar: 'منتزه جبل كينيا الوطني والغابة الطبيعية', year: 1997 },
+            { ar: 'غابات كايا المقدسة لشعب الميجيكندا', year: 2008 },
+            { ar: 'موقع ثيمليتش أوهينغا الأثري', year: 2018 },
+            { ar: 'مدينة غيدي التاريخية وموقعها الأثري', year: 2024 },
+        ],
+        dishSources: [
+            { label: 'Wikipedia: Kenyan cuisine', href: W + 'Kenyan_cuisine' },
+        ],
+        landmarkSources: [
+            { label: 'Wikipedia: List of World Heritage Sites in Kenya', href: W + 'List_of_World_Heritage_Sites_in_Kenya' },
+            { label: 'UNESCO: صفحة الدولة لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/ke' },
+        ],
+    },
+    TZA: {
+        dishes: [
+            { ar: 'البيلاو', en: 'Pilau', note: 'أرز متبّل، مثل بيلاو كوكو بالدجاج' },
+            { ar: 'اليوغالي', en: 'Ugali', note: 'عصيدة ذرة' },
+            { ar: 'ميشكاكي', en: 'Mishkaki', note: 'أسياخ لحم بقر متبّلة مشوية' },
+            { ar: 'نياما تشوما', en: 'Nyama choma', note: 'لحم مشوي' },
+            { ar: 'الشباتي', en: 'Chapati', note: 'خبز مسطح' },
+        ],
+        landmarks: [
+            { ar: 'محمية فوهة نغورونغورو', year: 1979 },
+            { ar: 'أطلال كلوة كيسيواني وأطلال سونغو مناري', year: 1981 },
+            { ar: 'منتزه سيرينجيتي الوطني', year: 1981 },
+            { ar: 'محمية سيلوس للصيد', year: 1982 },
+            { ar: 'منتزه كليمنجارو الوطني', year: 1987 },
+            { ar: 'زنجبار، المدينة الحجرية', year: 2000 },
+            { ar: 'مواقع كوندوا للفن الصخري', year: 2006 },
+        ],
+        dishSources: [
+            { label: 'Wikipedia: Tanzanian cuisine', href: W + 'Tanzanian_cuisine' },
+        ],
+        landmarkSources: [
+            { label: 'Wikipedia: List of World Heritage Sites in Tanzania', href: W + 'List_of_World_Heritage_Sites_in_Tanzania' },
+            { label: 'UNESCO: صفحة الدولة لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/tz' },
+        ],
+    },
+    UGA: {
+        dishes: [
+            { ar: 'البوشو (اليوغالي)', en: 'Posho', note: 'دقيق ذرة مطبوخ بالماء حتى يصبح عجينًا متماسكًا، يقدم مع صلصة أو لحم' },
+            { ar: 'الماتوكي', en: 'Matooke', note: 'موز أخضر مطهو بالبخار ومهروس، يؤكل في وسط أوغندا' },
+            { ar: 'لووومبو', en: 'Luwombo', note: 'يخنة دجاج أو لحم بقر أو فطر أو سمك تُطهى بالبخار في أوراق الموز؛ من إقليم بوغندا' },
+            { ar: 'الرولكس', en: 'Rolex', note: 'شباتي محشوة بالبيض والبصل والملفوف أو الكرنب والطماطم، وقد يضاف إليها لحم مفروم' },
+            { ar: 'كيكوماندو', en: 'Kikomando', note: 'شباتي مقطعة تقدم مع الفاصولياء المقلية' },
+        ],
+        landmarks: [
+            { ar: 'منتزه بويندي الوطني غير القابل للاختراق', year: 1994 },
+            { ar: 'منتزه جبال روينزوري الوطني', year: 1994 },
+            { ar: 'مقابر ملوك بوغندا في كاسوبي', year: 2001 },
+        ],
+        dishSources: [
+            { label: 'Wikipedia: Ugandan cuisine', href: W + 'Ugandan_cuisine' },
+        ],
+        landmarkSources: [
+            { label: 'Wikipedia: List of World Heritage Sites in Uganda', href: W + 'List_of_World_Heritage_Sites_in_Uganda' },
+            { label: 'UNESCO: صفحة الدولة لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/ug' },
+        ],
+    },
+    RWA: {
+        dishes: [
+            { ar: 'إيسومبي', en: 'Isombe', note: 'أوراق الكسافا مطهوة مع الفول السوداني المطحون والخضار' },
+            { ar: 'اليوغالي', en: 'Ugali', note: 'عجين متماسك من دقيق الذرة أو الكسافا يؤكل مع الفاصولياء والخضار واللحم' },
+            { ar: 'البروشيت', en: 'Brochettes', note: 'لحم مشوي على أسياخ' },
+            { ar: 'الماندازي', en: 'Mandazi', note: 'وجبة خفيفة شائعة في رواندا' },
+        ],
+        landmarks: [
+            { ar: 'مواقع ذكرى الإبادة الجماعية: نياماتا ومورامبي وغيسوزي وبيسيسيرو', year: 2023 },
+            { ar: 'منتزه نيونغوي الوطني', year: 2023 },
+        ],
+        dishSources: [
+            { label: 'Wikipedia: Rwandan cuisine', href: W + 'Rwandan_cuisine' },
+        ],
+        landmarkSources: [
+            { label: 'Wikipedia: List of World Heritage Sites in Rwanda', href: W + 'List_of_World_Heritage_Sites_in_Rwanda' },
+            { label: 'UNESCO: صفحة الدولة لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/rw' },
         ],
     },
 };
