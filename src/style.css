@@ -133,7 +133,11 @@ body { background-image: linear-gradient(45deg, rgba(232,181,64,.05) 25%, transp
 .bg-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,28,18,.40) 0%, rgba(8,28,18,.62) 45%, rgba(8,28,18,.82) 100%); }
 html, body, #root { background: transparent; }
 body { background-color: #0c3322; }
-.bg-credit { font-size: 11px; opacity: .65; margin: 0 0 10px; }
+.bg-credit { font-size: 11px; opacity: .65; margin: 10px 0; }
+.hero-strip { position: relative; height: 236px; margin: -20px -16px 16px; overflow: hidden; border-bottom: 1px solid var(--ds-hairline); }
+.hero-strip img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; display: block; }
+.hero-strip .hs-scrim { position: absolute; inset: 0; background: linear-gradient(#081c1200 30%, #0a2a1cf2 100%); }
+@media (min-width: 720px) { .hero-strip { height: 300px; } }
 :root, body, #root { --ds-page: rgba(10,40,26,.38); --ds-background-2: rgba(10,40,26,.38); }
 
 .fauna-wm .wm-shield { position: absolute; right: 26px; bottom: 148px; width: 88px; height: auto; transform: rotate(-5deg); }

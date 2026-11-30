@@ -21,7 +21,7 @@ import { AtlasLibraryPage } from './atlaslibrarypage';
 import { FuturePage } from './futurepage';
 import { ethnicGroups, ethnicNote } from './ethnic';
 import { peopleIntro, peopleRefs, peoples, civs, relIntro, rels, Entry } from './culture';
-import { BigFiveStrip, Hero, IdentityStrip, Watermark } from './motifs';
+import { BigFiveStrip, BgCredit, Hero, HeroStrip, IdentityStrip, Watermark } from './motifs';
 import { SettingsDock } from './settings';
 import { rivers, lakes, seas, waterfalls, habIntro, habitats } from './nature';
 import { whRows, whIntro, whSrc, whListSrc } from './worldheritage';
@@ -1048,6 +1048,7 @@ function HomeChrome() {
     if (loc.pathname !== '/') return null;
     return <>
         <Hero />
+        <HeroStrip />
         <Header title="موسوعة أفريقيا" fact="حيوانات وشعوب وجغرافيا وتاريخ" intro="موسوعة عن القارة: تصنيف علمي لحيوانات القارة: ثدييات وطيور وزواحف وبرمائيات وأسماك وحشرات وكل اللافقاريات، مرتب بالرتب والفصائل، مع أبرز الأنواع وتوزيعها على مناطق القارة." />
         <IdentityStrip />
         <nav className="file-nav" aria-label="الأقسام">
@@ -1056,6 +1057,12 @@ function HomeChrome() {
         </nav>
         <div id="overview-content" aria-hidden="true" />
     </>;
+}
+
+function HomeTail() {
+    const loc = useLocation();
+    if (loc.pathname !== '/') return null;
+    return <BgCredit />;
 }
 
 // Compact section header (approved mockup v3): section name inside the site's own
@@ -1155,6 +1162,7 @@ export function App() {
             <Route path="/economy" element={<EconomyPage />} />
             <Route path="/education" element={<EducationPage />} />
         </Routes></AgeGate>
+        <HomeTail />
         <BottomNav />
         <SettingsDock />
         <BackToTop />

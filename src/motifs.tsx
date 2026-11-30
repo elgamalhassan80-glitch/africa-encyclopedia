@@ -42,7 +42,8 @@ export function Kente({ width = 200 }: { width?: number }) {
         </g>)}
     </svg>;
 }
-import bgImg from './photos/bg.jpg';
+import bgImg from './photos/bg-savanna.jpg';
+import bgStrip from './photos/bg-savanna-strip.jpg';
 import pyramidsImg from './photos/all-gizah-pyramids.jpg';
 import abuSimbelImg from './photos/abu-simbel.jpg';
 import tutImg from './photos/tutanchamun-maske.jpg';
@@ -55,8 +56,16 @@ import pairImg from './photos/maasai_pair.jpg';
 export function Hero() {
     return <>
         <div className="bg-fixed" aria-hidden="true"><img src={bgImg} alt="" /><div className="bg-scrim" /></div>
-        <p className="bg-credit">صورة الخلفية: شروق على شجرة أكاسيا في سيرينجيتي، تنزانيا، Daniel Zaas (ملكية عامة، ويكيميديا كومنز). صور الهوية من ويكيميديا كومنز برخص حرة: أهرامات الجيزة، Ricardo Liberato (CC BY-SA 2.0)؛ معبد أبو سمبل الكبير، Arian Zwegers (CC BY 2.0)؛ قناع توت عنخ آمون، MykReeve (CC BY-SA 3.0)؛ معبد حتشبسوت (الدير البحري) في الأقصر، Diego Delso (CC BY-SA 4.0)؛ قناع الماكوندي (موزمبيق)، المتحف البريطاني، Ji-Elle (CC BY-SA 4.0)؛ درع غاندا (أوغندا)، المتحف البريطاني، Ji-Elle (CC BY-SA 4.0)؛ سكين رمي أزندي، متحف هونولولو للفنون، Hiart (CC0)؛ درع ماساي، المتحف الأمريكي للتاريخ الطبيعي، Daderot (CC0)؛ صورتان منفصلتان من كينيا: رجل من الماساي، Nagarjun (CC BY 2.0)؛ وامرأة من الماساي، Ondřej Havelka (CC BY 4.0).</p>
     </>;
+}
+export function HeroStrip() {
+    return <div className="hero-strip" aria-hidden="true">
+        <img src={bgStrip} alt="" />
+        <div className="hs-scrim"></div>
+    </div>;
+}
+export function BgCredit() {
+    return <p className="bg-credit">صورة الخلفية: مشهد سافانا من تصميم الموسوعة (صورة مولّدة، ليست صورة موقع حقيقي). صور الهوية من ويكيميديا كومنز برخص حرة: أهرامات الجيزة، Ricardo Liberato (CC BY-SA 2.0)؛ معبد أبو سمبل الكبير، Arian Zwegers (CC BY 2.0)؛ قناع توت عنخ آمون، MykReeve (CC BY-SA 3.0)؛ معبد حتشبسوت (الدير البحري) في الأقصر، Diego Delso (CC BY-SA 4.0)؛ قناع الماكوندي (موزمبيق)، المتحف البريطاني، Ji-Elle (CC BY-SA 4.0)؛ درع غاندا (أوغندا)، المتحف البريطاني، Ji-Elle (CC BY-SA 4.0)؛ سكين رمي أزندي، متحف هونولولو للفنون، Hiart (CC0)؛ درع ماساي، المتحف الأمريكي للتاريخ الطبيعي، Daderot (CC0)؛ صورتان منفصلتان من كينيا: رجل من الماساي، Nagarjun (CC BY 2.0)؛ وامرأة من الماساي، Ondřej Havelka (CC BY 4.0).</p>;
 }
 export function Watermark() {
     return <div className="fauna-wm" aria-hidden="true">
