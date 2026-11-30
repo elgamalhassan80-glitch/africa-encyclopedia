@@ -58,6 +58,7 @@ function mb(n: number) { return (n / 1e6).toFixed(n >= 1e8 ? 0 : 1); }
 function OfflineSave({ lang, hq }: { lang: string; hq: boolean }) {
     const [st, setSt] = React.useState<OfflineState | null>(null);
     const [busy, setBusy] = React.useState(false);
+    const [, tick] = React.useReducer((x: number) => x + 1, 0);
     const ctl = () => (navigator.serviceWorker && navigator.serviceWorker.controller) || null;
     React.useEffect(() => {
         if (!('serviceWorker' in navigator)) return;
@@ -77,9 +78,12 @@ function OfflineSave({ lang, hq }: { lang: string; hq: boolean }) {
                 const c = ctl(); if (c) c.postMessage({ type: 'AFRICA_FILM_STATE' });
             }
         };
+        const cc = () => { tick(); const c = ctl(); if (c) c.postMessage({ type: 'AFRICA_FILM_STATE' }); };
         navigator.serviceWorker.addEventListener('message', on);
+        navigator.serviceWorker.addEventListener('controllerchange', cc);
+        const t = setTimeout(cc, 1500);
         const c = ctl(); if (c) c.postMessage({ type: 'AFRICA_FILM_STATE' });
-        return () => navigator.serviceWorker.removeEventListener('message', on);
+        return () => { clearTimeout(t); navigator.serviceWorker.removeEventListener('message', on); navigator.serviceWorker.removeEventListener('controllerchange', cc); };
     }, [lang]);
     const save = () => { const c = ctl(); if (!c) return; setBusy(true); c.postMessage({ type: 'AFRICA_FILM_SAVE' }); };
     const del = () => { const c = ctl(); if (c) c.postMessage({ type: 'AFRICA_FILM_DELETE' }); };
