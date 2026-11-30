@@ -62,7 +62,7 @@ const FONT_OPTIONS: readonly { v: FontSize; label: string }[] = [
 
 const themeLabel = (t: Theme) => THEME_OPTIONS.find(o => o.v === t)?.label ?? '';
 const fontLabel = (f: FontSize) => FONT_OPTIONS.find(o => o.v === f)?.label ?? '';
-const sexLabel = (s: Profile['sex']) => s === 'male' ? 'ذكر' : s === 'female' ? 'أنثى' : '—';
+const sexLabel = (s: Profile['sex']) => s === 'male' ? 'ذكر' : s === 'female' ? 'أنثى' : '';
 
 /* تصغير الصورة على الجهاز قبل حفظها محليًا: أقصى بُعد 256 بكسل، JPEG مضغوط */
 function fileToSmallDataUrl(file: File): Promise<string> {
@@ -241,11 +241,11 @@ export function SettingsDock() {
                     <div className="sm-field">
                         <span>النوع</span>
                         <div className="sm-opts" role="radiogroup" aria-label="النوع">
-                            <button type="button" role="radio" aria-checked={draft.sex === 'male'} className="sm-opt" onClick={() => setDraft(d => ({ ...d, sex: 'male' }))}>
+                            <button type="button" role="radio" aria-checked={draft.sex === 'male'} className="sm-opt" onClick={() => setDraft(d => ({ ...d, sex: d.sex === 'male' ? '' : 'male' }))}>
                                 <span className="sm-radio" aria-hidden="true">{draft.sex === 'male' ? '✓' : ''}</span>
                                 <span>ذكر</span>
                             </button>
-                            <button type="button" role="radio" aria-checked={draft.sex === 'female'} className="sm-opt" onClick={() => setDraft(d => ({ ...d, sex: 'female' }))}>
+                            <button type="button" role="radio" aria-checked={draft.sex === 'female'} className="sm-opt" onClick={() => setDraft(d => ({ ...d, sex: d.sex === 'female' ? '' : 'female' }))}>
                                 <span className="sm-radio" aria-hidden="true">{draft.sex === 'female' ? '✓' : ''}</span>
                                 <span>أنثى</span>
                             </button>
