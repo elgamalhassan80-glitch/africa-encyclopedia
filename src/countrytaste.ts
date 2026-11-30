@@ -4,7 +4,7 @@
 // «List of World Heritage Sites in <country>» ومقابلها على whc.unesco.org.
 // دفعة 30 نوفمبر 2026 الثانية: النيجر وناميبيا وزيمبابوي والكاميرون وغينيا.
 // دفعة 30 نوفمبر 2026 الثالثة: بوروندي وأفريقيا الوسطى وجزر القمر وجيبوتي وغينيا بيساو
-// (لا مواقع مسجلة لبوروندي وجزر القمر وجيبوتي وغينيا بيساو، فتظهر بطاقاتها بلا قسم معالم).
+// (راجعت اليونسكو لاحقًا: أضيف تراث جزر القمر 2026 وبيجاغوس 2025؛ لا تعتمد غياب صفحة ويكيبيديا دليلًا على عدم وجود مواقع).
 // تُخطى الدول التي لا صفحة مطبخ مستقلة لها (مثل جمهورية الكونغو؛ يحوّل العنوان إلى صفحة الكونغو الديمقراطية).
 // دفعة 30 نوفمبر 2026 الرابعة: ليسوتو وساو تومي وبرينسيبي وليبيريا ومالاوي وسيراليون
 // (لا مواقع مسجلة لساو تومي وبرينسيبي وليبيريا، فتظهر بطاقتاهما بلا قسم معالم).
@@ -899,9 +899,9 @@ export const countryTaste: Record<string, TasteEntry> = {
             { ar: 'المشاكيكي', en: 'Mshakiki', note: 'لحم بقر متبل مشوي على أسياخ، يشبه الميشكاكي في كينيا وتنزانيا' },
             { ar: 'أكوهو سي فوانيو', en: 'Akoho sy voanio', note: 'دجاج مطهو في كريمة جوز الهند؛ أصله من مدغشقر بحسب الصفحة' },
         ],
-        landmarks: [],
+        landmarks: [{ ar: 'المدن القديمة لسلطنات جزر القمر التاريخية', year: 2026 }],
         dishSources: [{ label: 'Wikipedia: Comorian cuisine', href: W + 'Comorian_cuisine' }],
-        landmarkSources: [],
+        landmarkSources: [{ label: 'UNESCO: The Medinas of the Historic Sultanates of the Comoros', href: 'https://whc.unesco.org/en/list/1768/' }],
     },
     DJI: {
         dishes: [
@@ -923,9 +923,9 @@ export const countryTaste: Record<string, TasteEntry> = {
             { ar: 'الجامبو', en: 'Djambo', note: 'يخنة أوراق البطاطا الحلوة مع الفول السوداني ولحم البقر أو الدجاج' },
             { ar: 'السيغا', en: 'Sigá', note: 'يخنة بزيت النخيل والبامية مع لحم أو سمك، تقدم عادة مع الأرز الأبيض' },
         ],
-        landmarks: [],
+        landmarks: [{ ar: 'النظم البيئية الساحلية والبحرية لأرخبيل بيجاغوس، أوماتي مينيو', year: 2025 }],
         dishSources: [{ label: 'Wikipedia: Bissau-Guinean cuisine', href: W + 'Bissau-Guinean_cuisine' }],
-        landmarkSources: [],
+        landmarkSources: [{ label: 'UNESCO: Coastal and Marine Ecosystems of the Bijagós Archipelago – Omatí Minhô', href: 'https://whc.unesco.org/en/list/1431/' }],
     },
     LSO: {
         dishes: [
