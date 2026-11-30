@@ -152,10 +152,14 @@ body { background-color: #0c3322; }
 .identity-strip .plate-photo img { width: 100%; height: 100%; object-fit: contain; padding: 6px; box-sizing: border-box; }
 .identity-strip .plate-pair .plate { width: 236px; height: 148px; }
 .identity-strip .plate-pair img { width: 100%; height: 100%; object-fit: cover; }
+.identity-strip .plate-portrait .plate { width: 112px; height: 148px; }
+.identity-strip .plate-portrait img { width: 100%; height: 100%; object-fit: cover; }
 .identity-strip figcaption { margin-top: 5px; font-size: 11px; line-height: 1.35; color: var(--ds-ink-2); max-width: 236px; }
 .identity-strip .identity-label { margin: 0 0 8px; font-size: 11.5px; color: var(--ds-accent); }
 .identity-strip .identity-credit { margin: 6px 0 0; font-size: 10px; line-height: 1.5; color: var(--ds-ink-2); opacity: .75; }
 @media (max-width: 900px) { .identity-strip .identity-scroll { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; -webkit-overflow-scrolling: touch; } }
+/* Desktop: keep the identity strip in two even rows instead of leaving one plate alone on a third row. */
+@media (min-width: 901px) { .identity-strip .identity-scroll { display: grid; grid-template-columns: repeat(5, max-content); justify-content: center; } }
 .rv-cat { color: var(--ds-accent); font-size: 0.92em; }
 
 /* Bottom quick-nav bar (additive; top nav stays as-is) */

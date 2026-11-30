@@ -52,7 +52,8 @@ import maskImg from './photos/mask-kifwebe.png';
 import knifeImg from './photos/knife_real.png';
 import gandaImg from './photos/shield_ganda.png';
 import shieldImg from './photos/shield_maasai.jpg';
-import pairImg from './photos/maasai_pair.jpg';
+import maasaiManImg from './photos/maasai-man.jpg';
+import maasaiWomanImg from './photos/maasai-woman.jpg';
 import alAzharImg from './photos/al-azhar.jpg';
 import victoriaFallsImg from './photos/victoria-falls.jpg';
 import kilimanjaroImg from './photos/kilimanjaro.jpg';
@@ -85,12 +86,13 @@ const plates = [
     { src: hatshepsutImg, alt: 'معبد حتشبسوت (الدير البحري) تحت جبال طيبة في الأقصر', cap: 'معبد حتشبسوت، الأقصر', kind: 'photo' },
     { src: maskImg, alt: 'قناع كيفويبي خشبي تقليدي لشعب السونغي من الكونغو الديمقراطية في متحف بروكلين', cap: 'قناع كيفويبي خشبي، الكونغو', kind: 'cut' },
     { src: shieldImg, alt: 'درع ماساي جلدي في المتحف الأمريكي للتاريخ الطبيعي', cap: 'درع ماساي', kind: 'photo' },
-    { src: pairImg, alt: 'صورتان منفصلتان: رجل من الماساي وامرأة من الماساي في كينيا بملابس تقليدية', cap: 'صورتان: رجل من الماساي وامرأة من الماساي', kind: 'pair' },
+    { src: maasaiManImg, alt: 'رجل من الماساي في كينيا بملابس تقليدية حمراء', cap: 'رجل من الماساي، كينيا', kind: 'portrait' },
+    { src: kilimanjaroImg, alt: 'قمة جبل كليمنجارو المكللة بالثلوج في تنزانيا من الجو', cap: 'جبل كليمنجارو، تنزانيا', kind: 'photo' },
+    { src: maasaiWomanImg, alt: 'امرأة من الماساي في كينيا بحلي خرزية تقليدية', cap: 'امرأة من الماساي، كينيا', kind: 'portrait' },
     { src: knifeImg, alt: 'سكين رمي حديدي لشعب الأزندي في متحف هونولولو للفنون', cap: 'سكين رمي أزندي', kind: 'cut' },
     { src: gandaImg, alt: 'درع غاندا من القصب والجلد في المتحف البريطاني', cap: 'درع غاندا، أوغندا', kind: 'cut' },
     { src: alAzharImg, alt: 'الجامع الأزهر في القاهرة من جهة باب المزينين بمئذنتيه وقبابه', cap: 'الجامع الأزهر، القاهرة', kind: 'photo' },
     { src: victoriaFallsImg, alt: 'شلالات فيكتوريا على نهر الزمبيزي بين زامبيا وزيمبابوي من الجو', cap: 'شلالات فيكتوريا، زامبيا/زيمبابوي', kind: 'photo' },
-    { src: kilimanjaroImg, alt: 'قمة جبل كليمنجارو المكللة بالثلوج في تنزانيا من الجو', cap: 'جبل كليمنجارو، تنزانيا', kind: 'photo' },
 ];
 
 import lionImg from './photos/lion.jpg';
@@ -132,7 +134,7 @@ export function BigFiveStrip() {
 
 export function IdentityStrip() {
     return <section className="identity-strip" aria-label="صور الهوية الأفريقية">
-        <p className="identity-label">الهوية البصرية: الأهرامات وأبو سمبل وقناع توت عنخ آمون ومعبد حتشبسوت، ثم قناع ودرع وسلاح، وصورتان منفصلتان لرجل وامرأة من الماساي، والجامع الأزهر وشلالات فيكتوريا وجبل كليمنجارو. صور حقيقية موثقة</p>
+        <p className="identity-label">الهوية البصرية: الأهرامات وأبو سمبل وقناع توت عنخ آمون ومعبد حتشبسوت، ثم قناع ودرع ماساي وسكين، وصورة رجل من الماساي، وجبل كليمنجارو، وصورة امرأة من الماساي، ثم درع غاندا والجامع الأزهر وشلالات فيكتوريا. صور حقيقية موثقة</p>
         <div className="identity-scroll">
             {plates.map(p => <figure className={'plate-' + p.kind} key={p.cap}>
                 <div className="plate"><img src={p.src} alt={p.alt} loading="lazy" /></div>
