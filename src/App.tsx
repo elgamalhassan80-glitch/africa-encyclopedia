@@ -30,6 +30,7 @@ import { plantsIntro, plantsNote, wildPlants, crops, fertileLands, fertileNote, 
 import { medIntro, medNote, meds, medSafety, medSources } from './medicine';
 import { diseases, diseasesIntro, diseasesNote } from './diseases';
 import { beliefs, beliefsIntro, beliefsNote } from './beliefs';
+import { AgeGate } from './agegate';
 import { langIntro, langNote, langFamilies, langMajor, langRows, langSources, langOfficial, langOfficialNote } from './languages';
 import { econIntro, econNote, econSSA, econCountries, econRows, econSources, debtIntro, debtNote, debtCountries, debtSources } from './economy';
 import { eduIntro, eduNote, eduSSA, eduCountries, eduRows, eduSources, compIntro, compNote, eduComp } from './education';
@@ -1110,7 +1111,7 @@ export function App() {
         <TrackInAppNav />
         <HomeSelReset />
         <ScrollToTopOnRoute />
-        <Routes>
+        <AgeGate><Routes>
             <Route path="/" element={<Overview />} />
             <Route path="/animals" element={<Gallery />} />
             <Route path="/map" element={<MapView />} />
@@ -1153,7 +1154,7 @@ export function App() {
             <Route path="/languages" element={<LanguagesPage />} />
             <Route path="/economy" element={<EconomyPage />} />
             <Route path="/education" element={<EducationPage />} />
-        </Routes>
+        </Routes></AgeGate>
         <BottomNav />
         <SettingsDock />
         <BackToTop />

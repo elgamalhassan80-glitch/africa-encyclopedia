@@ -498,3 +498,12 @@ html.th-night .file-nav a { background: rgba(4,10,7,.45); }
     color: var(--ds-background-1);
 }
 .sm-opt:focus-visible { outline: 2px solid var(--ds-accent); outline-offset: 2px; }
+
+/* profile: three-part name, DOB and country select */
+.sm-dob { display: flex; gap: 8px; }
+.sm-dob input { flex: 1; min-width: 0; }
+.sm-field select {
+    width: 100%; padding: 8px 10px; border-radius: 10px;
+    border: 1px solid var(--ds-hairline); background: var(--ds-background-1);
+    color: var(--ds-ink); font: inherit;
+}

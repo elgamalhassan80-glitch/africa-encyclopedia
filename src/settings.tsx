@@ -1,19 +1,68 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { COUNTRIES, flagOf } from './countries-world';
 
 type Theme = 'natural' | 'day' | 'night';
 type FontSize = 'small' | 'normal' | 'large';
 type View = 'root' | 'theme' | 'font' | 'profile';
 
 type Profile = {
-    name: string;
-    country: string;
-    age: string;
+    name: string; /* مُشتق من الاسم الأول/الأوسط/الأخير عند الحفظ */
+    nameFirst: string;
+    nameMid: string;
+    nameLast: string;
+    country: string; /* الاسم العربي للدولة كما في COUNTRIES */
+    age: string; /* قديم: محفوظ للتوافق فقط، العمر يُحسب من تاريخ الميلاد */
+    dobDay: string;
+    dobMonth: string;
+    dobYear: string;
     sex: '' | 'male' | 'female';
     phone: string;
     photo: string | null;
 };
 
-const EMPTY_PROFILE: Profile = { name: '', country: '', age: '', sex: '', phone: '', photo: null };
+const EMPTY_PROFILE: Profile = { name: '', nameFirst: '', nameMid: '', nameLast: '', country: '', age: '', dobDay: '', dobMonth: '', dobYear: '', sex: '', phone: '', photo: null };
+
+const displayName = (p: Profile): string => [p.nameFirst, p.nameMid, p.nameLast].map(x => (x || '').trim()).filter(Boolean).join(' ') || (p.name || '').trim();
+
+/* تاريخ الميلاد: يُحسب العمر من تاريخ الجهاز المحلي، لا من طرح سنوات ثابت */
+export const dobDate = (p: Pick<Profile, 'dobDay' | 'dobMonth' | 'dobYear'>): Date | null => {
+    const d = parseInt(p.dobDay, 10), m = parseInt(p.dobMonth, 10), y = parseInt(p.dobYear, 10);
+    if (!d || !m || !y) return null;
+    const dt = new Date(y, m - 1, d);
+    if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return null;
+    return dt;
+};
+
+export const ageFromDob = (p: Pick<Profile, 'dobDay' | 'dobMonth' | 'dobYear'>): number | null => {
+    const dt = dobDate(p);
+    if (!dt) return null;
+    const now = new Date();
+    let a = now.getFullYear() - dt.getFullYear();
+    const mDiff = now.getMonth() - dt.getMonth();
+    if (mDiff < 0 || (mDiff === 0 && now.getDate() < dt.getDate())) a--;
+    return a;
+};
+
+/* تحقق الميلاد: إما الخانات الثلاث فارغة معًا أو تاريخ ماضٍ صحيح كامل */
+const dobError = (p: Pick<Profile, 'dobDay' | 'dobMonth' | 'dobYear'>): string | null => {
+    const any = p.dobDay.trim() || p.dobMonth.trim() || p.dobYear.trim();
+    if (!any) return null;
+    if (!p.dobDay.trim() || !p.dobMonth.trim() || !p.dobYear.trim()) return 'أكمل اليوم والشهر والسنة معًا، أو اتركها كلها فارغة.';
+    const d = parseInt(p.dobDay, 10), m = parseInt(p.dobMonth, 10), y = parseInt(p.dobYear, 10);
+    const nowY = new Date().getFullYear();
+    if (!(y >= 1900 && y <= nowY)) return 'سنة الميلاد غير صحيحة.';
+    if (!(m >= 1 && m <= 12)) return 'الشهر من 1 إلى 12.';
+    if (!dobDate(p)) return 'هذا التاريخ غير موجود في التقويم.';
+    if (dobDate(p)!.getTime() > Date.now()) return 'تاريخ الميلاد لا يمكن أن يكون في المستقبل.';
+    return null;
+};
+
+/* الحد الأدنى للعمر 12 سنة: قرار نطاق الحظر (الموقع كله أم أقسام) ما زال عند المستخدم، فلا يُطبَّق الحظر بعد */
+export const MIN_AGE = 12;
+export const isUnderMinAge = (p: Pick<Profile, 'dobDay' | 'dobMonth' | 'dobYear'>): boolean => {
+    const a = ageFromDob(p);
+    return a !== null && a < MIN_AGE;
+};
 
 const T_KEY = 'africa-theme';
 const F_KEY = 'africa-font';
@@ -33,7 +82,7 @@ function readProfile(): Profile | null {
     try {
         const raw = localStorage.getItem(P_KEY);
         if (!raw) return null;
-        const p = JSON.parse(raw) as Profile;
+        const p = { ...EMPTY_PROFILE, ...(JSON.parse(raw) as Partial<Profile>) };
         return p && typeof p.name === 'string' ? p : null;
     } catch {
         return null;
@@ -107,6 +156,7 @@ export function SettingsDock() {
     const [editing, setEditing] = useState(false);
     const [confirmDelete, setConfirmDelete] = useState(false);
     const [photoErr, setPhotoErr] = useState(false);
+    const [dobErr, setDobErr] = useState<string | null>(null);
     const photoInput = useRef<HTMLInputElement>(null);
 
     useEffect(() => {
@@ -137,7 +187,7 @@ export function SettingsDock() {
 
     const profileValue = () => {
         if (!profile) return 'غير مسجّل';
-        return loggedOut ? 'مسجّل خروج' : profile.name;
+        return loggedOut ? 'مسجّل خروج' : displayName(profile);
     };
 
     const openProfile = () => {
@@ -148,7 +198,18 @@ export function SettingsDock() {
     };
 
     const saveProfile = () => {
-        const p: Profile = { ...draft, name: draft.name.trim(), country: draft.country.trim(), age: draft.age.trim(), phone: draft.phone.trim() };
+        const err = dobError(draft);
+        if (err) { setDobErr(err); return; }
+        setDobErr(null);
+        const p: Profile = {
+            ...draft,
+            nameFirst: draft.nameFirst.trim(), nameMid: draft.nameMid.trim(), nameLast: draft.nameLast.trim(),
+            name: displayName(draft),
+            country: draft.country.trim(),
+            dobDay: draft.dobDay.trim(), dobMonth: draft.dobMonth.trim(), dobYear: draft.dobYear.trim(),
+            age: '',
+            phone: draft.phone.trim(),
+        };
         persistProfile(p);
         setOut(false);
         setEditing(false);
@@ -212,8 +273,8 @@ export function SettingsDock() {
                 <button type="button" className="sm-back" onClick={() => setView('root')}>‹ الملف الشخصي</button>
                 <div className="sm-profile">
                     <div className="sm-avatar">{profile.photo ? <img src={profile.photo} alt="" /> : '👤'}</div>
-                    <div className="sm-profile-name">{profile.name || 'بدون اسم'}</div>
-                    <div className="sm-profile-meta">{[profile.country, profile.age && `${profile.age} سنة`, sexLabel(profile.sex)].filter(Boolean).join(' · ') || '—'}</div>
+                    <div className="sm-profile-name">{displayName(profile) || 'بدون اسم'}</div>
+                    <div className="sm-profile-meta">{[profile.country, (() => { const a = ageFromDob(profile); return a !== null ? `${a} سنة` : ''; })(), sexLabel(profile.sex)].filter(Boolean).join(' · ') || '—'}</div>
                 </div>
                 {loggedOut
                     ? <button type="button" className="sm-row" onClick={() => setOut(false)}><span className="sm-row-label">تسجيل الدخول</span></button>
@@ -235,9 +296,30 @@ export function SettingsDock() {
                         <input ref={photoInput} type="file" accept="image/*" hidden onChange={e => { onPhoto(e.target.files?.[0]); e.target.value = ''; }} />
                     </div>
                     {photoErr && <p className="sm-note">تعذّرت قراءة الصورة، جرّب صورة أخرى.</p>}
-                    {field('name', 'الاسم')}
-                    {field('country', 'البلد')}
-                    {field('age', 'العمر', 'numeric')}
+                    <div className="sm-field">
+                        <span>الاسم (الأول، الأوسط، الأخير)</span>
+                        <div className="sm-dob">
+                            <input placeholder="الأول" aria-label="الاسم الأول" value={draft.nameFirst} onChange={e => setDraft(d => ({ ...d, nameFirst: e.target.value }))} />
+                            <input placeholder="الأوسط" aria-label="الاسم الأوسط" value={draft.nameMid} onChange={e => setDraft(d => ({ ...d, nameMid: e.target.value }))} />
+                            <input placeholder="الأخير" aria-label="الاسم الأخير" value={draft.nameLast} onChange={e => setDraft(d => ({ ...d, nameLast: e.target.value }))} />
+                        </div>
+                    </div>
+                    <label className="sm-field">
+                        <span>البلد</span>
+                        <select value={draft.country} onChange={e => setDraft(d => ({ ...d, country: e.target.value }))}>
+                            <option value="">—</option>
+                            {COUNTRIES.map(([n, c]) => <option key={c} value={n}>{flagOf(c)} {n}</option>)}
+                        </select>
+                    </label>
+                    <div className="sm-field">
+                        <span>تاريخ الميلاد (اليوم / الشهر / السنة)</span>
+                        <div className="sm-dob">
+                            <input placeholder="اليوم" aria-label="يوم الميلاد" inputMode="numeric" value={draft.dobDay} onChange={e => { setDraft(d => ({ ...d, dobDay: e.target.value })); setDobErr(null); }} />
+                            <input placeholder="الشهر" aria-label="شهر الميلاد" inputMode="numeric" value={draft.dobMonth} onChange={e => { setDraft(d => ({ ...d, dobMonth: e.target.value })); setDobErr(null); }} />
+                            <input placeholder="السنة" aria-label="سنة الميلاد" inputMode="numeric" value={draft.dobYear} onChange={e => { setDraft(d => ({ ...d, dobYear: e.target.value })); setDobErr(null); }} />
+                        </div>
+                    </div>
+                    {dobErr && <p className="sm-note">{dobErr}</p>}
                     <div className="sm-field">
                         <span>النوع</span>
                         <div className="sm-opts" role="radiogroup" aria-label="النوع">
@@ -252,7 +334,7 @@ export function SettingsDock() {
                         </div>
                     </div>
                     {field('phone', 'رقم الهاتف', 'tel')}
-                    <p className="sm-note">الملف يُحفظ على جهازك ومتصفحك فقط، ولا تُرفع بياناتك أو صورتك لأي مكان.</p>
+                    <p className="sm-note">الملف يُحفظ على جهازك ومتصفحك فقط، ولا تُرفع بياناتك أو صورتك لأي مكان. العمر يُحسب من تاريخ الميلاد الذي تدخله بنفسك ولا يُتحقق منه بإثبات هوية.</p>
                     <button type="button" className="sm-save" onClick={saveProfile}>حفظ</button>
                 </div>
             </>}
