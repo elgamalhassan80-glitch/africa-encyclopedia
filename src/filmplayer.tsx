@@ -2,15 +2,15 @@ import React from 'react';
 
 /* فيلم الموسوعة: مشغّل واحد لكل مسارات الترجمة الـ33.
    لا يُعرض شيء حتى يوجد ملف الفيلم (FILM.src)، وحتى ذلك الحين تبقى ملاحظة «تحت المراجعة». */
-export const FILM: { src: string; tracksBase: string; poster: string } = { src: './film/africa-overview.mp4', tracksBase: './film/subs', poster: '' };
+export const FILM: { src: string; lowSrc: string; tracksBase: string; poster: string } = { src: './film/africa-overview.mp4', lowSrc: './film/africa-overview-480p.mp4', tracksBase: './film/subs', poster: './film/africa-overview-poster.jpg' };
 
 export const filmLanguages: { code: string; label: string }[] = [
     { code: 'ar', label: 'العربية' },
     { code: 'en', label: 'English' },
     { code: 'fr', label: 'Français' },
     { code: 'es', label: 'Español' },
-    { code: 'pt', label: 'Português' },
     { code: 'de', label: 'Deutsch' },
+    { code: 'pt', label: 'Português' },
     { code: 'it', label: 'Italiano' },
     { code: 'tr', label: 'Türkçe' },
     { code: 'ru', label: 'Русский' },
@@ -27,25 +27,42 @@ export const filmLanguages: { code: string; label: string }[] = [
     { code: 'da', label: 'Dansk' },
     { code: 'no', label: 'Norsk' },
     { code: 'sv', label: 'Svenska' },
-    { code: 'fi', label: 'Suomi' },
-    { code: 'cs', label: 'Čeština' },
-    { code: 'ro', label: 'Română' },
-    { code: 'hu', label: 'Magyar' },
-    { code: 'uk', label: 'Українська' },
-    { code: 'id', label: 'Bahasa Indonesia' },
+    { code: 'so', label: 'Soomaali' },
+    { code: 'yo', label: 'Yorùbá' },
+    { code: 'ig', label: 'Igbo' },
+    { code: 'zu', label: 'isiZulu' },
+    { code: 'af', label: 'Afrikaans' },
+    { code: 'mg', label: 'Malagasy' },
+    { code: 'wo', label: 'Wolof' },
     { code: 'ko', label: '한국어' },
     { code: 'ur', label: 'اردو' },
-    { code: 'fa', label: 'فارسی' },
-    { code: 'he', label: 'עברית' },
-    { code: 'yo', label: 'Yorùbá' },
+    { code: 'id', label: 'Bahasa Indonesia' },
+    { code: 'uk', label: 'Українська' },
 ];
 
-const RTL = new Set(['ar', 'ur', 'fa', 'he']);
+const RTL = new Set(['ar', 'ur']);
 
-export function FilmPlayer({ src = FILM.src, tracksBase = FILM.tracksBase, poster = FILM.poster, initial = 'ar' }: {
-    src?: string; tracksBase?: string; poster?: string; initial?: string;
+// The site language is the Google Translate cookie (/ar/<code>); no cookie means Arabic.
+function siteLang(): string {
+    const m = document.cookie.match(/googtrans=\/ar\/([^;]+)/);
+    const c = m ? decodeURIComponent(m[1]) : 'ar';
+    return c === 'zh-CN' ? 'zh' : c;
+}
+const hasTrack = (c: string) => filmLanguages.some(l => l.code === c);
+
+export function FilmPlayer({ src = FILM.src, lowSrc = FILM.lowSrc, tracksBase = FILM.tracksBase, poster = FILM.poster, initial = 'ar' }: {
+    src?: string; lowSrc?: string; tracksBase?: string; poster?: string; initial?: string;
 }) {
-    const [lang, setLang] = React.useState(initial);
+    const [lang, setLang] = React.useState(() => { const c = siteLang(); return hasTrack(c) ? c : initial; });
+    const [hq, setHq] = React.useState(false);
+    const resume = React.useRef<{ t: number; play: boolean } | null>(null);
+
+    // Follow the site language: when it changes (menu or reload), the subtitles follow it.
+    React.useEffect(() => {
+        let last = siteLang();
+        const iv = window.setInterval(() => { const c = siteLang(); if (c !== last) { last = c; setLang(hasTrack(c) ? c : initial); } }, 1000);
+        return () => window.clearInterval(iv);
+    }, [initial]);
     const [shown, setShown] = React.useState(false);
     const video = React.useRef<HTMLVideoElement>(null);
 
@@ -96,17 +113,24 @@ export function FilmPlayer({ src = FILM.src, tracksBase = FILM.tracksBase, poste
     }, [lang, fs]);
 
     return <div className="film-player" dir={RTL.has(lang) ? 'rtl' : 'ltr'}>
-        <video ref={video} className="film-video" controls preload="metadata" poster={poster || undefined} crossOrigin="anonymous">
-            <source src={src} type="video/mp4" />
+        <video key={hq ? 'hq' : 'sd'} ref={video} className="film-video" controls onLoadedMetadata={e => { const r = resume.current; if (r) { resume.current = null; e.currentTarget.currentTime = r.t; if (r.play) e.currentTarget.play().catch(() => {}); } }} preload="metadata" poster={poster || undefined} crossOrigin="anonymous">
+            <source src={hq ? src : lowSrc} type="video/mp4" />
             {filmLanguages.map(l => <track key={l.code} kind="subtitles" srcLang={l.code} label={l.label}
                 src={`${tracksBase}/${l.code}.vtt`} default={l.code === initial} />)}
         </video>
-        <div className="film-strip" aria-live="off" lang={lang}>{cue}</div>
+        <div className="film-strip notranslate" translate="no" aria-live="off" lang={lang}>{cue}</div>
         <div className="film-bar">
             <label className="film-lang">
                 <span>الترجمة</span>
-                <select value={lang} onChange={e => setLang(e.target.value)}>
+                <select className="notranslate" translate="no" value={lang} onChange={e => setLang(e.target.value)}>
                     {filmLanguages.map(l => <option key={l.code} value={l.code}>{l.label}</option>)}
+                </select>
+            </label>
+            <label className="film-lang">
+                <span>الجودة</span>
+                <select value={hq ? 'hq' : 'sd'} onChange={e => { const v = video.current; resume.current = v ? { t: v.currentTime, play: !v.paused } : null; setHq(e.target.value === 'hq'); }}>
+                    <option value="sd">عادية (نحو 15 ميغابايت)</option>
+                    <option value="hq">عالية (نحو 89 ميغابايت)</option>
                 </select>
             </label>
             <p className="film-note">العربية هي لغة التعليق المسموع. الترجمات الأخرى ترجمة آلية غير مراجَعة بشريًا، وقد تحتوي أخطاء.</p>
