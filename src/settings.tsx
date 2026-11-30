@@ -324,7 +324,7 @@ export function SettingsDock() {
                 </button>
                 <a className="sm-row" href="MawsuatAfrica-1.0.3.apk" download="MawsuatAfrica-1.0.3.apk">
                     <span className="sm-row-label">تنزيل التطبيق</span>
-                    <span className="sm-row-value">إصدار 1.0.1</span>
+                    <span className="sm-row-value">إصدار 1.0.3</span>
                 </a>
                 <button type="button" className="sm-row" onClick={() => setView('about')}>
                     <span className="sm-row-label">نبذة عن الموقع</span>
