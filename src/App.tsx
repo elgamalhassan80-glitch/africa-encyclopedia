@@ -182,13 +182,14 @@ const groups = [
 ];
 const OVERVIEW_LATS = new Set(['Giraffa', 'Goliathus', 'Dorylus', 'Glossina', 'Harpactirinae', 'Madoqua', 'Chrysochloridae', 'Macroscelidea', 'Mormyridae', 'Cichlidae', 'Solifugae', 'Scarabaeinae']);
 const dangerLabels = ['خطر معتاد منخفض', 'خطر منخفض', 'خطر متوسط', 'خطر عالٍ', 'شديد الخطورة'];
+const wlLabel = (k: string) => k === 'M' ? 'مدغشقر وجزر المحيط الهندي' : regionInfo[k]?.ar;
 const regionInfo: Record<string, { ar: string; color: string }> = {
     N: { ar: 'شمال أفريقيا', color: '#d9ab52' },
     W: { ar: 'غرب أفريقيا', color: '#c0603b' },
     C: { ar: 'وسط أفريقيا', color: '#2e6a46' },
     E: { ar: 'شرق أفريقيا', color: '#d98a2b' },
     S: { ar: 'جنوب أفريقيا', color: '#7d8f3c' },
-    M: { ar: 'مدغشقر وجزر المحيط الهندي', color: '#9c4f5a' },
+    M: { ar: 'مدغشقر', color: '#9c4f5a' },
 };
 const iucnLabels: Record<string, string> = { CR: 'حرج الانقراض', EN: 'مهدد بالانقراض', VU: 'معرض للخطر', NT: 'قريب من التهديد', LC: 'أقل اهتمامًا', DD: 'بيانات غير كافية', EW: 'منقرض في البرية', EX: 'منقرض' };
 const wikiUrl = (w: string) => 'https://en.wikipedia.org/wiki/' + encodeURIComponent(w).replace(/%3A/g, ':').replace(/%2C/g, ',').replace(/%28/g, '(').replace(/%29/g, ')');
@@ -201,7 +202,7 @@ function AnimalCard({ a }: { a: Animal }) {
         <p className="fauna-lat"><bdi dir="ltr">{a.en}</bdi><br /><bdi dir="ltr" style={{ whiteSpace: 'nowrap' }}><em>{a.lat}</em></bdi></p>
         {(a as { nodg?: number }).nodg ? ((a as { hz?: string }).hz ? <p className="fauna-hz"><b>الخطر على الإنسان: </b>{(a as { hz?: string }).hz}</p> : null) : <div className="fauna-danger" data-level={a.dg}><span className="fauna-dots" aria-hidden="true">{[0, 1, 2, 3].map(i => <i key={i} className={i < a.dg ? 'on' : ''} />)}</span>{dangerLabels[a.dg]}</div>}
         <div className="fauna-status"><span className="fauna-iucn" data-s={a.iucn || 'NA'}>{a.iucn ? <>IUCN <bdi dir="ltr">{a.iucn}</bdi> · {iucnLabels[a.iucn] || a.iucn}</> : 'IUCN: غير متوفر في المرجع'}</span>{a.cites ? <span className="fauna-cites">CITES <bdi dir="ltr">{a.cites}</bdi></span> : (a as { v?: number }).v === 1 ? <span className="fauna-cites">CITES: غير متحقق</span> : null}</div>
-        <div className="fauna-regs">{a.codes.toUpperCase().split('').map(c => <span key={c} style={{ background: regionInfo[c]?.color }}>{regionInfo[c]?.ar}</span>)}</div>
+        <div className="fauna-regs">{a.codes.toUpperCase().split('').map(c => <span key={c} style={{ background: regionInfo[c]?.color }}>{wlLabel(c)}</span>)}</div>
         <Facts items={[{ label: 'الانتشار', value: a.reg }, { label: 'البيئة', value: a.hab }, { label: 'الحجم', value: a.size }, { label: 'الغذاء', value: a.diet }]} />
         <Paragraph>{a.note}</Paragraph>
         {(a as { srcv?: number }).srcv === 2 && <p className="fauna-refs">مصادر هذه البطاقة: الانتشار من القائمة العالمية لطيور IOC (الإصدار 15.2)، والاسم العربي من عنوان مقالة النوع في ويكيبيديا العربية (مصدر تحريري مفتوح؛ الاسم اللاتيني هو المعتمد في التعريف بالنوع)، ومعلومة الغذاء من مقالة النوع في ويكيبيديا الإنجليزية، وحالة IUCN من صندوق معلومات مقالة ويكيبيديا الإنجليزية بتقييمها المؤرخ هناك، ولم يُتحقق من إدراج النوع في ملاحق CITES لذلك يظهر «غير متحقق»، {(a as { src?: string }).src ? 'والصورة من ملاحظة مراجَعة على iNaturalist مطابقة لاسم النوع (رابط مصدر الصورة أعلاه).' : 'والصورة من صفحة ملفها في ويكيميديا كومنز.'}</p>}
@@ -300,7 +301,7 @@ function MapView() {
             ]} />
         </div> : <Callout title="اختر دولة">اضغط على أي دولة في الخريطة لتظهر تفاصيلها هنا.</Callout>}
         {region !== 'all' && <div className="fauna-order">
-            <Heading sub={`${regAnimals.length} حيوانًا`}>{regionInfo[region].ar}</Heading>
+            <Heading sub={`${regAnimals.length} حيوانًا`}>{wlLabel(region)}</Heading>
             <p className="fauna-names">{regAnimals.map(a => a.ar).join('، ')}</p>
             <Paragraph>الدول: {countries.filter(c => c.reg === region).map(c => c.ar).join('، ')}.</Paragraph>
         </div>}
