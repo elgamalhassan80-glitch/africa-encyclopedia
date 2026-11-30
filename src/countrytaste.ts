@@ -1,4 +1,4 @@
-// أطباق ومعالم لكل دولة — دفعة شمال أفريقيا (شمال أفريقيا + السنغال ونيجيريا وغانا وكوت ديفوار ومالي وبوركينا فاسو وبنين وتوغو وغامبيا والرأس الأخضر وموريتانيا وإثيوبيا وكينيا وتنزانيا وأوغندا ورواندا والكونغو الديمقراطية والغابون وتشاد، 30 نوفمبر 2026).
+// أطباق ومعالم لكل دولة — دفعة شمال أفريقيا (شمال أفريقيا + السنغال ونيجيريا وغانا وكوت ديفوار ومالي وبوركينا فاسو وبنين وتوغو وغامبيا والرأس الأخضر وموريتانيا وإثيوبيا وكينيا وتنزانيا وأوغندا ورواندا والكونغو الديمقراطية والغابون وتشاد وجنوب أفريقيا وزامبيا وموزمبيق وبوتسوانا ومدغشقر، 30 نوفمبر 2026).
 // الأطباق من صفحات المطبخ الوطني في ويكيبيديا الإنجليزية (رابط المصدر مع كل بطاقة).
 // المعالم هي مواقع التراث العالمي المسجلة للدولة، بالاسم وسنة التسجيل، من صفحات
 // «List of World Heritage Sites in <country>» ومقابلها على whc.unesco.org.
@@ -562,6 +562,111 @@ export const countryTaste: Record<string, TasteEntry> = {
         landmarkSources: [
             { label: 'Wikipedia: List of World Heritage Sites in Chad', href: W + 'List_of_World_Heritage_Sites_in_Chad' },
             { label: 'UNESCO: صفحة الدولة لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/td' },
+        ],
+    },
+    ZAF: {
+        dishes: [
+            { ar: 'البرّاي', en: 'Braai', note: 'مناسبة اجتماعية يجتمع فيها الناس لشواء اللحم على نار مفتوحة، وهي تقليد واسع الانتشار' },
+            { ar: 'الباب إن فليس', en: 'Pap en vleis', note: 'عصيدة ذرة (باب) مع لحم مشوي، وجبة شائعة في عطلات نهاية الأسبوع' },
+            { ar: 'البيلتونغ', en: 'Biltong', note: 'لحم مجفف بالهواء ومتبّل، وجبة خفيفة شائعة' },
+            { ar: 'البوتجيكوس', en: 'Potjiekos', note: 'يخنة تطهى في الهواء الطلق في قدر حديدي مستدير بثلاث أرجل' },
+            { ar: 'الفيتكوك', en: 'Vetkoek', note: 'عجينة مقلية؛ يذكر مصدر آخر أنها معجنات بحشو لحم مفروم أصلها جنوب أفريقيا' },
+        ],
+        landmarks: [
+            { ar: 'مواقع أحافير الإنسان القديم في جنوب أفريقيا', year: 1999 },
+            { ar: 'جزيرة روبن', year: 1999 },
+            { ar: 'منتزه إيسيمانغاليسو للأراضي الرطبة – منتزه مابوتو الوطني (مشترك مع موزمبيق)', year: 1999 },
+            { ar: 'منتزه مالوتي-دراكنزبرغ (مشترك مع ليسوتو)', year: 2000 },
+            { ar: 'منظر مابونغوبوي الثقافي', year: 2003 },
+            { ar: 'المناطق المحمية في إقليم كيب النباتي', year: 2004 },
+            { ar: 'قبة فريدفورت', year: 2005 },
+            { ar: 'منظر ريختيرسفلد الثقافي والنباتي', year: 2007 },
+            { ar: 'منظر ǂخوماني الثقافي', year: 2017 },
+            { ar: 'جبال بيربيرتون ماخونوا', year: 2018 },
+            { ar: 'مواقع إرث نيلسون مانديلا: حقوق الإنسان والتحرر والمصالحة', year: 2024 },
+            { ar: 'نشأة السلوك البشري الحديث: مواقع الاستيطان في العصر البليستوسيني في جنوب أفريقيا', year: 2024 },
+        ],
+        dishSources: [
+            { label: 'Wikipedia: South African cuisine', href: W + 'South_African_cuisine' },
+        ],
+        landmarkSources: [
+            { label: 'Wikipedia: List of World Heritage Sites in South Africa', href: W + 'List_of_World_Heritage_Sites_in_South_Africa' },
+            { label: 'UNESCO: صفحة الدولة لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/za' },
+        ],
+    },
+    ZMB: {
+        dishes: [
+            { ar: 'النشيما', en: 'Nshima', note: 'عصيدة سميكة من دقيق الذرة (ميلي ميل)، غذاء أساسي في زامبيا، تؤكل باليد مع «ريليش» أي صلصة أو يخنة وخضار' },
+            { ar: 'إيفيساشي', en: 'Ifisashi', note: 'يخنة من الخضار الورقية والفول السوداني تقدم مع النشيما، وقد يضاف إليها لحم مطبوخ' },
+            { ar: 'الكابنتا', en: 'Kapenta', note: 'سردين صغير من بحيرة تنجانيقا أُدخل إلى بحيرات زامبيا؛ يصاد ويجفف أو يطهى طازجًا' },
+            { ar: 'تشيبواببا', en: 'Chibwabwa', note: 'أوراق القرع، تُستعمل ريليش مع النشيما' },
+        ],
+        landmarks: [
+            { ar: 'موسي-أوا-تونيا / شلالات فيكتوريا (مشتركة مع زيمبابوي)', year: 1989 },
+        ],
+        dishSources: [
+            { label: 'Wikipedia: Zambian cuisine', href: W + 'Zambian_cuisine' },
+        ],
+        landmarkSources: [
+            { label: 'Wikipedia: List of World Heritage Sites in Zambia', href: W + 'List_of_World_Heritage_Sites_in_Zambia' },
+            { label: 'UNESCO: صفحة الدولة لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/zm' },
+        ],
+    },
+    MOZ: {
+        dishes: [
+            { ar: 'ماتابا', en: 'Matapa', note: 'يخنة أوراق الكسافا مع الفول السوداني المطحون والبصل والطماطم وفلفل أحمر، وأحيانًا مأكولات بحرية كالروبيان، وتقدم عادةً فوق الأرز' },
+            { ar: 'الشيما', en: 'Xima', note: 'عصيدة سميكة من دقيق الذرة، غذاء أساسي لكثير من الموزمبيقيين' },
+            { ar: 'البيري بيري', en: 'Piri-piri sauce', note: 'صلصة من الزيت والثوم والليمون وفلفل بيري بيري' },
+            { ar: 'الكاري', en: 'Curry', note: 'تذكر ويكيبيديا أنه يُعد من الأطباق الوطنية لكنه غير محدد بدقة: روبيان أو سمك أو لحم أو خضار في صلصة لا تحتوي بالضرورة على مسحوق الكاري' },
+        ],
+        landmarks: [
+            { ar: 'جزيرة موزمبيق', year: 1991 },
+            { ar: 'منتزه إيسيمانغاليسو للأراضي الرطبة – منتزه مابوتو الوطني (مشترك مع جنوب أفريقيا)', year: 2025 },
+        ],
+        dishSources: [
+            { label: 'Wikipedia: Mozambican cuisine', href: W + 'Mozambican_cuisine' },
+        ],
+        landmarkSources: [
+            { label: 'Wikipedia: List of World Heritage Sites in Mozambique', href: W + 'List_of_World_Heritage_Sites_in_Mozambique' },
+            { label: 'UNESCO: صفحة الدولة لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/mz' },
+        ],
+    },
+    BWA: {
+        dishes: [
+            { ar: 'السيسوا', en: 'Seswaa', note: 'لحم بقر مدقوق يعد في المناسبات الخاصة، يطبخه الرجال عادةً في قدر حديدي بثلاث أرجل حتى ينضج بالملح والزيت فقط' },
+            { ar: 'البوغوبي', en: 'Bogobe', note: 'عصيدة من حبوب مثل الذرة الرفيعة؛ طعام تسواني تقليدي' },
+            { ar: 'الماغوينيا', en: 'Magwinya', note: 'معجنات مقلية من الأطعمة التسوانية الشائعة' },
+            { ar: 'دود الموبان', en: 'Mophane worms', note: 'يرتبط بالمطبخ التسواني وتذكر ويكيبيديا أنه من أطعمة بوتسوانا' },
+        ],
+        landmarks: [
+            { ar: 'تسوديلو', year: 2001 },
+            { ar: 'دلتا أوكافانغو', year: 2014 },
+        ],
+        dishSources: [
+            { label: 'Wikipedia: Botswana cuisine', href: W + 'Botswana_cuisine' },
+        ],
+        landmarkSources: [
+            { label: 'Wikipedia: List of World Heritage Sites in Botswana', href: W + 'List_of_World_Heritage_Sites_in_Botswana' },
+            { label: 'UNESCO: صفحة الدولة لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/bw' },
+        ],
+    },
+    MDG: {
+        dishes: [
+            { ar: 'الرومازافا', en: 'Romazava', note: 'مرق يوصف بأنه الطبق الوطني، يصنع في أبسط صوره من لحم البقر مع أوراق الأنامالاو أو الأنانتسونغا أو الأنامامي، وتضاف إليه الطماطم والبصل والزنجبيل' },
+            { ar: 'الفاري (الأرز)', en: 'Vary', note: 'الأرز الغذاء الأساسي، ويقدم مع «لاووكا» أي طبق مرافق بصلصة؛ وقد يُطبخ بماء أكثر ليصير عصيدة' },
+            { ar: 'كوبا أكوندرو', en: 'Koba akondro', note: 'حلوى من عجين الفول السوداني المطحون والموز المهروس والعسل ودقيق الذرة تُلف في أوراق الموز وتُسلق أو تُبخّر' },
+        ],
+        landmarks: [
+            { ar: 'غابات أندريفانا الجافة', year: 1990 },
+            { ar: 'تل أمبوهيمانغا الملكي', year: 2001 },
+            { ar: 'الغابات المطيرة في أتسيناناي', year: 2007 },
+        ],
+        dishSources: [
+            { label: 'Wikipedia: Malagasy cuisine', href: W + 'Malagasy_cuisine' },
+        ],
+        landmarkSources: [
+            { label: 'Wikipedia: List of World Heritage Sites in Madagascar', href: W + 'List_of_World_Heritage_Sites_in_Madagascar' },
+            { label: 'UNESCO: صفحة الدولة لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/mg' },
         ],
     },
 };
