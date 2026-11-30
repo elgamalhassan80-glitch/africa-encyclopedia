@@ -339,10 +339,10 @@ export function SettingsDock() {
                     </div>
                     <label className="sm-field">
                         <span>البلد</span>
-                        <select value={draft.country} onChange={e => setDraft(d => ({ ...d, country: e.target.value }))}>
-                            <option value="">—</option>
+                        <input value={draft.country} onChange={e => setDraft(d => ({ ...d, country: e.target.value }))} placeholder="اكتب اسم البلد أو اختر من الاقتراحات" list="sm-countries" aria-label="البلد" />
+                        <datalist id="sm-countries">
                             {COUNTRIES.map(([n, c]) => <option key={c} value={n}>{flagOf(c)} {n}</option>)}
-                        </select>
+                        </datalist>
                     </label>
                     <div className="sm-field">
                         <span>تاريخ الميلاد (اليوم / الشهر / السنة)</span>
