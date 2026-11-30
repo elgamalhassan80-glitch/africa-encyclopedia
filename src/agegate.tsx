@@ -1,6 +1,7 @@
 import React from 'react';
 import { useLocation } from 'react-router-dom';
 import { isUnderMinAge } from './settings';
+import { hasLock, lockedAgeView } from './profilelock';
 
 /* وضع العرض المبسّط (الطفل): اعتمده المستخدم 02:09:56.
    - بدون ملف شخصي أو بدون تاريخ ميلاد → عرض مبسّط (إغلاق ثغرة مسح التاريخ).
@@ -14,6 +15,7 @@ export const RESTRICTED_ROUTES: readonly string[] = [
 
 export function readChildMode(): boolean {
     try {
+        if (hasLock()) return lockedAgeView() !== 'adult';
         const raw = localStorage.getItem('africa-profile');
         if (!raw) return true;
         const p = JSON.parse(raw);

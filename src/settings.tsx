@@ -1,3 +1,4 @@
+import { hasLock, isUnlocked, getUnlocked, setPasscode, unlock, saveUnlocked, lockNow, resetAll, passcodeOk } from './profilelock';
 import React, { useEffect, useRef, useState } from 'react';
 import { COUNTRIES, flagOf } from './countries-world';
 
@@ -68,6 +69,7 @@ const T_KEY = 'africa-theme';
 const F_KEY = 'africa-font';
 const P_KEY = 'africa-profile';
 const P_OUT_KEY = 'africa-profile-loggedout';
+const isAdult = (p: Profile) => { const a = ageFromDob(p); return a !== null && a >= MIN_AGE; };
 
 function readPref<T extends string>(key: string, fallback: T, allowed: readonly T[]): T {
     try {
@@ -148,7 +150,15 @@ export function SettingsDock() {
     });
     const [theme, setTheme] = useState<Theme>(() => readPref(T_KEY, 'natural', ['natural', 'day', 'night'] as const));
     const [fs, setFs] = useState<FontSize>(() => readPref(F_KEY, 'normal', ['small', 'normal', 'large'] as const));
-    const [profile, setProfile] = useState<Profile | null>(readProfile);
+    const [profile, setProfile] = useState<Profile | null>(() => getUnlocked<Profile>() ?? readProfile());
+    const [locked, setLocked] = useState<boolean>(() => hasLock() && !isUnlocked());
+    const [pass, setPass] = useState('');
+    const [pass2, setPass2] = useState('');
+    const [showPass, setShowPass] = useState(false);
+    const [passErr, setPassErr] = useState<string | null>(null);
+    const [settingPass, setSettingPass] = useState(false);
+    const [confirmReset, setConfirmReset] = useState(false);
+    const [busy, setBusy] = useState(false);
     const [loggedOut, setLoggedOut] = useState<boolean>(() => {
         try { return localStorage.getItem(P_OUT_KEY) === '1'; } catch { return false; }
     });
@@ -169,12 +179,46 @@ export function SettingsDock() {
 
     const persistProfile = (p: Profile | null) => {
         setProfile(p);
+        if (hasLock()) {
+            if (p) { saveUnlocked(p, isAdult(p)).catch(() => { /* ignore */ }); return; }
+            resetAll(); setLocked(false); return;
+        }
         try {
             if (p) localStorage.setItem(P_KEY, JSON.stringify(p));
             else localStorage.removeItem(P_KEY);
         } catch { /* مساحة التخزين ممتلئة أو غير متاحة */ }
         try { window.dispatchEvent(new Event('africa-profile-changed')); } catch { /* ignore */ }
     };
+
+    const resetPassUi = () => { setPass(''); setPass2(''); setShowPass(false); setPassErr(null); setSettingPass(false); setConfirmReset(false); setBusy(false); };
+
+    const doSetPasscode = async () => {
+        if (!profile) return;
+        if (!passcodeOk(pass)) { setPassErr('كلمة السر 4 أحرف أو أرقام على الأقل، بلا رموز أو مسافات.'); return; }
+        if (pass !== pass2) { setPassErr('كلمتا السر غير متطابقتين.'); return; }
+        setBusy(true);
+        try { await setPasscode(pass, profile, isAdult(profile)); setLocked(false); resetPassUi(); } catch { setPassErr('تعذّر القفل على هذا المتصفح.'); setBusy(false); }
+    };
+
+    const doUnlock = async () => {
+        setBusy(true);
+        const ok = await unlock(pass);
+        if (ok) { setProfile(getUnlocked<Profile>()); setLocked(false); resetPassUi(); }
+        else { setPassErr('كلمة السر غير صحيحة.'); setBusy(false); }
+    };
+
+    const doLock = () => { lockNow(); setProfile(null); setLocked(true); setEditing(false); resetPassUi(); };
+    const doReset = () => { resetAll(); setProfile(null); setLocked(false); setDraft(EMPTY_PROFILE); setEditing(false); resetPassUi(); };
+
+    const passField = (value: string, set: (v: string) => void, label: string) => (
+        <div className="sm-field">
+            <span>{label}</span>
+            <div className="sm-pass">
+                <input type={showPass ? 'text' : 'password'} value={value} autoComplete="off" aria-label={label} onChange={e => { set(e.target.value); setPassErr(null); }} />
+                <button type="button" className="sm-eye" aria-label={showPass ? 'إخفاء كلمة السر' : 'إظهار كلمة السر'} aria-pressed={showPass} onClick={() => setShowPass(v => !v)}>{showPass ? 'إخفاء' : 'إظهار'}</button>
+            </div>
+        </div>
+    );
 
     const setOut = (out: boolean) => {
         setLoggedOut(out);
@@ -207,11 +251,13 @@ export function SettingsDock() {
     }, [open]);
 
     const profileValue = () => {
+        if (locked) return 'مقفول 🔒';
         if (!profile) return 'غير مسجّل';
         return loggedOut ? 'مسجّل خروج' : displayName(profile);
     };
 
     const openProfile = () => {
+        resetPassUi();
         setView('profile');
         setConfirmDelete(false);
         setPhotoErr(false);
@@ -302,7 +348,30 @@ export function SettingsDock() {
                     <span className="sm-check" aria-hidden="true">{fs === o.v ? '✓' : ''}</span>
                 </button>)}
             </>}
-            {view === 'profile' && !editing && profile && <>
+            {view === 'profile' && locked && <>
+                <button type="button" className="sm-back" onClick={() => setView('root')}><span>‹ الملف الشخصي</span><span className="sm-close" aria-label="إغلاق الإعدادات" onClick={e => { e.stopPropagation(); toggle(); }}>✕</span></button>
+                <div className="sm-form">
+                    <p className="sm-note">🔒 الملف الشخصي مقفول. أدخل كلمة السر ليظهر اسمك وصورتك.</p>
+                    {passField(pass, setPass, 'كلمة السر')}
+                    {passErr && <p className="sm-note" role="alert">{passErr}</p>}
+                    <button type="button" className="sm-save" disabled={busy || !pass} onClick={doUnlock}>فتح القفل</button>
+                    {!confirmReset
+                        ? <button type="button" className="sm-row sm-danger" onClick={() => setConfirmReset(true)}><span className="sm-row-label">نسيت كلمة السر</span></button>
+                        : <><p className="sm-note">سيُمسح الملف الشخصي كاملًا (الاسم والصورة وتاريخ الميلاد وغيرها) من هذا الجهاز ولا يمكن استرجاعه، ثم تنشئ ملفًا جديدًا.</p>
+                            <button type="button" className="sm-row sm-danger" onClick={doReset}><span className="sm-row-label">تأكيد المسح وبدء ملف جديد</span></button></>}
+                </div>
+            </>}
+            {view === 'profile' && !locked && settingPass && profile && <>
+                <button type="button" className="sm-back" onClick={() => { resetPassUi(); }}><span>‹ قفل الملف بكلمة سر</span><span className="sm-close" aria-label="إغلاق الإعدادات" onClick={e => { e.stopPropagation(); toggle(); }}>✕</span></button>
+                <div className="sm-form">
+                    {passField(pass, setPass, 'كلمة السر (4 أحرف أو أرقام على الأقل)')}
+                    {passField(pass2, setPass2, 'أعد كتابة كلمة السر')}
+                    {passErr && <p className="sm-note" role="alert">{passErr}</p>}
+                    <p className="sm-note">القفل على هذا الجهاز والمتصفح فقط، بلا حساب ولا مزامنة. كلمة السر لا تُحفظ في أي مكان، وإذا نسيتها فالحل الوحيد مسح الملف وإنشاء ملف جديد. كلمة سر قصيرة تحمي حماية متوسطة فقط.</p>
+                    <button type="button" className="sm-save" disabled={busy} onClick={doSetPasscode}>قفل الملف</button>
+                </div>
+            </>}
+            {view === 'profile' && !locked && !editing && !settingPass && profile && <>
                 <button type="button" className="sm-back" onClick={() => setView('root')}><span>‹ الملف الشخصي</span><span className="sm-close" aria-label="إغلاق الإعدادات" onClick={e => { e.stopPropagation(); toggle(); }}>✕</span></button>
                 <div className="sm-profile">
                     <div className="sm-avatar">{profile.photo ? <img src={profile.photo} alt="" /> : '👤'}</div>
@@ -315,11 +384,14 @@ export function SettingsDock() {
                 <button type="button" className="sm-row" onClick={() => { setDraft(profile); setEditing(true); }}>
                     <span className="sm-row-label">تعديل الملف</span>
                 </button>
+                {hasLock()
+                    ? <button type="button" className="sm-row" onClick={doLock}><span className="sm-row-label">🔒 قفل الملف الآن</span></button>
+                    : <button type="button" className="sm-row" onClick={() => { resetPassUi(); setSettingPass(true); }}><span className="sm-row-label">🔒 قفل الملف بكلمة سر</span><span className="sm-row-value">غير مقفول الآن</span></button>}
                 {!confirmDelete
                     ? <button type="button" className="sm-row sm-danger" onClick={() => setConfirmDelete(true)}><span className="sm-row-label">حذف الملف من هذا الجهاز</span></button>
                     : <button type="button" className="sm-row sm-danger" onClick={() => { persistProfile(null); setOut(false); setConfirmDelete(false); setDraft(EMPTY_PROFILE); setEditing(true); }}><span className="sm-row-label">تأكيد الحذف نهائيًا</span></button>}
             </>}
-            {view === 'profile' && (editing || !profile) && <>
+            {view === 'profile' && !locked && !settingPass && (editing || !profile) && <>
                 <button type="button" className="sm-back" onClick={() => profile ? setEditing(false) : setView('root')}><span>‹ {profile ? 'تعديل الملف' : 'إنشاء الملف الشخصي'}</span><span className="sm-close" aria-label="إغلاق الإعدادات" onClick={e => { e.stopPropagation(); toggle(); }}>✕</span></button>
                 <div className="sm-form">
                     <div className="sm-photo-row">

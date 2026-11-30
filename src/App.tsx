@@ -1,3 +1,4 @@
+import { getUnlocked, isUnlocked } from './profilelock';
 import React from 'react';
 declare const __BUILD_STAMP__: string;
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -1034,6 +1035,18 @@ function BackToTop() {
     </>;
 }
 
+function ProfileChip() {
+    /* يظهر فقط بعد فتح القفل في هذه الجلسة، ويختفي عند القفل */
+    const read = () => { try { const p = getUnlocked<{ name?: string; nameFirst?: string; photo?: string | null }>(); if (!p || !isUnlocked() || localStorage.getItem('africa-profile-loggedout')) return null; const name = (p.name || p.nameFirst || '').trim(); return (name || p.photo) ? { name, photo: p.photo ?? null } : null; } catch { return null; } };
+    const [p, setP] = React.useState(read);
+    React.useEffect(() => { const on = () => setP(read()); window.addEventListener('africa-profile-changed', on); return () => window.removeEventListener('africa-profile-changed', on); }, []);
+    if (!p) return null;
+    return <a className="profile-chip" href="#/settings" aria-label="الملف الشخصي" onClick={e => { e.preventDefault(); const b = document.querySelector<HTMLButtonElement>('.settings-fab'); b?.click(); }}>
+        <span className="profile-chip-name">{p.name}</span>
+        <span className="profile-chip-avatar">{p.photo ? <img src={p.photo} alt="" /> : '👤'}</span>
+    </a>;
+}
+
 // Every section link opens its section from the top, like its own page,
 // instead of keeping the old scroll position mid-page.
 function ScrollToTopOnRoute() {
@@ -1212,6 +1225,7 @@ export function App() {
         <HomeTail />
         <BottomNav />
         <SettingsDock />
+        <ProfileChip />
         <BackToTop />
         <div className="fauna-band" aria-hidden="true" />
         <Closing>إصدار {new Date(__BUILD_STAMP__).toLocaleString('ar-EG',{day:'2-digit',month:'long',hour:'2-digit',minute:'2-digit'})} — أنواع كل مجموعة تقديرية وغير حصرية. معلومات بطاقات الحيوانات مأخوذة من ويكيبيديا، عدا البطاقات التي يذكر سطر المصادر فيها أنها قُرئت على IUCN وCITES مباشرة، وصورها من ويكيميديا كومنز بتراخيصها، وحدود الدول من Natural Earth. درجة الخطر تقدير عام وليست تصنيفًا رسميًا، وتعني انخفاض الخطر المعتاد لا أمان التعامل؛ حتى الحيوانات الأقل خطرًا قد تعض دفاعًا عن نفسها أو تنقل أمراضًا، فلا تقترب من الحيوانات البرية ولا تمسكها ولا تطعمها. راجع قوائم الاتحاد الدولي لحماية الطبيعة (IUCN) لحالة كل نوع، ومصادر أكاديمية أخرى ستُضاف في الدفعات التالية.</Closing>
