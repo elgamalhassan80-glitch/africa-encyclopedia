@@ -53,6 +53,9 @@ import knifeImg from './photos/knife_real.png';
 import gandaImg from './photos/shield_ganda.png';
 import shieldImg from './photos/shield_maasai.jpg';
 import pairImg from './photos/maasai_pair.jpg';
+import djenneImg from './photos/djenne-mosque.jpg';
+import victoriaFallsImg from './photos/victoria-falls.jpg';
+import kilimanjaroImg from './photos/kilimanjaro.jpg';
 export function Hero() {
     return <>
         <div className="bg-fixed" aria-hidden="true"><img src={bgImg} alt="" /><div className="bg-scrim" /></div>
@@ -65,7 +68,7 @@ export function HeroStrip() {
     </div>;
 }
 export function BgCredit() {
-    return <p className="bg-credit">صورة الخلفية: مشهد سافانا من تصميم الموسوعة (صورة مولّدة، ليست صورة موقع حقيقي). صور الهوية من ويكيميديا كومنز برخص حرة: أهرامات الجيزة، Ricardo Liberato (CC BY-SA 2.0)؛ معبد أبو سمبل الكبير، Arian Zwegers (CC BY 2.0)؛ قناع توت عنخ آمون، MykReeve (CC BY-SA 3.0)؛ معبد حتشبسوت (الدير البحري) في الأقصر، Diego Delso (CC BY-SA 4.0)؛ قناع كيفويبي خشبي (سونغي/لوبا، الكونغو الديمقراطية)، متحف بروكلين، Daderot (CC0)؛ درع غاندا (أوغندا)، المتحف البريطاني، Ji-Elle (CC BY-SA 4.0)؛ سكين رمي أزندي، متحف هونولولو للفنون، Hiart (CC0)؛ درع ماساي، المتحف الأمريكي للتاريخ الطبيعي، Daderot (CC0)؛ صورتان منفصلتان من كينيا: رجل من الماساي، Nagarjun (CC BY 2.0)؛ وامرأة من الماساي، Ondřej Havelka (CC BY 4.0).</p>;
+    return <p className="bg-credit">صورة الخلفية: مشهد سافانا من تصميم الموسوعة (صورة مولّدة، ليست صورة موقع حقيقي). صور الهوية من ويكيميديا كومنز برخص حرة: أهرامات الجيزة، Ricardo Liberato (CC BY-SA 2.0)؛ معبد أبو سمبل الكبير، Arian Zwegers (CC BY 2.0)؛ قناع توت عنخ آمون، MykReeve (CC BY-SA 3.0)؛ معبد حتشبسوت (الدير البحري) في الأقصر، Diego Delso (CC BY-SA 4.0)؛ قناع كيفويبي خشبي (سونغي/لوبا، الكونغو الديمقراطية)، متحف بروكلين، Daderot (CC0)؛ درع غاندا (أوغندا)، المتحف البريطاني، Ji-Elle (CC BY-SA 4.0)؛ سكين رمي أزندي، متحف هونولولو للفنون، Hiart (CC0)؛ درع ماساي، المتحف الأمريكي للتاريخ الطبيعي، Daderot (CC0)؛ صورتان منفصلتان من كينيا: رجل من الماساي، Nagarjun (CC BY 2.0)؛ وامرأة من الماساي، Ondřej Havelka (CC BY 4.0)؛ المسجد الكبير في جينيه، Ruud Zwart (CC BY-SA 3.0)؛ شلالات فيكتوريا، Diego Delso (CC BY-SA 4.0)؛ جبل كليمنجارو، Muhammad Mahdi Karim (GFDL 1.2).</p>;
 }
 export function Watermark() {
     return <div className="fauna-wm" aria-hidden="true">
@@ -85,6 +88,9 @@ const plates = [
     { src: pairImg, alt: 'صورتان منفصلتان: رجل من الماساي وامرأة من الماساي في كينيا بملابس تقليدية', cap: 'صورتان: رجل من الماساي وامرأة من الماساي', kind: 'pair' },
     { src: knifeImg, alt: 'سكين رمي حديدي لشعب الأزندي في متحف هونولولو للفنون', cap: 'سكين رمي أزندي', kind: 'cut' },
     { src: gandaImg, alt: 'درع غاندا من القصب والجلد في المتحف البريطاني', cap: 'درع غاندا، أوغندا', kind: 'cut' },
+    { src: djenneImg, alt: 'المسجد الكبير في جينيه بمالي، أكبر مبنى طيني في العالم', cap: 'مسجد جينيه الكبير، مالي', kind: 'photo' },
+    { src: victoriaFallsImg, alt: 'شلالات فيكتوريا على نهر الزمبيزي بين زامبيا وزيمبابوي من الجو', cap: 'شلالات فيكتوريا، زامبيا/زيمبابوي', kind: 'photo' },
+    { src: kilimanjaroImg, alt: 'قمة جبل كليمنجارو المكللة بالثلوج في تنزانيا من الجو', cap: 'جبل كليمنجارو، تنزانيا', kind: 'photo' },
 ];
 
 import lionImg from './photos/lion.jpg';
@@ -94,6 +100,9 @@ import buffaloImg from './photos/african-buffalo.jpg';
 import rhinoImg from './photos/black-rhinoceros.jpg';
 import crocImg from './photos/nile-crocodile.jpg';
 import hippoImg from './photos/hippopotamus.jpg';
+import giraffeImg from './photos/giraffe.jpg';
+import zebraImg from './photos/plains-zebra.jpg';
+import wildebeestImg from './photos/blue-wildebeest.jpg';
 
 const bigFivePlates = [
     { src: lionImg, alt: 'أسد ذكر مستلقٍ على صخرة في سيرينجيتي', cap: 'الأسد', kind: 'photo' },
@@ -103,24 +112,27 @@ const bigFivePlates = [
     { src: rhinoImg, alt: 'وحيد القرن الأسود', cap: 'وحيد القرن الأسود', kind: 'photo' },
     { src: crocImg, alt: 'تمساح النيل في المياه العذبة', cap: 'تمساح النيل', kind: 'photo' },
     { src: hippoImg, alt: 'فرس النهر في الماء', cap: 'فرس النهر', kind: 'photo' },
+    { src: giraffeImg, alt: 'زرافة في منتزه ميكومي الوطني بتنزانيا', cap: 'الزرافة', kind: 'photo' },
+    { src: zebraImg, alt: 'حمار وحشي سهلي في منتزه إيتوشا بناميبيا', cap: 'الحمار الوحشي', kind: 'photo' },
+    { src: wildebeestImg, alt: 'نو أزرق في فوهة نجورونجورو بتنزانيا', cap: 'النو الأزرق', kind: 'photo' },
 ];
 
 export function BigFiveStrip() {
     return <section className="identity-strip" aria-label="صور الخمسة الكبار">
-        <p className="identity-label">الخمسة الكبار: الأسد والنمر الأفريقي وفيل السافانا وجاموس الكاب ووحيد القرن الأسود، ومعهم التمساح وفرس النهر من أخطر حيوانات القارة. صور حقيقية موثقة</p>
+        <p className="identity-label">الخمسة الكبار: الأسد والنمر الأفريقي وفيل السافانا وجاموس الكاب ووحيد القرن الأسود، ومعهم التمساح وفرس النهر من أخطر حيوانات القارة، والزرافة والحمار الوحشي والنو الأزرق من أشهر حيوانات السافانا. صور حقيقية موثقة</p>
         <div className="identity-scroll">
             {bigFivePlates.map(p => <figure className={'plate-' + p.kind} key={p.cap}>
                 <div className="plate"><img src={p.src} alt={p.alt} loading="lazy" /></div>
                 <figcaption>{p.cap}</figcaption>
             </figure>)}
         </div>
-        <p className="identity-credit">الصور: Giles Laurent (الأسد وفيل السافانا)، Sumeet Moghe (النمر)، Charles J. Sharp (الجاموس)، AfricanConservation (وحيد القرن) — CC BY-SA 4.0؛ Dewet (تمساح النيل) CC BY-SA 2.0؛ Muhammad Mahdi Karim (فرس النهر) CC BY-SA 4.0؛ جميعها عبر ويكيميديا كومنز. الحقوق الكاملة في سطر الحقوق أعلى الصفحة.</p>
+        <p className="identity-credit">الصور: Giles Laurent (الأسد وفيل السافانا)، Sumeet Moghe (النمر)، Charles J. Sharp (الجاموس)، AfricanConservation (وحيد القرن) — CC BY-SA 4.0؛ Dewet (تمساح النيل) CC BY-SA 2.0؛ Muhammad Mahdi Karim (فرس النهر CC BY-SA 4.0، الزرافة والنو الأزرق GFDL 1.2)؛ Yathin S Krishnappa (الحمار الوحشي) CC BY-SA 3.0؛ جميعها عبر ويكيميديا كومنز. الحقوق الكاملة في سطر الحقوق أعلى الصفحة.</p>
     </section>;
 }
 
 export function IdentityStrip() {
     return <section className="identity-strip" aria-label="صور الهوية الأفريقية">
-        <p className="identity-label">الهوية البصرية: الأهرامات وأبو سمبل وقناع توت عنخ آمون ومعبد حتشبسوت، ثم قناع ودرع وسلاح، وصورتان منفصلتان لرجل وامرأة من الماساي. صور حقيقية موثقة</p>
+        <p className="identity-label">الهوية البصرية: الأهرامات وأبو سمبل وقناع توت عنخ آمون ومعبد حتشبسوت، ثم قناع ودرع وسلاح، وصورتان منفصلتان لرجل وامرأة من الماساي، ومسجد جينيه الكبير وشلالات فيكتوريا وجبل كليمنجارو. صور حقيقية موثقة</p>
         <div className="identity-scroll">
             {plates.map(p => <figure className={'plate-' + p.kind} key={p.cap}>
                 <div className="plate"><img src={p.src} alt={p.alt} loading="lazy" /></div>
