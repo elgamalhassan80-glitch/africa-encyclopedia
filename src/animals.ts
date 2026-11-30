@@ -5185,4 +5185,5 @@ import { animals3 } from './animals3';
 import { animals4 } from './animals4';
 import { animals5 } from './animals5';
 import { animals6 } from './animals6';
-export const animals:Animal[]=[...base,...animals2,...animals3,...animals4,...animals5,...animals6];
+import { animals7 } from './animals7';
+export const animals:Animal[]=[...base,...animals2,...animals3,...animals4,...animals5,...animals6,...animals7];
