@@ -36,6 +36,7 @@ import { AgeGate, useChildMode, isRouteAllowed } from './agegate';
 import { LangVoices } from './langvoicesui';
 import { langIntro, langNote, langFamilies, langMajor, langRows, langSources, langOfficial, langOfficialNote } from './languages';
 import { issuesIntro, issuesNote, issueCards } from './issues';
+import { climateIntro, climateNote, climateCards } from './climate';
 import { consIntro, consNote, consCards, consSources } from './consumption';
 import { econIntro, econNote, econSSA, econCountries, econRows, econSources, debtIntro, debtNote, debtCountries, debtSources } from './economy';
 import { eduIntro, eduNote, eduSSA, eduCountries, eduRows, eduSources, compIntro, compNote, eduComp } from './education';
@@ -538,6 +539,19 @@ function IssuesPage() {
     </Group>;
 }
 
+function ClimatePage() {
+    return <Group label="تنوع بالأمطار أكثر منه بالحرارة" heading="المناخ الإقليمي">
+        <Paragraph>{climateIntro}</Paragraph>
+        <Callout title="كيف نقرأ هذه البطاقات" tone="warning">{climateNote}</Callout>
+        {climateCards.map(c => <div className="fauna-order" key={c.title}>
+            <Heading sub={c.where + ' · ' + c.when}>{c.title}</Heading>
+            <Paragraph>{c.body}</Paragraph>
+            <Paragraph><strong>تنبيه على المصدر: </strong>{c.caveat}</Paragraph>
+            <Refs items={[c.ref]} />
+        </div>)}
+    </Group>;
+}
+
 function ConsumptionPage() {
     return <Group label="مقياس وسنة وراء كل رقم" heading="المنتجات الأكثر استهلاكًا">
         <Paragraph>{consIntro}</Paragraph>
@@ -856,6 +870,7 @@ const baseIndex: Hit[] = [
     ...[...langFamilies, ...langMajor].map(e => ({ sec: 'اللغات', to: '/languages', title: e.ar, sub: e.en, text: e.body, ref: e.refs[0].url })),
     ...langOfficial.map(e => ({ sec: 'اللغات', to: '/languages', title: e.ar, sub: e.en, text: e.official, ref: e.refs[0].url })),
     ...issueCards.map(c => ({ sec: 'قضايا قومية وإثنية', to: '/issues', title: c.title, sub: c.where, text: c.body + ' ' + c.caveat, ref: c.ref.href })),
+    ...climateCards.map(c => ({ sec: 'المناخ الإقليمي', to: '/climate', title: c.title, sub: c.where, text: c.body + ' ' + c.caveat, ref: c.ref.href })),
     ...consCards.map(c => ({ sec: 'المنتجات الأكثر استهلاكًا', to: '/consumption', title: c.title, sub: c.year, text: c.metric + ' ' + c.body, ref: c.ref.href })),
     ...econCountries.map(e => ({ sec: 'الاقتصاد والعمل', to: '/economy', title: e.ar, sub: e.en, text: `زراعة ${e.agr.value}٪ صناعة ${e.ind.value}٪ خدمات ${e.srv.value}٪ بطالة ${e.uem.value}٪`, ref: econSources[0].href })),
     ...eduCountries.map(e => ({ sec: 'التعليم', to: '/education', title: e.ar, sub: e.en, text: `محو أمية ${e.lit ? e.lit.value + '٪' : 'غير متاح'}`, ref: eduSources[0].href })),
@@ -972,6 +987,7 @@ const sections: { to: string; label: string; end?: boolean }[] = [
     { to: '/economy', label: 'الاقتصاد والعمل' },
     { to: '/consumption', label: 'المنتجات الأكثر استهلاكًا' },
     { to: '/issues', label: 'قضايا قومية وإثنية' },
+    { to: '/climate', label: 'المناخ الإقليمي' },
     { to: '/education', label: 'التعليم' },
     { to: '/regions', label: 'مناطق توزيع الحيوانات' },
 ];
@@ -1259,6 +1275,7 @@ export function App() {
             <Route path="/economy" element={<EconomyPage />} />
             <Route path="/consumption" element={<ConsumptionPage />} />
             <Route path="/issues" element={<IssuesPage />} />
+            <Route path="/climate" element={<ClimatePage />} />
             <Route path="/education" element={<EducationPage />} />
         </Routes></AgeGate>
         <HomeTail />
