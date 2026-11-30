@@ -902,6 +902,8 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  /* version.json is the update check: never answer it from a saved copy */
+  if (/\/version\.json$/.test(url.pathname)) return;
   if (isFilmUrl(url) && (req.method === 'GET' || req.method === 'HEAD')) {
     event.respondWith((async () => {
       try { const f = await serveFilm(req); if (f) return f; } catch (e) {}

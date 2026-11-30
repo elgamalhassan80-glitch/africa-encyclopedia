@@ -1,10 +1,11 @@
 import { hasLock, isUnlocked, getUnlocked, setPasscode, unlock, saveUnlocked, lockNow, resetAll, passcodeOk } from './profilelock';
 import React, { useEffect, useRef, useState } from 'react';
+import { UpdatePanel } from './updatepanel';
 import { COUNTRIES, flagOf } from './countries-world';
 
 type Theme = 'natural' | 'day' | 'night';
 type FontSize = 'small' | 'normal' | 'large';
-type View = 'root' | 'theme' | 'font' | 'profile' | 'about';
+type View = 'root' | 'theme' | 'font' | 'profile' | 'about' | 'update';
 
 type Profile = {
     name: string; /* مُشتق من الاسم الأول/الأوسط/الأخير عند الحفظ */
@@ -326,9 +327,17 @@ export function SettingsDock() {
                     <span className="sm-row-label">تنزيل التطبيق</span>
                     <span className="sm-row-value">إصدار 1.0.3</span>
                 </a>
+                <button type="button" className="sm-row" onClick={() => setView('update')}>
+                    <span className="sm-row-label">التحديث</span>
+                    <span className="sm-row-value">فحص النسخة</span>
+                </button>
                 <button type="button" className="sm-row" onClick={() => setView('about')}>
                     <span className="sm-row-label">نبذة عن الموقع</span>
                 </button>
+            </>}
+            {view === 'update' && <>
+                <button type="button" className="sm-back" onClick={() => setView('root')}><span>‹ التحديث</span><span className="sm-close" aria-label="إغلاق الإعدادات" onClick={e => { e.stopPropagation(); toggle(); }}>✕</span></button>
+                <UpdatePanel />
             </>}
             {view === 'about' && <>
                 <button type="button" className="sm-back" onClick={() => setView('root')}><span>‹ نبذة عن الموقع</span><span className="sm-close" aria-label="إغلاق الإعدادات" onClick={e => { e.stopPropagation(); toggle(); }}>✕</span></button>
