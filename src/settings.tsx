@@ -322,7 +322,7 @@ export function SettingsDock() {
                     <span className="sm-row-label">الملف الشخصي</span>
                     <span className="sm-row-value">{profileValue()}</span>
                 </button>
-                <a className="sm-row" href="MawsuatAfrica-1.0.1.apk" download="MawsuatAfrica-1.0.1.apk">
+                <a className="sm-row" href="MawsuatAfrica-1.0.2.apk" download="MawsuatAfrica-1.0.2.apk">
                     <span className="sm-row-label">تنزيل التطبيق</span>
                     <span className="sm-row-value">إصدار 1.0.1</span>
                 </a>
