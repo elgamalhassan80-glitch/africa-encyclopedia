@@ -1040,9 +1040,11 @@ function TasteBlock({ iso }: { iso: string }) {
         <h4 className="atlas-prof-h">من المطبخ</h4>
         <ul className="atlas-prof-list">{t.dishes.map((d, i) => <li key={i}><b>{d.ar}</b> (<bdi dir="ltr">{d.en}</bdi>): {d.note}.</li>)}</ul>
         <SrcLine pre="مصادر المطبخ:" items={t.dishSources} />
+        {t.landmarks.length > 0 && <>
         <h4 className="atlas-prof-h">معالم مسجلة في التراث العالمي <span className="atlas-asof">(بالاسم وسنة التسجيل، كما في صفحات مركز التراث العالمي وويكيبيديا في 30 نوفمبر 2026)</span></h4>
         <ul className="atlas-prof-list">{t.landmarks.map((l, i) => <li key={i}>{l.ar} ({l.year})</li>)}</ul>
         <SrcLine pre="مصادر المعالم:" items={t.landmarkSources} />
+        </>}
     </div>;
 }
 

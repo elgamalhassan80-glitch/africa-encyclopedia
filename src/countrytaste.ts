@@ -669,4 +669,56 @@ export const countryTaste: Record<string, TasteEntry> = {
             { label: 'UNESCO: صفحة الدولة لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/mg' },
         ],
     },
+    SOM: {
+        dishes: [
+            { ar: 'اللحوح / الكنجيرو', en: 'Laxoox / Canjeero', note: 'خبز يشبه الفطيرة، وهو الطبق الرئيسي في الفطور، يؤكل مع العسل والسمن أو زيت الزيتون أو السمسم ومع الشاي' },
+            { ar: 'الإسكوكاريس', en: 'Iskukaris', note: 'قدر ساخن من الأرز والخضار واللحم، يوصف بأنه غذاء وطني أساسي، ويقدم عادة مع موزة جانبية' },
+            { ar: 'السنبوسة', en: 'Sambuus', note: 'نسخة صومالية من السمبوسة المثلثة، تؤكل في الإفطار الرمضاني وتقدم غالبًا مع «بُر»' },
+            { ar: 'الحلوى (الحلوا)', en: 'Xalwo', note: 'حلوى تقدم في الأعياد وحفلات الزفاف، تصنع من السكر والنشا والهيل وجوزة الطيب' },
+            { ar: 'الباستا (المكرونة)', en: 'Baasto', note: 'دخلت المطبخ في الفترة الاستعمارية الإيطالية، وتقدم أحيانًا مع الأرز في طبق يسمى «الفيدرالية»' },
+        ],
+        landmarks: [],
+        dishSources: [
+            { label: 'Wikipedia: Somali cuisine', href: W + 'Somali_cuisine' },
+        ],
+        landmarkSources: [],
+    },
+    ERI: {
+        dishes: [
+            { ar: 'الإنجيرا مع الصبحي', en: 'Injera with tsebhi', note: 'الطبق التقليدي الرئيسي: يخنات (صبحي) تقدم مع الإنجيرا، وهي خبز من التيف أو القمح أو الذرة الرفيعة' },
+            { ar: 'الزيغني', en: 'Zigni', note: 'يخنة حارة من لحم الضأن أو البقر مع البربري' },
+            { ar: 'الشيرو', en: 'Shiro', note: 'يخنة من دقيق الحمص والبصل والطماطم' },
+            { ar: 'كيتشا فتفت', en: 'Kitcha fit-fit', note: 'خبز مقطع يقلب بالسمن والتوابل، من أطباق الفطور، ويقدم مع الزبادي والبربري' },
+            { ar: 'الجعات', en: 'Ga’at', note: 'عصيدة من الدقيق والماء، في وسطها تجويف من السمن والبربري ويحيط بها الزبادي' },
+        ],
+        landmarks: [
+            { ar: 'أسمرة: مدينة أفريقية حداثية', year: 2017 },
+        ],
+        dishSources: [
+            { label: 'Wikipedia: Eritrean cuisine', href: W + 'Eritrean_cuisine' },
+        ],
+        landmarkSources: [
+            { label: 'Wikipedia: List of World Heritage Sites in Eritrea', href: W + 'List_of_World_Heritage_Sites_in_Eritrea' },
+            { label: 'UNESCO: صفحة الدولة لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/er' },
+        ],
+    },
+    AGO: {
+        dishes: [
+            { ar: 'الفونجي', en: 'Funge', note: 'عصيدة من دقيق الكسافا، طبق أساسي يؤكل مع السمك أو لحم الخنزير أو الدجاج أو الفاصولياء' },
+            { ar: 'مومبا دي غالينا', en: 'Moamba de galinha', note: 'دجاج بمعجون النخيل والبامية والثوم وزيت النخيل، مع الأرز والفونجي؛ اعتُبر هو والفونجي طبقًا وطنيًا' },
+            { ar: 'الكالولو', en: 'Calulu', note: 'سمك مجفف مع خضار كالبصل والطماطم والبامية والبطاطا الحلوة وزيت النخيل' },
+            { ar: 'الموفيتي', en: 'Mufete', note: 'سمك مشوي مع الموز الجنة والبطاطا الحلوة والكسافا' },
+            { ar: 'الدجاج المشوي بالبيري بيري', en: 'Frango piri-piri', note: 'دجاج مشوي بتتبيلة فلفل حار؛ تذكر الصفحة أنه من أنغولا وموزمبيق' },
+        ],
+        landmarks: [
+            { ar: 'مبانزا كونغو: آثار عاصمة مملكة الكونغو السابقة', year: 2017 },
+        ],
+        dishSources: [
+            { label: 'Wikipedia: Angolan cuisine', href: W + 'Angolan_cuisine' },
+        ],
+        landmarkSources: [
+            { label: 'Wikipedia: List of World Heritage Sites in Angola', href: W + 'List_of_World_Heritage_Sites_in_Angola' },
+            { label: 'UNESCO: صفحة الدولة لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/ao' },
+        ],
+    },
 };
