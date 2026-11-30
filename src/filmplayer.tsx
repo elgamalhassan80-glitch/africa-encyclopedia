@@ -2,7 +2,7 @@ import React from 'react';
 
 /* فيلم الموسوعة: مشغّل واحد لكل مسارات الترجمة الـ33.
    لا يُعرض شيء حتى يوجد ملف الفيلم (FILM.src)، وحتى ذلك الحين تبقى ملاحظة «تحت المراجعة». */
-export const FILM: { src: string; tracksBase: string; poster: string } = { src: '', tracksBase: './film/subs', poster: '' };
+export const FILM: { src: string; tracksBase: string; poster: string } = { src: './film/africa-overview.mp4', tracksBase: './film/subs', poster: '' };
 
 export const filmLanguages: { code: string; label: string }[] = [
     { code: 'ar', label: 'العربية' },
