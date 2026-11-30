@@ -378,7 +378,7 @@ h1, h2, h3 { scroll-margin-top: 64px; }
 .sm-title { padding: 10px 16px 8px; font-weight: 700; font-size: .95em; border-bottom: 1px solid var(--ds-hairline); }
 .sm-row {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    width: 100%; min-height: 46px; padding: 6px 16px;
+    width: 100%; box-sizing: border-box; min-height: 46px; padding: 6px 16px;
     border: 0; background: transparent; color: var(--ds-ink);
     font: inherit; text-align: start; cursor: pointer;
 }
@@ -389,7 +389,7 @@ h1, h2, h3 { scroll-margin-top: 64px; }
 .sm-row-value { color: var(--ds-ink-2); font-size: .88em; min-width: 0; overflow-wrap: anywhere; text-align: end; flex: none; max-width: 55%; }
 .sm-check { color: var(--ds-accent); font-weight: 700; min-width: 1em; text-align: center; }
 .sm-back {
-    display: flex; align-items: center; width: 100%;
+    display: flex; align-items: center; width: 100%; box-sizing: border-box;
     min-height: 44px; padding: 6px 16px;
     border: 0; border-bottom: 1px solid var(--ds-hairline);
     background: transparent; color: var(--ds-accent);
