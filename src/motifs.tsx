@@ -48,7 +48,8 @@ import pyramidsImg from './photos/all-gizah-pyramids.jpg';
 import abuSimbelImg from './photos/abu-simbel.jpg';
 import tutImg from './photos/tutanchamun-maske.jpg';
 import hatshepsutImg from './photos/egypt-hatshepsut-temple.jpg';
-import maskImg from './photos/mask-kifwebe.png';
+import maskImg from './photos/masks-trio.png';
+import arrowImg from './photos/arrow-cut.png';
 import knifeImg from './photos/knife_real.png';
 import gandaImg from './photos/shield_ganda.png';
 import shieldImg from './photos/shield_maasai.jpg';
@@ -69,13 +70,14 @@ export function HeroStrip() {
     </div>;
 }
 export function BgCredit() {
-    return <p className="bg-credit">صورة الخلفية: مشهد سافانا من تصميم الموسوعة (صورة مولّدة، ليست صورة موقع حقيقي). صور الهوية من ويكيميديا كومنز برخص حرة: أهرامات الجيزة، Ricardo Liberato (CC BY-SA 2.0)؛ معبد أبو سمبل الكبير، Arian Zwegers (CC BY 2.0)؛ قناع توت عنخ آمون، MykReeve (CC BY-SA 3.0)؛ معبد حتشبسوت (الدير البحري) في الأقصر، Diego Delso (CC BY-SA 4.0)؛ قناع كيفويبي خشبي (سونغي/لوبا، الكونغو الديمقراطية)، متحف بروكلين، Daderot (CC0)؛ درع غاندا (أوغندا)، المتحف البريطاني، Ji-Elle (CC BY-SA 4.0)؛ سكين رمي أزندي، متحف هونولولو للفنون، Hiart (CC0)؛ درع ماساي، المتحف الأمريكي للتاريخ الطبيعي، Daderot (CC0)؛ صورتان منفصلتان من كينيا: رجل من الماساي، Nagarjun (CC BY 2.0)؛ وامرأة من الماساي، Ondřej Havelka (CC BY 4.0)؛ الجامع الأزهر في القاهرة (باب المزينين)، efouché (CC BY 2.0)؛ شلالات فيكتوريا، Diego Delso (CC BY-SA 4.0)؛ جبل كليمنجارو، Muhammad Mahdi Karim (GFDL 1.2).</p>;
+    return <p className="bg-credit">صورة الخلفية: مشهد سافانا من تصميم الموسوعة (صورة مولّدة، ليست صورة موقع حقيقي). صور الهوية من ويكيميديا كومنز برخص حرة: أهرامات الجيزة، Ricardo Liberato (CC BY-SA 2.0)؛ معبد أبو سمبل الكبير، Arian Zwegers (CC BY 2.0)؛ قناع توت عنخ آمون، MykReeve (CC BY-SA 3.0)؛ معبد حتشبسوت (الدير البحري) في الأقصر، Diego Delso (CC BY-SA 4.0)؛  درع غاندا (أوغندا)، المتحف البريطاني، Ji-Elle (CC BY-SA 4.0)؛ سكين رمي أزندي، متحف هونولولو للفنون، Hiart (CC0)؛ درع ماساي، المتحف الأمريكي للتاريخ الطبيعي، Daderot (CC0)؛ صورتان منفصلتان من كينيا: رجل من الماساي، Nagarjun (CC BY 2.0)؛ وامرأة من الماساي، Ondřej Havelka (CC BY 4.0)؛ الجامع الأزهر في القاهرة (باب المزينين)، efouché (CC BY 2.0)؛ شلالات فيكتوريا، Diego Delso (CC BY-SA 4.0)؛ جبل كليمنجارو، Muhammad Mahdi Karim (GFDL 1.2).</p>;
 }
 export function Watermark() {
     return <div className="fauna-wm" aria-hidden="true">
         <img className="wm-mask" src={maskImg} alt="" />
         <img className="wm-shield" src={gandaImg} alt="" />
         <img className="wm-knife" src={knifeImg} alt="" />
+        <img className="wm-arrow" src={arrowImg} alt="" />
     </div>;
 }
 
@@ -84,12 +86,13 @@ const plates = [
     { src: abuSimbelImg, alt: 'واجهة المعبد الكبير في أبو سمبل جنوب مصر', cap: 'معبد أبو سمبل، مصر', kind: 'photo' },
     { src: tutImg, alt: 'قناع توت عنخ آمون الذهبي، ويُعرض الآن في المتحف المصري الكبير', cap: 'قناع توت عنخ آمون، مصر', kind: 'photo' },
     { src: hatshepsutImg, alt: 'معبد حتشبسوت (الدير البحري) تحت جبال طيبة في الأقصر', cap: 'معبد حتشبسوت، الأقصر', kind: 'photo' },
-    { src: maskImg, alt: 'قناع كيفويبي خشبي تقليدي لشعب السونغي من الكونغو الديمقراطية في متحف بروكلين', cap: 'قناع كيفويبي خشبي، الكونغو', kind: 'cut' },
+    { src: maskImg, alt: 'ثلاثة أقنعة خشبية مصبوغة بالأحمر والأبيض والأسود (صورة من صاحب الموسوعة)', cap: 'ثلاثة أقنعة خشبية', kind: 'cutwide' },
     { src: shieldImg, alt: 'درع ماساي جلدي في المتحف الأمريكي للتاريخ الطبيعي', cap: 'درع ماساي', kind: 'photo' },
     { src: maasaiManImg, alt: 'رجل من الماساي في كينيا بملابس تقليدية حمراء', cap: 'رجل من الماساي، كينيا', kind: 'portrait' },
     { src: kilimanjaroImg, alt: 'قمة جبل كليمنجارو المكللة بالثلوج في تنزانيا من الجو', cap: 'جبل كليمنجارو، تنزانيا', kind: 'photo' },
     { src: maasaiWomanImg, alt: 'امرأة من الماساي في كينيا بحلي خرزية تقليدية', cap: 'امرأة من الماساي، كينيا', kind: 'portrait' },
     { src: knifeImg, alt: 'سكين رمي حديدي لشعب الأزندي في متحف هونولولو للفنون', cap: 'سكين رمي أزندي', kind: 'cut' },
+    { src: arrowImg, alt: 'سهم حديدي برأس عريض ومقبض ملتف (صورة من صاحب الموسوعة)', cap: 'سهم حديدي', kind: 'cut' },
     { src: gandaImg, alt: 'درع غاندا من القصب والجلد في المتحف البريطاني', cap: 'درع غاندا، أوغندا', kind: 'cut' },
     { src: alAzharImg, alt: 'الجامع الأزهر في القاهرة من جهة باب المزينين بمئذنتيه وقبابه', cap: 'الجامع الأزهر، القاهرة', kind: 'photo' },
     { src: victoriaFallsImg, alt: 'شلالات فيكتوريا على نهر الزمبيزي بين زامبيا وزيمبابوي من الجو', cap: 'شلالات فيكتوريا، زامبيا/زيمبابوي', kind: 'photo' },
@@ -141,6 +144,6 @@ export function IdentityStrip() {
                 <figcaption>{p.cap}</figcaption>
             </figure>)}
         </div>
-        <p className="identity-credit">الصور من ويكيميديا كومنز برخص حرة. الحقوق الكاملة في سطر الحقوق أعلى الصفحة.</p>
+        <p className="identity-credit">الصور من ويكيميديا كومنز برخص حرة، عدا صورة الأقنعة الثلاثة وصورة السهم فهما من صاحب الموسوعة (قصّ الخلفية آلي). الحقوق الكاملة في سطر الحقوق أعلى الصفحة.</p>
     </section>;
 }

@@ -122,6 +122,10 @@ export function FilmPlayer({ src = FILM.src, lowSrc = FILM.lowSrc, tracksBase = 
         </video>
         <div className="film-strip notranslate" translate="no" aria-live="off" lang={lang}>{cue}</div>
         <div className="film-bar">
+            <div className="film-skip notranslate" translate="no">
+                <button type="button" aria-label="رجوع 5 ثوانٍ" onClick={() => { const v = video.current; if (v) v.currentTime = Math.max(0, v.currentTime - 5); }}>⏪ 5 ث</button>
+                <button type="button" aria-label="تقديم 5 ثوانٍ" onClick={() => { const v = video.current; if (v) v.currentTime = Math.min(v.duration || 1e9, v.currentTime + 5); }}>5 ث ⏩</button>
+            </div>
             <label className="film-lang">
                 <span>الترجمة</span>
                 <select className="notranslate" translate="no" value={lang} onChange={e => setLang(e.target.value)}>
@@ -136,7 +140,7 @@ export function FilmPlayer({ src = FILM.src, lowSrc = FILM.lowSrc, tracksBase = 
                 </select>
             </label>
             <p className="film-note">العربية هي لغة التعليق المسموع. الترجمات الأخرى ترجمة آلية غير مراجَعة بشريًا، وقد تحتوي أخطاء.</p>
-            {!shown && <p className="film-warn">لم تُحمَّل ترجمة هذه اللغة بعد؛ شغّل الفيلم أو انتظر لحظة.</p>}
+            {!shown && <p className="film-warn">لم تُحمَّل ترجمة هذه اللغة بعد؛ شغّل الفيديو أو انتظر لحظة.</p>}
         </div>
     </div>;
 }
