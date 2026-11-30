@@ -1,7 +1,7 @@
 import React from 'react';
 import { langVoices } from './langvoices';
 
-const plain = (s: string) => s.replace(/\d\d:\d\d:\d\d,\d{3} --> \d\d:\d\d:\d\d,\d{3}/g, ' ').replace(/\s+/g, ' ').replace(/^ /, '').replace(/>From/g, 'From').trim();
+const plain = (s: string) => s.replace(/\d\d:\d\d:\d\d[,.]\d{3}\s*(?:-->|-|–)\s*\d\d:\d\d:\d\d[,.]\d{3}/g, ' ').replace(/\s+/g, ' ').replace(/^ /, '').replace(/>From/g, 'From').trim();
 
 export function LangVoices() {
     return <div className="lang-voices notranslate" translate="no">
