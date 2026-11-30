@@ -46,4 +46,4 @@ const raw:Animal2[]=[
  {"n": 490, "g": "invertebrates", "ar": "برغوث الجرذان الشرقي", "en": "Oriental rat flea", "lat": "Xenopsylla cheopis", "codes": "WCESN", "dg": 1, "iucn": "", "cites": "", "reg": "منتشر عالميًا، ومنه أفريقيا", "hab": "فرو القوارض وأعشاشها", "size": "لم يُوثق هنا", "diet": "غذاء النوع موثق: دم الثدييات وخاصة القوارض.", "note": "طفيل على القوارض وناقل رئيسي للطابون والتيفوس؛ الصورة بالمجهر.", "lic": "Public domain", "artist": "CDC/Dr. Pratt", "file": "Xenopsylla_cheopis_flea_PHIL_2069_lores.jpg", "wiki": "Xenopsylla cheopis"},
 ];
 const photos:Record<number,string>={469:x9001,470:x9003,471:x9004,472:x9006,473:x9007,474:x9008,475:x9010,476:x9011,477:x9012,478:x9014,479:x9015,480:x9016,481:x9017,482:x9018,483:x9019,484:x9020,485:x9021,486:x9022,487:x9024,488:x9025,489:x9026,490:x9027};
-export const animals10=raw.map((o)=>({...o,photo:photos[o.n],v:1 as const,srcv:3 as const}));
+export const animals10=raw.map((o)=>({...o,photo:photos[o.n],v:1 as const,nodg:1 as const,srcv:3 as const}));
