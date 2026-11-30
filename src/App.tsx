@@ -35,6 +35,7 @@ import { beliefs, beliefsIntro, beliefsNote } from './beliefs';
 import { AgeGate, useChildMode, isRouteAllowed } from './agegate';
 import { LangVoices } from './langvoicesui';
 import { langIntro, langNote, langFamilies, langMajor, langRows, langSources, langOfficial, langOfficialNote } from './languages';
+import { consIntro, consNote, consCards, consSources } from './consumption';
 import { econIntro, econNote, econSSA, econCountries, econRows, econSources, debtIntro, debtNote, debtCountries, debtSources } from './economy';
 import { eduIntro, eduNote, eduSSA, eduCountries, eduRows, eduSources, compIntro, compNote, eduComp } from './education';
 import { conflictsIntro, conflictsNote, conflictRefs, ongoing, civilWars, interstate, revolts, revoltsNote } from './conflicts';
@@ -523,6 +524,20 @@ function DebtStatCard({ e }: { e: import('./economy').DebtCountry }) {
     </div>;
 }
 
+function ConsumptionPage() {
+    return <Group label="مقياس وسنة وراء كل رقم" heading="المنتجات الأكثر استهلاكًا">
+        <Paragraph>{consIntro}</Paragraph>
+        <Callout title="منهجية الأرقام" tone="warning">{consNote}</Callout>
+        {consCards.map(c => <div className="fauna-order" key={c.title}>
+            <Heading sub={c.year}>{c.title}</Heading>
+            <Paragraph><strong>المقياس: </strong>{c.metric}</Paragraph>
+            <Paragraph>{c.body}</Paragraph>
+            <Refs items={[c.ref]} />
+        </div>)}
+        <Refs items={consSources} />
+    </Group>;
+}
+
 function EconomyPage() {
     return <Group label="نصف العاملين في الزراعة جنوب الصحراء" heading="الاقتصاد والعمل">
         <Paragraph>{econIntro}</Paragraph>
@@ -826,6 +841,7 @@ const baseIndex: Hit[] = [
     ...diseases.map(d => ({ sec: 'الأمراض والسموم', to: '/diseases', title: d.title, sub: '', text: d.blocks.map(b => b.text).join(' '), ref: d.source.url })),
     ...[...langFamilies, ...langMajor].map(e => ({ sec: 'اللغات', to: '/languages', title: e.ar, sub: e.en, text: e.body, ref: e.refs[0].url })),
     ...langOfficial.map(e => ({ sec: 'اللغات', to: '/languages', title: e.ar, sub: e.en, text: e.official, ref: e.refs[0].url })),
+    ...consCards.map(c => ({ sec: 'المنتجات الأكثر استهلاكًا', to: '/consumption', title: c.title, sub: c.year, text: c.metric + ' ' + c.body, ref: c.ref.href })),
     ...econCountries.map(e => ({ sec: 'الاقتصاد والعمل', to: '/economy', title: e.ar, sub: e.en, text: `زراعة ${e.agr.value}٪ صناعة ${e.ind.value}٪ خدمات ${e.srv.value}٪ بطالة ${e.uem.value}٪`, ref: econSources[0].href })),
     ...eduCountries.map(e => ({ sec: 'التعليم', to: '/education', title: e.ar, sub: e.en, text: `محو أمية ${e.lit ? e.lit.value + '٪' : 'غير متاح'}`, ref: eduSources[0].href })),
     ...[...regionsS, ...resist, ...abolition].map(e => ({ sec: 'عصر الرق', to: '/slavery', title: e.ar, sub: e.en, text: e.body, ref: e.ref })),
@@ -939,6 +955,7 @@ const sections: { to: string; label: string; end?: boolean }[] = [
     { to: '/beliefs', label: 'المعتقدات والطقوس' },
     { to: '/languages', label: 'اللغات' },
     { to: '/economy', label: 'الاقتصاد والعمل' },
+    { to: '/consumption', label: 'المنتجات الأكثر استهلاكًا' },
     { to: '/education', label: 'التعليم' },
     { to: '/regions', label: 'مناطق توزيع الحيوانات' },
 ];
@@ -1224,6 +1241,7 @@ export function App() {
             <Route path="/beliefs" element={<BeliefsPage />} />
             <Route path="/languages" element={<LanguagesPage />} />
             <Route path="/economy" element={<EconomyPage />} />
+            <Route path="/consumption" element={<ConsumptionPage />} />
             <Route path="/education" element={<EducationPage />} />
         </Routes></AgeGate>
         <HomeTail />
