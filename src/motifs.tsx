@@ -48,12 +48,12 @@ import pyramidsImg from './photos/all-gizah-pyramids.jpg';
 import abuSimbelImg from './photos/abu-simbel.jpg';
 import tutImg from './photos/tutanchamun-maske.jpg';
 import hatshepsutImg from './photos/egypt-hatshepsut-temple.jpg';
-import maskImg from './photos/mask-kifwebe.jpg';
+import maskImg from './photos/mask-kifwebe.png';
 import knifeImg from './photos/knife_real.png';
 import gandaImg from './photos/shield_ganda.png';
 import shieldImg from './photos/shield_maasai.jpg';
 import pairImg from './photos/maasai_pair.jpg';
-import djenneImg from './photos/djenne-mosque.jpg';
+import alAzharImg from './photos/al-azhar.jpg';
 import victoriaFallsImg from './photos/victoria-falls.jpg';
 import kilimanjaroImg from './photos/kilimanjaro.jpg';
 export function Hero() {
@@ -68,7 +68,7 @@ export function HeroStrip() {
     </div>;
 }
 export function BgCredit() {
-    return <p className="bg-credit">صورة الخلفية: مشهد سافانا من تصميم الموسوعة (صورة مولّدة، ليست صورة موقع حقيقي). صور الهوية من ويكيميديا كومنز برخص حرة: أهرامات الجيزة، Ricardo Liberato (CC BY-SA 2.0)؛ معبد أبو سمبل الكبير، Arian Zwegers (CC BY 2.0)؛ قناع توت عنخ آمون، MykReeve (CC BY-SA 3.0)؛ معبد حتشبسوت (الدير البحري) في الأقصر، Diego Delso (CC BY-SA 4.0)؛ قناع كيفويبي خشبي (سونغي/لوبا، الكونغو الديمقراطية)، متحف بروكلين، Daderot (CC0)؛ درع غاندا (أوغندا)، المتحف البريطاني، Ji-Elle (CC BY-SA 4.0)؛ سكين رمي أزندي، متحف هونولولو للفنون، Hiart (CC0)؛ درع ماساي، المتحف الأمريكي للتاريخ الطبيعي، Daderot (CC0)؛ صورتان منفصلتان من كينيا: رجل من الماساي، Nagarjun (CC BY 2.0)؛ وامرأة من الماساي، Ondřej Havelka (CC BY 4.0)؛ المسجد الكبير في جينيه، Ruud Zwart (CC BY-SA 3.0)؛ شلالات فيكتوريا، Diego Delso (CC BY-SA 4.0)؛ جبل كليمنجارو، Muhammad Mahdi Karim (GFDL 1.2).</p>;
+    return <p className="bg-credit">صورة الخلفية: مشهد سافانا من تصميم الموسوعة (صورة مولّدة، ليست صورة موقع حقيقي). صور الهوية من ويكيميديا كومنز برخص حرة: أهرامات الجيزة، Ricardo Liberato (CC BY-SA 2.0)؛ معبد أبو سمبل الكبير، Arian Zwegers (CC BY 2.0)؛ قناع توت عنخ آمون، MykReeve (CC BY-SA 3.0)؛ معبد حتشبسوت (الدير البحري) في الأقصر، Diego Delso (CC BY-SA 4.0)؛ قناع كيفويبي خشبي (سونغي/لوبا، الكونغو الديمقراطية)، متحف بروكلين، Daderot (CC0)؛ درع غاندا (أوغندا)، المتحف البريطاني، Ji-Elle (CC BY-SA 4.0)؛ سكين رمي أزندي، متحف هونولولو للفنون، Hiart (CC0)؛ درع ماساي، المتحف الأمريكي للتاريخ الطبيعي، Daderot (CC0)؛ صورتان منفصلتان من كينيا: رجل من الماساي، Nagarjun (CC BY 2.0)؛ وامرأة من الماساي، Ondřej Havelka (CC BY 4.0)؛ الجامع الأزهر في القاهرة (باب المزينين)، efouché (CC BY 2.0)؛ شلالات فيكتوريا، Diego Delso (CC BY-SA 4.0)؛ جبل كليمنجارو، Muhammad Mahdi Karim (GFDL 1.2).</p>;
 }
 export function Watermark() {
     return <div className="fauna-wm" aria-hidden="true">
@@ -88,7 +88,7 @@ const plates = [
     { src: pairImg, alt: 'صورتان منفصلتان: رجل من الماساي وامرأة من الماساي في كينيا بملابس تقليدية', cap: 'صورتان: رجل من الماساي وامرأة من الماساي', kind: 'pair' },
     { src: knifeImg, alt: 'سكين رمي حديدي لشعب الأزندي في متحف هونولولو للفنون', cap: 'سكين رمي أزندي', kind: 'cut' },
     { src: gandaImg, alt: 'درع غاندا من القصب والجلد في المتحف البريطاني', cap: 'درع غاندا، أوغندا', kind: 'cut' },
-    { src: djenneImg, alt: 'المسجد الكبير في جينيه بمالي، أكبر مبنى طيني في العالم', cap: 'مسجد جينيه الكبير، مالي', kind: 'photo' },
+    { src: alAzharImg, alt: 'الجامع الأزهر في القاهرة من جهة باب المزينين بمئذنتيه وقبابه', cap: 'الجامع الأزهر، القاهرة', kind: 'photo' },
     { src: victoriaFallsImg, alt: 'شلالات فيكتوريا على نهر الزمبيزي بين زامبيا وزيمبابوي من الجو', cap: 'شلالات فيكتوريا، زامبيا/زيمبابوي', kind: 'photo' },
     { src: kilimanjaroImg, alt: 'قمة جبل كليمنجارو المكللة بالثلوج في تنزانيا من الجو', cap: 'جبل كليمنجارو، تنزانيا', kind: 'photo' },
 ];
@@ -132,7 +132,7 @@ export function BigFiveStrip() {
 
 export function IdentityStrip() {
     return <section className="identity-strip" aria-label="صور الهوية الأفريقية">
-        <p className="identity-label">الهوية البصرية: الأهرامات وأبو سمبل وقناع توت عنخ آمون ومعبد حتشبسوت، ثم قناع ودرع وسلاح، وصورتان منفصلتان لرجل وامرأة من الماساي، ومسجد جينيه الكبير وشلالات فيكتوريا وجبل كليمنجارو. صور حقيقية موثقة</p>
+        <p className="identity-label">الهوية البصرية: الأهرامات وأبو سمبل وقناع توت عنخ آمون ومعبد حتشبسوت، ثم قناع ودرع وسلاح، وصورتان منفصلتان لرجل وامرأة من الماساي، والجامع الأزهر وشلالات فيكتوريا وجبل كليمنجارو. صور حقيقية موثقة</p>
         <div className="identity-scroll">
             {plates.map(p => <figure className={'plate-' + p.kind} key={p.cap}>
                 <div className="plate"><img src={p.src} alt={p.alt} loading="lazy" /></div>
