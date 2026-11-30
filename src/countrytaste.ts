@@ -8,6 +8,8 @@
 // تُخطى الدول التي لا صفحة مطبخ مستقلة لها (مثل جمهورية الكونغو؛ يحوّل العنوان إلى صفحة الكونغو الديمقراطية).
 // دفعة 30 نوفمبر 2026 الرابعة: ليسوتو وساو تومي وبرينسيبي وليبيريا ومالاوي وسيراليون
 // (راجعت اليونسكو مباشرة: الروسا في ساو تومي وبرينسيبي مسجلة سنة 2026؛ ليبيريا بلا مواقع مسجلة حتى هذه المراجعة).
+// دفعة 30 نوفمبر 2026 الخامسة: غينيا الاستوائية وجنوب السودان (52/54).
+// تبقى خارج التغطية: إسواتيني وجمهورية الكونغو، لعدم وجود صفحة مطبخ مستقلة لهما في ويكيبيديا الإنجليزية عند المراجعة.
 // الدول التي لا تظهر هنا لم تُغطَّ بعد؛ لا يعني غيابها غياب الأطباق أو المعالم.
 export type NamedRef = { label: string; href: string };
 export type TasteEntry = {
@@ -1003,5 +1005,31 @@ export const countryTaste: Record<string, TasteEntry> = {
             { label: 'Wikipedia: List of World Heritage Sites in Sierra Leone', href: W + 'List_of_World_Heritage_Sites_in_Sierra_Leone' },
             { label: 'UNESCO: صفحة الدولة لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/sl' },
         ],
+    },
+    GNQ: {
+        dishes: [
+            { ar: 'شوربة السمك بالفول السوداني', en: 'Sopa de pescado con cacahuete', note: 'شوربة فول سوداني مع السمك والبصل والطماطم' },
+            { ar: 'البامبوتشا', en: 'Bambucha', note: 'يخنة أوراق الكسافا الطرية المهروسة مع التوابل وعصارة نوى النخيل، تقدم عادة مع موز الجنة أو الكسافا المسلوقة أو المقلية' },
+            { ar: 'الدجاج بصلصة الفول السوداني', en: 'Chicken in peanut sauce', note: 'من الأطباق المذكورة في الصفحة' },
+            { ar: 'شوربة الفلفل بموز الجنة', en: 'Plantain peppersoup', note: 'شوربة سمك حارة' },
+            { ar: 'الأكوادو', en: 'Akwadu', note: 'حلوى الموز المخبوز بجوز الهند' },
+        ],
+        landmarks: [],
+        dishSources: [{ label: 'Wikipedia: Cuisine of Equatorial Guinea', href: W + 'Cuisine_of_Equatorial_Guinea' }],
+        landmarkSources: [],
+    },
+    SSD: {
+        dishes: [
+            { ar: 'الكسرة', en: 'Kisra', note: 'رقائق الذرة الرفيعة، الطبق الوطني بحسب الصفحة' },
+            { ar: 'العصيدة', en: 'Aseeda', note: 'عصيدة الذرة الرفيعة' },
+            { ar: 'الكجيك', en: 'Kajaik', note: 'يخنة السمك' },
+            { ar: 'القراصة', en: 'Gurassa', note: 'رقائق مخمّرة' },
+            { ar: 'الفول السوداني الحلو', en: 'Ful sudani', note: 'حلوى الفول السوداني' },
+        ],
+        landmarks: [
+            { ar: 'مشهد هجرة بوما-بادينغيلو', year: 2026 },
+        ],
+        dishSources: [{ label: 'Wikipedia: South Sudanese cuisine', href: W + 'South_Sudanese_cuisine' }],
+        landmarkSources: [{ label: 'UNESCO: Boma–Badingilo Migratory Landscape', href: 'https://whc.unesco.org/en/list/1808/' }],
     },
 };
