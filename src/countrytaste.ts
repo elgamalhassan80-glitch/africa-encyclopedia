@@ -689,7 +689,7 @@ export const countryTaste: Record<string, TasteEntry> = {
         dishSources: [
             { label: 'Wikipedia: Somali cuisine', href: W + 'Somali_cuisine' },
         ],
-        landmarkSources: [],
+        landmarkSources: [{ label: 'UNESCO: صفحة الصومال لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/so' }],
     },
     ERI: {
         dishes: [
@@ -873,7 +873,7 @@ export const countryTaste: Record<string, TasteEntry> = {
         ],
         landmarks: [],
         dishSources: [{ label: 'Wikipedia: Burundian cuisine', href: W + 'Burundian_cuisine' }],
-        landmarkSources: [],
+        landmarkSources: [{ label: 'UNESCO: صفحة بوروندي لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/bi' }],
     },
     CAF: {
         dishes: [
@@ -915,7 +915,7 @@ export const countryTaste: Record<string, TasteEntry> = {
         ],
         landmarks: [],
         dishSources: [{ label: 'Wikipedia: Djiboutian cuisine', href: W + 'Djiboutian_cuisine' }],
-        landmarkSources: [],
+        landmarkSources: [{ label: 'UNESCO: صفحة جيبوتي لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/dj' }],
     },
     GNB: {
         dishes: [
@@ -968,7 +968,7 @@ export const countryTaste: Record<string, TasteEntry> = {
         ],
         landmarks: [],
         dishSources: [{ label: 'Wikipedia: Liberian cuisine', href: W + 'Liberian_cuisine' }],
-        landmarkSources: [],
+        landmarkSources: [{ label: 'UNESCO: صفحة ليبيريا لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/lr' }],
     },
     MWI: {
         dishes: [
@@ -1016,7 +1016,7 @@ export const countryTaste: Record<string, TasteEntry> = {
         ],
         landmarks: [],
         dishSources: [{ label: 'Wikipedia: Cuisine of Equatorial Guinea', href: W + 'Cuisine_of_Equatorial_Guinea' }],
-        landmarkSources: [],
+        landmarkSources: [{ label: 'UNESCO: صفحة غينيا الاستوائية لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/gq' }],
     },
     SSD: {
         dishes: [

@@ -1045,6 +1045,11 @@ function TasteBlock({ iso }: { iso: string }) {
         <ul className="atlas-prof-list">{t.landmarks.map((l, i) => <li key={i}>{l.ar} ({l.year})</li>)}</ul>
         <SrcLine pre="مصادر المعالم:" items={t.landmarkSources} />
         </>}
+        {t.landmarks.length === 0 && t.landmarkSources.length > 0 && <>
+        <h4 className="atlas-prof-h">معالم مسجلة في التراث العالمي</h4>
+        <p className="atlas-pol">لا مواقع مسجلة لهذه الدولة في قائمة التراث العالمي حتى مراجعتنا لصفحتها لدى مركز التراث العالمي في 30 نوفمبر 2026؛ وقد يكون لها مواقع على القائمة المؤقتة ترشحها لاحقًا.</p>
+        <SrcLine pre="مصادر المعالم:" items={t.landmarkSources} />
+        </>}
     </div>;
 }
 
