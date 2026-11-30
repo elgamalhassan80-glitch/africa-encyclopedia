@@ -932,6 +932,22 @@ self.addEventListener('fetch', (event) => {
       if (meta.active) {
         const cache = await caches.open(PREFIX + meta.active);
         const hit = (await cache.match(INDEX_URL)) || (await cache.match(req));
+        if (hit && online()) {
+          /* online: ask the network first (short bound) so a launch with internet always shows the live build;
+             the saved copy is only used when offline or the network is too slow */
+          try {
+            const fresh = await fetchBounded(INDEX_URL, { cache: 'reload' }, 3500);
+            if (fresh && fresh.ok) {
+              const html = await fresh.clone().text();
+              if (versionKey(html) !== meta.active) {
+                event.waitUntil((async () => {
+                  try { const r = await checkForUpdate(); if (r && r.updated) await notify({ type: 'AFRICA_UPDATED', at: r.updatedAt, first: r.first }); } catch (e) {}
+                })());
+              }
+              return fresh;
+            }
+          } catch (e) {}
+        }
         if (hit) {
           /* self-heal: every navigation re-checks for a newer build in the background, so a page
              too old to ask for updates still reaches the latest build after one reload */
