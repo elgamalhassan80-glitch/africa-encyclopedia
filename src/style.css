@@ -373,6 +373,7 @@ h1, h2, h3 { scroll-margin-top: 64px; }
     border: 1px solid var(--ds-hairline); border-radius: 14px;
     box-shadow: 0 10px 30px rgba(0,0,0,.5);
     max-height: calc(100dvh - 240px); overflow-y: auto;
+    overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
     padding: 6px 0;
 }
 .sm-title { padding: 10px 16px 8px; font-weight: 700; font-size: .95em; border-bottom: 1px solid var(--ds-hairline); }

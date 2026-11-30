@@ -186,6 +186,26 @@ export function SettingsDock() {
 
     const toggle = () => setOpen(o => { const n = !o; if (n) { setView('root'); setEditing(false); setConfirmDelete(false); } return n; });
 
+    /* while the menu is open the page behind it must not scroll: lock the body,
+       the panel scrolls its own content, and the page scroll position is restored on close */
+    useEffect(() => {
+        if (!open) return;
+        const y = window.scrollY;
+        const b = document.body;
+        const prev = { position: b.style.position, top: b.style.top, width: b.style.width, overflow: b.style.overflow };
+        b.style.position = 'fixed';
+        b.style.top = `-${y}px`;
+        b.style.width = '100%';
+        b.style.overflow = 'hidden';
+        return () => {
+            b.style.position = prev.position;
+            b.style.top = prev.top;
+            b.style.width = prev.width;
+            b.style.overflow = prev.overflow;
+            window.scrollTo(0, y);
+        };
+    }, [open]);
+
     const profileValue = () => {
         if (!profile) return 'غير مسجّل';
         return loggedOut ? 'مسجّل خروج' : displayName(profile);
