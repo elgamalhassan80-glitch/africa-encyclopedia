@@ -34,7 +34,7 @@ function readProfile(): Profile | null {
         const raw = localStorage.getItem(P_KEY);
         if (!raw) return null;
         const p = JSON.parse(raw) as Profile;
-        return p && typeof p.name === 'string' && p.name.trim() ? p : null;
+        return p && typeof p.name === 'string' ? p : null;
     } catch {
         return null;
     }
@@ -149,7 +149,6 @@ export function SettingsDock() {
 
     const saveProfile = () => {
         const p: Profile = { ...draft, name: draft.name.trim(), country: draft.country.trim(), age: draft.age.trim(), phone: draft.phone.trim() };
-        if (!p.name) return;
         persistProfile(p);
         setOut(false);
         setEditing(false);
@@ -213,7 +212,7 @@ export function SettingsDock() {
                 <button type="button" className="sm-back" onClick={() => setView('root')}>‹ الملف الشخصي</button>
                 <div className="sm-profile">
                     <div className="sm-avatar">{profile.photo ? <img src={profile.photo} alt="" /> : '👤'}</div>
-                    <div className="sm-profile-name">{profile.name}</div>
+                    <div className="sm-profile-name">{profile.name || 'بدون اسم'}</div>
                     <div className="sm-profile-meta">{[profile.country, profile.age && `${profile.age} سنة`, sexLabel(profile.sex)].filter(Boolean).join(' · ') || '—'}</div>
                 </div>
                 {loggedOut
@@ -232,6 +231,7 @@ export function SettingsDock() {
                     <div className="sm-photo-row">
                         <div className="sm-avatar">{draft.photo ? <img src={draft.photo} alt="" /> : '👤'}</div>
                         <button type="button" className="sm-photo-btn" onClick={() => photoInput.current?.click()}>{draft.photo ? 'تغيير الصورة' : 'إضافة صورة (اختياري)'}</button>
+                        {draft.photo && <button type="button" className="sm-photo-btn" onClick={() => setDraft(d => ({ ...d, photo: null }))}>إزالة الصورة</button>}
                         <input ref={photoInput} type="file" accept="image/*" hidden onChange={e => { onPhoto(e.target.files?.[0]); e.target.value = ''; }} />
                     </div>
                     {photoErr && <p className="sm-note">تعذّرت قراءة الصورة، جرّب صورة أخرى.</p>}
@@ -253,7 +253,7 @@ export function SettingsDock() {
                     </div>
                     {field('phone', 'رقم الهاتف', 'tel')}
                     <p className="sm-note">الملف يُحفظ على جهازك ومتصفحك فقط، ولا تُرفع بياناتك أو صورتك لأي مكان.</p>
-                    <button type="button" className="sm-save" disabled={!draft.name.trim()} onClick={saveProfile}>حفظ</button>
+                    <button type="button" className="sm-save" onClick={saveProfile}>حفظ</button>
                 </div>
             </>}
         </div>}
