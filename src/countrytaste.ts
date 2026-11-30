@@ -1,4 +1,4 @@
-// أطباق ومعالم لكل دولة — دفعة شمال أفريقيا (شمال أفريقيا + السنغال ونيجيريا وغانا وكوت ديفوار ومالي وبوركينا فاسو وبنين وتوغو وغامبيا والرأس الأخضر وموريتانيا وإثيوبيا وكينيا وتنزانيا وأوغندا ورواندا، 30 نوفمبر 2026).
+// أطباق ومعالم لكل دولة — دفعة شمال أفريقيا (شمال أفريقيا + السنغال ونيجيريا وغانا وكوت ديفوار ومالي وبوركينا فاسو وبنين وتوغو وغامبيا والرأس الأخضر وموريتانيا وإثيوبيا وكينيا وتنزانيا وأوغندا ورواندا والكونغو الديمقراطية والغابون وتشاد، 30 نوفمبر 2026).
 // الأطباق من صفحات المطبخ الوطني في ويكيبيديا الإنجليزية (رابط المصدر مع كل بطاقة).
 // المعالم هي مواقع التراث العالمي المسجلة للدولة، بالاسم وسنة التسجيل، من صفحات
 // «List of World Heritage Sites in <country>» ومقابلها على whc.unesco.org.
@@ -499,6 +499,69 @@ export const countryTaste: Record<string, TasteEntry> = {
         landmarkSources: [
             { label: 'Wikipedia: List of World Heritage Sites in Rwanda', href: W + 'List_of_World_Heritage_Sites_in_Rwanda' },
             { label: 'UNESCO: صفحة الدولة لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/rw' },
+        ],
+    },
+    COD: {
+        dishes: [
+            { ar: 'الفوفو', en: 'Fufu', note: 'عجين لزج من دقيق الكسافا، غذاء أساسي يقابل الأرز أو البطاطس في بلدان أخرى' },
+            { ar: 'الكوانغا (شيكوانغ)', en: 'Chikwangue / kwanga', note: 'كسافا مطهوة تُحفظ في أوراق الموز' },
+            { ar: 'سومبي أو بوندو', en: 'Sombe / pondu', note: 'حساء من أوراق الكسافا المسلوقة والمدقوقة والمطهوة' },
+            { ar: 'لوسو نا مادِسو', en: 'Loso na madesu', note: 'أرز وفاصولياء' },
+            { ar: 'مواميا', en: 'Moamba', note: 'صلصة أو طبق بصلصة تصنع عادةً من زبدة الفول السوداني' },
+        ],
+        landmarks: [
+            { ar: 'منتزه فيرونغا الوطني', year: 1979 },
+            { ar: 'منتزه غارامبا الوطني', year: 1980 },
+            { ar: 'منتزه كاهوزي-بييغا الوطني', year: 1980 },
+            { ar: 'منتزه سالونغا الوطني', year: 1984 },
+            { ar: 'محمية الأوكابي للحياة البرية', year: 1997 },
+        ],
+        dishSources: [
+            { label: 'Wikipedia: Congolese cuisine', href: W + 'Congolese_cuisine' },
+        ],
+        landmarkSources: [
+            { label: 'Wikipedia: List of World Heritage Sites in the Democratic Republic of the Congo', href: W + 'List_of_World_Heritage_Sites_in_the_Democratic_Republic_of_the_Congo' },
+            { label: 'UNESCO: صفحة الدولة لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/cd' },
+        ],
+    },
+    GAB: {
+        dishes: [
+            { ar: 'الأتانغا (زبدة الأدغال)', en: 'Atanga', note: 'ثمرة صلبة تُسلق وتُستعمل غالبًا دهنًا على الخبز' },
+            { ar: 'نيمبوي', en: 'Nyembwe', note: 'دجاج بثمر النخيل' },
+            { ar: 'الفوفو', en: 'Fufu', note: 'طبق من الكسافا المدقوقة' },
+            { ar: 'البيينييه', en: 'Beignets', note: 'معجنات مقلية شائعة جدًا' },
+            { ar: 'البروشيت', en: 'Brochettes', note: 'لحم مشوي على أسياخ' },
+        ],
+        landmarks: [
+            { ar: 'النظام البيئي والمنظر الثقافي الأثري في لوبي-أوكاندا', year: 2007 },
+            { ar: 'منتزه إيفيندو الوطني', year: 2021 },
+        ],
+        dishSources: [
+            { label: 'Wikipedia: Gabonese cuisine', href: W + 'Gabonese_cuisine' },
+        ],
+        landmarkSources: [
+            { label: 'Wikipedia: List of World Heritage Sites in Gabon', href: W + 'List_of_World_Heritage_Sites_in_Gabon' },
+            { label: 'UNESCO: صفحة الدولة لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/ga' },
+        ],
+    },
+    TCD: {
+        dishes: [
+            { ar: 'الدرابة', en: 'Daraba', note: 'طبق تقليدي من البامية والطماطم والبطاطا الحلوة والخضار الورقية وزبدة الفول السوداني' },
+            { ar: 'العيش', en: 'Esh', note: 'دقيق دخن مسلوق يقدم مع صلصة الملاح، شائع عند العرب في الشمال' },
+            { ar: 'الكيسّر', en: 'Kisser', note: 'كريب من العجين المخمّر' },
+            { ar: 'الجاريه دو بوف', en: 'Jarret de boeuf', note: 'يخنة لحم بقر مع الخضار' },
+            { ar: 'البوييّ', en: 'La bouillie', note: 'عصيدة فطور ساخنة من الأرز أو القمح مع الحليب وزبدة الفول السوداني والدقيق' },
+        ],
+        landmarks: [
+            { ar: 'بحيرات أونيانغا', year: 2012 },
+            { ar: 'كتلة إننيدي: منظر طبيعي وثقافي', year: 2016 },
+        ],
+        dishSources: [
+            { label: 'Wikipedia: Chadian cuisine', href: W + 'Chadian_cuisine' },
+        ],
+        landmarkSources: [
+            { label: 'Wikipedia: List of World Heritage Sites in Chad', href: W + 'List_of_World_Heritage_Sites_in_Chad' },
+            { label: 'UNESCO: صفحة الدولة لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/td' },
         ],
     },
 };
