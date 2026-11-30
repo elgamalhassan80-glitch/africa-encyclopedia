@@ -27,7 +27,7 @@ function EntryCard({ e }: { e: AtlasLibraryEntry }) {
                 <ul className="fauna-sp">{items.map(i => <li key={i.id}>
                     <strong>{ITEM_KIND_LABEL[i.kind]}: </strong>{i.title}.
                     {i.creator ? ' ' + i.creator + '، ' : ' '}{i.date}{i.lang ? '، ' + i.lang : ''}.
-                    {i.rights ? ' ' + i.rights : ''}{i.note ? ' ' + i.note : ''}{' '}<em>الوصول: {ITEM_ACCESS_LABEL[i.access || 'unverified']}.</em>{' '}
+                    {i.rights ? ' ' + i.rights : ''}{i.note ? ' ' + i.note : ''}{' '}<em>الوصول: {ITEM_ACCESS_LABEL[i.access || 'unverified']}.</em>{i.accessChecked ? <>{' '}<span>(فُحص بتاريخ {i.accessChecked}: </span><TextLink href={i.accessUrl || i.url}>صفحة الفحص</TextLink><span>)</span></> : null}{' '}
                     <TextLink href={i.url}>صفحة المادة</TextLink>
                 </li>)}</ul>
             </>;
