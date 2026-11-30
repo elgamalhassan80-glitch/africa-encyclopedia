@@ -50,6 +50,56 @@ function siteLang(): string {
 }
 const hasTrack = (c: string) => filmLanguages.some(l => l.code === c);
 
+
+type OfflineState = { status: string; stored: number; pieces: number; size: number; need?: number; free?: number; quota?: number; usage?: number; error?: string };
+
+function mb(n: number) { return (n / 1e6).toFixed(n >= 1e8 ? 0 : 1); }
+
+function OfflineSave({ lang, hq }: { lang: string; hq: boolean }) {
+    const [st, setSt] = React.useState<OfflineState | null>(null);
+    const [busy, setBusy] = React.useState(false);
+    const ctl = () => (navigator.serviceWorker && navigator.serviceWorker.controller) || null;
+    React.useEffect(() => {
+        if (!('serviceWorker' in navigator)) return;
+        const on = (e: MessageEvent) => {
+            const d = e.data || {};
+            if (d.type === 'AFRICA_FILM_STATE_RESULT') {
+                setSt({ status: d.status, stored: d.stored || 0, pieces: d.pieces || 0, size: d.size || 0, quota: d.estimate && d.estimate.quota, usage: d.estimate && d.estimate.usage });
+            } else if (d.type === 'AFRICA_FILM_PROGRESS') {
+                setSt(s => ({ ...(s || { size: 0 }), status: d.status, stored: d.stored || 0, pieces: d.pieces || 0, size: d.size || (s ? s.size : 0), need: d.need, free: d.free } as OfflineState));
+            } else if (d.type === 'AFRICA_FILM_RESULT') {
+                const r = d.result || {};
+                if (r.status === 'saving') { const c = ctl(); if (c) c.postMessage({ type: 'AFRICA_FILM_SAVE' }); return; }
+                setBusy(false);
+                if (r.status === 'complete') {
+                    [ 'ar', lang ].forEach(l => { try { fetch(FILM.tracksBase + '/' + l + '.vtt').catch(() => {}); } catch (e) {} });
+                }
+                const c = ctl(); if (c) c.postMessage({ type: 'AFRICA_FILM_STATE' });
+            }
+        };
+        navigator.serviceWorker.addEventListener('message', on);
+        const c = ctl(); if (c) c.postMessage({ type: 'AFRICA_FILM_STATE' });
+        return () => navigator.serviceWorker.removeEventListener('message', on);
+    }, [lang]);
+    const save = () => { const c = ctl(); if (!c) return; setBusy(true); c.postMessage({ type: 'AFRICA_FILM_SAVE' }); };
+    const del = () => { const c = ctl(); if (c) c.postMessage({ type: 'AFRICA_FILM_DELETE' }); };
+    const supported = 'serviceWorker' in navigator && !!ctl();
+    let msg = '';
+    if (!supported) msg = 'الحفظ للعرض بدون إنترنت يعمل بعد فتح الموقع أو التطبيق مرة واحدة بالإنترنت ثم إعادة فتحه.';
+    else if (st && st.status === 'complete') msg = 'النسخة العادية محفوظة على هذا الجهاز (' + mb(st.size) + ' ميغابايت) وتعمل بدون إنترنت. الجودة العالية تحتاج إنترنت.';
+    else if (st && st.status === 'no-space') msg = 'المساحة المتاحة غير كافية: المطلوب نحو ' + mb(st.need || 0) + ' ميغابايت والمتاح نحو ' + mb(st.free || 0) + ' ميغابايت. فرّغ مساحة ثم أعد المحاولة.';
+    else if (st && (st.status === 'quota' || st.status === 'error')) msg = 'توقف الحفظ (' + (st.status === 'quota' ? 'حصة التخزين امتلأت' : 'خطأ في التنزيل') + '). المحفوظ حتى الآن ' + mb(st.stored * 1048576) + ' من ' + mb(st.size) + ' ميغابايت؛ أعد المحاولة.';
+    else if (busy || (st && (st.status === 'saving' || st.status === 'partial'))) msg = 'جارٍ الحفظ: ' + mb(Math.min((st ? st.stored : 0) * 1048576, st ? st.size : 0)) + ' من ' + mb(st ? st.size : 20005257) + ' ميغابايت. اترك الصفحة مفتوحة.';
+    else msg = 'يمكن حفظ النسخة العادية (نحو 20 ميغابايت) على هذا الجهاز لتعمل بدون إنترنت. المتصفح قد يمسح التخزين إذا قلّت المساحة، فالحفظ ليس مضمونًا للأبد.';
+    const complete = !!st && st.status === 'complete';
+    return <div className="film-offline notranslate" translate="no">
+        <p className="film-note">{msg}</p>
+        {hq && <p className="film-warn">أنت تشاهد الجودة العالية؛ النسخة المحفوظة هي العادية فقط.</p>}
+        {supported && !complete && <button type="button" className="film-save" disabled={busy} onClick={save}>حفظ للعرض بدون إنترنت</button>}
+        {supported && (complete || (st && st.stored > 0)) && <button type="button" className="film-save" onClick={del}>حذف النسخة المحفوظة</button>}
+    </div>;
+}
+
 export function FilmPlayer({ src = FILM.src, lowSrc = FILM.lowSrc, tracksBase = FILM.tracksBase, poster = FILM.poster, initial = 'ar' }: {
     src?: string; lowSrc?: string; tracksBase?: string; poster?: string; initial?: string;
 }) {
@@ -139,6 +189,7 @@ export function FilmPlayer({ src = FILM.src, lowSrc = FILM.lowSrc, tracksBase = 
                     <option value="hq">عالية (نحو 102 ميغابايت)</option>
                 </select>
             </label>
+            <OfflineSave lang={lang} hq={hq} />
             <p className="film-note">العربية هي لغة التعليق المسموع. الترجمات الأخرى ترجمة آلية غير مراجَعة بشريًا، وقد تحتوي أخطاء.</p>
             {!shown && <p className="film-warn">لم تُحمَّل ترجمة هذه اللغة بعد؛ شغّل الفيديو أو انتظر لحظة.</p>}
         </div>

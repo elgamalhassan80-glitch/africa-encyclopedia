@@ -647,7 +647,7 @@ self.addEventListener('activate', (event) => {
    ONE file at film/africa_1800_master.mp4 with real Range answers (seek works across part borders). */
 
 const FILM_CACHE = 'africa-film';
-const FILM_PATH = 'film/africa_1800_master.mp4';
+const FILM_PATH = 'film/africa-overview-v14-480p.mp4';
 const FILM_JSON = new URL('film/film.json', SCOPE).href;
 const FILM_STATE = new URL('__africa_film_state__', SCOPE).href;
 const FILM_PIECE = 1 << 20;
