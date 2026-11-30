@@ -3,6 +3,9 @@
 // المعالم هي مواقع التراث العالمي المسجلة للدولة، بالاسم وسنة التسجيل، من صفحات
 // «List of World Heritage Sites in <country>» ومقابلها على whc.unesco.org.
 // دفعة 30 نوفمبر 2026 الثانية: النيجر وناميبيا وزيمبابوي والكاميرون وغينيا.
+// دفعة 30 نوفمبر 2026 الثالثة: بوروندي وأفريقيا الوسطى وجزر القمر وجيبوتي وغينيا بيساو
+// (لا مواقع مسجلة لبوروندي وجزر القمر وجيبوتي وغينيا بيساو، فتظهر بطاقاتها بلا قسم معالم).
+// تُخطى الدول التي لا صفحة مطبخ مستقلة لها (مثل جمهورية الكونغو؛ يحوّل العنوان إلى صفحة الكونغو الديمقراطية).
 // الدول التي لا تظهر هنا لم تُغطَّ بعد؛ لا يعني غيابها غياب الأطباق أو المعالم.
 export type NamedRef = { label: string; href: string };
 export type TasteEntry = {
@@ -855,5 +858,71 @@ export const countryTaste: Record<string, TasteEntry> = {
             { label: 'Wikipedia: List of World Heritage Sites in Guinea', href: W + 'List_of_World_Heritage_Sites_in_Guinea' },
             { label: 'UNESCO: صفحة الدولة لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/gn' },
         ],
+    },
+    BDI: {
+        dishes: [
+            { ar: 'الأوغالي', en: 'Ugali', note: 'عصيدة من دقيق الذرة أو الكسافا' },
+            { ar: 'الإبيهاراجي', en: 'Ibiharage', note: 'فاصوليا مقلية؛ الفاصوليا عماد المطبخ البوروندي' },
+            { ar: 'الماهاراجوي', en: 'Maharagwe', note: 'حساء فاصوليا، والحساء شائع في المطبخ البوروندي' },
+            { ar: 'الفاصوليا مع الموز', en: 'Beans and bananas', note: 'طبق يجمع الفاصوليا والموز، والموز من أبرز فواكه البلاد' },
+            { ar: 'ماتورا وماهو', en: 'Matura and mahu', note: 'نوع من النقانق' },
+        ],
+        landmarks: [],
+        dishSources: [{ label: 'Wikipedia: Burundian cuisine', href: W + 'Burundian_cuisine' }],
+        landmarkSources: [],
+    },
+    CAF: {
+        dishes: [
+            { ar: 'الجوزو', en: 'Gozo', note: 'عجينة من دقيق الكسافا' },
+            { ar: 'كاندا تي نيما', en: 'Kanda ti nyma', note: 'كرات لحم بقر متبلة حارة' },
+            { ar: 'موامبا دي جالينيا', en: 'Muamba de galinha', note: 'دجاج مع البامية وزيت النخيل' },
+            { ar: 'الموامبا', en: 'Muamba', note: 'يخنة من ثمار نخيل الزيت المهروسة' },
+            { ar: 'الماكارا', en: 'Makara', note: 'خبز مقلي تبيعه الأكشاك على جانب الطريق مع المخبوزات واللحم المشوي' },
+        ],
+        landmarks: [
+            { ar: 'منتزه مانوفو-غاوندا سان فلوريس الوطني', year: 1988 },
+            { ar: 'سانغا الثلاثية (مشتركة مع الكاميرون وجمهورية الكونغو)', year: 2012 },
+        ],
+        dishSources: [{ label: 'Wikipedia: Central African cuisine', href: W + 'Central_African_cuisine' }],
+        landmarkSources: [
+            { label: 'Wikipedia: List of World Heritage Sites in the Central African Republic', href: W + 'List_of_World_Heritage_Sites_in_the_Central_African_Republic' },
+            { label: 'UNESCO: صفحة الدولة لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/cf' },
+        ],
+    },
+    COM: {
+        dishes: [
+            { ar: 'روتي يا هوما بامبا', en: 'Roti ya houma pampa', note: 'سمك القد المجفف المملح يُنقع ويُطهى ببطء في صلصة البصل والطماطم' },
+            { ar: 'المتسولولا', en: "M'tsolola", note: 'سمك متماسك اللحم كسمك أبو سيف يُطهى مع موز الجنة والسبانخ أو أوراق الكسافا في حليب جوز الهند' },
+            { ar: 'لانغوست à la vanille', en: 'Langouste à la vanille', note: 'كركند صغير في صلصة الفانيليا؛ طبق متأثر بفرنسا اشتهر خاصة في مايوت' },
+            { ar: 'المشاكيكي', en: 'Mshakiki', note: 'لحم بقر متبل مشوي على أسياخ، يشبه الميشكاكي في كينيا وتنزانيا' },
+            { ar: 'أكوهو سي فوانيو', en: 'Akoho sy voanio', note: 'دجاج مطهو في كريمة جوز الهند؛ أصله من مدغشقر بحسب الصفحة' },
+        ],
+        landmarks: [],
+        dishSources: [{ label: 'Wikipedia: Comorian cuisine', href: W + 'Comorian_cuisine' }],
+        landmarkSources: [],
+    },
+    DJI: {
+        dishes: [
+            { ar: 'الفح فح (الشوربة الجيبوتية)', en: 'Fah-fah (soupe djiboutienne)', note: 'شوربة لحم بقر مسلوق حارة' },
+            { ar: 'ييتاكلت وات', en: 'Yetakelt wet', note: 'يخنة خضار مشكلة حارة' },
+            { ar: 'اللحوح', en: 'Lahoh', note: 'خبز إفطار يشبه الرقاق، أصغر وأرق من الإنجيرا الإثيوبية، يؤكل مع العسل والسمن والشاي' },
+            { ar: 'السمك اليمني المشوي', en: 'Grilled Yemeni fish', note: 'سمك يُفتح نصفين ويُطهى غالبًا في أفران على طريقة التندوري' },
+            { ar: 'الحلوى (شالوو)', en: 'Xalwo (halva)', note: 'حلوى المناسبات كالأعياد والأعراس، من السكر ونشا الذرة والهيل وجوزة الطيب والسمن' },
+        ],
+        landmarks: [],
+        dishSources: [{ label: 'Wikipedia: Djiboutian cuisine', href: W + 'Djiboutian_cuisine' }],
+        landmarkSources: [],
+    },
+    GNB: {
+        dishes: [
+            { ar: 'كالدو دي مانكارا', en: 'Caldo de mancarra', note: 'يخنة فول سوداني تقليدية تُعد غالبًا بالدجاج وتقدم مع الأرز' },
+            { ar: 'أرز مع لحم الماعز', en: 'Arroz de cabra', note: 'طبق أرز يُعد بلحم الماعز' },
+            { ar: 'كافرييلا دي فرانجو', en: 'Cafriela de frango', note: 'دجاج مشوي أو مطهو متبل بالليمون والثوم والتوابل' },
+            { ar: 'الجامبو', en: 'Djambo', note: 'يخنة أوراق البطاطا الحلوة مع الفول السوداني ولحم البقر أو الدجاج' },
+            { ar: 'السيغا', en: 'Sigá', note: 'يخنة بزيت النخيل والبامية مع لحم أو سمك، تقدم عادة مع الأرز الأبيض' },
+        ],
+        landmarks: [],
+        dishSources: [{ label: 'Wikipedia: Bissau-Guinean cuisine', href: W + 'Bissau-Guinean_cuisine' }],
+        landmarkSources: [],
     },
 };
