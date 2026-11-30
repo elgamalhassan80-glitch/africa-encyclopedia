@@ -49,19 +49,51 @@ export function FilmPlayer({ src = FILM.src, tracksBase = FILM.tracksBase, poste
     const [shown, setShown] = React.useState(false);
     const video = React.useRef<HTMLVideoElement>(null);
 
+    const [cue, setCue] = React.useState('');
+    const [fs, setFs] = React.useState(false);
+
+    // Fullscreen: the browser's own captions are used (the strip below the video is not visible there).
+    React.useEffect(() => {
+        const v = video.current;
+        if (!v) return;
+        const on = () => setFs(!!(document.fullscreenElement || (document as any).webkitFullscreenElement));
+        const begin = () => setFs(true), end = () => setFs(false);
+        document.addEventListener('fullscreenchange', on);
+        document.addEventListener('webkitfullscreenchange', on);
+        v.addEventListener('webkitbeginfullscreen', begin);
+        v.addEventListener('webkitendfullscreen', end);
+        return () => {
+            document.removeEventListener('fullscreenchange', on);
+            document.removeEventListener('webkitfullscreenchange', on);
+            v.removeEventListener('webkitbeginfullscreen', begin);
+            v.removeEventListener('webkitendfullscreen', end);
+        };
+    }, []);
+
     React.useEffect(() => {
         const v = video.current;
         if (!v) return;
         const tracks = Array.from(v.textTracks);
-        tracks.forEach(t => { t.mode = t.language === lang ? 'showing' : 'disabled'; });
+        // 'hidden' still loads cues and fires cuechange, but the browser paints nothing:
+        // the text is shown in the strip under the video, clear of controls and burned-in titles.
+        tracks.forEach(t => { t.mode = t.language === lang ? (fs ? 'showing' : 'hidden') : 'disabled'; });
         const cur = tracks.find(t => t.language === lang);
+        const read = () => {
+            const cs = cur && cur.activeCues ? Array.from(cur.activeCues as any as ArrayLike<VTTCue>) : [];
+            setCue(cs.map(c => c.text.replace(/<[^>]+>/g, '')).join('\n'));
+        };
         const update = () => setShown(!!(cur && cur.cues && cur.cues.length > 0));
-        update();
-        if (cur) cur.addEventListener('load', update);
+        update(); read();
+        if (cur) { cur.addEventListener('load', update); cur.addEventListener('cuechange', read); }
+        v.addEventListener('seeked', read);
         const iv = window.setInterval(update, 400);
         const stop = window.setTimeout(() => window.clearInterval(iv), 8000);
-        return () => { if (cur) cur.removeEventListener('load', update); window.clearInterval(iv); window.clearTimeout(stop); };
-    }, [lang]);
+        return () => {
+            if (cur) { cur.removeEventListener('load', update); cur.removeEventListener('cuechange', read); }
+            v.removeEventListener('seeked', read);
+            window.clearInterval(iv); window.clearTimeout(stop);
+        };
+    }, [lang, fs]);
 
     return <div className="film-player" dir={RTL.has(lang) ? 'rtl' : 'ltr'}>
         <video ref={video} className="film-video" controls preload="metadata" poster={poster || undefined} crossOrigin="anonymous">
@@ -69,6 +101,7 @@ export function FilmPlayer({ src = FILM.src, tracksBase = FILM.tracksBase, poste
             {filmLanguages.map(l => <track key={l.code} kind="subtitles" srcLang={l.code} label={l.label}
                 src={`${tracksBase}/${l.code}.vtt`} default={l.code === initial} />)}
         </video>
+        <div className="film-strip" aria-live="off" lang={lang}>{cue}</div>
         <div className="film-bar">
             <label className="film-lang">
                 <span>الترجمة</span>
