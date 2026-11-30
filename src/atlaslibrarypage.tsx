@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { Group, Heading, Paragraph, Caption, Callout, Facts, TextLink } from './kit';
-import { atlasLibraryEntries, atlasLibraryItems, atlasLibraryIntro, atlasLibraryNote, GROUP_LABEL, ACCESS_LABEL, ITEM_KIND_LABEL, LibGroup, AtlasLibraryEntry } from './atlaslibrary';
+import { atlasLibraryEntries, atlasLibraryItems, atlasLibraryIntro, atlasLibraryNote, GROUP_LABEL, ACCESS_LABEL, ITEM_KIND_LABEL, ITEM_ACCESS_LABEL, LibGroup, AtlasLibraryEntry } from './atlaslibrary';
 
 const ORDER: LibGroup[] = ['maps', 'archives', 'books', 'general'];
 
@@ -27,7 +27,7 @@ function EntryCard({ e }: { e: AtlasLibraryEntry }) {
                 <ul className="fauna-sp">{items.map(i => <li key={i.id}>
                     <strong>{ITEM_KIND_LABEL[i.kind]}: </strong>{i.title}.
                     {i.creator ? ' ' + i.creator + '، ' : ' '}{i.date}{i.lang ? '، ' + i.lang : ''}.
-                    {i.rights ? ' ' + i.rights : ''}{i.note ? ' ' + i.note : ''}{' '}
+                    {i.rights ? ' ' + i.rights : ''}{i.note ? ' ' + i.note : ''}{' '}<em>الوصول: {ITEM_ACCESS_LABEL[i.access || 'unverified']}.</em>{' '}
                     <TextLink href={i.url}>صفحة المادة</TextLink>
                 </li>)}</ul>
             </>;

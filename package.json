@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "prebuild": "node scripts/check-photos.mjs",
+    "prebuild": "node scripts/check-photos.mjs && node scripts/check-film.mjs",
     "check:cards": "node scripts/check-photos.mjs"
   },
   "dependencies": {

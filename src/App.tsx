@@ -22,6 +22,7 @@ import { FuturePage } from './futurepage';
 import { ethnicGroups, ethnicNote } from './ethnic';
 import { peopleIntro, peopleRefs, peoples, civs, relIntro, rels, Entry } from './culture';
 import { BigFiveStrip, BgCredit, Hero, HeroStrip, IdentityStrip, Watermark } from './motifs';
+import { FILM, FilmPlayer } from './filmplayer';
 import { SettingsDock } from './settings';
 import { rivers, lakes, seas, waterfalls, habIntro, habitats } from './nature';
 import { whRows, whIntro, whSrc, whListSrc } from './worldheritage';
@@ -150,7 +151,9 @@ function Overview() {
     return <>
         <BigFiveStrip />
         {!child && <Group label="فيديو" heading="ملخص فيديو للموسوعة">
-            <Callout title="الفيلم تحت المراجعة" tone="warning">يجري حاليًا تعديل الفيلم: تُزال منه المواد التي لا تناسب شروط حقوقها الهدف من المشروع، ويعود للنشر بعد اكتمال المراجعة واعتماده من صاحب الموسوعة.</Callout>
+            {FILM.src
+                ? <FilmPlayer />
+                : <Callout title="الفيلم تحت المراجعة" tone="warning">يجري حاليًا تعديل الفيلم: تُزال منه المواد التي لا تناسب شروط حقوقها الهدف من المشروع، ويعود للنشر بعد اكتمال المراجعة واعتماده من صاحب الموسوعة.</Callout>}
         </Group>}
         <Callout title="ما المقصود بالشمول هنا" tone="warning">قائمة فيها كل نوع حرفيًا غير ممكنة: الحشرات وحدها عشرات الآلاف من الأنواع، ويُكتشف منها الجديد كل سنة. هذا التصنيف يغطي كل المجموعات الكبرى دون استثناء، ويذكر لكل رتبة فصائلها وأشهر أنواعها. الأرقام تقديرات تقريبية وتختلف حسب المصدر وحسب هل تحسب مدغشقر.</Callout>
         <Group label="الحجم التقريبي" heading="كم نوع في أفريقيا">
@@ -1003,10 +1006,32 @@ function BackToTop() {
         window.addEventListener('scroll', onScroll, { passive: true });
         return () => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(raf); };
     }, []);
-    return <button type="button" className={'to-top' + (show ? ' show' : '')} aria-label="العودة إلى أعلى الصفحة" title="العودة إلى أعلى الصفحة"
-        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 4l-7 8h4v8h6v-8h4z" fill="currentColor"/></svg>
-    </button>;
+    const [showDown, setShowDown] = React.useState(false);
+    React.useEffect(() => {
+        let raf = 0;
+        const onScroll = () => {
+            cancelAnimationFrame(raf);
+            raf = requestAnimationFrame(() => {
+                const de = document.documentElement;
+                setShowDown(de.scrollHeight - window.innerHeight - window.scrollY > 400);
+            });
+        };
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+        const t = window.setTimeout(onScroll, 600);
+        return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); cancelAnimationFrame(raf); window.clearTimeout(t); };
+    }, []);
+    return <>
+        <button type="button" className={'to-top' + (show ? ' show' : '')} aria-label="العودة إلى أعلى الصفحة" title="العودة إلى أعلى الصفحة"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 4l-7 8h4v8h6v-8h4z" fill="currentColor"/></svg>
+        </button>
+        <button type="button" className={'to-bottom' + (showDown ? ' show' : '')} aria-label="النزول إلى آخر الصفحة" title="النزول إلى آخر الصفحة"
+            onClick={() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' })}>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 20l7-8h-4V4H9v8H5z" fill="currentColor"/></svg>
+        </button>
+    </>;
 }
 
 // Every section link opens its section from the top, like its own page,

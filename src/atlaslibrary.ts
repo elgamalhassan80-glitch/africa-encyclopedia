@@ -47,7 +47,7 @@ export const ACCESS_LABEL: Record<LibAccess, string> = {
     mixed: 'مختلط: جزء مجاني وجزء مقيد',
 };
 
-export const atlasLibraryIntro = 'قسم جامع للخرائط والأرشيفات والكتب المتخصصة في أفريقيا. كل مصدر مذكور هنا فُتح ورُوجِع قبل إدراجه، مع بيان المؤسسة والفترة واللغة ونوع الوصول. المواد المتاحة قانونًا للتحميل لها رابط مباشر، والمواد المحمية لها صفحة الاطلاع أو الفهرس بدل إعادة النشر.';
+export const atlasLibraryIntro = 'قسم جامع للخرائط والأرشيفات والكتب المتخصصة في أفريقيا. كل مصدر مذكور هنا فُتح ورُوجِع قبل إدراجه، مع بيان المؤسسة والفترة واللغة ونوع الوصول. بعض المصادر يمكن قراءتها مجانًا على الإنترنت، وبعضها فهرس فقط أو مقيّد أو يحتاج طلب اطلاع أو تسجيلًا، ولا يعني ترخيص إعادة الاستخدام أن المادة مفتوحة للقراءة. نتحقق الآن من إمكانية القراءة المجانية لكل مادة على حدة، وما لم يُكتب عليه «تم التحقق» فإمكانية قراءته مجانًا لم تُتحقق بعد، وصفحة المادة هي المرجع.';
 
 export const atlasLibraryNote = '32 مصدرًا موثقًا و116 مادة محددة (خريطة أو كتابًا أو وثيقة برابطها المباشر)، على دفعات حسب الدولة والموضوع والفترة. أي مصدر أو مادة لم يُتحقق من رابطها لا تُدرج.';
 
@@ -56,7 +56,17 @@ export type LibItemKind = 'map' | 'book' | 'document' | 'photo' | 'journal' | 'm
 export const ITEM_KIND_LABEL: Record<LibItemKind, string> = {
     map: 'خريطة', book: 'كتاب', document: 'وثيقة', photo: 'صورة', journal: 'دورية', manuscripts: 'مخطوطات',
 };
+export type ItemAccess = 'free' | 'catalogue' | 'request' | 'signin' | 'unverified';
+export const ITEM_ACCESS_LABEL: Record<ItemAccess, string> = {
+    free: 'قراءة مجانية على الإنترنت (تم التحقق)',
+    catalogue: 'فهرس فقط، دون قراءة المادة',
+    request: 'بطلب اطلاع أو داخل مقر الأرشيف',
+    signin: 'يتطلب تسجيل دخول',
+    unverified: 'إمكانية القراءة المجانية لم يُتحقق منها بعد',
+};
+
 export type AtlasLibraryItem = {
+    access?: ItemAccess;
     id: string;
     collectionId: string;
     kind: LibItemKind;
