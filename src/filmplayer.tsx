@@ -135,8 +135,8 @@ export function FilmPlayer({ src = FILM.src, lowSrc = FILM.lowSrc, tracksBase = 
             <label className="film-lang">
                 <span>الجودة</span>
                 <select value={hq ? 'hq' : 'sd'} onChange={e => { const v = video.current; resume.current = v ? { t: v.currentTime, play: !v.paused } : null; setHq(e.target.value === 'hq'); }}>
-                    <option value="sd">عادية (نحو 15 ميغابايت)</option>
-                    <option value="hq">عالية (نحو 89 ميغابايت)</option>
+                    <option value="sd">عادية (نحو 20 ميغابايت)</option>
+                    <option value="hq">عالية (نحو 102 ميغابايت)</option>
                 </select>
             </label>
             <p className="film-note">العربية هي لغة التعليق المسموع. الترجمات الأخرى ترجمة آلية غير مراجَعة بشريًا، وقد تحتوي أخطاء.</p>
