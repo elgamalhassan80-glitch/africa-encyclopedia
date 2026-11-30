@@ -48,7 +48,7 @@ import pyramidsImg from './photos/all-gizah-pyramids.jpg';
 import abuSimbelImg from './photos/abu-simbel.jpg';
 import tutImg from './photos/tutanchamun-maske.jpg';
 import hatshepsutImg from './photos/egypt-hatshepsut-temple.jpg';
-import maskImg from './photos/mask_real.png';
+import maskImg from './photos/mask-kifwebe.jpg';
 import knifeImg from './photos/knife_real.png';
 import gandaImg from './photos/shield_ganda.png';
 import shieldImg from './photos/shield_maasai.jpg';
@@ -65,7 +65,7 @@ export function HeroStrip() {
     </div>;
 }
 export function BgCredit() {
-    return <p className="bg-credit">صورة الخلفية: مشهد سافانا من تصميم الموسوعة (صورة مولّدة، ليست صورة موقع حقيقي). صور الهوية من ويكيميديا كومنز برخص حرة: أهرامات الجيزة، Ricardo Liberato (CC BY-SA 2.0)؛ معبد أبو سمبل الكبير، Arian Zwegers (CC BY 2.0)؛ قناع توت عنخ آمون، MykReeve (CC BY-SA 3.0)؛ معبد حتشبسوت (الدير البحري) في الأقصر، Diego Delso (CC BY-SA 4.0)؛ قناع الماكوندي (موزمبيق)، المتحف البريطاني، Ji-Elle (CC BY-SA 4.0)؛ درع غاندا (أوغندا)، المتحف البريطاني، Ji-Elle (CC BY-SA 4.0)؛ سكين رمي أزندي، متحف هونولولو للفنون، Hiart (CC0)؛ درع ماساي، المتحف الأمريكي للتاريخ الطبيعي، Daderot (CC0)؛ صورتان منفصلتان من كينيا: رجل من الماساي، Nagarjun (CC BY 2.0)؛ وامرأة من الماساي، Ondřej Havelka (CC BY 4.0).</p>;
+    return <p className="bg-credit">صورة الخلفية: مشهد سافانا من تصميم الموسوعة (صورة مولّدة، ليست صورة موقع حقيقي). صور الهوية من ويكيميديا كومنز برخص حرة: أهرامات الجيزة، Ricardo Liberato (CC BY-SA 2.0)؛ معبد أبو سمبل الكبير، Arian Zwegers (CC BY 2.0)؛ قناع توت عنخ آمون، MykReeve (CC BY-SA 3.0)؛ معبد حتشبسوت (الدير البحري) في الأقصر، Diego Delso (CC BY-SA 4.0)؛ قناع كيفويبي خشبي (سونغي/لوبا، الكونغو الديمقراطية)، متحف بروكلين، Daderot (CC0)؛ درع غاندا (أوغندا)، المتحف البريطاني، Ji-Elle (CC BY-SA 4.0)؛ سكين رمي أزندي، متحف هونولولو للفنون، Hiart (CC0)؛ درع ماساي، المتحف الأمريكي للتاريخ الطبيعي، Daderot (CC0)؛ صورتان منفصلتان من كينيا: رجل من الماساي، Nagarjun (CC BY 2.0)؛ وامرأة من الماساي، Ondřej Havelka (CC BY 4.0).</p>;
 }
 export function Watermark() {
     return <div className="fauna-wm" aria-hidden="true">
@@ -80,7 +80,7 @@ const plates = [
     { src: abuSimbelImg, alt: 'واجهة المعبد الكبير في أبو سمبل جنوب مصر', cap: 'معبد أبو سمبل، مصر', kind: 'photo' },
     { src: tutImg, alt: 'قناع توت عنخ آمون الذهبي، ويُعرض الآن في المتحف المصري الكبير', cap: 'قناع توت عنخ آمون، مصر', kind: 'photo' },
     { src: hatshepsutImg, alt: 'معبد حتشبسوت (الدير البحري) تحت جبال طيبة في الأقصر', cap: 'معبد حتشبسوت، الأقصر', kind: 'photo' },
-    { src: maskImg, alt: 'قناع الماكوندي خشبي من موزمبيق في المتحف البريطاني', cap: 'قناع الماكوندي، موزمبيق', kind: 'cut' },
+    { src: maskImg, alt: 'قناع كيفويبي خشبي تقليدي لشعب السونغي من الكونغو الديمقراطية في متحف بروكلين', cap: 'قناع كيفويبي خشبي، الكونغو', kind: 'cut' },
     { src: shieldImg, alt: 'درع ماساي جلدي في المتحف الأمريكي للتاريخ الطبيعي', cap: 'درع ماساي', kind: 'photo' },
     { src: pairImg, alt: 'صورتان منفصلتان: رجل من الماساي وامرأة من الماساي في كينيا بملابس تقليدية', cap: 'صورتان: رجل من الماساي وامرأة من الماساي', kind: 'pair' },
     { src: knifeImg, alt: 'سكين رمي حديدي لشعب الأزندي في متحف هونولولو للفنون', cap: 'سكين رمي أزندي', kind: 'cut' },
