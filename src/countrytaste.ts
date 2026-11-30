@@ -2,6 +2,7 @@
 // الأطباق من صفحات المطبخ الوطني في ويكيبيديا الإنجليزية (رابط المصدر مع كل بطاقة).
 // المعالم هي مواقع التراث العالمي المسجلة للدولة، بالاسم وسنة التسجيل، من صفحات
 // «List of World Heritage Sites in <country>» ومقابلها على whc.unesco.org.
+// دفعة 30 نوفمبر 2026 الثانية: النيجر وناميبيا وزيمبابوي والكاميرون وغينيا.
 // الدول التي لا تظهر هنا لم تُغطَّ بعد؛ لا يعني غيابها غياب الأطباق أو المعالم.
 export type NamedRef = { label: string; href: string };
 export type TasteEntry = {
@@ -759,6 +760,100 @@ export const countryTaste: Record<string, TasteEntry> = {
         landmarkSources: [
             { label: 'Wikipedia: List of World Heritage Sites in Seychelles', href: W + 'List_of_World_Heritage_Sites_in_Seychelles' },
             { label: 'UNESCO: صفحة الدولة لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/sc' },
+        ],
+    },
+    NER: {
+        dishes: [
+            { ar: 'أرز جولوف', en: 'Jollof rice', note: 'أرز يُطهى في صلصة طماطم متبلة؛ من أشهر أطباق النيجر' },
+            { ar: 'الدامبو', en: 'Dambou', note: 'طبق من الحبوب وأوراق المورينجا، وتُستخدم أوراقها كثيرًا في السلطات' },
+            { ar: 'عصيدة الدخن', en: 'Millet porridge', note: 'الدخن مع الأرز أكثر النشويات شيوعًا، والكسكس يُحفظ للمناسبات الخاصة' },
+            { ar: 'حساء جوز النخيل', en: 'Palm nut soup', note: 'حساء من ثمار نخيل الزيت، وتقدم الوجبات عادة بنشا مع صلصة أو يخنة' },
+            { ar: 'البينييه', en: 'Beignets', note: 'فطائر مقلية من الوجبات الخفيفة الشائعة، مثلها فطائر القمح والعصيدة' },
+        ],
+        landmarks: [
+            { ar: 'محميات آير وتينيري الطبيعية', year: 1991 },
+            { ar: 'مجمع دبليو-آرلي-بنجاري (مشترك مع بوركينا فاسو وبنين)', year: 1996 },
+            { ar: 'المركز التاريخي لأغاديز', year: 2013 },
+        ],
+        dishSources: [{ label: 'Wikipedia: Cuisine of Niger', href: W + 'Cuisine_of_Niger' }],
+        landmarkSources: [
+            { label: 'Wikipedia: List of World Heritage Sites in Niger', href: W + 'List_of_World_Heritage_Sites_in_Niger' },
+            { label: 'UNESCO: صفحة الدولة لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/ne' },
+        ],
+    },
+    NAM: {
+        dishes: [
+            { ar: 'الفيتكوك', en: 'Vetkoek', note: 'خبز من العجين المقلي، تقليدي في ناميبيا' },
+            { ar: 'أوشيكوندو', en: 'Oshikundu', note: 'مشروب من الدخن المخمّر' },
+            { ar: 'لحم الطرائد المشوي', en: 'Grilled game', note: 'مثل التمساح والكودو والأوريكس، من مطبخ السكان الأصليين' },
+            { ar: 'شنيتزل فيينا', en: 'Wiener schnitzel', note: 'مثال على مطبخ المستوطنين الألمان الذي ما زال تأثيره قويًا' },
+            { ar: 'البراي', en: 'Braai', note: 'شواء اللحم على الطريقة المحلية، مثل ضلوع الضأن' },
+        ],
+        landmarks: [
+            { ar: 'تويفليفونتين', year: 2007 },
+            { ar: 'بحر ناميب الرملي', year: 2013 },
+        ],
+        dishSources: [{ label: 'Wikipedia: Namibian cuisine', href: W + 'Namibian_cuisine' }],
+        landmarkSources: [
+            { label: 'Wikipedia: List of World Heritage Sites in Namibia', href: W + 'List_of_World_Heritage_Sites_in_Namibia' },
+            { label: 'UNESCO: صفحة الدولة لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/na' },
+        ],
+    },
+    ZWE: {
+        dishes: [
+            { ar: 'السادزا', en: 'Sadza', note: 'عجينة سميكة من دقيق الذرة تؤكل غداءً وعشاءً مع المرق والخضار والفاصوليا واللحم أو الحليب الرائب أو سردين كابنتا المجفف' },
+            { ar: 'البوتا', en: 'Bota', note: 'عصيدة أرق تُنكّه بزبدة الفول السوداني أو الحليب أو الزبدة أو المربى، وتؤكل عادة فطورًا' },
+            { ar: 'الموتاكورا', en: 'Mutakura', note: 'طبق تقليدي من الفول السوداني والذرة المسلوقة المجففة واللوبيا سوداء العين وفول البامبارا' },
+            { ar: 'البيلتونغ', en: 'Biltong', note: 'لحم مجفف متبل يُجفف في الظل، من الوصفات الأفريكانية الشائعة' },
+            { ar: 'الأرز بزبدة الفول السوداني', en: 'Rice with peanut butter', note: 'طبق محلي مفضل يؤكل مع مرق سميك وخضار ولحم' },
+        ],
+        landmarks: [
+            { ar: 'منتزه مانا بولس الوطني ومنطقتا سابي وتشيووري للسفاري', year: 1984 },
+            { ar: 'الأثر الوطني لزيمبابوي العظيم', year: 1986 },
+            { ar: 'أطلال خامي', year: 1986 },
+            { ar: 'موسي أوا تونيا / شلالات فيكتوريا (مشتركة مع زامبيا)', year: 1989 },
+            { ar: 'تلال ماتوبو', year: 2003 },
+        ],
+        dishSources: [{ label: 'Wikipedia: Zimbabwe (قسم المطبخ؛ لا توجد صفحة مستقلة للمطبخ الزيمبابوي)', href: W + 'Zimbabwe#Cuisine' }],
+        landmarkSources: [
+            { label: 'Wikipedia: List of World Heritage Sites in Zimbabwe', href: W + 'List_of_World_Heritage_Sites_in_Zimbabwe' },
+            { label: 'UNESCO: صفحة الدولة لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/zw' },
+        ],
+    },
+    CMR: {
+        dishes: [
+            { ar: 'الندولي', en: 'Ndolé', note: 'يخنة حارة بأوراق البيترليف واللحم والجمبري وقشور الخنزير ومعجون الفول السوداني' },
+            { ar: 'الإيرو', en: 'Eru', note: 'حساء أوراق الإيرو المبشورة مع زيت النخيل والقشريات والسمك المدخن، يؤكل مع فوفو الماء؛ طبق شعب مانيو في الجنوب الغربي' },
+            { ar: 'فوفو الذرة مع نجاما نجاما', en: 'Fufu corn and njama njama', note: 'فوفو ذرة مع أوراق نبات العنب الثعلب الأسود' },
+            { ar: 'السويا', en: 'Soya (brochettes)', note: 'أسياخ مشوية من الدجاج أو البقر أو الماعز' },
+            { ar: 'الكوكي', en: 'Koki', note: 'طبق أساسه اللوبيا سوداء العين وزيت النخيل الأحمر' },
+        ],
+        landmarks: [
+            { ar: 'محمية دجا الحيوانية', year: 1987 },
+            { ar: 'سانغا الثلاثية (مشتركة مع جمهورية أفريقيا الوسطى وجمهورية الكونغو)', year: 2012 },
+            { ar: 'المشهد الثقافي ديي-غيد-بيي في جبال ماندارا', year: 2025 },
+        ],
+        dishSources: [{ label: 'Wikipedia: Cameroonian cuisine', href: W + 'Cameroonian_cuisine' }],
+        landmarkSources: [
+            { label: 'Wikipedia: List of World Heritage Sites in Cameroon', href: W + 'List_of_World_Heritage_Sites_in_Cameroon' },
+            { label: 'UNESCO: صفحة الدولة لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/cm' },
+        ],
+    },
+    GIN: {
+        dishes: [
+            { ar: 'الفو فو', en: 'Fou fou (tôreuy)', note: 'عجينة مالحة تُغطى بصلصة البامية' },
+            { ar: 'الكونكوي', en: 'Konkoé', note: 'يخنة سمك السلور المدخن مع الخضار' },
+            { ar: 'الأتييكيه', en: 'Attieke', note: 'طبق مع صلصة السمك أو البلطي يعلوه الخيار والطماطم' },
+            { ar: 'الفونيو', en: 'Fonio', note: 'حبوب حيوية في المناطق الريفية وخاصة جبال فوتا جالون؛ تنتج غينيا أكثر من 75٪ من الإنتاج العالمي (2019)' },
+            { ar: 'البيساب', en: 'Bissap', note: 'مشروب الكركديه البنفسجي، ويُضاف إليه النعناع أحيانًا' },
+        ],
+        landmarks: [
+            { ar: 'محمية جبل نيمبا الطبيعية الصارمة (مشتركة مع ساحل العاج)', year: 1981 },
+        ],
+        dishSources: [{ label: 'Wikipedia: Guinean cuisine', href: W + 'Guinean_cuisine' }],
+        landmarkSources: [
+            { label: 'Wikipedia: List of World Heritage Sites in Guinea', href: W + 'List_of_World_Heritage_Sites_in_Guinea' },
+            { label: 'UNESCO: صفحة الدولة لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/gn' },
         ],
     },
 };
