@@ -2,7 +2,7 @@ import React from 'react';
 
 /* فيلم الموسوعة: مشغّل واحد لكل مسارات الترجمة الـ33.
    لا يُعرض شيء حتى يوجد ملف الفيلم (FILM.src)، وحتى ذلك الحين تبقى ملاحظة «تحت المراجعة». */
-export const FILM: { src: string; lowSrc: string; tracksBase: string; poster: string } = { src: './film/africa-overview-v13.mp4', lowSrc: './film/africa-overview-v13-480p.mp4', tracksBase: './film/subs-v13', poster: './film/africa-overview-poster.jpg' };
+export const FILM: { src: string; lowSrc: string; tracksBase: string; poster: string } = { src: './film/africa-overview-v14.mp4', lowSrc: './film/africa-overview-v14-480p.mp4', tracksBase: './film/subs-v14', poster: './film/africa-overview-poster.jpg' };
 
 export const filmLanguages: { code: string; label: string }[] = [
     { code: 'ar', label: 'العربية' },
