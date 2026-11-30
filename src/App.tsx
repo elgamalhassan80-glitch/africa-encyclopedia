@@ -629,7 +629,7 @@ function DiseasesPage() {
         {diseases.map(d => <div className="fauna-order" key={d.title}>
             <Heading>{d.title}</Heading>
             {d.blocks.map(b => <Paragraph key={b.label}><strong>{b.label}: </strong>{b.text}</Paragraph>)}
-            <p className="fauna-refs"><TextLink href={d.source.url}>{d.source.label}</TextLink>{d.source2 && <>؛ <TextLink href={d.source2.url}>{d.source2.label}</TextLink></>}</p>
+            <p className="fauna-refs"><TextLink href={d.source.url}>{d.source.label}</TextLink>{d.source2 && <>؛ <TextLink href={d.source2.url}>{d.source2.label}</TextLink></>}{d.more?.map(m => <span key={m.url}>؛ <TextLink href={m.url}>{m.label}</TextLink></span>)}</p>
         </div>)}
         <SectionPhotos k="diseases" />
     </Group>;
