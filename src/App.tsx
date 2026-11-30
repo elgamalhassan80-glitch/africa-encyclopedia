@@ -940,6 +940,24 @@ function BottomNav() {
     const [hidden, setHidden] = React.useState(false);
     const startY = React.useRef<number | null>(null);
     const handleY = React.useRef<number | null>(null);
+    /* مثل قائمة الإعدادات: أثناء فتح «المزيد» تتحرك القائمة فقط وتثبت الصفحة خلفها، ويُستعاد موضعها عند الإغلاق */
+    React.useEffect(() => {
+        if (!open) return;
+        const y = window.scrollY;
+        const b = document.body;
+        const prev = { position: b.style.position, top: b.style.top, width: b.style.width, overflow: b.style.overflow };
+        b.style.position = 'fixed';
+        b.style.top = `-${y}px`;
+        b.style.width = '100%';
+        b.style.overflow = 'hidden';
+        return () => {
+            b.style.position = prev.position;
+            b.style.top = prev.top;
+            b.style.width = prev.width;
+            b.style.overflow = prev.overflow;
+            window.scrollTo(0, y);
+        };
+    }, [open]);
     return <>
         <nav className={'bottom-nav' + (hidden ? ' nav-hidden' : '')} aria-label="شريط الأقسام السريع"
             onTouchStart={e => { startY.current = e.touches[0].clientY; }}
