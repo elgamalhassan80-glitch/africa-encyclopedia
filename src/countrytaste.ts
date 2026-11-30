@@ -1,4 +1,4 @@
-// أطباق ومعالم لكل دولة — دفعة شمال أفريقيا (شمال أفريقيا + السنغال ونيجيريا وغانا وكوت ديفوار ومالي وبوركينا فاسو، 30 نوفمبر 2026).
+// أطباق ومعالم لكل دولة — دفعة شمال أفريقيا (شمال أفريقيا + السنغال ونيجيريا وغانا وكوت ديفوار ومالي وبوركينا فاسو وبنين وتوغو وغامبيا والرأس الأخضر وموريتانيا، 30 نوفمبر 2026).
 // الأطباق من صفحات المطبخ الوطني في ويكيبيديا الإنجليزية (رابط المصدر مع كل بطاقة).
 // المعالم هي مواقع التراث العالمي المسجلة للدولة، بالاسم وسنة التسجيل، من صفحات
 // «List of World Heritage Sites in <country>» ومقابلها على whc.unesco.org.
@@ -282,6 +282,104 @@ export const countryTaste: Record<string, TasteEntry> = {
         landmarkSources: [
             { label: 'Wikipedia: List of World Heritage Sites in Burkina Faso', href: W + 'List_of_World_Heritage_Sites_in_Burkina_Faso' },
             { label: 'UNESCO: صفحة الدولة لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/bf' },
+        ],
+    },
+    BEN: {
+        dishes: [
+            { ar: 'أكاسا', en: 'Akassa', note: 'عجين ذرة مخمّر يقدم مع صلصة' },
+            { ar: 'أميوو', en: 'Amiwo', note: 'عجين ذرة أحمر يُطهى غالبًا مع هريس الطماطم والبصل والفلفل ويقدم مع صلصة' },
+            { ar: 'اليام المدقوق', en: 'Igname pilée', note: 'يام مدقوق مع فلفل تامبو والطماطم والبصل وفول سوداني مع لحم البقر' },
+            { ar: 'الألوكو', en: 'Aloko', note: 'موز جنة مقلي' },
+            { ar: 'الموييو', en: 'Moyo', note: 'صلصة طماطم وبصل وفلفل تقدم عادةً مع السمك المقلي' },
+        ],
+        landmarks: [
+            { ar: 'القصور الملكية في أبومي', year: 1985 },
+            { ar: 'مجمع دبليو-آرلي-بنجاري (مشترك مع بوركينا فاسو والنيجر)', year: 2017 },
+            { ar: 'كوتاماكو، أرض الباتاماريبا (مشتركة مع توغو)', year: 2023 },
+        ],
+        dishSources: [
+            { label: 'Wikipedia: Beninese cuisine', href: W + 'Beninese_cuisine' },
+        ],
+        landmarkSources: [
+            { label: 'Wikipedia: List of World Heritage Sites in Benin', href: W + 'List_of_World_Heritage_Sites_in_Benin' },
+            { label: 'UNESCO: صفحة الدولة لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/bj' },
+        ],
+    },
+    TGO: {
+        dishes: [
+            { ar: 'الفوفو', en: 'Fufu', note: 'يام مسلوق ومدقوق بمدقّة حتى يصبح عجينة، ويقدم عادةً مع الصلصات' },
+            { ar: 'أكومي', en: 'Akume', note: 'عجين ذرة مطحونة يقدم مع طبق جانبي، غالبًا حساء البامية' },
+            { ar: 'كوكلو ميمي', en: 'Koklo meme', note: 'دجاج مشوي بصلصة الفلفل الحار' },
+            { ar: 'أرز بصلصة الفول السوداني', en: 'Riz sauce d’arachide', note: 'أرز يقدم مع صلصة الفول السوداني' },
+            { ar: 'ساكومي', en: 'Sakomi', note: 'ساندويتش خبز باغيت محشو بالملفوف والجزر والشمندر والأعشاب ومعكرونة وبيض مسلوق ونقانق ومايونيز' },
+        ],
+        landmarks: [
+            { ar: 'كوتاماكو، أرض الباتاماريبا (مشتركة مع بنين)', year: 2004 },
+        ],
+        dishSources: [
+            { label: 'Wikipedia: Togolese cuisine', href: W + 'Togolese_cuisine' },
+        ],
+        landmarkSources: [
+            { label: 'Wikipedia: List of World Heritage Sites in Togo', href: W + 'List_of_World_Heritage_Sites_in_Togo' },
+            { label: 'UNESCO: صفحة الدولة لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/tg' },
+        ],
+    },
+    GMB: {
+        dishes: [
+            { ar: 'بيناتشين', en: 'Benachin', note: 'نسخة من الثيبو جين تُطهى تقليديًا في قدر واحد؛ أصله من شعب الولوف' },
+            { ar: 'دومودا', en: 'Domoda', note: 'طبق من معجون الفول السوداني المركز مع اللحم أو السمك والخضار' },
+            { ar: 'نيامبه نيبه', en: 'Nyambeh nyebbeh', note: 'طبق كسافا وفاصولياء بالزيت والبصل والفلفل مع سمك سنابر مقلي' },
+            { ar: 'ياسا', en: 'Yassa', note: 'دجاج أو سمك بالليمون يُطهى مع البصل والثوم والخردل؛ يأكله شعب الجولا' },
+            { ar: 'سوباكانجا', en: 'Supakanja', note: 'يخنة بامية بزيت النخيل قد تحوي سمكًا مدخنًا ولحمًا وتقدم مع الأرز أو الفوفو' },
+        ],
+        landmarks: [
+            { ar: 'جزيرة كونتا كينتي والمواقع المرتبطة بها', year: 2003 },
+            { ar: 'دوائر الحجارة في سنغامبيا (مشتركة مع السنغال)', year: 2006 },
+        ],
+        dishSources: [
+            { label: 'Wikipedia: Gambian cuisine', href: W + 'Gambian_cuisine' },
+        ],
+        landmarkSources: [
+            { label: 'Wikipedia: List of World Heritage Sites in the Gambia', href: W + 'List_of_World_Heritage_Sites_in_the_Gambia' },
+            { label: 'UNESCO: صفحة الدولة لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/gm' },
+        ],
+    },
+    CPV: {
+        dishes: [
+            { ar: 'الكاتشوبا', en: 'Cachupa', note: 'يطبخ من الذرة المهروسة مع البصل والموز الأخضر والمنيهوت والبطاطا الحلوة والقرع واليام؛ يُعد الطبق الوطني للرأس الأخضر' },
+            { ar: 'كالدو دي بيشي', en: 'Caldo de peixe', note: 'سمك (غالبًا الماكريل) مع البطاطس والقرع والجزر والخضار، يقدم مع الأرز وهريس الطماطم والذرة' },
+            { ar: 'كابريتو', en: 'Cabrito', note: 'لحم جدي صغير' },
+            { ar: 'الكسكس الرأس أخضري', en: 'Couscous', note: 'في الرأس الأخضر خليط حلو من دقيق الفاصولياء والسكر يُبخّر على شكل كعكة، ويؤكل غالبًا في الفطور' },
+        ],
+        landmarks: [
+            { ar: 'سيداد فيلها، المركز التاريخي لريبيرا غراندي', year: 2009 },
+        ],
+        dishSources: [
+            { label: 'Wikipedia: Cape Verdean cuisine', href: W + 'Cape_Verdean_cuisine' },
+        ],
+        landmarkSources: [
+            { label: 'Wikipedia: List of World Heritage Sites in Cape Verde', href: W + 'List_of_World_Heritage_Sites_in_Cape_Verde' },
+            { label: 'UNESCO: صفحة الدولة لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/cv' },
+        ],
+    },
+    MRT: {
+        dishes: [
+            { ar: 'الثيبو جين', en: 'Thieboudienne', note: 'طبق سمك وأرز ساحلي بصلصة بيضاء وحمراء من الطماطم؛ يُعد الطبق الوطني لموريتانيا' },
+            { ar: 'المشوي', en: 'Méchoui', note: 'خروف كامل مشوي' },
+            { ar: 'ماحفي', en: 'Mahfe', note: 'لحم ماعز أو جمل في صلصة فول سوداني وبامية وطماطم، يقدم فوق الأرز' },
+            { ar: 'لاخ', en: 'Lakh', note: 'جبن متخثر أو لبن مع جوز هند مبشور فوق عصيدة دخن حلوة' },
+            { ar: 'ياسا', en: 'Yassa', note: 'أصله سنغالي من شعبي الولوف والبولار؛ دجاج أو سمك' },
+        ],
+        landmarks: [
+            { ar: 'منتزه بنك أرغين الوطني', year: 1989 },
+            { ar: 'القصور القديمة في وادان وشنقيط وتيشيت ووالاتة', year: 1996 },
+        ],
+        dishSources: [
+            { label: 'Wikipedia: Mauritanian cuisine', href: W + 'Mauritanian_cuisine' },
+        ],
+        landmarkSources: [
+            { label: 'Wikipedia: List of World Heritage Sites in Mauritania', href: W + 'List_of_World_Heritage_Sites_in_Mauritania' },
+            { label: 'UNESCO: صفحة الدولة لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/mr' },
         ],
     },
 };
