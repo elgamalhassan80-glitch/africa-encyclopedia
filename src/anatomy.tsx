@@ -128,6 +128,10 @@ import anatImgW43x2 from './photos/anatomy/helmeted-guineafowl-skulls-mav-usp.jp
 import anatImgW43x3 from './photos/anatomy/common-warthog-skull-lateral-mwnh.jpg';
 import anatImgW43x4 from './photos/anatomy/common-warthog-skull-anterior-mwnh.jpg';
 
+import anatImgW44x1 from './photos/anatomy/aye-aye-skeleton-amnh.jpg';
+import anatImgW44x2 from './photos/anatomy/secretarybird-skeleton-darmstadt.jpg';
+import anatImgW44x3 from './photos/anatomy/secretarybird-skeleton-eyton-plate.jpg';
+
 export type AnatLabel = { x: number; y: number; ar: string; la: string; tx?: number; ty?: number };
 export type AnatFigure = { img: string; cap: string; credit: string; lic: string; src: string; labels?: AnatLabel[] };
 export type AnatState = 'ok' | 'partial' | 'pending';
@@ -1865,6 +1869,54 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
     refs: [
       { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Common_warthog' },
       { label: 'ملف الصورة على ويكيميديا كومنز (CC BY-SA 3.0)', href: 'https://commons.wikimedia.org/wiki/File:Phacochoerus_africanus_02_MWNH_714.jpg' },
+    ],
+  },
+  'Daubentonia madagascariensis': {
+    status: {
+      skeleton: S('partial', 'هيكل كامل معروض لعينة واحدة بلا تسميات؛ لم نعثر في بحثنا حتى الآن على رسم هيكل موسوم حر الترخيص'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة أثر حرة الترخيص ومؤكدة النوع'),
+    },
+    figures: [
+      {
+        img: anatImgW44x1,
+        cap: 'هيكل عظمي: الآي آي Daubentonia madagascariensis، منظر جانبي لهيكل مركّب معروض في المتحف الأمريكي للتاريخ الطبيعي (AMNH) في نيويورك، صُوّر بتاريخ 2024-07-18. الصورة بلا تسميات من المصدر ولم نضف عليها تسميات، والمصدر لا يذكر عمر العينة ولا جنسها. هيكل واحد فقط.',
+        credit: 'Crawdad Blues', lic: 'CC0',
+        src: 'https://commons.wikimedia.org/wiki/File:Aye-aye_%28Daubentonia_madagascariensis%29_-_skeleton_%28AMNH%2C_NY%29.jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Aye-aye' },
+      { label: 'ملف الصورة على ويكيميديا كومنز (CC0)', href: 'https://commons.wikimedia.org/wiki/File:Aye-aye_%28Daubentonia_madagascariensis%29_-_skeleton_%28AMNH%2C_NY%29.jpg' },
+    ],
+  },
+  'Sagittarius serpentarius': {
+    status: {
+      skeleton: S('partial', 'هيكل كامل: صورة متحف ولوحة قديمة، كلاهما بلا تسميات؛ لم نعثر في بحثنا حتى الآن على رسم هيكل موسوم حر الترخيص'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة أثر حرة الترخيص ومؤكدة النوع'),
+    },
+    figures: [
+      {
+        img: anatImgW44x2,
+        cap: 'هيكل عظمي: طائر الكاتب Sagittarius serpentarius، هيكل معروض في متحف هيسن الإقليمي في دارمشتات بألمانيا (Hessisches Landesmuseum Darmstadt)، صُوّر بتاريخ 2016-10-19. تظهر في أطراف الصورة هياكل أخرى لا علاقة لها بالنوع، والمصدر لا يذكر عمر العينة ولا جنسها. الصورة بلا تسميات ولم نضف عليها تسميات. الهيكل الأوسط فقط.',
+        credit: 'Daderot', lic: 'CC0',
+        src: 'https://commons.wikimedia.org/wiki/File:Sagittarius_serpentarius_skeleton_-_Hessisches_Landesmuseum_Darmstadt_-_Darmstadt%2C_Germany_-_DSC00044.jpg',
+      },
+      {
+        img: anatImgW44x3,
+        cap: 'رسم هيكل عظمي: طائر الكاتب Sagittarius serpentarius، لوحة قديمة رسمها J. Erxleben ضمن كتاب Osteologia Avium لـ T. C. Eyton (1867)، وتاريخها في صفحة الملف 1869 كما يكتبه المصدر. اللوحة بلا تسميات ولم نضف عليها تسميات. نوع واحد فقط.',
+        credit: 'J. Erxleben (من كتاب Eyton)', lic: 'Public domain',
+        src: 'https://commons.wikimedia.org/wiki/File:SerpentariusSkeleton.jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Secretarybird' },
+      { label: 'ملف الصورة على ويكيميديا كومنز (CC0)', href: 'https://commons.wikimedia.org/wiki/File:Sagittarius_serpentarius_skeleton_-_Hessisches_Landesmuseum_Darmstadt_-_Darmstadt%2C_Germany_-_DSC00044.jpg' },
     ],
   },
 };
