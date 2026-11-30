@@ -534,7 +534,7 @@ function IssuesPage() {
             <Heading sub={c.where + ' · ' + c.when}>{c.title}</Heading>
             <Paragraph>{c.body}</Paragraph>
             <Paragraph><strong>تنبيه على المصدر: </strong>{c.caveat}</Paragraph>
-            <Refs items={[c.ref]} />
+            <Refs items={[c.ref, ...(c.extraRefs || [])]} />
         </div>)}
     </Group>;
 }
