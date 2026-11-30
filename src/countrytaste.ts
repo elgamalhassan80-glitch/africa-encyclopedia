@@ -1,4 +1,4 @@
-// أطباق ومعالم لكل دولة — دفعة شمال أفريقيا (شمال أفريقيا + السنغال ونيجيريا وغانا، 30 نوفمبر 2026).
+// أطباق ومعالم لكل دولة — دفعة شمال أفريقيا (شمال أفريقيا + السنغال ونيجيريا وغانا وكوت ديفوار ومالي وبوركينا فاسو، 30 نوفمبر 2026).
 // الأطباق من صفحات المطبخ الوطني في ويكيبيديا الإنجليزية (رابط المصدر مع كل بطاقة).
 // المعالم هي مواقع التراث العالمي المسجلة للدولة، بالاسم وسنة التسجيل، من صفحات
 // «List of World Heritage Sites in <country>» ومقابلها على whc.unesco.org.
@@ -215,6 +215,73 @@ export const countryTaste: Record<string, TasteEntry> = {
         landmarkSources: [
             { label: 'Wikipedia: List of World Heritage Sites in Ghana', href: W + 'List_of_World_Heritage_Sites_in_Ghana' },
             { label: 'UNESCO: صفحة الدولة لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/gh' },
+        ],
+    },
+    CIV: {
+        dishes: [
+            { ar: 'الأتيكيه', en: 'Attiéké', note: 'عجينة كسافا مبشورة ومخمّرة تُشكّل حبيبات صغيرة تشبه الكسكس، نكهتها محايدة وتقدم مع الفلفل أو مرق الماجي' },
+            { ar: 'كيجينو', en: 'Kedjenou', note: 'يخنة حارة من الدجاج والخضار تُطهى ببطء في وعاء مغلق مع قليل من السائل أو بدونه' },
+            { ar: 'الألوكو', en: 'Alloco', note: 'موز جنة مقلي' },
+            { ar: 'الأرز الدسم', en: 'Riz gras', note: 'النسخة الإيفوارية من أرز الجولوف في غرب أفريقيا' },
+            { ar: 'الفوتو', en: 'Foutou', note: 'موز جنة مهروس مع اليام، أما الفوفو فمن الموز الجنة وزيت النخيل' },
+        ],
+        landmarks: [
+            { ar: 'محمية جبل نيمبا الطبيعية الصارمة (مشتركة مع غينيا)', year: 1982 },
+            { ar: 'منتزه تاي الوطني', year: 1982 },
+            { ar: 'منتزه كومويه الوطني', year: 1983 },
+            { ar: 'مدينة غراند باسام التاريخية', year: 2012 },
+            { ar: 'المساجد السودانية الطراز في شمال كوت ديفوار', year: 2021 },
+        ],
+        dishSources: [
+            { label: 'Wikipedia: Ivorian cuisine', href: W + 'Ivorian_cuisine' },
+        ],
+        landmarkSources: [
+            { label: 'Wikipedia: List of World Heritage Sites in Ivory Coast', href: W + 'List_of_World_Heritage_Sites_in_Ivory_Coast' },
+            { label: 'UNESCO: صفحة الدولة لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/ci' },
+        ],
+    },
+    MLI: {
+        dishes: [
+            { ar: 'تيغاديغينا (دوموداه)', en: 'Tigadèguèna', note: 'يوصف في ويكيبيديا بأنه الطبق الوطني: يخنة فول سوداني كريمية مع لحوم كالبقر والدجاج وكرات اللحم' },
+            { ar: 'الماف', en: 'Maafe', note: 'صلصة زبدة الفول السوداني تقدم مع اللحم' },
+            { ar: 'ياسا', en: 'Yassa', note: 'طبق سنغالي الأصل يؤكل كثيرًا في أجزاء من مالي، فيه الليمون والبصل' },
+            { ar: 'الفونديه', en: 'Fonde', note: 'عصيدة دخن تؤكل في الفطور، وتؤكل أيضًا في السنغال' },
+            { ar: 'الماسا', en: 'Maasa', note: 'فطائر أو خبز مسطح مقلي من الأرز أو الدخن' },
+        ],
+        landmarks: [
+            { ar: 'مدينتا جنّي القديمتان', year: 1988 },
+            { ar: 'تمبكتو', year: 1988 },
+            { ar: 'جرف بانديغارا (أرض الدوغون)', year: 1989 },
+            { ar: 'ضريح الأسكيا', year: 2004 },
+        ],
+        dishSources: [
+            { label: 'Wikipedia: Malian cuisine', href: W + 'Malian_cuisine' },
+        ],
+        landmarkSources: [
+            { label: 'Wikipedia: List of World Heritage Sites in Mali', href: W + 'List_of_World_Heritage_Sites_in_Mali' },
+            { label: 'UNESCO: صفحة الدولة لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/ml' },
+        ],
+    },
+    BFA: {
+        dishes: [
+            { ar: 'التو', en: 'Tô', note: 'كعك بارد يشبه البوليتا من الدخن أو الذرة الرفيعة أو الذرة المطحونة، يؤكل باليد مع صلصة خضار' },
+            { ar: 'الأرز الدسم', en: 'Riz gras', note: 'أرز مطهو مع البصل والطماطم واللحم' },
+            { ar: 'يخنة اليام', en: 'Ragoût d’igname', note: 'يخنة يام، تقول ويكيبيديا إنها من أصل بوركيني' },
+            { ar: 'بابندا', en: 'Babenda', note: 'يخنة لشعب الموسي تصنع تقليديًا من الدخن والخضار البرية والبوتاس' },
+            { ar: 'بيساب', en: 'Bissap', note: 'مشروب حامض من أزهار الكركديه ويحلّى بالسكر' },
+        ],
+        landmarks: [
+            { ar: 'أطلال لوروبيني', year: 2009 },
+            { ar: 'مجمع دبليو-آرلي-بنجاري (مشترك مع بنين والنيجر)', year: 2017 },
+            { ar: 'مواقع صهر الحديد القديمة في بوركينا فاسو', year: 2019 },
+            { ar: 'بلاط تيبيلي الملكي', year: 2024 },
+        ],
+        dishSources: [
+            { label: 'Wikipedia: Burkinabé cuisine', href: W + 'Burkinabé_cuisine' },
+        ],
+        landmarkSources: [
+            { label: 'Wikipedia: List of World Heritage Sites in Burkina Faso', href: W + 'List_of_World_Heritage_Sites_in_Burkina_Faso' },
+            { label: 'UNESCO: صفحة الدولة لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/bf' },
         ],
     },
 };
