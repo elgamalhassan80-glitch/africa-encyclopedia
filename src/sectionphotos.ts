@@ -35,6 +35,15 @@ import sp278 from './photos/sp-278.jpg';
 import sp279 from './photos/sp-279.jpg';
 import sp280 from './photos/sp-280.jpg';
 import sp281 from './photos/sp-281.jpg';
+import sp308 from './photos/sp-308.jpg';
+import sp309 from './photos/sp-309.jpg';
+import sp310 from './photos/sp-310.jpg';
+import sp311 from './photos/sp-311.jpg';
+import sp312 from './photos/sp-312.jpg';
+import sp313 from './photos/sp-313.jpg';
+import sp314 from './photos/sp-314.jpg';
+import sp315 from './photos/sp-315.jpg';
+import sp316 from './photos/sp-316.jpg';
 import sp0 from './photos/sp-000.jpg';
 import sp1 from './photos/sp-001.jpg';
 import sp2 from './photos/sp-002.jpg';
@@ -466,7 +475,12 @@ export const sectionPhotos: Record<string, { heading: string; items: SectionPhot
     { id: 81, img: sp81, note: "خريطة نزوح جنوب السودان (2017)", credit: "Humanitarian Information Unit, U.S. Departmen · Public domain", file: "South Sudan - Displacement snapshot as of March 2017.png", contain: true },
     { id: 82, img: sp82, note: "رنك في جنوب السودان (يو إس إيد)", credit: "USAID in Africa · Public domain", file: "Sanitation projects in Renk, South Sudan (24858775997).jpg" },
     { id: 83, img: sp83, note: "جنود حفظ سلام أمميون في الكونغو الديمقراطية", credit: "MONUSCO Photos · CC BY-SA 2.0", file: "UN Peacekeepers Day celebration in the DR Congo (8879905969).jpg" },
-    { id: 84, img: sp84, note: "ضباط من بعثة مونوسكو والجيش الكونغولي", credit: "MONUSCO Photos · CC BY-SA 2.0", file: "The MONUSCO Force commander and very senior FARDC officers at the UN Peacekeepers day parade in Kinshasa.jpg" }
+    { id: 84, img: sp84, note: "ضباط من بعثة مونوسكو والجيش الكونغولي", credit: "MONUSCO Photos · CC BY-SA 2.0", file: "The MONUSCO Force commander and very senior FARDC officers at the UN Peacekeepers day parade in Kinshasa.jpg" },
+    { id: 308, img: sp308, note: "غزالة محنطة وسط أنقاض متحف الخرطوم الطبيعي بعد القتال (2023)", credit: "Moiz mubark · CC BY-SA 4.0", file: "أنقاض الحياة.jpg" },
+    { id: 309, img: sp309, note: "جندي من بعثة الأمم المتحدة في مالي (مينوسما) يسلّم رجلًا في شمال مالي", credit: "MONUSCO Photos · CC BY-SA 4.0", file: "Bangladeshi peacekeepers offer hope to villagers in Northern Mali.jpg" },
+    { id: 310, img: sp310, note: "خيام نازحين من تمرد بوكو حرام في مايدوغوري بولاية بورنو النيجيرية", credit: "Ifeatu Nnaobi · CC BY-SA 4.0", file: "IDP Camp Maiduguri Borno State Nigeria.jpg" },
+    { id: 311, img: sp311, note: "امرأة في فصل دراسي تحوّل إلى مأوى نازحين في ميكيلي بتيغراي", credit: "Yan Boechat/VOA · Public domain", file: "VOA Mekele1.jpg" },
+    { id: 312, img: sp312, note: "نازحون من الأزمة الأنغلوفونية في دوالا بالكاميرون", credit: "VOA · Public domain", file: "Internally displaced people from the Anglophone crisis in Douala.png", contain: true }
   ] },
   rivers: { heading: "صور السدود وأحواض الأنهار", items: [
     { id: 85, img: sp85, note: "سد النهضة من الجو", credit: "Yonas Kidane · CC BY-SA 2.0", file: "The Grand Ethiopian Renaissance Dam, Ethiopia.jpg" },
@@ -583,7 +597,11 @@ export const sectionPhotos: Record<string, { heading: string; items: SectionPhot
     { id: 289, img: sp289, note: "منظر لميناء الإسكندرية سنة 1905 من على ظهر باخرة (صورة أرشيفية، لا حالة الميناء اليوم)", credit: "Archivio fotografico (Commons) · CC0", file: "Alexandria, Landscape, 1905, photo 1 of 2 - Archivio fotografico Museo Egizio, Turin - CEFB, Como F 047.jpg" },
     { id: 290, img: sp290, note: "رافعات الحاويات في ميناء لومي بتوغو (مصوّرة من خلف زجاج نافذة بحسب وصف الملف)", credit: "Adoscam · CC0", file: "Port de Lomé 01.jpg" },
     { id: 291, img: sp291, note: "ميناء لوبيتو في أنغولا", credit: "David Stanley from Nanaimo, Canada · CC BY 2.0", file: "Porto do Lobito - Angola 2015.jpg" },
-    { id: 292, img: sp292, note: "محطة الحاويات في ميناء جيبوتي (الملف يسمّي ميناء جيبوتي ولا يحدد رصيف دوراليه)", credit: "Skilla1st · CC BY-SA 4.0", file: "The container terminal at the Port of Djibouti.jpg" }
+    { id: 292, img: sp292, note: "محطة الحاويات في ميناء جيبوتي (الملف يسمّي ميناء جيبوتي ولا يحدد رصيف دوراليه)", credit: "Skilla1st · CC BY-SA 4.0", file: "The container terminal at the Port of Djibouti.jpg" },
+    { id: 313, img: sp313, note: "قطار تازارا بين لوساكا ودار السلام: ركاب وأمتعة عند عربة القطار", credit: "Davidktorza · CC BY-SA 4.0", file: "TAZARA train from Lusaka to Dar es Salaam.jpg" },
+    { id: 314, img: sp314, note: "سكة أديس أبابا–جيبوتي قرب دسبيو", credit: "Skilla1st · CC BY-SA 4.0", file: "The Addis Ababa–Djibouti Railway, near Dasbiyo.jpg" },
+    { id: 315, img: sp315, note: "قاطرة سكة بنغيلا في محطة بنغيلا بأنغولا", credit: "David Stanley from Nanaimo, Canada · CC BY 2.0", file: "Benguela Railway Station (19603443258).jpg" },
+    { id: 316, img: sp316, note: "مدغشقر وقناة موزمبيق من الفضاء (موديس، 11 أبريل 2020)", credit: "MODIS Land Rapid Response Team, NASA GSFC · Public domain", file: "Madagascar and the Mozambique Channel (MODIS 2020-04-11).jpg", contain: true }
   ] },
   egypt: { heading: "صور من مصر", items: [
     { id: 186, img: sp186, note: "حديقة حيوان الجيزة: مبنى المدخل تظهر خلفه أبراج سكنية", credit: "Hatem Moushir · CC BY-SA 3.0", file: "Giza Zoo by Hatem Moushir 35.JPG" },
