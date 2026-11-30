@@ -30,7 +30,7 @@ import { plantsIntro, plantsNote, wildPlants, crops, fertileLands, fertileNote, 
 import { medIntro, medNote, meds, medSafety, medSources } from './medicine';
 import { diseases, diseasesIntro, diseasesNote } from './diseases';
 import { beliefs, beliefsIntro, beliefsNote } from './beliefs';
-import { AgeGate } from './agegate';
+import { AgeGate, useChildMode, isRouteAllowed } from './agegate';
 import { langIntro, langNote, langFamilies, langMajor, langRows, langSources, langOfficial, langOfficialNote } from './languages';
 import { econIntro, econNote, econSSA, econCountries, econRows, econSources, debtIntro, debtNote, debtCountries, debtSources } from './economy';
 import { eduIntro, eduNote, eduSSA, eduCountries, eduRows, eduSources, compIntro, compNote, eduComp } from './education';
@@ -146,11 +146,12 @@ const continentStatSources = [
 ];
 
 function Overview() {
+    const child = useChildMode();
     return <>
         <BigFiveStrip />
-        <Group label="فيديو" heading="ملخص فيديو للموسوعة">
+        {!child && <Group label="فيديو" heading="ملخص فيديو للموسوعة">
             <Callout title="الفيلم تحت المراجعة" tone="warning">يجري حاليًا تعديل الفيلم: تُزال منه المواد التي لا تناسب شروط حقوقها الهدف من المشروع، ويعود للنشر بعد اكتمال المراجعة واعتماده من صاحب الموسوعة.</Callout>
-        </Group>
+        </Group>}
         <Callout title="ما المقصود بالشمول هنا" tone="warning">قائمة فيها كل نوع حرفيًا غير ممكنة: الحشرات وحدها عشرات الآلاف من الأنواع، ويُكتشف منها الجديد كل سنة. هذا التصنيف يغطي كل المجموعات الكبرى دون استثناء، ويذكر لكل رتبة فصائلها وأشهر أنواعها. الأرقام تقديرات تقريبية وتختلف حسب المصدر وحسب هل تحسب مدغشقر.</Callout>
         <Group label="الحجم التقريبي" heading="كم نوع في أفريقيا">
             <Facts items={scale} />
@@ -830,7 +831,8 @@ const baseIndex: Hit[] = [
 ];
 function SearchPage() {
     const loaded = useAnimals();
-    const index = React.useMemo<Hit[]>(() => [...(loaded ?? []).map(a => ({ sec: 'الحيوانات', to: '/animals', title: a.ar, sub: a.en + ' · ' + a.lat, text: [a.hab, a.reg, a.note, a.diet].join(' ') })), ...baseIndex], [loaded]);
+    const child = useChildMode();
+    const index = React.useMemo<Hit[]>(() => [...(loaded ?? []).map(a => ({ sec: 'الحيوانات', to: '/animals', title: a.ar, sub: a.en + ' · ' + a.lat, text: [a.hab, a.reg, a.note, a.diet].join(' ') })), ...baseIndex].filter(h => isRouteAllowed(h.to, child)), [loaded, child]);
     const [q, setQ] = React.useState('');
     const [afr, setAfr] = React.useState(true);
     const nIndex = React.useMemo(() => index.map(h => normAr([h.title, h.sub, h.text].join(' '))), [index]);
@@ -933,6 +935,7 @@ const sections: { to: string; label: string; end?: boolean }[] = [
 ];
 
 function BottomNav() {
+    const child = useChildMode();
     const [open, setOpen] = React.useState(false);
     const [hidden, setHidden] = React.useState(false);
     const startY = React.useRef<number | null>(null);
@@ -953,7 +956,7 @@ function BottomNav() {
                 <button type="button" autoFocus onClick={() => setOpen(false)} aria-label="إغلاق القائمة">✕</button>
             </div>
             <div className="more-links">
-                {sections.map(s => <div key={s.to + s.label} onClick={() => setOpen(false)}>
+                {sections.filter(s => isRouteAllowed(s.to, child)).map(s => <div key={s.to + s.label} onClick={() => setOpen(false)}>
                     <NavLink to={s.to} end={s.end}>{s.label}</NavLink>
                 </div>)}
             </div>
@@ -1053,7 +1056,7 @@ function HomeChrome() {
         <IdentityStrip />
         <nav className="file-nav" aria-label="الأقسام">
             <HomeLink />
-            {sections.map(s => s.to === '/' ? <OverviewLink key={s.to + s.label} label={s.label} /> : <NavLink key={s.to + s.label} to={s.to} end={s.end}>{s.label}</NavLink>)}
+            {sections.filter(s => isRouteAllowed(s.to, useChildMode())).map(s => s.to === '/' ? <OverviewLink key={s.to + s.label} label={s.label} /> : <NavLink key={s.to + s.label} to={s.to} end={s.end}>{s.label}</NavLink>)}
         </nav>
         <div id="overview-content" aria-hidden="true" />
     </>;

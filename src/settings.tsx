@@ -3,7 +3,7 @@ import { COUNTRIES, flagOf } from './countries-world';
 
 type Theme = 'natural' | 'day' | 'night';
 type FontSize = 'small' | 'normal' | 'large';
-type View = 'root' | 'theme' | 'font' | 'profile';
+type View = 'root' | 'theme' | 'font' | 'profile' | 'about';
 
 type Profile = {
     name: string; /* مُشتق من الاسم الأول/الأوسط/الأخير عند الحفظ */
@@ -143,7 +143,7 @@ export function SettingsDock() {
     const [view, setView] = useState<View>(() => {
         try {
             const v = new URLSearchParams(location.search).get('settings');
-            return v === 'theme' || v === 'font' || v === 'profile' ? v : 'root';
+            return v === 'theme' || v === 'font' || v === 'profile' || v === 'about' ? v : 'root';
         } catch { return 'root'; }
     });
     const [theme, setTheme] = useState<Theme>(() => readPref(T_KEY, 'natural', ['natural', 'day', 'night'] as const));
@@ -173,6 +173,7 @@ export function SettingsDock() {
             if (p) localStorage.setItem(P_KEY, JSON.stringify(p));
             else localStorage.removeItem(P_KEY);
         } catch { /* مساحة التخزين ممتلئة أو غير متاحة */ }
+        try { window.dispatchEvent(new Event('africa-profile-changed')); } catch { /* ignore */ }
     };
 
     const setOut = (out: boolean) => {
@@ -238,10 +239,11 @@ export function SettingsDock() {
     );
 
     return <>
+        {open && <div className="settings-overlay" aria-hidden="true" onClick={toggle} />}
         <button type="button" className="settings-fab" aria-label="الإعدادات" aria-expanded={open} onClick={toggle}>⚙️</button>
         {open && <div className="settings-menu" role="dialog" aria-label="الإعدادات">
             {view === 'root' && <>
-                <div className="sm-title">الإعدادات</div>
+                <div className="sm-title"><span>الإعدادات</span><button type="button" className="sm-close" aria-label="إغلاق الإعدادات" onClick={toggle}>✕</button></div>
                 <button type="button" className="sm-row" onClick={() => setView('theme')}>
                     <span className="sm-row-label">الإضاءة</span>
                     <span className="sm-row-value">{themeLabel(theme)}</span>
@@ -254,23 +256,34 @@ export function SettingsDock() {
                     <span className="sm-row-label">الملف الشخصي</span>
                     <span className="sm-row-value">{profileValue()}</span>
                 </button>
+                <a className="sm-row" href="MawsuatAfrica-1.0.1.apk" download="MawsuatAfrica-1.0.1.apk">
+                    <span className="sm-row-label">تنزيل التطبيق</span>
+                    <span className="sm-row-value">إصدار 1.0.1</span>
+                </a>
+                <button type="button" className="sm-row" onClick={() => setView('about')}>
+                    <span className="sm-row-label">نبذة عن الموقع</span>
+                </button>
+            </>}
+            {view === 'about' && <>
+                <button type="button" className="sm-back" onClick={() => setView('root')}><span>‹ نبذة عن الموقع</span><span className="sm-close" aria-label="إغلاق الإعدادات" onClick={e => { e.stopPropagation(); toggle(); }}>✕</span></button>
+                <p className="sm-note" style={{ margin: '12px 16px' }}>موسوعة أفريقيا: موسوعة عربية عن القارة، تغطي حيواناتها وشعوبها وجغرافيتها وتاريخها ولغاتها وأقسامًا أخرى تُضاف تباعًا. الصفحات التي تفتحها تُحفظ على جهازك وتعمل لاحقًا دون اتصال (الترجمة الآلية للواجهة تحتاج اتصالًا)، وتُحفظ إعداداتك وملفك الشخصي على جهازك فقط. كل قسم يذكر مصادره في نهايته.</p>
             </>}
             {view === 'theme' && <>
-                <button type="button" className="sm-back" onClick={() => setView('root')}>‹ الإضاءة</button>
+                <button type="button" className="sm-back" onClick={() => setView('root')}><span>‹ الإضاءة</span><span className="sm-close" aria-label="إغلاق الإعدادات" onClick={e => { e.stopPropagation(); toggle(); }}>✕</span></button>
                 {THEME_OPTIONS.map(o => <button type="button" key={o.v} className="sm-row" aria-pressed={theme === o.v} onClick={() => { setTheme(o.v); setView('root'); }}>
                     <span className="sm-row-label">{o.label}</span>
                     <span className="sm-check" aria-hidden="true">{theme === o.v ? '✓' : ''}</span>
                 </button>)}
             </>}
             {view === 'font' && <>
-                <button type="button" className="sm-back" onClick={() => setView('root')}>‹ حجم الخط</button>
+                <button type="button" className="sm-back" onClick={() => setView('root')}><span>‹ حجم الخط</span><span className="sm-close" aria-label="إغلاق الإعدادات" onClick={e => { e.stopPropagation(); toggle(); }}>✕</span></button>
                 {FONT_OPTIONS.map(o => <button type="button" key={o.v} className="sm-row" aria-pressed={fs === o.v} onClick={() => { setFs(o.v); setView('root'); }}>
                     <span className="sm-row-label">{o.label}</span>
                     <span className="sm-check" aria-hidden="true">{fs === o.v ? '✓' : ''}</span>
                 </button>)}
             </>}
             {view === 'profile' && !editing && profile && <>
-                <button type="button" className="sm-back" onClick={() => setView('root')}>‹ الملف الشخصي</button>
+                <button type="button" className="sm-back" onClick={() => setView('root')}><span>‹ الملف الشخصي</span><span className="sm-close" aria-label="إغلاق الإعدادات" onClick={e => { e.stopPropagation(); toggle(); }}>✕</span></button>
                 <div className="sm-profile">
                     <div className="sm-avatar">{profile.photo ? <img src={profile.photo} alt="" /> : '👤'}</div>
                     <div className="sm-profile-name">{displayName(profile) || 'بدون اسم'}</div>
@@ -287,7 +300,7 @@ export function SettingsDock() {
                     : <button type="button" className="sm-row sm-danger" onClick={() => { persistProfile(null); setOut(false); setConfirmDelete(false); setDraft(EMPTY_PROFILE); setEditing(true); }}><span className="sm-row-label">تأكيد الحذف نهائيًا</span></button>}
             </>}
             {view === 'profile' && (editing || !profile) && <>
-                <button type="button" className="sm-back" onClick={() => profile ? setEditing(false) : setView('root')}>‹ {profile ? 'تعديل الملف' : 'إنشاء الملف الشخصي'}</button>
+                <button type="button" className="sm-back" onClick={() => profile ? setEditing(false) : setView('root')}><span>‹ {profile ? 'تعديل الملف' : 'إنشاء الملف الشخصي'}</span><span className="sm-close" aria-label="إغلاق الإعدادات" onClick={e => { e.stopPropagation(); toggle(); }}>✕</span></button>
                 <div className="sm-form">
                     <div className="sm-photo-row">
                         <div className="sm-avatar">{draft.photo ? <img src={draft.photo} alt="" /> : '👤'}</div>
