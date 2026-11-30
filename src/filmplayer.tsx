@@ -99,18 +99,20 @@ export function FilmPlayer({ src = FILM.src, lowSrc = FILM.lowSrc, tracksBase = 
             const cs = cur && cur.activeCues ? Array.from(cur.activeCues as any as ArrayLike<VTTCue>) : [];
             setCue(cs.map(c => c.text.replace(/<[^>]+>/g, '')).join('\n'));
         };
-        const update = () => setShown(!!(cur && cur.cues && cur.cues.length > 0));
+        const enforce = () => Array.from(v.textTracks).forEach(t => { const m = t.language === lang ? (fs ? 'showing' : 'hidden') : 'disabled'; if (t.mode !== m) t.mode = m; });
+        const update = () => { enforce(); setShown(!!(cur && cur.cues && cur.cues.length > 0)); };
         update(); read();
         if (cur) { cur.addEventListener('load', update); cur.addEventListener('cuechange', read); }
         v.addEventListener('seeked', read);
+        v.addEventListener('loadedmetadata', enforce);
         const iv = window.setInterval(update, 400);
-        const stop = window.setTimeout(() => window.clearInterval(iv), 8000);
+        const stop = window.setTimeout(() => window.clearInterval(iv), 12000);
         return () => {
             if (cur) { cur.removeEventListener('load', update); cur.removeEventListener('cuechange', read); }
-            v.removeEventListener('seeked', read);
+            v.removeEventListener('seeked', read); v.removeEventListener('loadedmetadata', enforce);
             window.clearInterval(iv); window.clearTimeout(stop);
         };
-    }, [lang, fs]);
+    }, [lang, fs, hq]);
 
     return <div className="film-player" dir={RTL.has(lang) ? 'rtl' : 'ltr'}>
         <video key={hq ? 'hq' : 'sd'} ref={video} className="film-video" controls onLoadedMetadata={e => { const r = resume.current; if (r) { resume.current = null; e.currentTarget.currentTime = r.t; if (r.play) e.currentTarget.play().catch(() => {}); } }} preload="metadata" poster={poster || undefined} crossOrigin="anonymous">
