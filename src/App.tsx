@@ -33,6 +33,7 @@ import { medIntro, medNote, meds, medSafety, medSources } from './medicine';
 import { diseases, diseasesIntro, diseasesNote } from './diseases';
 import { beliefs, beliefsIntro, beliefsNote } from './beliefs';
 import { AgeGate, useChildMode, isRouteAllowed } from './agegate';
+import { LangVoices } from './langvoicesui';
 import { langIntro, langNote, langFamilies, langMajor, langRows, langSources, langOfficial, langOfficialNote } from './languages';
 import { econIntro, econNote, econSSA, econCountries, econRows, econSources, debtIntro, debtNote, debtCountries, debtSources } from './economy';
 import { eduIntro, eduNote, eduSSA, eduCountries, eduRows, eduSources, compIntro, compNote, eduComp } from './education';
@@ -499,6 +500,7 @@ function LanguagesPage() {
         <Heading sub="Education, endangerment and scripts">التعليم والخطر والكتابة</Heading>
         {langRows.map(s => <Row key={s.title} title={s.title}><Paragraph>{s.body}</Paragraph></Row>)}
         <Refs items={langSources} />
+        <LangVoices />
         <SectionPhotos k="lang" />
     </Group>;
 }

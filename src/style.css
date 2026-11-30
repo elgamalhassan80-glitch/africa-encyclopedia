@@ -557,3 +557,12 @@ a.sm-row { text-decoration: none; display: flex; }
 .film-offline { flex: 1 1 100%; display: flex; flex-direction: column; gap: 8px; }
 .film-save { min-height: 44px; background: var(--ds-background-1); color: var(--ds-ink); border: 1px solid var(--ds-hairline); border-radius: 10px; font: inherit; font-weight: 700; cursor: pointer; }
 .film-save:disabled { opacity: .6; cursor: default; }
+.lang-voices{margin:18px 0}
+.lv-h{margin:0 0 6px}
+.lv-sub{font-size:.8em;opacity:.75;font-weight:400}
+.lv-card{background:rgba(10,40,25,.7);border:1px solid rgba(212,175,55,.35);border-radius:14px;padding:12px;margin:12px 0}
+.lv-card h4{margin:0 0 8px}
+.lv-video{width:100%;border-radius:10px;background:#000;max-height:60vh}
+.lv-label{margin:10px 0 2px;font-weight:700;color:#d4af37;font-size:.9em}
+.lv-text{margin:0;line-height:1.8}
+.lv-credit{margin:10px 0 0;font-size:.8em;opacity:.85;line-height:1.7}
