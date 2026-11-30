@@ -721,4 +721,44 @@ export const countryTaste: Record<string, TasteEntry> = {
             { label: 'UNESCO: صفحة الدولة لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/ao' },
         ],
     },
+    MUS: {
+        dishes: [
+            { ar: 'الأرز', en: 'Rice', note: 'الغذاء الأساسي، يؤكل مقليًا أو مسلوقًا أو ضمن أطباق الخضار واللحم والمأكولات البحرية' },
+            { ar: 'البرياني', en: 'Briani', note: 'من الأطباق الرئيسية الشائعة، وتتنوع المطبخ الموريشيوسي بين التأثيرات الهندية والكريولية والصينية والفرنسية' },
+            { ar: 'غاتو بيمون', en: 'Gato piment', note: 'فطائر حارة من البازلاء المجروشة مع الفلفل، وجبة خفيفة' },
+            { ar: 'المرفيّ (مرفييس)', en: 'Merveilles', note: 'طعام شوارع يؤكل مع الساتيني (نوع من الصلصات الحارة) أو مازافارو' },
+            { ar: 'نابوليتين', en: 'Napolitaine', note: 'بسكويتان بينهما مربى ومغطاة بالسكر، أصلها من موريشيوس رغم اسمها الفرنسي' },
+        ],
+        landmarks: [
+            { ar: 'أبرافاسي غات', year: 2006 },
+            { ar: 'منظر لو مورن الثقافي', year: 2008 },
+        ],
+        dishSources: [
+            { label: 'Wikipedia: Mauritian cuisine', href: W + 'Mauritian_cuisine' },
+        ],
+        landmarkSources: [
+            { label: 'Wikipedia: List of World Heritage Sites in Mauritius', href: W + 'List_of_World_Heritage_Sites_in_Mauritius' },
+            { label: 'UNESCO: صفحة الدولة لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/mu' },
+        ],
+    },
+    SYC: {
+        dishes: [
+            { ar: 'الكاري (كاري)', en: 'Kari', note: 'أسلوب شائع في الطهي؛ من أطباقه التقليدية كاري السمك أو الأخطبوط وكاري جوز الهند' },
+            { ar: 'لادوب', en: 'Ladob', note: 'يؤكل طبقًا مالحًا أو حلوى، وتتكون الحلوى عادة من الموز الجنة والبطاطا الحلوة مسلوقة بحليب جوز الهند والسكر' },
+            { ar: 'ساتيني ريكان', en: 'Satini reken', note: 'سمك القرش المسلوق والمهروس، يطبخ مع عصير البيلمبي والليمون والبصل والتوابل' },
+            { ar: 'بويون بريد', en: 'Bouyon bred', note: 'شوربة سمك مع الخضروات، قريبة من البوياباس الفرنسية' },
+            { ar: 'كات كات بانان', en: 'Kat-kat banane', note: 'موز أخضر وسمك مطبوخان بحليب جوز الهند' },
+        ],
+        landmarks: [
+            { ar: 'جزيرة ألدابرا المرجانية', year: 1982 },
+            { ar: 'محمية فاليه دي ماي الطبيعية', year: 1983 },
+        ],
+        dishSources: [
+            { label: 'Wikipedia: Seychellois cuisine', href: W + 'Seychellois_cuisine' },
+        ],
+        landmarkSources: [
+            { label: 'Wikipedia: List of World Heritage Sites in Seychelles', href: W + 'List_of_World_Heritage_Sites_in_Seychelles' },
+            { label: 'UNESCO: صفحة الدولة لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/sc' },
+        ],
+    },
 };
