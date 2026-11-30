@@ -1,4 +1,4 @@
-// أطباق ومعالم لكل دولة — دفعة شمال أفريقيا (6 دول، 30 نوفمبر 2026).
+// أطباق ومعالم لكل دولة — دفعة شمال أفريقيا (شمال أفريقيا + السنغال ونيجيريا وغانا، 30 نوفمبر 2026).
 // الأطباق من صفحات المطبخ الوطني في ويكيبيديا الإنجليزية (رابط المصدر مع كل بطاقة).
 // المعالم هي مواقع التراث العالمي المسجلة للدولة، بالاسم وسنة التسجيل، من صفحات
 // «List of World Heritage Sites in <country>» ومقابلها على whc.unesco.org.
@@ -149,6 +149,72 @@ export const countryTaste: Record<string, TasteEntry> = {
         landmarkSources: [
             { label: 'Wikipedia: List of World Heritage Sites in Sudan', href: W + 'List_of_World_Heritage_Sites_in_Sudan' },
             { label: 'UNESCO: صفحة السودان لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/sd' },
+        ],
+    },
+    SEN: {
+        dishes: [
+            { ar: 'الثيبو جين (أرز السمك)', en: 'Thieboudienne', note: 'سمك متبّل بالبقدونس والثوم والبصل يطهى بمعجون الطماطم والخضار ثم يضاف إليه الأرز؛ يوصف بأنه الطبق الوطني للسنغال' },
+            { ar: 'ياسا', en: 'Yassa', note: 'دجاج أو سمك يُتبّل ثم يطهى مع البصل والثوم والخردل وعصير الليمون ويقدّم مع الأرز الأبيض؛ أصله من شعب الجولا' },
+            { ar: 'ماف', en: 'Maafe', note: 'لحم أو دجاج أو سمك يطهى مع الخضار في صلصة الطماطم وزبدة الفول السوداني' },
+            { ar: 'الثيبو يأب (أرز اللحم)', en: 'Thiébou yapp', note: 'أرز بلحم البقر أو الضأن المقلي مع البصل والثوم والفلفل' },
+            { ar: 'الدّيبي', en: 'Dibi', note: 'شواء سنغالي، عادةً لحم ضأن على النار، وقد يكون دجاجًا أو لحم بقر' },
+        ],
+        landmarks: [
+            { ar: 'جزيرة غوريه', year: 1978 },
+            { ar: 'منتزه جودج الوطني لحماية الطيور', year: 1981 },
+            { ar: 'منتزه نيوكولو كوبا الوطني', year: 1981 },
+            { ar: 'جزيرة سانت لويس', year: 2000 },
+            { ar: 'دوائر الحجارة في سنغامبيا (مشتركة مع غامبيا)', year: 2006 },
+            { ar: 'دلتا سالوم', year: 2011 },
+            { ar: 'بلاد الباسّاري: المناظر الثقافية للباسّاري والفولا والبيديك', year: 2012 },
+        ],
+        dishSources: [
+            { label: 'Wikipedia: Senegalese cuisine', href: W + 'Senegalese_cuisine' },
+        ],
+        landmarkSources: [
+            { label: 'Wikipedia: List of World Heritage Sites in Senegal', href: W + 'List_of_World_Heritage_Sites_in_Senegal' },
+            { label: 'UNESCO: صفحة الدولة لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/sn' },
+        ],
+    },
+    NGA: {
+        dishes: [
+            { ar: 'أرز الجولوف', en: 'Jollof rice', note: 'أرز مطهو في صلصة من الطماطم المهروسة وفلفل سكوتش بونيت' },
+            { ar: 'السويا', en: 'Suya', note: 'لحم مشوي على أسياخ ومغطى بمسحوق الفلفل الحار والفول السوداني وتوابل محلية؛ أصله شمال نيجيريا ويُعد من أشهر الأطعمة النيجيرية' },
+            { ar: 'حساء الإغوسي', en: 'Egusi soup', note: 'حساء من بذور البطيخ المطحونة مع الخضار الورقية والتوابل واللحم، يؤكل مع الأمالا أو الياميّ المدقوق أو الفوفو أو الإبا' },
+            { ar: 'موي موي', en: 'Moi moi', note: 'عجينة لوبيا مبخّرة مع البصل والفلفل المطحون؛ من شعب اليوروبا في جنوب غرب نيجيريا' },
+            { ar: 'أكارا', en: 'Akara', note: 'كعك فول مقلي؛ أصله من شعب اليوروبا' },
+        ],
+        landmarks: [
+            { ar: 'المنظر الثقافي لسوكور', year: 1999 },
+            { ar: 'غابة أوسون-أوسوغبو المقدسة', year: 2005 },
+        ],
+        dishSources: [
+            { label: 'Wikipedia: Nigerian cuisine', href: W + 'Nigerian_cuisine' },
+        ],
+        landmarkSources: [
+            { label: 'Wikipedia: List of World Heritage Sites in Nigeria', href: W + 'List_of_World_Heritage_Sites_in_Nigeria' },
+            { label: 'UNESCO: صفحة الدولة لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/ng' },
+        ],
+    },
+    GHA: {
+        dishes: [
+            { ar: 'البانكو', en: 'Banku', note: 'كرات من عجين الذرة والكسافا المخمّر قليلًا تُسلق في الماء الساخن؛ من مطبخ شعب الغا، وتؤكل مع صلصات الفلفل أو الحساء' },
+            { ar: 'الكينكي', en: 'Kenkey', note: 'عجين ذرة مخمّر ملفوف في أوراق الذرة؛ أصله من شعب الغا، ولشعب الفانتي صنف يلف بأوراق الموز الجنة' },
+            { ar: 'رز الجولوف', en: 'Jollof rice', note: 'أرز مطهو في مرق وطماطم وتوابل ولحم؛ تذكر ويكيبيديا أن أصله من تجار الجولوف السنغاليين' },
+            { ar: 'الواكي', en: 'Waakye', note: 'أرز مع لوبيا أو فاصولياء وجوز الهند والذرة الرفيعة التي تعطيه لونه المحمر' },
+            { ar: 'ريد ريد', en: 'Red red', note: 'يخنة فاصولياء وسمك بزيت النخيل تقدم مع الموز الجنة المقلي' },
+            { ar: 'الفوفو', en: 'Fufu', note: 'كسافا وموز جنة مدقوقان، أو يام وموز جنة، أو قلقاس؛ طبق جانبي يرافق دائمًا أحد الحساءات الغانية' },
+        ],
+        landmarks: [
+            { ar: 'القلاع والحصون في فولتا وغريتر أكرا والمنطقتين الوسطى والغربية', year: 1979 },
+            { ar: 'المباني الأشانتية التقليدية', year: 1980 },
+        ],
+        dishSources: [
+            { label: 'Wikipedia: Ghanaian cuisine', href: W + 'Ghanaian_cuisine' },
+        ],
+        landmarkSources: [
+            { label: 'Wikipedia: List of World Heritage Sites in Ghana', href: W + 'List_of_World_Heritage_Sites_in_Ghana' },
+            { label: 'UNESCO: صفحة الدولة لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/gh' },
         ],
     },
 };
