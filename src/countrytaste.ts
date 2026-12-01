@@ -5,18 +5,20 @@
 // دفعة 30 نوفمبر 2026 الثانية: النيجر وناميبيا وزيمبابوي والكاميرون وغينيا.
 // دفعة 30 نوفمبر 2026 الثالثة: بوروندي وأفريقيا الوسطى وجزر القمر وجيبوتي وغينيا بيساو
 // (راجعت اليونسكو لاحقًا: أضيف تراث جزر القمر 2026 وبيجاغوس 2025؛ لا تعتمد غياب صفحة ويكيبيديا دليلًا على عدم وجود مواقع).
-// تُخطى الدول التي لا صفحة مطبخ مستقلة لها (مثل جمهورية الكونغو؛ يحوّل العنوان إلى صفحة الكونغو الديمقراطية).
+// دفعة 1 ديسمبر 2026: جمهورية الكونغو (من صفحة سفارتها وقنصليتها الفخرية، لا من صفحة مطبخ مستقلة) وإسواتيني
+// (من كتاب وصفات IITA مع وزارة الزراعة 2019). باكتمالهما صارت التغطية 54/54.
 // دفعة 30 نوفمبر 2026 الرابعة: ليسوتو وساو تومي وبرينسيبي وليبيريا ومالاوي وسيراليون
 // (راجعت اليونسكو مباشرة: الروسا في ساو تومي وبرينسيبي مسجلة سنة 2026؛ ليبيريا بلا مواقع مسجلة حتى هذه المراجعة).
 // دفعة 30 نوفمبر 2026 الخامسة: غينيا الاستوائية وجنوب السودان (52/54).
-// تبقى خارج التغطية: إسواتيني وجمهورية الكونغو، لعدم وجود صفحة مطبخ مستقلة لهما في ويكيبيديا الإنجليزية عند المراجعة.
-// الدول التي لا تظهر هنا لم تُغطَّ بعد؛ لا يعني غيابها غياب الأطباق أو المعالم.
+// لم تُستخدم لجمهورية الكونغو صفحة ويكيبيديا لأن عنوانها يحوّل إلى صفحة الكونغو الديمقراطية، فاستُعيض بمصدرين رسميين.
+// معلم مانتينغا في إسواتيني معلم زائر لا موقع تراث عالمي، ويظهر في بطاقتها تحت بند مستقل بهذا الوصف.
 export type NamedRef = { label: string; href: string };
 export type TasteEntry = {
     dishes: { ar: string; en: string; note: string }[];
     landmarks: { ar: string; year: number }[];
     dishSources: NamedRef[];
     landmarkSources: NamedRef[];
+    visitorLandmarks?: { ar: string; note: string; sources: NamedRef[] }[];
 };
 const W = 'https://en.wikipedia.org/wiki/';
 export const countryTaste: Record<string, TasteEntry> = {
@@ -1032,4 +1034,34 @@ export const countryTaste: Record<string, TasteEntry> = {
         dishSources: [{ label: 'Wikipedia: South Sudanese cuisine', href: W + 'South_Sudanese_cuisine' }],
         landmarkSources: [{ label: 'UNESCO: Boma–Badingilo Migratory Landscape', href: 'https://whc.unesco.org/en/list/1808/' }],
     },
+    COG: {
+        dishes: [
+            { ar: 'الساكا-ساكا (بوندو)', en: 'Saka-saka / Pondu', note: 'أوراق الكسافا المدقوقة مطهوة بزيت النخيل مع السمك المدخن وزبدة الفول السوداني، تؤكل مع موز الجنة أو الفوفو أو الكوانغا؛ تسميها السفارة «الطبق الوطني» ونعرضها هنا مثالًا لا تصنيفًا رسميًا دوليًا' },
+            { ar: 'دجاج الموامبي (موساكا)', en: 'Poulet moambe (mossaka)', note: 'دجاج محمر في صلصة سميكة من خلاصة نوى النخيل' },
+            { ar: 'المابوكي / الليبوكي بالسمك', en: 'Maboké / Liboke de poisson', note: 'سمك يُطهى ملفوفًا في الأوراق؛ تذكره القنصلية الفخرية ضمن أطباق تقليدية ينصح الزائر بتجربتها، إلى جانب نبيذ النخيل وبيرة الكسافا' },
+        ],
+        landmarks: [
+            { ar: 'سانغا الثلاثية (مشتركة مع الكاميرون وأفريقيا الوسطى)', year: 2012 },
+            { ar: 'كتلة أودزالا-كوكوا الحرجية', year: 2023 },
+        ],
+        dishSources: [
+            { label: 'سفارة الكونغو في واشنطن: الشعب والثقافة', href: 'https://www.ambacongo-us.org/en/about-congo/people-culture/people' },
+            { label: 'القنصلية الفخرية للكونغو في سلوفاكيا: المأكولات والتسوق', href: 'https://consulate-congo.sk/en/turizmus/gastronomia-a-nakupy/' },
+        ],
+        landmarkSources: [{ label: 'UNESCO: صفحة الكونغو لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/cg/' }],
+    },
+    SWZ: {
+        dishes: [
+            { ar: 'عصيدة الذرة المتفتتة بالإماسي', en: 'Crumbled maize porridge with emasi', note: 'دقيق ذرة يُطهى حتى يتفتت وتتكون قشرة ذهبية على جوانب القدر، ثم يُمزج بالإماسي (اللبن الرائب المحلي)؛ الوصفة 8 في الكتاب' },
+            { ar: 'السيتفوبي', en: 'Sitfubi', note: 'عصيدة حليب بدقيق الذرة تُطبخ حتى تتكون قشرة رقيقة في قاع القدر وتقدم ساخنة؛ الوصفة 36 في الكتاب' },
+            { ar: 'الأومنغكوشو', en: 'Umngcushu', note: 'الذرة المجروشة (السامب) مع فاصوليا الجوغو ومسحوق الفول السوداني والجزر؛ الوصفة 37 في الكتاب' },
+        ],
+        landmarks: [],
+        dishSources: [{ label: 'IITA ووزارة الزراعة في إسواتيني: وصفات الأطعمة الشائعة الاستهلاك في إسواتيني (2019)', href: 'https://agrinfosystems.gov.sz/assets/uploadsRecipes%20for%20commonly%20consumed%20foods%20in%20Eswatini.pdf' }],
+        landmarkSources: [{ label: 'UNESCO: صفحة إسواتيني لدى مركز التراث العالمي', href: 'https://whc.unesco.org/en/statesparties/sz/' }],
+        visitorLandmarks: [
+            { ar: 'محمية وقرية وشلالات مانتينغا', note: 'محمية تديرها لجنة التراث الوطني في إسواتيني، فيها أكبر شلالات البلاد تدفقًا وقرية ثقافية تعرض تاريخ السوازي وتقاليدهم؛ معلم زائر وليس موقع تراث عالمي', sources: [{ label: 'The Kingdom of Eswatini: Mantenga Reserve, Village & Falls', href: 'https://www.thekingdomofeswatini.com/central-eswatini/mantenga-reserve-village-falls/' }] },
+        ],
+    },
 };
+
