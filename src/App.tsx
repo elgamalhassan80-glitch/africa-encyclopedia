@@ -40,6 +40,7 @@ import { safetyIntro, safetyNote, snakeScale, snakeDo, snakeDont, snakeRefs, sco
 import { curIntro, curNote, curGroups, pegs, curSources } from './currencies';
 import { trekIntro, trekNote, water, waterRefs, navigate, navigateRefs, camp, campRefs, eatNote, trails, trailsNote } from './trek';
 import { visaIntro, visaNote, visaCountries } from './visas';
+import { citesTitle, citesPoints, citesRefs } from './citesexport';
 import { seasonsIntro, seasonsNote, rains, rainsRefs, huntSeasons, huntSeasonsNote, monthMap, monthMapNote } from './seasons';
 import { climateIntro, climateNote, climateCards } from './climate';
 import { consIntro, consNote, consCards, consSources } from './consumption';
@@ -403,6 +404,9 @@ function Hunting() {
         <ul className="fauna-sp">{H.calibers.map((p, i) => <li key={i}>{p}</li>)}</ul>
         <Callout title="تنبيه على المصدر" tone="warning">{H.caliberNote}</Callout>
         <Refs items={H.caliberRefs} />
+        <Heading sub="CITES and trophy export">{citesTitle}</Heading>
+        <ul className="fauna-sp">{citesPoints.map((p, i) => <li key={i}>{p}</li>)}</ul>
+        <Refs items={citesRefs} />
         <Heading sub="Famous safari areas">أشهر مناطق السفاري</Heading>
         {H.areas.map(a => <div className="fauna-order" key={a.en}>
             <Heading sub={a.en}>{a.ar}</Heading>
