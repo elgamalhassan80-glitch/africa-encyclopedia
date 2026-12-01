@@ -39,6 +39,7 @@ import { issuesIntro, issuesNote, issueCards } from './issues';
 import { safetyIntro, safetyNote, snakeScale, snakeDo, snakeDont, snakeRefs, scorpion, scorpionRefs, mammalBites, mammalRefs, heat, heatNote, heatRefs, kit, kitRefs } from './safety';
 import { curIntro, curNote, curGroups, pegs, curSources } from './currencies';
 import { trekIntro, trekNote, water, waterRefs, navigate, navigateRefs, camp, campRefs, eatNote, trails, trailsNote } from './trek';
+import { seasonsIntro, seasonsNote, rains, rainsRefs, huntSeasons, huntSeasonsNote, monthMap, monthMapNote } from './seasons';
 import { climateIntro, climateNote, climateCards } from './climate';
 import { consIntro, consNote, consCards, consSources } from './consumption';
 import { econIntro, econNote, econSSA, econCountries, econRows, econSources, debtIntro, debtNote, debtCountries, debtSources } from './economy';
@@ -619,6 +620,29 @@ function TrekPage() {
     </Group>;
 }
 
+function SeasonsPage() {
+    return <Group label="أمطار وصيد شهرًا بشهر" heading="تقويم المواسم">
+        <Paragraph>{seasonsIntro}</Paragraph>
+        <Callout title="تقريبي لا توقع" tone="warning">{seasonsNote}</Callout>
+        <Heading sub="Rainy seasons by region">مواسم الأمطار بالإقليم</Heading>
+        {rains.map(r => <div className="fauna-order" key={r.en}>
+            <Heading sub={r.en}>{r.ar}</Heading>
+            <Paragraph><strong>{r.months}. </strong>{r.body}</Paragraph>
+        </div>)}
+        <Refs items={rainsRefs} />
+        <Heading sub="Month by month">شهر بشهر</Heading>
+        <div className="hl-wrap"><table className="hl-table"><thead><tr><th>الشهر</th><th>الشمال المتوسطي</th><th>الساحل وغرب الداخل</th><th>ساحل خليج غينيا</th><th>شرق أفريقيا</th><th>الجنوب</th></tr></thead><tbody>{monthMap.map(r => <tr key={r.m}><td>{r.m}</td><td>{r.n}</td><td>{r.sahel}</td><td>{r.gulf}</td><td>{r.east}</td><td>{r.south}</td></tr>)}</tbody></table></div>
+        <Paragraph>{monthMapNote}</Paragraph>
+        <Heading sub="Hunting seasons">مواسم الصيد</Heading>
+        {huntSeasons.map(h => <div className="fauna-order" key={h.en}>
+            <Heading sub={h.en}>{h.ar}</Heading>
+            <Paragraph><strong>الموسم: {h.season}. </strong>{h.body}</Paragraph>
+            <Refs items={h.refs} />
+        </div>)}
+        <Paragraph>{huntSeasonsNote}</Paragraph>
+    </Group>;
+}
+
 function ClimatePage() {
     return <Group label="تنوع بالأمطار أكثر منه بالحرارة" heading="المناخ الإقليمي">
         <Paragraph>{climateIntro}</Paragraph>
@@ -954,6 +978,8 @@ const baseIndex: Hit[] = [
     ...curGroups.flatMap(g => g.rows.map(r => ({ sec: 'العملات', to: '/currencies', title: r.ar, sub: r.cur, text: r.cur + ' ' + r.code + ' ' + (r.note ?? ''), ref: curSources[1].href }))),
     ...pegs.map(p => ({ sec: 'العملات', to: '/currencies', title: p.title, sub: 'ربط ثابت', text: p.body, ref: p.refs[0].href })),
     ...trails.map(t => ({ sec: 'رحلات المشي والتخييم', to: '/trekking', title: t.ar, sub: t.where, text: t.body, ref: t.ref })),
+    ...rains.map(r => ({ sec: 'تقويم المواسم', to: '/seasons', title: r.ar, sub: r.months, text: r.body, ref: rainsRefs[0].href })),
+    ...huntSeasons.map(h => ({ sec: 'تقويم المواسم', to: '/seasons', title: h.ar + ' - موسم الصيد', sub: h.season, text: h.body, ref: h.refs[0].href })),
     ...consCards.map(c => ({ sec: 'المنتجات الأكثر استهلاكًا', to: '/consumption', title: c.title, sub: c.year, text: c.metric + ' ' + c.body, ref: c.ref.href })),
     ...econCountries.map(e => ({ sec: 'الاقتصاد والعمل', to: '/economy', title: e.ar, sub: e.en, text: `زراعة ${e.agr.value}٪ صناعة ${e.ind.value}٪ خدمات ${e.srv.value}٪ بطالة ${e.uem.value}٪`, ref: econSources[0].href })),
     ...eduCountries.map(e => ({ sec: 'التعليم', to: '/education', title: e.ar, sub: e.en, text: `محو أمية ${e.lit ? e.lit.value + '٪' : 'غير متاح'}`, ref: eduSources[0].href })),
@@ -1074,6 +1100,7 @@ const sections: { to: string; label: string; end?: boolean }[] = [
     { to: '/safety', label: 'السلامة والإسعاف الميداني' },
     { to: '/currencies', label: 'العملات' },
     { to: '/trekking', label: 'رحلات المشي والتخييم' },
+    { to: '/seasons', label: 'تقويم المواسم' },
     { to: '/education', label: 'التعليم' },
     { to: '/regions', label: 'مناطق توزيع الحيوانات' },
 ];
@@ -1366,6 +1393,7 @@ export function App() {
             <Route path="/safety" element={<SafetyPage />} />
             <Route path="/currencies" element={<CurrenciesPage />} />
             <Route path="/trekking" element={<TrekPage />} />
+            <Route path="/seasons" element={<SeasonsPage />} />
         </Routes></AgeGate>
         <HomeTail />
         <BottomNav />
