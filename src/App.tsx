@@ -39,6 +39,7 @@ import { issuesIntro, issuesNote, issueCards } from './issues';
 import { safetyIntro, safetyNote, snakeScale, snakeDo, snakeDont, snakeRefs, scorpion, scorpionRefs, mammalBites, mammalRefs, heat, heatNote, heatRefs, kit, kitRefs } from './safety';
 import { curIntro, curNote, curGroups, pegs, curSources } from './currencies';
 import { trekIntro, trekNote, water, waterRefs, navigate, navigateRefs, camp, campRefs, eatNote, trails, trailsNote } from './trek';
+import { visaIntro, visaNote, visaCountries } from './visas';
 import { seasonsIntro, seasonsNote, rains, rainsRefs, huntSeasons, huntSeasonsNote, monthMap, monthMapNote } from './seasons';
 import { climateIntro, climateNote, climateCards } from './climate';
 import { consIntro, consNote, consCards, consSources } from './consumption';
@@ -643,6 +644,21 @@ function SeasonsPage() {
     </Group>;
 }
 
+function VisasPage() {
+    return <Group label="جواز سفر مصري عادي" heading="التأشيرات والأمان">
+        <Paragraph>{visaIntro}</Paragraph>
+        <Callout title="تنبيه" tone="warning">{visaNote}</Callout>
+        {visaCountries.map(c => <div className="fauna-order" key={c.en}>
+            <Heading sub={c.en}>{c.ar}</Heading>
+            <Heading sub="Entry">الدخول</Heading>
+            <ul className="fauna-sp">{c.entry.map((p, i) => <li key={i}>{p}</li>)}</ul>
+            <Heading sub="Security">الأمان</Heading>
+            <ul className="fauna-sp">{c.security.map((p, i) => <li key={i}>{p}</li>)}</ul>
+            <Refs items={c.refs} />
+        </div>)}
+    </Group>;
+}
+
 function ClimatePage() {
     return <Group label="تنوع بالأمطار أكثر منه بالحرارة" heading="المناخ الإقليمي">
         <Paragraph>{climateIntro}</Paragraph>
@@ -1101,6 +1117,7 @@ const sections: { to: string; label: string; end?: boolean }[] = [
     { to: '/currencies', label: 'العملات' },
     { to: '/trekking', label: 'رحلات المشي والتخييم' },
     { to: '/seasons', label: 'تقويم المواسم' },
+    { to: '/visas', label: 'التأشيرات والأمان' },
     { to: '/education', label: 'التعليم' },
     { to: '/regions', label: 'مناطق توزيع الحيوانات' },
 ];
@@ -1394,6 +1411,7 @@ export function App() {
             <Route path="/currencies" element={<CurrenciesPage />} />
             <Route path="/trekking" element={<TrekPage />} />
             <Route path="/seasons" element={<SeasonsPage />} />
+            <Route path="/visas" element={<VisasPage />} />
         </Routes></AgeGate>
         <HomeTail />
         <BottomNav />
