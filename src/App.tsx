@@ -38,6 +38,7 @@ import { langIntro, langNote, langFamilies, langMajor, langRows, langSources, la
 import { issuesIntro, issuesNote, issueCards } from './issues';
 import { safetyIntro, safetyNote, snakeScale, snakeDo, snakeDont, snakeRefs, scorpion, scorpionRefs, mammalBites, mammalRefs, heat, heatNote, heatRefs, kit, kitRefs } from './safety';
 import { curIntro, curNote, curGroups, pegs, curSources } from './currencies';
+import { trekIntro, trekNote, water, waterRefs, navigate, navigateRefs, camp, campRefs, eatNote, trails, trailsNote } from './trek';
 import { climateIntro, climateNote, climateCards } from './climate';
 import { consIntro, consNote, consCards, consSources } from './consumption';
 import { econIntro, econNote, econSSA, econCountries, econRows, econSources, debtIntro, debtNote, debtCountries, debtSources } from './economy';
@@ -593,6 +594,31 @@ function CurrenciesPage() {
     </Group>;
 }
 
+function TrekPage() {
+    return <Group label="مهارات الماء والاتجاه والمخيم" heading="رحلات المشي والتخييم">
+        <Paragraph>{trekIntro}</Paragraph>
+        <Callout title="قبل أي مسار" tone="warning">{trekNote}</Callout>
+        <Heading sub="Water treatment">الماء: التنقية في البرية</Heading>
+        <ul className="fauna-sp">{water.map((p, i) => <li key={i}>{p}</li>)}</ul>
+        <Refs items={waterRefs} />
+        <Heading sub="Navigation without tools">الاتجاه بلا أجهزة</Heading>
+        <ul className="fauna-sp">{navigate.map((p, i) => <li key={i}>{p}</li>)}</ul>
+        <Refs items={navigateRefs} />
+        <Heading sub="Camp discipline">نظام المخيم</Heading>
+        <ul className="fauna-sp">{camp.map((p, i) => <li key={i}>{p}</li>)}</ul>
+        <Refs items={campRefs} />
+        <Heading sub="Wild food rule">قاعدة نباتات البرية</Heading>
+        <Paragraph>{eatNote}</Paragraph>
+        <Heading sub="Famous trails">مسارات شهيرة</Heading>
+        {trails.map(t => <div className="fauna-order" key={t.ar}>
+            <Heading sub={t.where}>{t.ar}</Heading>
+            <Paragraph>{t.body}</Paragraph>
+            <p className="fauna-refs"><TextLink href={t.ref}>المرجع (ويكيبيديا)</TextLink></p>
+        </div>)}
+        <Paragraph>{trailsNote}</Paragraph>
+    </Group>;
+}
+
 function ClimatePage() {
     return <Group label="تنوع بالأمطار أكثر منه بالحرارة" heading="المناخ الإقليمي">
         <Paragraph>{climateIntro}</Paragraph>
@@ -927,6 +953,7 @@ const baseIndex: Hit[] = [
     ...climateCards.map(c => ({ sec: 'المناخ الإقليمي', to: '/climate', title: c.title, sub: c.where, text: c.body + ' ' + c.caveat, ref: c.ref.href })),
     ...curGroups.flatMap(g => g.rows.map(r => ({ sec: 'العملات', to: '/currencies', title: r.ar, sub: r.cur, text: r.cur + ' ' + r.code + ' ' + (r.note ?? ''), ref: curSources[1].href }))),
     ...pegs.map(p => ({ sec: 'العملات', to: '/currencies', title: p.title, sub: 'ربط ثابت', text: p.body, ref: p.refs[0].href })),
+    ...trails.map(t => ({ sec: 'رحلات المشي والتخييم', to: '/trekking', title: t.ar, sub: t.where, text: t.body, ref: t.ref })),
     ...consCards.map(c => ({ sec: 'المنتجات الأكثر استهلاكًا', to: '/consumption', title: c.title, sub: c.year, text: c.metric + ' ' + c.body, ref: c.ref.href })),
     ...econCountries.map(e => ({ sec: 'الاقتصاد والعمل', to: '/economy', title: e.ar, sub: e.en, text: `زراعة ${e.agr.value}٪ صناعة ${e.ind.value}٪ خدمات ${e.srv.value}٪ بطالة ${e.uem.value}٪`, ref: econSources[0].href })),
     ...eduCountries.map(e => ({ sec: 'التعليم', to: '/education', title: e.ar, sub: e.en, text: `محو أمية ${e.lit ? e.lit.value + '٪' : 'غير متاح'}`, ref: eduSources[0].href })),
@@ -1046,6 +1073,7 @@ const sections: { to: string; label: string; end?: boolean }[] = [
     { to: '/climate', label: 'المناخ الإقليمي' },
     { to: '/safety', label: 'السلامة والإسعاف الميداني' },
     { to: '/currencies', label: 'العملات' },
+    { to: '/trekking', label: 'رحلات المشي والتخييم' },
     { to: '/education', label: 'التعليم' },
     { to: '/regions', label: 'مناطق توزيع الحيوانات' },
 ];
@@ -1337,6 +1365,7 @@ export function App() {
             <Route path="/education" element={<EducationPage />} />
             <Route path="/safety" element={<SafetyPage />} />
             <Route path="/currencies" element={<CurrenciesPage />} />
+            <Route path="/trekking" element={<TrekPage />} />
         </Routes></AgeGate>
         <HomeTail />
         <BottomNav />
