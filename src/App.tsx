@@ -36,6 +36,8 @@ import { AgeGate, useChildMode, isRouteAllowed } from './agegate';
 import { LangVoices } from './langvoicesui';
 import { langIntro, langNote, langFamilies, langMajor, langRows, langSources, langOfficial, langOfficialNote } from './languages';
 import { issuesIntro, issuesNote, issueCards } from './issues';
+import { safetyIntro, safetyNote, snakeScale, snakeDo, snakeDont, snakeRefs, scorpion, scorpionRefs, mammalBites, mammalRefs, heat, heatNote, heatRefs, kit, kitRefs } from './safety';
+import { curIntro, curNote, curGroups, pegs, curSources } from './currencies';
 import { climateIntro, climateNote, climateCards } from './climate';
 import { consIntro, consNote, consCards, consSources } from './consumption';
 import { econIntro, econNote, econSSA, econCountries, econRows, econSources, debtIntro, debtNote, debtCountries, debtSources } from './economy';
@@ -539,6 +541,58 @@ function IssuesPage() {
     </Group>;
 }
 
+function SafetyPage() {
+    return <Group label="إرشاد منظمة الصحة العالمية والأمم المتحدة والصليب الأحمر" heading="السلامة والإسعاف الميداني">
+        <Paragraph>{safetyIntro}</Paragraph>
+        <Callout title="تنبيه" tone="warning">{safetyNote}</Callout>
+        <Heading sub="Snakebite: the scale">لدغات الثعابين: حجم المشكلة</Heading>
+        <ul className="fauna-sp">{snakeScale.map((p, i) => <li key={i}>{p}</li>)}</ul>
+        <Heading sub="Snakebite: what to do">لدغة الثعبان: ماذا تفعل</Heading>
+        <ul className="fauna-sp">{snakeDo.map((p, i) => <li key={i}>{p}</li>)}</ul>
+        <Heading sub="Snakebite: never do this">لدغة الثعبان: ممنوعات قاتلة</Heading>
+        <ul className="fauna-sp">{snakeDont.map((p, i) => <li key={i}>{p}</li>)}</ul>
+        <Refs items={snakeRefs} />
+        <Heading sub="Scorpion stings">لسعات العقارب</Heading>
+        <ul className="fauna-sp">{scorpion.map((p, i) => <li key={i}>{p}</li>)}</ul>
+        <Refs items={scorpionRefs} />
+        <Heading sub="Mammal bites and rabies">عضات الحيوانات وداء الكَلَب</Heading>
+        <ul className="fauna-sp">{mammalBites.map((p, i) => <li key={i}>{p}</li>)}</ul>
+        <Refs items={mammalRefs} />
+        <Heading sub="Heat illness">الحر: الإنهاك وضربة الحر</Heading>
+        {heat.map(h => <div className="fauna-order" key={h.title}>
+            <Heading sub={h.title === 'ضربة الحر (طارئ قاتل)' ? 'Heatstroke - emergency' : 'Heat exhaustion'}>{h.title}</Heading>
+            <Paragraph><strong>العلامات: </strong>{h.signs}</Paragraph>
+            <Paragraph><strong>التصرف: </strong>{h.act}</Paragraph>
+        </div>)}
+        <Paragraph>{heatNote}</Paragraph>
+        <Refs items={heatRefs} />
+        <Heading sub="First aid kit">شنطة الإسعاف الميدانية</Heading>
+        <ul className="fauna-sp">{kit.map((p, i) => <li key={i}>{p}</li>)}</ul>
+        <Refs items={kitRefs} />
+    </Group>;
+}
+
+function CurrenciesPage() {
+    return <Group label="54 دولة برموز ISO 4217" heading="العملات الأفريقية">
+        <Paragraph>{curIntro}</Paragraph>
+        <Callout title="أسعار الصرف" tone="warning">{curNote}</Callout>
+        {curGroups.map(g => <div className="fauna-order" key={g.label}>
+            <Heading sub={`${g.rows.length} دولة`}>{g.label}</Heading>
+            <ul className="fauna-sp">{g.rows.map(r => <li key={r.iso}>
+                <strong>{r.ar}: </strong>{r.cur} (<bdi dir="ltr">{r.code}</bdi>){r.note ? ' — ' + r.note : ''}
+            </li>)}</ul>
+        </div>)}
+        <Heading sub="Fixed exchange rate arrangements">الربط الثابت بالعملات الأجنبية</Heading>
+        {pegs.map(p => <div className="fauna-order" key={p.title}>
+            <Heading sub="Peg">{p.title}</Heading>
+            <Paragraph>{p.body}</Paragraph>
+            <Refs items={p.refs} />
+        </div>)}
+        <Heading sub="Sources">مصادر عامة</Heading>
+        <Refs items={curSources} />
+    </Group>;
+}
+
 function ClimatePage() {
     return <Group label="تنوع بالأمطار أكثر منه بالحرارة" heading="المناخ الإقليمي">
         <Paragraph>{climateIntro}</Paragraph>
@@ -871,6 +925,8 @@ const baseIndex: Hit[] = [
     ...langOfficial.map(e => ({ sec: 'اللغات', to: '/languages', title: e.ar, sub: e.en, text: e.official, ref: e.refs[0].url })),
     ...issueCards.map(c => ({ sec: 'قضايا قومية وإثنية', to: '/issues', title: c.title, sub: c.where, text: c.body + ' ' + c.caveat, ref: c.ref.href })),
     ...climateCards.map(c => ({ sec: 'المناخ الإقليمي', to: '/climate', title: c.title, sub: c.where, text: c.body + ' ' + c.caveat, ref: c.ref.href })),
+    ...curGroups.flatMap(g => g.rows.map(r => ({ sec: 'العملات', to: '/currencies', title: r.ar, sub: r.cur, text: r.cur + ' ' + r.code + ' ' + (r.note ?? ''), ref: curSources[1].href }))),
+    ...pegs.map(p => ({ sec: 'العملات', to: '/currencies', title: p.title, sub: 'ربط ثابت', text: p.body, ref: p.refs[0].href })),
     ...consCards.map(c => ({ sec: 'المنتجات الأكثر استهلاكًا', to: '/consumption', title: c.title, sub: c.year, text: c.metric + ' ' + c.body, ref: c.ref.href })),
     ...econCountries.map(e => ({ sec: 'الاقتصاد والعمل', to: '/economy', title: e.ar, sub: e.en, text: `زراعة ${e.agr.value}٪ صناعة ${e.ind.value}٪ خدمات ${e.srv.value}٪ بطالة ${e.uem.value}٪`, ref: econSources[0].href })),
     ...eduCountries.map(e => ({ sec: 'التعليم', to: '/education', title: e.ar, sub: e.en, text: `محو أمية ${e.lit ? e.lit.value + '٪' : 'غير متاح'}`, ref: eduSources[0].href })),
@@ -988,6 +1044,8 @@ const sections: { to: string; label: string; end?: boolean }[] = [
     { to: '/consumption', label: 'المنتجات الأكثر استهلاكًا' },
     { to: '/issues', label: 'قضايا قومية وإثنية' },
     { to: '/climate', label: 'المناخ الإقليمي' },
+    { to: '/safety', label: 'السلامة والإسعاف الميداني' },
+    { to: '/currencies', label: 'العملات' },
     { to: '/education', label: 'التعليم' },
     { to: '/regions', label: 'مناطق توزيع الحيوانات' },
 ];
@@ -1277,6 +1335,8 @@ export function App() {
             <Route path="/issues" element={<IssuesPage />} />
             <Route path="/climate" element={<ClimatePage />} />
             <Route path="/education" element={<EducationPage />} />
+            <Route path="/safety" element={<SafetyPage />} />
+            <Route path="/currencies" element={<CurrenciesPage />} />
         </Routes></AgeGate>
         <HomeTail />
         <BottomNav />
