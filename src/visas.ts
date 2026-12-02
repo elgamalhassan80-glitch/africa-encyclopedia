@@ -23,12 +23,14 @@ export const visaCountries: { ar: string; en: string; entry: string[]; security:
 }, {
   ar: 'كينيا', en: 'Kenya',
   entry: [
-    'يطلب موقع الهجرة الكيني تصريح سفر إلكترونيًا (eTA) معتمدًا قبل الرحلة من كل الزوار بمن فيهم الأطفال، والمعفى فقط حاملو الجواز الكيني والإقامة وتصاريح العمل وتأشيرات eVisa سارية. هذا تصريح إلكتروني، ويختلف عن التأشيرة التقليدية.',
-    'صفحة أهلية eTA تذكر رسم التصريح العادي لدخول واحد 30 دولارًا. لم أتحقق من فئة المتقدم (من أفريقيا أو من خارجها) التي قد تغير الرسم لحامل جواز مصري، فتأكد في بوابة etakenya.go.ke عند التقديم.',
-    'لم أقرأ شرط صلاحية الجواز من مصدر رسمي، فتحقق منه عند التقديم.',
+    'مصر مدرجة ضمن الدول الأفريقية المعفاة من تصريح السفر الإلكتروني (eTA) لإقامة لا تتجاوز 60 يومًا، حسب قائمة الإعفاءات في الإشعار القانوني 93 لسنة 2025 (البند 5 من الجدول السابع عشر)، كما تنشرها سفارتا كينيا في روما وواشنطن. قرأت القائمة بنفسي وفيها «Egypt».',
+    'الإعفاء من الـ eTA لا يعني بالضرورة الإعفاء من كل شروط الدخول. لم أتحقق من الإقامة التي تزيد على 60 يومًا، ولا من صلاحية الجواز المطلوبة، ولا من شروط الدخول الأخرى؛ تأكد من سفارة كينيا في القاهرة أو بوابة الهجرة قبل السفر.',
+    'بقية الزوار من خارج القائمة يحتاجون eTA (رسم التصريح العادي 30 دولارًا حسب صفحة أهلية eTA الكينية)، وهذا لا ينطبق على المصري في الحدود أعلاه.',
   ],
   security: ['لم أراجع تحذيرات السفر لكينيا بعد.'],
   refs: [
+    { label: 'Kenya Embassy Rome: persons exempted from eTA (PDF)', href: 'https://www.embassyofkenya.it/wp-content/uploads/2025/07/Persons-Exempted-from-Electronic-Travel-Authorization.pdf' },
+    { label: 'Kenya Embassy Washington: eTA', href: 'https://kenyaembassydc.org/eta/' },
     { label: 'Kenya eTA: how to apply', href: 'https://etakenya.go.ke/apply/tourist-outside-africa?type=tourist' },
     { label: 'Kenya eTA: eligibility and fees', href: 'https://etakenya.go.ke/eligibility' },
     { label: 'Kenya Directorate of Immigration: eTA', href: 'https://immigration.go.ke/eta/' },
