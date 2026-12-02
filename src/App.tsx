@@ -41,6 +41,7 @@ import { curIntro, curNote, curGroups, pegs, curSources } from './currencies';
 import { trekIntro, trekNote, water, waterRefs, navigate, navigateRefs, camp, campRefs, eatNote, trails, trailsNote } from './trek';
 import { visaIntro, visaNote, visaCountries } from './visas';
 import { citesTitle, citesPoints, citesRefs } from './citesexport';
+import { costIntro, costNote, kenya, kenyaNote, zambia, zambiaNote, costRefs } from './costs';
 import { seasonsIntro, seasonsNote, rains, rainsRefs, huntSeasons, huntSeasonsNote, monthMap, monthMapNote } from './seasons';
 import { climateIntro, climateNote, climateCards } from './climate';
 import { consIntro, consNote, consCards, consSources } from './consumption';
@@ -663,6 +664,21 @@ function VisasPage() {
     </Group>;
 }
 
+function CostsPage() {
+    const tbl = (rows: { park: string; a: string; b: string }[], h: string[]) => <div className="hl-wrap"><table className="hl-table"><thead><tr><th>المتنزه</th><th>{h[0]}</th><th>{h[1]}</th></tr></thead><tbody>{rows.map(r => <tr key={r.park}><td>{r.park}</td><td>{r.a}</td><td>{r.b}</td></tr>)}</tbody></table></div>;
+    return <Group label="رسوم دخول المتنزهات بالدولار للبالغ في اليوم" heading="تكاليف تقريبية">
+        <Paragraph>{costIntro}</Paragraph>
+        <Callout title="تنبيه" tone="warning">{costNote}</Callout>
+        <Heading sub="Kenya (KWS, Oct 2025)">كينيا</Heading>
+        {tbl(kenya, ['مواطن أفريقي', 'غير مقيم'])}
+        <Paragraph>{kenyaNote}</Paragraph>
+        <Heading sub="Zambia (2025)">زامبيا</Heading>
+        {tbl(zambia, ['—', 'زائر دولي'])}
+        <Paragraph>{zambiaNote}</Paragraph>
+        <Refs items={costRefs} />
+    </Group>;
+}
+
 function ClimatePage() {
     return <Group label="تنوع بالأمطار أكثر منه بالحرارة" heading="المناخ الإقليمي">
         <Paragraph>{climateIntro}</Paragraph>
@@ -1122,6 +1138,7 @@ const sections: { to: string; label: string; end?: boolean }[] = [
     { to: '/trekking', label: 'رحلات المشي والتخييم' },
     { to: '/seasons', label: 'تقويم المواسم' },
     { to: '/visas', label: 'التأشيرات والأمان' },
+    { to: '/costs', label: 'تكاليف تقريبية' },
     { to: '/education', label: 'التعليم' },
     { to: '/regions', label: 'مناطق توزيع الحيوانات' },
 ];
@@ -1416,6 +1433,7 @@ export function App() {
             <Route path="/trekking" element={<TrekPage />} />
             <Route path="/seasons" element={<SeasonsPage />} />
             <Route path="/visas" element={<VisasPage />} />
+            <Route path="/costs" element={<CostsPage />} />
         </Routes></AgeGate>
         <HomeTail />
         <BottomNav />
