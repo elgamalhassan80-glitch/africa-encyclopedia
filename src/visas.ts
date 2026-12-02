@@ -1,6 +1,6 @@
-// التأشيرات والأمان لحامل جواز السفر المصري العادي — دفعة 1 ديسمبر 2026 (الكاميرون فقط حتى الآن).
+// التأشيرات والأمان لحامل جواز السفر المصري العادي — دفعة 1 ديسمبر 2026 (الكاميرون وكينيا وتنزانيا حتى الآن).
 export type Ref = { label: string; href: string };
-export const visaIntro = 'ملخص دخول كل دولة لحامل جواز سفر مصري عادي، من المصادر الرسمية للسفارة أو الدولة، مع تحذيرات السفر الأجنبية موسومة بجهة صدورها. الدول تُضاف تباعًا؛ الموجود الآن الكاميرون فقط.';
+export const visaIntro = 'ملخص دخول كل دولة لحامل جواز سفر مصري عادي، من المصادر الرسمية للسفارة أو الدولة، مع تحذيرات السفر الأجنبية موسومة بجهة صدورها. الدول تُضاف تباعًا؛ الموجود الآن الكاميرون وكينيا وتنزانيا فقط.';
 export const visaNote = 'القواعد والرسوم تتغير دون إشعار. هذه الصفحة ليست استشارة قانونية؛ تحقق من سفارة الدولة في القاهرة قبل الحجز. تحذيرات وزارة خارجية بريطانيا ليست شروط دخول مصرية ولا للدولة المقصودة، وإنما رأي جهة أجنبية قد يؤثر على التأمين.';
 export const visaCountries: { ar: string; en: string; entry: string[]; security: string[]; refs: Ref[] }[] = [{
   ar: 'الكاميرون', en: 'Cameroon',
@@ -19,5 +19,32 @@ export const visaCountries: { ar: string; en: string; entry: string[]; security:
     { label: 'Decree 2023-582 (prc.cm)', href: 'https://www.prc.cm/en/multimedia/documents/9885-decree-n-2023-582-of-29-12-2023' },
     { label: 'UK FCDO: Cameroon travel advice', href: 'https://www.gov.uk/foreign-travel-advice/cameroon' },
     { label: 'BirdLife: Lobéké National Park', href: 'https://datazone.birdlife.org/site/factsheet/6136-lob%C3%A9k%C3%A9-national-park' },
+  ],
+}, {
+  ar: 'كينيا', en: 'Kenya',
+  entry: [
+    'يطلب موقع الهجرة الكيني تصريح سفر إلكترونيًا (eTA) معتمدًا قبل الرحلة من كل الزوار بمن فيهم الأطفال، والمعفى فقط حاملو الجواز الكيني والإقامة وتصاريح العمل وتأشيرات eVisa سارية. هذا تصريح إلكتروني، ويختلف عن التأشيرة التقليدية.',
+    'صفحة أهلية eTA تذكر رسم التصريح العادي لدخول واحد 30 دولارًا. لم أتحقق من فئة المتقدم (من أفريقيا أو من خارجها) التي قد تغير الرسم لحامل جواز مصري، فتأكد في بوابة etakenya.go.ke عند التقديم.',
+    'لم أقرأ شرط صلاحية الجواز من مصدر رسمي، فتحقق منه عند التقديم.',
+  ],
+  security: ['لم أراجع تحذيرات السفر لكينيا بعد.'],
+  refs: [
+    { label: 'Kenya eTA: how to apply', href: 'https://etakenya.go.ke/apply/tourist-outside-africa?type=tourist' },
+    { label: 'Kenya eTA: eligibility and fees', href: 'https://etakenya.go.ke/eligibility' },
+    { label: 'Kenya Directorate of Immigration: eTA', href: 'https://immigration.go.ke/eta/' },
+  ],
+}, {
+  ar: 'تنزانيا', en: 'Tanzania',
+  entry: [
+    'جدول أهلية التأشيرة في موقع سفارة تنزانيا بالقاهرة يدرج مصر ضمن من يحتاجون تأشيرة عادية، برسم 50 دولارًا.',
+    'هيئة الهجرة التنزانية تذكر طريقتين: الطلب إلكترونيًا عبر موقعها الرسمي، أو التأشيرة عند الوصول في المنافذ الرسمية، وتوصي بالتقديم الإلكتروني قبل السفر وبموقعها الرسمي فقط.',
+    'التأشيرة العادية لدخول واحد مدتها حتى 3 أشهر حسب صفحة السفارة.',
+    'لم أتحقق من هل التأشيرة عند الوصول متاحة لحامل جواز مصري عمليًا، فالأسلم التقديم المسبق.',
+  ],
+  security: ['لم أراجع تحذيرات السفر لتنزانيا بعد.'],
+  refs: [
+    { label: 'Tanzania Embassy Cairo: visa eligibility list (PDF)', href: 'https://www.eg.tzembassy.go.tz/uploads/forms/List_of_Countries_with_VISA_Eligibility.pdf' },
+    { label: 'Tanzania Embassy Cairo: types of visa', href: 'https://www.eg.tzembassy.go.tz/services/type-of-visa' },
+    { label: 'Tanzania Immigration: tourist info', href: 'https://www.immigration.go.tz/tourist-info' },
   ],
 }];
