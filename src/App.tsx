@@ -42,6 +42,7 @@ import { trekIntro, trekNote, water, waterRefs, navigate, navigateRefs, camp, ca
 import { visaIntro, visaNote, visaCountries } from './visas';
 import { citesTitle, citesPoints, citesRefs } from './citesexport';
 import { costIntro, costNote, kenya, kenyaNote, zambia, zambiaNote, costRefs } from './costs';
+import { airIntro, airRows } from './airports';
 import { seasonsIntro, seasonsNote, rains, rainsRefs, huntSeasons, huntSeasonsNote, monthMap, monthMapNote } from './seasons';
 import { climateIntro, climateNote, climateCards } from './climate';
 import { consIntro, consNote, consCards, consSources } from './consumption';
@@ -928,6 +929,9 @@ function Transport() {
         <Heading sub="Railways">السكك الحديدية</Heading>
         <Callout title="كيف صُنّفت الخطوط" tone="warning">{railNote}</Callout>
         {rails.map(r => <div key={r.e.en}><p className="fauna-label">{r.kind}</p><EntryList items={[r.e]} /></div>)}
+        <Heading sub="Airports">مطارات</Heading>
+        <Paragraph>{airIntro}</Paragraph>
+        {airRows.map(r => <div className="fauna-order" key={r.en}><Heading sub={r.en}>{r.ar}</Heading><Paragraph>{r.body}</Paragraph><Refs items={[r.ref]} /></div>)}
         <Heading sub="Organizations">المنظمات الأفريقية</Heading>
         <EntryList items={orgs} />
         <SectionPhotos k="transport" />
