@@ -95,4 +95,16 @@ export const visaCountries: { ar: string; en: string; entry: string[]; security:
     { label: 'Rwanda Immigration: visa on arrival', href: 'https://www.migration.gov.rw/visa-on-arrival' },
     { label: 'Rwanda Immigration: visitors visa', href: 'https://www.migration.gov.rw/visa/visitors-visa' },
   ],
+}, {
+  ar: 'إثيوبيا', en: 'Ethiopia',
+  entry: [
+    'بوابة التأشيرة الإلكترونية الإثيوبية الرسمية تقول إن مواطني كل دول العالم مؤهلون للتأشيرة السياحية الإلكترونية (دخول واحد) بشرط استيفاء الشروط، ومنها جواز صالح 6 أشهر على الأقل من تاريخ الدخول المقصود وصورة شخصية حديثة.',
+    'الرسوم المنشورة على البوابة: دخول واحد 30 يومًا بـ 62 دولارًا، ودخول واحد 90 يومًا بـ 152 دولارًا. الرسوم غير مستردة حتى عند الرفض، وتبدأ الصلاحية من تاريخ الدخول المدخل في الطلب.',
+    'للتأشيرة عند الوصول صفحة منفصلة بقائمة دول، لكن النسخة التي استطعت قراءتها من القائمة جزئية ولم تظهر فيها مصر، فلم أتحقق هل المصري مؤهل لها؛ قدّم عبر البوابة مسبقًا. الإعفاء من التأشيرة مذكور لمواطني كينيا وجيبوتي فقط.',
+  ],
+  security: ['لم أراجع تحذيرات السفر لإثيوبيا بعد.'],
+  refs: [
+    { label: 'Ethiopia eVisa portal: tourist visa', href: 'https://www.evisa.gov.et/information/tourist' },
+    { label: 'Ethiopia eVisa portal: tourist visa on arrival', href: 'https://www.evisa.gov.et/information/touristOnArrivalVisa' },
+  ],
 }];
