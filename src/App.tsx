@@ -41,7 +41,7 @@ import { curIntro, curNote, curGroups, pegs, curSources } from './currencies';
 import { trekIntro, trekNote, water, waterRefs, navigate, navigateRefs, camp, campRefs, eatNote, trails, trailsNote } from './trek';
 import { visaIntro, visaNote, visaCountries } from './visas';
 import { citesTitle, citesPoints, citesRefs } from './citesexport';
-import { costIntro, costNote, kenya, kenyaNote, zambia, zambiaNote, costRefs } from './costs';
+import { costIntro, costNote, kenya, kenyaNote, zambia, zambiaNote, uganda, ugandaNote, costRefs } from './costs';
 import { airIntro, airRows } from './airports';
 import { seasonsIntro, seasonsNote, rains, rainsRefs, huntSeasons, huntSeasonsNote, monthMap, monthMapNote } from './seasons';
 import { climateIntro, climateNote, climateCards } from './climate';
@@ -676,6 +676,9 @@ function CostsPage() {
         <Heading sub="Zambia (2025)">زامبيا</Heading>
         {tbl(zambia, ['—', 'زائر دولي'])}
         <Paragraph>{zambiaNote}</Paragraph>
+        <Heading sub="Uganda (UWA, Jul 2024 to Jun 2026)">أوغندا</Heading>
+        {tbl(uganda, ['بقية أفريقيا', 'أجنبي غير مقيم'])}
+        <Paragraph>{ugandaNote}</Paragraph>
         <Refs items={costRefs} />
     </Group>;
 }
