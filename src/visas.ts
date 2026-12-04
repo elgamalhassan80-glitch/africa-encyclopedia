@@ -1,6 +1,6 @@
 // التأشيرات والأمان لحامل جواز السفر المصري العادي — دفعة 1 ديسمبر 2026 (الكاميرون وكينيا وتنزانيا حتى الآن).
 export type Ref = { label: string; href: string };
-export const visaIntro = 'ملخص دخول كل دولة لحامل جواز سفر مصري عادي، من المصادر الرسمية للسفارة أو الدولة، مع تحذيرات السفر الأجنبية موسومة بجهة صدورها. الدول تُضاف تباعًا؛ الموجود الآن الكاميرون وكينيا وتنزانيا فقط.';
+export const visaIntro = 'ملخص دخول كل دولة لحامل جواز سفر مصري عادي، من المصادر الرسمية للسفارة أو الدولة، مع تحذيرات السفر الأجنبية موسومة بجهة صدورها. الدول تُضاف تباعًا؛ الموجود الآن الكاميرون وكينيا وتنزانيا وزامبيا وبوتسوانا وأوغندا فقط.';
 export const visaNote = 'القواعد والرسوم تتغير دون إشعار. هذه الصفحة ليست استشارة قانونية؛ تحقق من سفارة الدولة في القاهرة قبل الحجز. تحذيرات وزارة خارجية بريطانيا ليست شروط دخول مصرية ولا للدولة المقصودة، وإنما رأي جهة أجنبية قد يؤثر على التأمين.';
 export const visaCountries: { ar: string; en: string; entry: string[]; security: string[]; refs: Ref[] }[] = [{
   ar: 'الكاميرون', en: 'Cameroon',
@@ -48,5 +48,40 @@ export const visaCountries: { ar: string; en: string; entry: string[]; security:
     { label: 'Tanzania Embassy Cairo: visa eligibility list (PDF)', href: 'https://www.eg.tzembassy.go.tz/uploads/forms/List_of_Countries_with_VISA_Eligibility.pdf' },
     { label: 'Tanzania Embassy Cairo: types of visa', href: 'https://www.eg.tzembassy.go.tz/services/type-of-visa' },
     { label: 'Tanzania Immigration: tourist info', href: 'https://www.immigration.go.tz/tourist-info' },
+  ],
+}, {
+  ar: 'زامبيا', en: 'Zambia',
+  entry: [
+    'مصر مدرجة (رقم 12) في قائمة دائرة الهجرة الزامبية لـ «الجنسيات التي تحتاج تأشيرة قبل السفر»: يجب الحصول على خطاب موافقة قبل السفر، والطلب عبر بوابة الخدمات الإلكترونية للدائرة.',
+    'لم أقرأ الرسوم ولا مدة التأشيرة ولا شرط صلاحية الجواز من مصدر رسمي، فتحقق منها عند التقديم. الزوار القادمون جوًا يلزمهم تذكرة عودة صالحة حسب الدائرة.',
+  ],
+  security: ['لم أراجع تحذيرات السفر لزامبيا بعد.'],
+  refs: [
+    { label: 'Zambia Immigration: nationals requiring visa prior to travel', href: 'https://www.zambiaimmigration.gov.zm/nationals-requiring-visa-prior-to-travel/' },
+    { label: 'Zambia Immigration: nationals who do not require a visa', href: 'https://www.zambiaimmigration.gov.zm/nationals-who-dont-require-visa/' },
+  ],
+}, {
+  ar: 'بوتسوانا', en: 'Botswana',
+  entry: [
+    'مصر مدرجة في قائمة منظمة السياحة في بوتسوانا لـ «الدول التي يلزم مواطنوها تأشيرة»، فالمصري العادي يحتاج تأشيرة.',
+    'لم أتحقق من الرسم ولا من مدة التأشيرة ولا من طريقة الطلب عمليًا (توجد بوابة تأشيرة إلكترونية رسمية evisa.gov.bw)؛ تأكد منها قبل الحجز.',
+  ],
+  security: ['لم أراجع تحذيرات السفر لبوتسوانا بعد.'],
+  refs: [
+    { label: 'Botswana Tourism Organisation: countries requiring visas', href: 'https://www.botswanatourism.co.bw/travel-info/countries-requiring-visas' },
+    { label: 'Botswana e-Visa portal', href: 'https://www.evisa.gov.bw/' },
+  ],
+}, {
+  ar: 'أوغندا', en: 'Uganda',
+  entry: [
+    'مصر ترد في قائمة الإعفاء الأوغندية لحاملي الجوازات الدبلوماسية والرسمية فقط، أما العادي فلا إعفاء له حسب الصفحة الرسمية، فيحتاج تأشيرة.',
+    'التأشيرة السياحية لدخول واحد حتى 3 أشهر، ورسمها 50 دولارًا غير مستردة، والتصريح صالح 90 يومًا من الموافقة، حسب صفحة هيئة الهجرة الأوغندية. البوابة الرسمية الوحيدة للتقديم الإلكتروني كما تحذر الهيئة هي visas.immigration.go.ug فاحذر مواقع التقديم الأخرى.',
+    'لم أتحقق من شرط صلاحية الجواز.',
+  ],
+  security: ['لم أراجع تحذيرات السفر لأوغندا بعد.'],
+  refs: [
+    { label: 'Uganda Immigration: tourist visa (single entry)', href: 'https://www.immigration.go.ug/services/tourist-visa' },
+    { label: 'Uganda Immigration: visa-exempt countries', href: 'https://www.immigration.go.ug/services/visa-exempt-countries' },
+    { label: 'Uganda Immigration: warning against fraudulent e-visa portals', href: 'https://www.immigration.go.ug/node/230' },
   ],
 }];
