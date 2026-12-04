@@ -117,4 +117,14 @@ export const visaCountries: { ar: string; en: string; entry: string[]; security:
   refs: [
     { label: 'Ghana Immigration Service: visa regime table', href: 'https://gis.gov.gh/visas/' },
   ],
+}, {
+  ar: 'زيمبابوي', en: 'Zimbabwe',
+  entry: [
+    'مصر مدرجة في «الفئة B» في موقع دائرة الهجرة الزيمبابوية الرسمي: دول يلزم مواطنوها تأشيرة، ويمكن الحصول عليها أيضًا عند منفذ الدخول بعد دفع الرسم. توصي الدائرة بإنجاز التأشيرة عبر الإنترنت (evisa.gov.zw) وبتعبئة نموذج إقرار الدخول قبل السفر.',
+    'لم أقرأ من المصدر الرسمي الرسم ولا مدة الإقامة ولا شرط صلاحية الجواز، فلا أذكر أرقامًا؛ تحقق من البوابة قبل الحجز.',
+  ],
+  security: ['لم أراجع تحذيرات السفر لزيمبابوي بعد.'],
+  refs: [
+    { label: 'Zimbabwe Department of Immigration: Category B', href: 'https://www.zimimmigration.gov.zw/?p=7186' },
+  ],
 }];
