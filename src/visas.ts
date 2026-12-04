@@ -84,4 +84,15 @@ export const visaCountries: { ar: string; en: string; entry: string[]; security:
     { label: 'Uganda Immigration: visa-exempt countries', href: 'https://www.immigration.go.ug/services/visa-exempt-countries' },
     { label: 'Uganda Immigration: warning against fraudulent e-visa portals', href: 'https://www.immigration.go.ug/node/230' },
   ],
+}, {
+  ar: 'رواندا', en: 'Rwanda',
+  entry: [
+    'صفحة الهجرة الرواندية الرسمية تقول إن مواطني الدول الأعضاء في الاتحاد الأفريقي والكومنولث والفرنكوفونية يحصلون على تأشيرة عند الوصول مع إعفاء من الرسوم لزيارة 30 يومًا. مصر عضو في الاتحاد الأفريقي، لكن الصفحة لا تذكر مصر بالاسم، فهذا استنتاج مني وليس نصًا، فتأكد من الهجرة الرواندية أو السفارة قبل السفر.',
+    'جواز السفر يجب ألا تقل صلاحيته عن 6 أشهر (شرط فئة الزيارة المذكورة في الصفحة الرسمية). الصفحة تتيح أيضًا الطلب المسبق عبر بوابة Irembo الحكومية، وتحذر من الوكلاء الذين يتقاضون أكثر من الرسم.',
+  ],
+  security: ['لم أراجع تحذيرات السفر لرواندا بعد.'],
+  refs: [
+    { label: 'Rwanda Immigration: visa on arrival', href: 'https://www.migration.gov.rw/visa-on-arrival' },
+    { label: 'Rwanda Immigration: visitors visa', href: 'https://www.migration.gov.rw/visa/visitors-visa' },
+  ],
 }];
