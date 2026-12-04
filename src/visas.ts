@@ -107,4 +107,14 @@ export const visaCountries: { ar: string; en: string; entry: string[]; security:
     { label: 'Ethiopia eVisa portal: tourist visa', href: 'https://www.evisa.gov.et/information/tourist' },
     { label: 'Ethiopia eVisa portal: tourist visa on arrival', href: 'https://www.evisa.gov.et/information/touristOnArrivalVisa' },
   ],
+}, {
+  ar: 'غانا', en: 'Ghana',
+  entry: [
+    'جدول نظام التأشيرات في موقع دائرة الهجرة الغانية الرسمي يذكر مصر ورواندا بالاسم تحت بند «تأشيرة مجانية» (Gratis visa)، تُمنح عند الوصول أو من البعثة، لمدة 60 يومًا.',
+    'هذا يعني أن المصري يحتاج تأشيرة لكنها بلا رسم حسب الجدول؛ لم أقرأ من المصدر الرسمي الإجراءات العملية ولا شرط صلاحية الجواز، ولا هل يُنصح بطلب مسبق عبر بوابة التأشيرة الإلكترونية. تحقق من السفارة الغانية قبل السفر.',
+  ],
+  security: ['لم أراجع تحذيرات السفر لغانا بعد.'],
+  refs: [
+    { label: 'Ghana Immigration Service: visa regime table', href: 'https://gis.gov.gh/visas/' },
+  ],
 }];
