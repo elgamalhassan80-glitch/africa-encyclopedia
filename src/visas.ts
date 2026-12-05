@@ -1,6 +1,6 @@
 // التأشيرات والأمان لحامل جواز السفر المصري العادي — دفعة 1 ديسمبر 2026 (الكاميرون وكينيا وتنزانيا حتى الآن).
 export type Ref = { label: string; href: string };
-export const visaIntro = 'ملخص دخول كل دولة لحامل جواز سفر مصري عادي، من المصادر الرسمية للسفارة أو الدولة، مع تحذيرات السفر الأجنبية موسومة بجهة صدورها. الدول تُضاف تباعًا؛ الموجود الآن الكاميرون وكينيا وتنزانيا وزامبيا وبوتسوانا وأوغندا ورواندا وإثيوبيا وغانا وزيمبابوي وجنوب أفريقيا وموزمبيق فقط، وليس القارة كلها.';
+export const visaIntro = 'ملخص دخول كل دولة لحامل جواز سفر مصري عادي، من المصادر الرسمية للسفارة أو الدولة، مع تحذيرات السفر الأجنبية موسومة بجهة صدورها. الدول تُضاف تباعًا؛ الموجود الآن الكاميرون وكينيا وتنزانيا وزامبيا وبوتسوانا وأوغندا ورواندا وإثيوبيا وغانا وزيمبابوي وجنوب أفريقيا وموزمبيق وسيشل وموريشيوس فقط، وليس القارة كلها.';
 export const visaNote = 'القواعد والرسوم تتغير دون إشعار. هذه الصفحة ليست استشارة قانونية؛ تحقق من سفارة الدولة في القاهرة قبل الحجز. تحذيرات وزارة خارجية بريطانيا ليست شروط دخول مصرية ولا للدولة المقصودة، وإنما رأي جهة أجنبية قد يؤثر على التأمين.';
 export const visaCountries: { ar: string; en: string; entry: string[]; security: string[]; refs: Ref[] }[] = [{
   ar: 'الكاميرون', en: 'Cameroon',
@@ -154,5 +154,33 @@ export const visaCountries: { ar: string; en: string; entry: string[]; security:
   refs: [
     { label: 'Mozambique official eVisa/eTA portal: eligibility table', href: 'https://evisa.gov.mz/Home' },
     { label: 'Mozambique official portal: tourist visa', href: 'https://evisa.gov.mz/tourist-visa.html' },
+  ],
+}, {
+  ar: 'سيشل', en: 'Seychelles',
+  entry: [
+    'لا تأشيرة مطلوبة حسب وزارة الخارجية السيشلية: يُمنح تصريح زيارة عند الوصول للمدة المقصودة. لكن الوزارة تقول إن كل المسافرين، بلا استثناء، يلزمهم تصريح سفر إلكتروني (Travel Authorisation) قبل السفر.',
+    'التقديم عبر الموقع الرسمي seychelles.govtas.com أو تطبيق E-Border، والرسم القياسي 10.90 يورو حسب الوزارة، مع احتمال إضافة رسوم أخرى عند الدفع. يمكن التقديم حتى 10 أيام قبل الرحلة وتوصي الوزارة بالتقديم مبكرًا.',
+    'المطلوب في الطلب حسب الوزارة: جواز سفر صالح، وصورة شخصية (سيلفي)، وبيانات اتصال، ومعلومات الرحلة، وتأكيد حجز الطيران بتاريخي الوصول والمغادرة، وتأكيد حجز الإقامة لكل مكان إقامة، وبطاقة بنكية للدفع.',
+    'تحذير الموقع الرسمي: مواقع وسيطة تبيع «تصاريح» برسوم أعلى، وقد لا تُقبل طلباتها. استخدم الموقع الرسمي وحده.',
+    'لم أتحقق من مدة تصريح الزيارة عند الوصول من مصدر سيشلي رسمي (تذكر وزارة الخارجية البريطانية 3 أشهر قابلة للتمديد إلى 12 شهرًا برسوم)، ولا من شروط الإعالة المطلوبة.',
+  ],
+  security: ['لم أراجع تحذيرات السفر لسيشل بعد.'],
+  refs: [
+    { label: 'Seychelles Ministry of Foreign Affairs: travelling to Seychelles', href: 'https://mfa.gov.sc/travelling-to-seychelles/' },
+    { label: 'Seychelles Electronic Border System (official Travel Authorisation site)', href: 'https://seychelles.govtas.com/' },
+    { label: 'Tourism Seychelles: govtas.com is the official platform', href: 'https://tourism.gov.sc/?p=7643' },
+  ],
+}, {
+  ar: 'موريشيوس', en: 'Mauritius',
+  entry: [
+    'مصر مدرجة بالاسم في جدول متطلبات التأشيرة حسب الدولة في موقع مكتب الجوازات والهجرة الموريشي بالرقم 52: «لا تأشيرة مطلوبة» (No visa required).',
+    'مدة الإقامة يحددها ضابط الهجرة عند المنفذ بعد الفحص، والتأشيرة أو الإعفاء لا يضمنان الدخول. لم أقرأ من مصدر رسمي الحد الأقصى للإقامة الممنوحة للمصري بجواز عادي.',
+    'الصفحة الرسمية تقول إن التأشيرات وتمديدات الإقامة تُصدر مجانًا، وتنبه إلى أن من يدخل بلا تأشيرة وهو يحتاجها يُعاد على حساب الناقل.',
+    'لم أتحقق من شروط الدخول الأخرى (تذكرة عودة، حجز إقامة، مال كافٍ) من مصدر موريشي رسمي، ولا من أي تغيير في القائمة بعد تاريخ نشر الملف.',
+  ],
+  security: ['لم أراجع تحذيرات السفر لموريشيوس بعد.'],
+  refs: [
+    { label: 'Mauritius Passport and Immigration Office: visa requirement country-wise (PDF)', href: 'https://passport.govmu.org/passport/wp-content/uploads/2021/03/Visa-Requirement-Country-wise.pdf' },
+    { label: 'Mauritius Passport and Immigration Office: visa requirements', href: 'https://passport.govmu.org/passport/?page_id=605' },
   ],
 }];
