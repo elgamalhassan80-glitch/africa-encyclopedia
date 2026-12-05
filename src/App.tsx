@@ -41,7 +41,7 @@ import { curIntro, curNote, curGroups, pegs, curSources } from './currencies';
 import { trekIntro, trekNote, water, waterRefs, navigate, navigateRefs, camp, campRefs, eatNote, trails, trailsNote } from './trek';
 import { visaIntro, visaNote, visaCountries } from './visas';
 import { citesTitle, citesPoints, citesRefs } from './citesexport';
-import { costIntro, costNote, kenya, kenyaNote, zambia, zambiaNote, uganda, ugandaNote, southAfrica, southAfricaNote, costRefs } from './costs';
+import { costIntro, costNote, kenya, kenyaNote, zambia, zambiaNote, uganda, ugandaNote, southAfrica, southAfricaNote, namibia, namibiaNote, costRefs } from './costs';
 import { airIntro, airRows } from './airports';
 import { seasonsIntro, seasonsNote, rains, rainsRefs, huntSeasons, huntSeasonsNote, monthMap, monthMapNote } from './seasons';
 import { climateIntro, climateNote, climateCards } from './climate';
@@ -682,6 +682,9 @@ function CostsPage() {
         <Heading sub="South Africa (SANParks, 1 Nov 2026 to 31 Oct 2027, in rand)">جنوب أفريقيا</Heading>
         {tbl(southAfrica, ['مواطنو سادك (راند)', 'كل الجنسيات الأخرى (راند)'])}
         <Paragraph>{southAfricaNote}</Paragraph>
+        <Heading sub="Namibia (GN 115 of 2026, in Namibian dollars)">ناميبيا</Heading>
+        {tbl(namibia, ['مواطنو سادك (N$)', 'بقية الأجانب (N$)'])}
+        <Paragraph>{namibiaNote}</Paragraph>
         <Refs items={costRefs} />
     </Group>;
 }
