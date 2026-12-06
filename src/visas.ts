@@ -1,6 +1,6 @@
 // التأشيرات والأمان لحامل جواز السفر المصري العادي — دفعة 1 ديسمبر 2026 (الكاميرون وكينيا وتنزانيا حتى الآن).
 export type Ref = { label: string; href: string };
-export const visaIntro = 'ملخص دخول كل دولة لحامل جواز سفر مصري عادي، من المصادر الرسمية للسفارة أو الدولة، مع تحذيرات السفر الأجنبية موسومة بجهة صدورها. الدول تُضاف تباعًا؛ الموجود الآن الكاميرون وكينيا وتنزانيا وزامبيا وبوتسوانا وأوغندا ورواندا وإثيوبيا وغانا وزيمبابوي وجنوب أفريقيا وموزمبيق وسيشل وموريشيوس وبنين والرأس الأخضر وأنغولا فقط، وليس القارة كلها.';
+export const visaIntro = 'ملخص دخول كل دولة لحامل جواز سفر مصري عادي، من المصادر الرسمية للسفارة أو الدولة، مع تحذيرات السفر الأجنبية موسومة بجهة صدورها. الدول تُضاف تباعًا؛ الموجود الآن الكاميرون وكينيا وتنزانيا وزامبيا وبوتسوانا وأوغندا ورواندا وإثيوبيا وغانا وزيمبابوي وجنوب أفريقيا وموزمبيق وسيشل وموريشيوس وبنين والرأس الأخضر وأنغولا وتونس فقط، وليس القارة كلها.';
 export const visaNote = 'القواعد والرسوم تتغير دون إشعار. هذه الصفحة ليست استشارة قانونية؛ تحقق من سفارة الدولة في القاهرة قبل الحجز. تحذيرات وزارة خارجية بريطانيا ليست شروط دخول مصرية ولا للدولة المقصودة، وإنما رأي جهة أجنبية قد يؤثر على التأمين.';
 export const visaCountries: { ar: string; en: string; entry: string[]; security: string[]; refs: Ref[] }[] = [{
   ar: 'الكاميرون', en: 'Cameroon',
@@ -231,5 +231,21 @@ export const visaCountries: { ar: string; en: string; entry: string[]; security:
     { label: 'Decreto Presidencial 189/23: visa exemption annex (lex.ao)', href: 'https://lex.ao/docs/presidente-da-republica/2023/decreto-presidencial-n-o-189-23-de-29-de-setembro/' },
     { label: 'Decreto Presidencial 193/25 (adds the Philippines, lex.ao)', href: 'https://lex.ao/docs/presidente-da-republica/2025/decreto-presidencial-n-o-193-25-de-17-de-outubro/' },
     { label: 'Angolan Consulate (UK): countries exempt from tourist visa', href: 'https://consuladogeralangola-uk.org/paginas/paises-isentos-visto.html' },
+  ],
+}, {
+  ar: 'تونس', en: 'Tunisia',
+  entry: [
+    'المصري بجواز عادي يحتاج تأشيرة مسبقة من البعثة التونسية التي تغطي محل إقامته، أي السفارة في القاهرة. البوابة القنصلية التونسية الرسمية (econsulat.tn) تسرد المستندات: استمارة معمرة، وصورة واحدة، ونسخة من جواز سفر صالح 6 أشهر على الأقل، ونسخة من الإقامة الحالية الصالحة 6 أشهر على الأقل، وحجز فندقي أو دعوة مهنية أو شهادة إقامة مصادقة من السلطات المختصة مع نسخة من بطاقة هوية المضيف، ومعلوم قنصلي غير مسترد إذا رُفض الملف. وتنص على أن تلقي الجواب يحتاج 20 يومًا على الأقل من تاريخ تقديم الطلب.',
+    'من 15 يناير 2026 سهّلت السلطات التونسية التأشيرة عند المعابر الحدودية لفئات محددة فقط، حسب بيان سفارة تونس بالقاهرة: الباحثون والأساتذة الجامعيون والأطباء وكبار موظفي الدولة بدرجة مدير فأعلى، بشرط أن تكون المهنة مدونة في جواز السفر ومدعومة بشهادة عمل تُقدَّم عند الوصول؛ وأزواج وأبناء الزيجات التونسية المصرية بعد إثبات الزواج.',
+    'المجموعات السياحية المصرية التي تزيد على عشرة أفراد يمكنها الدخول عبر وكالات سفر تونسية معتمدة لدى وزارة السياحة، بعد موافقة أمنية مسبقة تُطلب بقوائم اسمية وحجز فندقي مدفوع مسبقًا (voucher) وتذاكر عودة مطابقة لتاريخ نهاية الحجز ونسخ الجوازات وبرنامج رحلة مفصل.',
+    'من لا ينطبق عليه أي من هذه الحالات يبقى على المسار العادي: تأشيرة مسبقة من السفارة في القاهرة. وهذا هو الأصل، والتسهيل استثناء لفئات محددة لا قاعدة عامة.',
+    'لم أقرأ بيان السفارة نفسه على موقع تونسي رسمي، بل نقلته صحف مصرية وتونسية (EgyptToday في 8 يناير 2026، وAhram في 15 سبتمبر 2025، ونسخة تونسية في webdo في 8 يناير 2026) وهي تنقل البيان بالمعنى نفسه؛ فتحقق من السفارة قبل السفر. ولم أقرأ مبلغ المعلوم القنصلي ولا مدة الإقامة الممنوحة، فلم أذكر رقمًا لهما.',
+  ],
+  security: ['لم أراجع تحذيرات السفر لتونس بعد.'],
+  refs: [
+    { label: 'Tunisia e-consulate: visa application documents (official)', href: 'https://www.econsulat.tn/ar/khdmat-qnslyt/tlb-tashyrt' },
+    { label: 'EgyptToday, 8 Jan 2026: Tunisia eases visa procedures for eligible Egyptians', href: 'https://www.egypttoday.com/Article/1/144391/Tunisia-to-ease-entry-visa-procedures-for-eligible-Egyptians-starting' },
+    { label: 'Ahram Online, 15 Sep 2025: visa-on-arrival policy', href: 'https://english.ahram.org.eg/NewsContent/1/1234/553064/Egypt/Foreign-Affairs/Tunisia-eases-entry-rules-for-Egyptians-with-new-v.aspx' },
+    { label: 'Webdo, 8 Jan 2026 (Tunisian press quoting the embassy statement)', href: 'https://www.webdo.tn/fr/actualite/national/tunisie-simplification-des-visas-pour-certains-ressortissants-egyptiens/390945/' },
   ],
 }];

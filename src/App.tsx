@@ -38,7 +38,7 @@ import { langIntro, langNote, langFamilies, langMajor, langRows, langSources, la
 import { issuesIntro, issuesNote, issueCards } from './issues';
 import { safetyIntro, safetyNote, snakeScale, snakeDo, snakeDont, snakeRefs, scorpion, scorpionRefs, mammalBites, mammalRefs, heat, heatNote, heatRefs, kit, kitRefs } from './safety';
 import { curIntro, curNote, curGroups, pegs, curSources } from './currencies';
-import { trekIntro, trekNote, water, waterRefs, navigate, navigateRefs, camp, campRefs, eatNote, trails, trailsNote } from './trek';
+import { trekIntro, trekNote, water, waterRefs, navigate, navigateRefs, camp, campRefs, eatNote, trails, trailsNote, altitude, altitudeRefs } from './trek';
 import { visaIntro, visaNote, visaCountries } from './visas';
 import { citesTitle, citesPoints, citesRefs } from './citesexport';
 import { costIntro, costNote, kenya, kenyaNote, zambia, zambiaNote, uganda, ugandaNote, southAfrica, southAfricaNote, namibia, namibiaNote, tanzania, tanzaniaNote, zimbabwe, zimbabweNote, rwandaNote, rwandaPark, rwandaParkNote, costRefs } from './costs';
@@ -615,6 +615,9 @@ function TrekPage() {
         <Heading sub="Camp discipline">نظام المخيم</Heading>
         <ul className="fauna-sp">{camp.map((p, i) => <li key={i}>{p}</li>)}</ul>
         <Refs items={campRefs} />
+        <Heading sub="Altitude">الارتفاع: التأقلم وداء الجبال</Heading>
+        <ul className="fauna-sp">{altitude.map((p, i) => <li key={i}>{p}</li>)}</ul>
+        <Refs items={altitudeRefs} />
         <Heading sub="Wild food rule">قاعدة نباتات البرية</Heading>
         <Paragraph>{eatNote}</Paragraph>
         <Heading sub="Famous trails">مسارات شهيرة</Heading>
