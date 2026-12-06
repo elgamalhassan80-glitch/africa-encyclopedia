@@ -333,6 +333,7 @@ function EntryList({ items }: { items: Entry[] }) {
         {naturePhotos[e.en] && <figure className="fauna-portrait cp-nat"><img src={naturePhotos[e.en].img} alt={e.ar + (naturePhotos[e.en].note ? '، ' + naturePhotos[e.en].note : '')} loading="lazy" /><figcaption>{naturePhotos[e.en].note ? naturePhotos[e.en].note + '. ' : ''}صورة: {naturePhotos[e.en].credit}. <TextLink href={'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(naturePhotos[e.en].file)}>صفحة الملف</TextLink></figcaption></figure>}
         <Paragraph>{e.body}</Paragraph>
         <p className="fauna-refs"><TextLink href={e.ref}>المرجع: <bdi dir="ltr">{e.refLabel ?? e.en}</bdi>{e.refLabel ? '' : ' (ويكيبيديا)'}</TextLink></p>
+        {e.refs && e.refs.length > 0 && <p className="fauna-refs">{e.refs.map((r, i) => <span key={i}>{i > 0 && ' · '}<TextLink href={r.href}>{r.label}</TextLink></span>)}</p>}
     </div>)}</>;
 }
 function Peoples() {

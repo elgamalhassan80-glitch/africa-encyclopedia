@@ -1,4 +1,4 @@
-export type Entry = { ar: string; en: string; when?: string; body: string; ref: string; refLabel?: string };
+export type Entry = { ar: string; en: string; when?: string; body: string; ref: string; refLabel?: string; refs?: { label: string; href: string }[] };
 const W = 'https://en.wikipedia.org/wiki/';
 export const peopleIntro = 'يقدَّر عدد اللغات المحكية أصلًا في أفريقيا بين 1250 و2100 لغة حسب طريقة التفريق بين اللغة واللهجة، وبعض الإحصاءات تتجاوز 3000. في نيجيريا وحدها أكثر من 500 لغة. أكبر العائلات اللغوية: النيجر الكونغو (ومنها فرع البانتو)، والأفروآسيوية، والنيلية الصحراوية، ولغات النقر التي تُجمع تحت اسم خويسان. وسكان القارة أكثر من 1.5 مليار نسمة في 2024، وأكبر دولة سكانًا نيجيريا بنحو 233 مليونًا.';
 export const peopleRefs = [{ label: 'Languages of Africa', href: W + 'Languages_of_Africa' }, { label: 'Demographics of Africa', href: W + 'Demographics_of_Africa' }, { label: 'List of contemporary ethnic groups of Africa', href: W + 'List_of_contemporary_ethnic_groups_of_Africa' }];
