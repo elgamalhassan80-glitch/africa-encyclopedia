@@ -1,6 +1,6 @@
 // التأشيرات والأمان لحامل جواز السفر المصري العادي — دفعة 1 ديسمبر 2026 (الكاميرون وكينيا وتنزانيا حتى الآن).
 export type Ref = { label: string; href: string };
-export const visaIntro = 'ملخص دخول كل دولة لحامل جواز سفر مصري عادي، من المصادر الرسمية للسفارة أو الدولة، مع تحذيرات السفر الأجنبية موسومة بجهة صدورها. الدول تُضاف تباعًا؛ الموجود الآن الكاميرون وكينيا وتنزانيا وزامبيا وبوتسوانا وأوغندا ورواندا وإثيوبيا وغانا وزيمبابوي وجنوب أفريقيا وموزمبيق وسيشل وموريشيوس وبنين والرأس الأخضر وأنغولا وتونس فقط، وليس القارة كلها.';
+export const visaIntro = 'ملخص دخول كل دولة لحامل جواز سفر مصري عادي، من المصادر الرسمية للسفارة أو الدولة، مع تحذيرات السفر الأجنبية موسومة بجهة صدورها. الدول تُضاف تباعًا؛ الموجود الآن الكاميرون وكينيا وتنزانيا وزامبيا وبوتسوانا وأوغندا ورواندا وإثيوبيا وغانا وزيمبابوي وجنوب أفريقيا وموزمبيق وسيشل وموريشيوس وبنين والرأس الأخضر وأنغولا وتونس وليسوتو فقط، وليس القارة كلها.';
 export const visaNote = 'القواعد والرسوم تتغير دون إشعار. هذه الصفحة ليست استشارة قانونية؛ تحقق من سفارة الدولة في القاهرة قبل الحجز. تحذيرات وزارة خارجية بريطانيا ليست شروط دخول مصرية ولا للدولة المقصودة، وإنما رأي جهة أجنبية قد يؤثر على التأمين.';
 export const visaCountries: { ar: string; en: string; entry: string[]; security: string[]; refs: Ref[] }[] = [{
   ar: 'الكاميرون', en: 'Cameroon',
@@ -251,5 +251,17 @@ export const visaCountries: { ar: string; en: string; entry: string[]; security:
     { label: 'EgyptToday, 8 Jan 2026: Tunisia eases visa procedures for eligible Egyptians', href: 'https://www.egypttoday.com/Article/1/144391/Tunisia-to-ease-entry-visa-procedures-for-eligible-Egyptians-starting' },
     { label: 'Ahram Online, 15 Sep 2025: visa-on-arrival policy', href: 'https://english.ahram.org.eg/NewsContent/1/1234/553064/Egypt/Foreign-Affairs/Tunisia-eases-entry-rules-for-Egyptians-with-new-v.aspx' },
     { label: 'Webdo, 8 Jan 2026 (Tunisian press quoting the embassy statement)', href: 'https://www.webdo.tn/fr/actualite/national/tunisie-simplification-des-visas-pour-certains-ressortissants-egyptiens/390945/' },
+  ],
+}, {
+  ar: 'ليسوتو', en: 'Lesotho',
+  entry: [
+    'المصري بجواز عادي يحتاج تأشيرة مسبقة. صفحة وزارة الداخلية الليسوتية تقول إن كل مواطن أجنبي يريد زيارة ليسوتو بأي فئة تأشيرة يجب أن يحصل على التأشيرة أولًا عبر نظام التأشيرة الإلكترونية الليسوتي، باستثناء مواطني الدول التي لها اتفاق إلغاء تأشيرات مع ليسوتو وبعض مواطني دول الكومنولث. ومصر ليست من الكومنولث، ولم أجد لها اتفاق إعفاء منشورًا.',
+    'وجدول السفارة الليسوتية في واشنطن (قائمة الدول التي يحتاج مواطنوها تأشيرة أو لا يحتاجونها) يضع مصر في صف «Egypt | YES | YES»، ودلالة العمودين على الصفحة: YES تعني أن المواطن يحتاج تأشيرة دائمًا، والعمود الأول للدخول إلى ليسوتو والثاني لمواطني ليسوتو المسافرين إلى الدولة الأخرى. فالمصري يحتاج تأشيرة دائمًا لدخول ليسوتو بحسب هذا الجدول أيضًا.',
+    'لم أقرأ رسم التأشيرة الإلكترونية ولا مدة الإقامة الممنوحة من البوابة الرسمية، فلم أذكر رقمًا لهما. تأكد من البوابة أو من السفارة قبل الحجز.',
+  ],
+  security: ['لم أراجع تحذيرات السفر لليسوتو بعد.'],
+  refs: [
+    { label: 'Lesotho Ministry of Home Affairs: do I need a visa (e-visa rule, exemptions)', href: 'https://www.homeaffairs.gov.ls/do-i-need-a-visa/' },
+    { label: 'Lesotho Embassy (USA): countries requiring or not requiring visas, Egypt row', href: 'https://www.lesothoemb-usa.gov.ls/visa/' },
   ],
 }];
