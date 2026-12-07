@@ -36,7 +36,7 @@ import { AgeGate, useChildMode, isRouteAllowed } from './agegate';
 import { LangVoices } from './langvoicesui';
 import { langIntro, langNote, langFamilies, langMajor, langRows, langSources, langOfficial, langOfficialNote } from './languages';
 import { issuesIntro, issuesNote, issueCards } from './issues';
-import { safetyIntro, safetyNote, snakeScale, snakeDo, snakeDont, snakeRefs, scorpion, scorpionRefs, mammalBites, mammalRefs, heat, heatNote, heatRefs, kit, kitRefs } from './safety';
+import { safetyIntro, safetyNote, snakeScale, snakeDo, snakeDont, snakeRefs, scorpion, scorpionRefs, mammalBites, mammalRefs, heat, heatNote, heatCdc, heatCdcRefs, heatRefs, kit, kitRefs } from './safety';
 import { curIntro, curNote, curGroups, pegs, curSources } from './currencies';
 import { trekIntro, trekNote, water, waterRefs, navigate, navigateRefs, camp, campRefs, eatNote, trails, trailsNote, altitude, altitudeRefs } from './trek';
 import { visaIntro, visaNote, visaCountries } from './visas';
@@ -576,6 +576,9 @@ function SafetyPage() {
         </div>)}
         <Paragraph>{heatNote}</Paragraph>
         <Refs items={heatRefs} />
+        <Heading sub="Heat: field detail (CDC Yellow Book 2026)">الحر: تفاصيل ميدانية من الكتاب الأصفر</Heading>
+        <ul className="fauna-sp">{heatCdc.map((p, i) => <li key={i}>{p}</li>)}</ul>
+        <Refs items={heatCdcRefs} />
         <Heading sub="First aid kit">شنطة الإسعاف الميدانية</Heading>
         <ul className="fauna-sp">{kit.map((p, i) => <li key={i}>{p}</li>)}</ul>
         <Refs items={kitRefs} />
