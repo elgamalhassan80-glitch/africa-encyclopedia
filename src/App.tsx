@@ -41,7 +41,7 @@ import { curIntro, curNote, curGroups, pegs, curSources } from './currencies';
 import { trekIntro, trekNote, water, waterRefs, navigate, navigateRefs, camp, campRefs, eatNote, trails, trailsNote, altitude, altitudeRefs } from './trek';
 import { visaIntro, visaNote, visaCountries } from './visas';
 import { citesTitle, citesPoints, citesRefs } from './citesexport';
-import { costIntro, costNote, kenya, kenyaNote, zambia, zambiaNote, uganda, ugandaNote, southAfrica, southAfricaNote, namibia, namibiaNote, tanzania, tanzaniaNote, zimbabwe, zimbabweNote, rwandaNote, rwandaPark, rwandaParkNote, costRefs } from './costs';
+import { costIntro, costNote, kenya, kenyaNote, kenyaCamp, kenyaCampNote, kenyaAct, kenyaActNote, zambia, zambiaNote, uganda, ugandaNote, southAfrica, southAfricaNote, namibia, namibiaNote, tanzania, tanzaniaNote, zimbabwe, zimbabweNote, rwandaNote, rwandaPark, rwandaParkNote, costRefs } from './costs';
 import { airIntro, airRows } from './airports';
 import { seasonsIntro, seasonsNote, rains, rainsRefs, huntSeasons, huntSeasonsNote, monthMap, monthMapNote } from './seasons';
 import { climateIntro, climateNote, climateCards } from './climate';
@@ -677,6 +677,12 @@ function CostsPage() {
         <Heading sub="Kenya (KWS, Oct 2025)">كينيا</Heading>
         {tbl(kenya, ['مواطن أفريقي', 'غير مقيم'])}
         <Paragraph>{kenyaNote}</Paragraph>
+        <Heading sub="Kenya: camping fees per adult per night (KWS Oct 2025)">كينيا: رسوم المخيمات للبالغ في الليلة</Heading>
+        {tbl(kenyaCamp, ['مواطن أفريقي', 'غير مقيم'])}
+        <Paragraph>{kenyaCampNote}</Paragraph>
+        <Heading sub="Kenya: activities and experiences (KWS Oct 2025, USD)">كينيا: الأنشطة والتجارب (بالدولار)</Heading>
+        {tbl(kenyaAct, ['بالدولار', '—'])}
+        <Paragraph>{kenyaActNote}</Paragraph>
         <Heading sub="Zambia (2025)">زامبيا</Heading>
         {tbl(zambia, ['—', 'زائر دولي'])}
         <Paragraph>{zambiaNote}</Paragraph>
