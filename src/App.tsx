@@ -41,7 +41,7 @@ import { curIntro, curNote, curGroups, pegs, curSources } from './currencies';
 import { trekIntro, trekNote, water, waterRefs, navigate, navigateRefs, camp, campRefs, eatNote, trails, trailsNote, altitude, altitudeRefs } from './trek';
 import { visaIntro, visaNote, visaCountries } from './visas';
 import { citesTitle, citesPoints, citesRefs } from './citesexport';
-import { costIntro, costNote, kenya, kenyaNote, kenyaCamp, kenyaCampNote, kenyaAct, kenyaActNote, zambia, zambiaNote, uganda, ugandaNote, southAfrica, southAfricaNote, namibia, namibiaNote, tanzania, tanzaniaNote, zimbabwe, zimbabweNote, rwandaNote, rwandaPark, rwandaParkNote, costRefs } from './costs';
+import { costIntro, costNote, kenya, kenyaNote, kenyaCamp, kenyaCampNote, kenyaAct, kenyaActNote, kenyaStatus, zambia, zambiaNote, uganda, ugandaNote, southAfrica, southAfricaNote, namibia, namibiaNote, tanzania, tanzaniaNote, zimbabwe, zimbabweNote, rwandaNote, rwandaPark, rwandaParkNote, costRefs } from './costs';
 import { airIntro, airRows } from './airports';
 import { seasonsIntro, seasonsNote, rains, rainsRefs, huntSeasons, huntSeasonsNote, monthMap, monthMapNote } from './seasons';
 import { climateIntro, climateNote, climateCards } from './climate';
@@ -675,6 +675,7 @@ function CostsPage() {
         <Paragraph>{costIntro}</Paragraph>
         <Callout title="تنبيه" tone="warning">{costNote}</Callout>
         <Heading sub="Kenya (KWS, Oct 2025)">كينيا</Heading>
+        <Callout title="حالة جدول كينيا" tone="warning">{kenyaStatus}</Callout>
         {tbl(kenya, ['مواطن أفريقي', 'غير مقيم'])}
         <Paragraph>{kenyaNote}</Paragraph>
         <Heading sub="Kenya: camping fees per adult per night (KWS Oct 2025)">كينيا: رسوم المخيمات للبالغ في الليلة</Heading>
