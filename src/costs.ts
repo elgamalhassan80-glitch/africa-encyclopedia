@@ -85,6 +85,13 @@ export const rwandaPark: CostRow[] = [
   { park: 'ثلاث ليال', a: '120', b: '200' },
 ];
 export const rwandaParkNote = 'رسوم دخول حديقة نيونغوي (Nyungwe) للبالغ في الليلة بالدولار، من جدول الأسعار الرسمي للحديقة 2025/2026 المنشور على visitnyungwe.org، والحديقة تُدار بشراكة مع مجلس التنمية الرواندي وAfrican Parks. العمود الأول لمواطني الدول الأفريقية والمقيمين خارج شرق أفريقيا، والثاني للزائر الدولي، ومصر في الأول بحسب نص الجدول. الطفل من 6 إلى 12 سنة يدفع النصف (50 و75 و100)، والليلة الرابعة إلى السابعة مجانًا. رسم الدخول يغطي مسارات المشي النهارية بما فيها الشلالات، ولا يغطي المسارات التي تزيد على يوم. الأنشطة تُدفع منفصلة: مسار المظلة ومراقبة الطيور وتتبع الرئيسيات والمسير الليلي 40 دولارًا للزائر الدولي، وتتبع الشمبانزي 150 دولارًا، وتجربة التعوّد على الشمبانزي 200 دولار، والمرشد 25 دولارًا لليوم الكامل و15 لنصف اليوم. الجدول نفسه يقول أيضًا إن الرسم ينخفض 50% في الليلتين الثانية والثالثة، وهذا لا يطابق أرقامه (100 ثم 150 ثم 200)، فلم أحسم أي الرقمين المعمول به؛ تحقق من الحديقة.';
+export const akagera: CostRow[] = [
+  { park: 'يوم واحد (دخول أو تصريح قيادة ذاتية)', a: '50', b: '100' },
+  { park: 'ليلتان', a: '75', b: '150' },
+  { park: 'ثلاث ليالٍ', a: '100', b: '200' },
+  { park: 'أطفال 6-12 سنة، يوم واحد', a: '30', b: '50' },
+];
+export const akageraNote = 'من قائمة أسعار حديقة أكاجيرا 2026 التي تنشرها شركة إدارة أكاجيرا على موقع الحديقة visitakagera.org. العمودان: «عموم الأفارقة من خارج مجموعة شرق أفريقيا» (Pan-African out of EAC) و«الزائر الدولي»، للبالغ. والأطفال حتى 5 سنوات لا يدفعون، ولا تُحصَّل رسوم دخول بعد ثلاث ليالٍ في حدود أسبوع. وللمقيم في رواندا أو شرق أفريقيا سعر أقل (25 دولارًا لليوم الأول)، ولم أتحقق من تعريف «المقيم» ولا من المستندات المطلوبة لإثباته. ورسوم الأنشطة منفصلة: قيادة ليلية 40 دولارًا للبالغ، ورحلة قارب نهارية 35 وغروب 45، وتخييم 25 في الليلة، وقيادة بسيارة الحديقة 200 لنصف يوم و350 ليوم كامل، ومخالفة قواعد الحديقة 150، ومساعدة عند التعطل 70.';
 export const costRefs: Ref[] = [
   { label: 'TANAPA: tariffs 1 July 2023 to 30 June 2024 (official PDF)', href: 'https://www.tanzaniaparks.go.tz/uploads/publications/en-1688147569-TARIFFS%20Design%20202324.pdf' },
   { label: 'TANAPA: park fees and tariffs page', href: 'https://www.tanzaniaparks.go.tz/tourism/visitor-information/tariff' },
@@ -100,6 +107,7 @@ export const costRefs: Ref[] = [
   { label: 'Business Daily, 2 Oct 2025: High Court conservatory order freezing the new park fees', href: 'https://www.businessdailyafrica.com/bd/economy/kws-revenue-blow-as-court-halts-higher-park-entry-fees-6076512' },
   { label: 'National Assembly Hansard, 10 Mar 2026: petition on the KWS ticketing portal (a petition, not a ruling)', href: 'https://www.parliament.go.ke/sites/default/files/2026-03/The%20Hansard%20-%20Tuesday%2C%2010%20March%202026_0.pdf' },
   { label: 'KWS: single park entry payment portal', href: 'https://kwspay.ecitizen.go.ke/single-park-entry/' },
+  { label: 'Akagera Management Company: Akagera NP pricing list 2026 (official PDF)', href: 'https://visitakagera.org/wp-content/uploads/2026/01/Akagera-NP-Pricing-List-2026.pdf' },
   { label: 'Zambia Tourism: Park entry fees (2025)', href: 'https://www.zambiatourism.com/park-entry-fees/' },
   { label: 'ZimParks: De-Gazetted Tariff 2026 (official PDF)', href: 'https://www.zimparks.org.zw/media/2026/02/De-Gazetted-Tariff-2026.pdf' },
   { label: 'ZimParks: parks rates page', href: 'https://www.zimparks.org.zw/parks-rates/' },

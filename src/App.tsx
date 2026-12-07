@@ -41,7 +41,7 @@ import { curIntro, curNote, curGroups, pegs, curSources } from './currencies';
 import { trekIntro, trekNote, water, waterRefs, navigate, navigateRefs, camp, campRefs, eatNote, trails, trailsNote, altitude, altitudeRefs } from './trek';
 import { visaIntro, visaNote, visaCountries } from './visas';
 import { citesTitle, citesPoints, citesRefs } from './citesexport';
-import { costIntro, costNote, kenya, kenyaNote, kenyaCamp, kenyaCampNote, kenyaAct, kenyaActNote, kenyaStatus, zambia, zambiaNote, uganda, ugandaNote, southAfrica, southAfricaNote, namibia, namibiaNote, tanzania, tanzaniaNote, zimbabwe, zimbabweNote, rwandaNote, rwandaPark, rwandaParkNote, costRefs } from './costs';
+import { costIntro, costNote, kenya, kenyaNote, kenyaCamp, kenyaCampNote, kenyaAct, kenyaActNote, kenyaStatus, zambia, zambiaNote, uganda, ugandaNote, southAfrica, southAfricaNote, namibia, namibiaNote, tanzania, tanzaniaNote, zimbabwe, zimbabweNote, rwandaNote, rwandaPark, rwandaParkNote, costRefs, akagera, akageraNote } from './costs';
 import { airIntro, airRows } from './airports';
 import { seasonsIntro, seasonsNote, rains, rainsRefs, huntSeasons, huntSeasonsNote, monthMap, monthMapNote } from './seasons';
 import { climateIntro, climateNote, climateCards } from './climate';
@@ -710,6 +710,9 @@ function CostsPage() {
         <Heading sub="Nyungwe National Park 2025/26 (USD per adult per night)">رواندا: رسوم دخول نيونغوي</Heading>
         {tbl(rwandaPark, ['مواطن أفريقي (خارج شرق أفريقيا)', 'زائر دولي'])}
         <Paragraph>{rwandaParkNote}</Paragraph>
+        <Heading sub="Akagera National Park 2026 (USD per person)">رواندا: حديقة أكاجيرا 2026</Heading>
+        {tbl(akagera, ['مواطن أفريقي خارج شرق أفريقيا', 'زائر دولي'])}
+        <Paragraph>{akageraNote}</Paragraph>
         <Refs items={costRefs} />
     </Group>;
 }
