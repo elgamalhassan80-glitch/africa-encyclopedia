@@ -7,6 +7,11 @@ export const citesPoints: string[] = [
   'ترفيهات الصيد من أنواع الملحق الأول لا يُسمح بنقلها غير التجاري إلا بتصريحي استيراد وتصدير معًا، وتوافق الدولتان على ألا يضر ذلك ببقاء النوع (تقرير IUCN عن تدابير التجارة).',
   'لكل دولة حصص تصدير سنوية تعلنها لأنواع معينة وتنشرها الاتفاقية في قاعدة بيانات الحصص، فتحقق من حصة النوع والسنة قبل الدفع.',
   'الجهة التي تؤكد معها: السلطة الإدارية المصرية لـ CITES تتبع وزارة الزراعة واستصلاح الأراضي، الخدمة المصرية للحياة البرية / الإدارة المركزية للحدائق والحياة البرية، الجيزة (حسب دليل السلطات الوطنية في موقع الاتفاقية، آخر تحديث 21 يوليو 2026).',
+  'ناميبيا: تصدير الترفيهات مشروط بتصريح صيد ساري، وينص النص القانوني المنشور في بوابة التجارة الناميبية على أنه لا يجوز لأي شخص إدخال ترفيهات إلى ناميبيا أو إخراجها منها دون إذن كتابي من الوزير.',
+  'طلبات إدخال أو إخراج الحيوانات والنباتات البرية وأجزائها ومشتقاتها في ناميبيا تُقدَّم إلى مديرية الخدمات العلمية في وزارة البيئة والغابات والسياحة، بحسب نموذج الطلب المنشور على موقع الوزارة.',
+  'تنزانيا: الصيد يُنظَّم في حزم (عادية وكبرى وممتازة) على أساس عدد الأيام والأنواع، وتسمح هيئة الحياة البرية التنزانية (TAWA) بحزم بين الشركات ينتقل فيها الصياد إلى منطقة صيد تابعة لشركة أخرى مقابل رسم، وبحد أقصى أربعة صيادين لكل مرشد محترف في صيد الطيور، بحسب كتيّب الهيئة.',
+  'السلطة الإدارية لاتفاقية CITES في تنزانيا هي وزارة الموارد الطبيعية والسياحة، إدارة الحياة البرية، وفي جنوب أفريقيا وزارة الغابات ومصايد الأسماك والبيئة، بحسب دليل السلطات الوطنية في موقع الاتفاقية.',
+  'لم أفتح صفحتَي السلطات الوطنية لناميبيا وبوتسوانا في موقع الاتفاقية: انتهت المهلة مرتين في كل منهما. فمعلومات ناميبيا أعلاه من بوابة التجارة الرسمية وموقع الوزارة لا من دليل الاتفاقية، ويبقى تأكيد الإجراء الحالي مع السلطة نفسها شرطًا قبل أي دفع.',
   'لم نتحقق بعد من قواعد مصر المحلية على الترفيهات والأسلحة، ولا من إجراءات التقديم، ولا من أي استيراد بعينه؛ لا تدفع لأي رحلة قبل تأكيد ذلك من السلطة المصرية ومن الدولة المصدّرة.',
 ];
 export const citesRefs: Ref[] = [
@@ -15,4 +20,9 @@ export const citesRefs: Ref[] = [
   { label: 'CITES: Permit system', href: 'https://cites.org/eng/prog/Permit_system' },
   { label: 'CITES: Export quotas', href: 'https://cites.org/eng/resources/export_quotas' },
   { label: 'IUCN: Trade measures in CITES (Appendix I trophies)', href: 'https://cites.org/sites/default/files/common/prog/economics/iucn-trademeasuresinCITES.pdf' },
+  { label: 'Namibia Trade Information Portal: hunting for trophies and export of trophies', href: 'https://namibiatradeportal.gov.na/trade-goods/measure-details/view_express_entity/1906' },
+  { label: 'Namibia MEFT: application to import or export wild animals or plants', href: 'https://www.meft.gov.na/files/downloads/APPLICATION%20TO%20IMPORT%20OR%20EXPORT%20WILD%20ANIMALS%20OR%20PLANTS%20OR%20THEIR%20PARTS,%20DERIVATIVES%20AND%20PRODUCTS.pdf' },
+  { label: 'TAWA: safari hunting in Tanzania', href: 'https://www.tawa.go.tz/storage/app/uploads/public/64f/451/cbd/64f451cbd00e0958119682.pdf' },
+  { label: 'CITES: South Africa national authorities', href: 'https://cites.org/eng/parties/country-profiles/za/national-authorities' },
+  { label: 'CITES: Tanzania national authorities', href: 'https://cites.org/eng/parties/country-profiles/tz/national-authorities' },
 ];
