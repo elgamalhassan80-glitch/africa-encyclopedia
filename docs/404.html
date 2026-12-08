@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>تحويل</title>
+<script>
+(function () {
+  var base = '/africa-encyclopedia/';
+  var path = location.pathname;
+  if (path.indexOf(base) === 0) { path = path.slice(base.length); }
+  path = path.replace(/^\/+|\/+$/g, '');
+  var target = base + location.search + '#' + (path ? '/' + path : '/') + location.hash;
+  location.replace(target);
+})();
+</script>
+</head>
+<body></body>
+</html>
