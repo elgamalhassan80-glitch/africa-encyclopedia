@@ -153,7 +153,7 @@ window.googleTranslateElementInit=function(){new google.translate.TranslateEleme
   var KEY = 'africa_offline_state';
   var inApp = /AfricaEncyclopediaApp/.test(navigator.userAgent);
   var state = read();
-  var bar, toastEl, toastTimer;
+  var bar, toastEl, toastTimer, toastPadTimer;
 
   function read() {
     try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; }
@@ -322,7 +322,13 @@ window.googleTranslateElementInit=function(){new google.translate.TranslateEleme
     toastEl.textContent = text;
     toastEl.style.opacity = '1';
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toastEl.style.opacity = '0'; }, ms || 5000);
+    clearTimeout(toastPadTimer);
+    var padBase = 76, padExtra = toastEl.offsetHeight || 72;
+    document.body.style.paddingBottom = (padBase + padExtra + 8) + 'px';
+    toastTimer = setTimeout(function () {
+      toastEl.style.opacity = '0';
+      toastPadTimer = setTimeout(function () { document.body.style.paddingBottom = ''; }, 350);
+    }, ms || 5000);
   }
 
   function el(tag, css, text) {
