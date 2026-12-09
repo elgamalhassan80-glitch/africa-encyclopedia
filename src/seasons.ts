@@ -47,9 +47,19 @@ export const huntSeasons: { ar: string; en: string; season: string; body: string
         body: 'المواسم والأنواع تصدر بإعلانات على مستوى المقاطعات التسع (proclamations) وتتجدد سنويًا، والصيد في الأراضي الخاصة متاح معظم السنة بشروط كل مقاطعة. تجمع NARFO الإعلانات الحالية لكل مقاطعة.',
         refs: [{ label: 'NARFO: Hunting proclamations by province', href: 'https://narfo.co.za/hunting-proclamations/' }],
     },
+    {
+        ar: 'بوتسوانا', en: 'Botswana', season: '7 أبريل إلى 27 أكتوبر 2026',
+        body: 'أمر إعلان موسم الصيد المفتوح (اللائحة الفرعية رقم 7 لسنة 2026) الصادر بموجب المادة 36 من قانون حفظ الحياة البرية والمتنزهات الوطنية يعلن الفترة من 7 أبريل 2026 إلى 27 أكتوبر 2026 موسمًا مفتوحًا لكل الأنواع، ومن 7 أبريل 2026 إلى 31 يناير 2027 للفيلة في مناطق الامتداد الزراعي. والنص المنشور يحمل تناقضًا في تاريخه: العنوان والرقم لسنة 2026، لكن الصفحة تقول «نُشر في 16 يناير 2025» والتوقيع «14 يناير 2025». أثبتُّ ما ورد فيه ولم أصحّحه.',
+        refs: [{ label: 'Botswana: Wildlife Conservation and National Parks (Open Hunting Season Declaration) Order, 2026 (PDF)', href: 'https://elaws.gov.bw/PDF/Bulletin/2026subsidiarypdf/007.pdf' }],
+    },
+    {
+        ar: 'موزمبيق', en: 'Mozambique', season: '1 أبريل إلى 30 نوفمبر 2026',
+        body: 'موسم 2026 يُحدَّد بأمر وزاري (رقمه 45/2026 بحسب ما نقلته الصحافة البرتغالية عن الأمر)، ويبدأ في 1 أبريل وينتهي في 30 نوفمبر، مع حصص سنوية منها 54 أسدًا أكثرها في محمية نيياسا. لم أفتح نص Boletim da República بنفسي، فالتواريخ والحصص هنا كما نقلتها وكالات الأنباء عن الأمر الوزاري لا كما قرأتها في النص الرسمي، ويبقى التأكد من الأمر نفسه قبل الاعتماد عليه.',
+        refs: [{ label: 'RTP: Mozambique allows 54 lions in the 2026 hunting season', href: 'https://www.rtp.pt/noticias/mundo/mocambique-permite-abate-de-54-leoes-na-epoca-de-caca-de-2026_n1746984' }, { label: 'ANAC: Turismo Cinegético (official)', href: 'https://www.anac.gov.mz/turismo/turismo-cinegetico/' }],
+    },
 ];
 
-export const huntSeasonsNote = 'الدول الخمس أعلاه هي ما لدينا مصادر منشورة له حتى الآن؛ مواسم بقية الدول تُضاف في دفعات قادمة كلما وجدنا مصدرها الرسمي أو شبه الرسمي. تفاصيل التراخيص والحصص لهذه الدول في قسم «الصيد والسفاري».';
+export const huntSeasonsNote = 'الدول السبع أعلاه هي ما لدينا مصادر منشورة له حتى الآن؛ مواسم بقية الدول تُضاف في دفعات قادمة كلما وجدنا مصدرها الرسمي أو شبه الرسمي. تفاصيل التراخيص والحصص لهذه الدول في قسم «الصيد والسفاري».';
 
 export const monthMap: { m: string; n: string; sahel: string; gulf: string; east: string; south: string }[] = [
     { m: 'يناير', n: 'مطر', sahel: 'جاف', gulf: 'جاف نسبيًا', east: 'جاف حار', south: 'مطر' },
