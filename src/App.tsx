@@ -407,6 +407,13 @@ function Hunting() {
         <ul className="fauna-sp">{H.calibers.map((p, i) => <li key={i}>{p}</li>)}</ul>
         <Callout title="تنبيه على المصدر" tone="warning">{H.caliberNote}</Callout>
         <Refs items={H.caliberRefs} />
+        <Heading sub="Firearms and import permits">{H.firearmTitle}</Heading>
+        {H.firearmRules.map(r => <div className="fauna-order" key={r.en}>
+            <Heading sub={r.en}>{r.ar}</Heading>
+            <Paragraph>{r.body}</Paragraph>
+            <Refs items={r.refs} />
+        </div>)}
+        <Callout title="عن المصادر" tone="warning">{H.firearmNote}</Callout>
         <Heading sub="CITES and trophy export">{citesTitle}</Heading>
         <ul className="fauna-sp">{citesPoints.map((p, i) => <li key={i}>{p}</li>)}</ul>
         <Refs items={citesRefs} />
@@ -1077,6 +1084,7 @@ const baseIndex: Hit[] = [
     ...colonial.map(e => ({ sec: 'الخرائط الاستعمارية', to: '/colonial', title: e.ar, sub: e.en, text: e.body, ref: e.ref })),
     ...H.countries.map(c => ({ sec: 'الصيد والسفاري', to: '/hunting', title: c.ar, sub: c.en, text: c.points.join(' ') })),
     ...H.areas.map(a => ({ sec: 'الصيد والسفاري', to: '/hunting', title: a.ar, sub: a.en, text: a.body, ref: a.ref })),
+    ...H.firearmRules.map(r => ({ sec: 'الصيد والسفاري', to: '/hunting', title: r.ar, sub: r.en, text: r.body, ref: r.refs[0].href })),
     ...countries.map(c => ({ sec: 'الدول', to: '/map', title: c.ar, sub: c.en, text: 'العاصمة: ' + c.cap })),
 ];
 function SearchPage() {
