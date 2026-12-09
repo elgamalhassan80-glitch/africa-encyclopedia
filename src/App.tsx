@@ -56,7 +56,7 @@ import map1914 from './photos/map1914.jpg';
 import loc1914 from './photos/loc1914.jpg';
 import berlin1884 from './photos/berlin1884.jpg';
 import * as H from './hunting';
-import { trIntro, trNote, trRefs, straits, ports, rails, railNote, orgs } from './transport';
+import { trIntro, trNote, trRefs, straits, ports, rails, railNote, orgs, road, roadNote } from './transport';
 import { slaveryIntro, slaveryNote, slaveryRefs, slaveryFacts, routeKeys, routes, timelineS, regionsS, resist, abolition, firstLast, firstLastNote } from './slavery';
 import ColonialMap from './colmap';
 import { countryPhotos } from './countryphotos';
@@ -987,6 +987,9 @@ function Transport() {
         {airRows.map(r => <div className="fauna-order" key={r.en}><Heading sub={r.en}>{r.ar}</Heading><Paragraph>{r.body}</Paragraph><Refs items={[r.ref]} /></div>)}
         <Heading sub="Organizations">المنظمات الأفريقية</Heading>
         <EntryList items={orgs} />
+        <Heading sub="Driving across borders">السفر بالسيارة عبر الحدود</Heading>
+        {road.map(r => <div className="fauna-order" key={r.en}><Heading sub={r.en}>{r.ar}</Heading><Paragraph>{r.body}</Paragraph><Refs items={r.refs} /></div>)}
+        <Callout title="عن المصادر" tone="warning">{roadNote}</Callout>
         <SectionPhotos k="transport" />
     </Group>;
 }
@@ -1078,6 +1081,7 @@ const baseIndex: Hit[] = [
     ...eduCountries.map(e => ({ sec: 'التعليم', to: '/education', title: e.ar, sub: e.en, text: `محو أمية ${e.lit ? e.lit.value + '٪' : 'غير متاح'}`, ref: eduSources[0].href })),
     ...[...regionsS, ...resist, ...abolition].map(e => ({ sec: 'عصر الرق', to: '/slavery', title: e.ar, sub: e.en, text: e.body, ref: e.ref })),
     ...[...straits, ...ports, ...rails.map(r => r.e), ...orgs].map(e => ({ sec: 'الممرات والمنظمات', to: '/transport', title: e.ar, sub: e.en, text: e.body, ref: e.ref })),
+    ...road.map(r => ({ sec: 'الممرات والمنظمات', to: '/transport', title: r.ar, sub: r.en, text: r.body, ref: r.refs[0].href })),
     ...basins.map(e => ({ sec: 'صراعات الأنهار', to: '/rivers', title: e.ar, sub: e.en, text: e.body, ref: e.ref })),
     ...sides.map(s => ({ sec: 'صراعات الأنهار', to: '/rivers', title: s.who + ' (سد النهضة)', sub: s.en, text: s.points.join(' ') })),
     ...hunters.map(e => ({ sec: 'الصيادون', to: '/hunters', title: e.ar, sub: e.en, text: e.body, ref: e.ref })),
