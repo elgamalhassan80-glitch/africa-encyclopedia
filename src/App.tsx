@@ -38,7 +38,7 @@ import { langIntro, langNote, langFamilies, langMajor, langRows, langSources, la
 import { issuesIntro, issuesNote, issueCards } from './issues';
 import { safetyIntro, safetyNote, snakeScale, snakeDo, snakeDont, snakeRefs, scorpion, scorpionRefs, mammalBites, mammalRefs, heat, heatNote, heatCdc, heatCdcRefs, heatRefs, diarrhoea, diarrhoeaNote, diarrhoeaRefs, kit, kitRefs } from './safety';
 import { curIntro, curNote, curGroups, pegs, curSources } from './currencies';
-import { trekIntro, trekNote, water, waterRefs, navigate, navigateRefs, camp, campRefs, eatNote, trails, trailsNote, altitude, altitudeRefs } from './trek';
+import { trekIntro, trekNote, water, waterRefs, navigate, navigateRefs, camp, campRefs, eatNote, trails, trailsNote, altitude, altitudeRefs, permitsTitle, permits, permitsNote } from './trek';
 import { visaIntro, visaNote, visaCountries } from './visas';
 import { citesTitle, citesPoints, citesRefs } from './citesexport';
 import { costIntro, costNote, kenya, kenyaNote, kenyaCamp, kenyaCampNote, kenyaAct, kenyaActNote, kenyaStatus, zambia, zambiaNote, uganda, ugandaNote, southAfrica, southAfricaNote, namibia, namibiaNote, tanzania, tanzaniaNote, zimbabwe, zimbabweNote, rwandaNote, rwandaPark, rwandaParkNote, costRefs, akagera, akageraNote } from './costs';
@@ -647,6 +647,13 @@ function TrekPage() {
             {t.refs && t.refs.length > 0 && <p className="fauna-refs">{t.refs.map((r, i) => <React.Fragment key={i}>{i > 0 ? ' · ' : ''}<TextLink href={r.href}>{r.label}</TextLink></React.Fragment>)}</p>}
         </div>)}
         <Paragraph>{trailsNote}</Paragraph>
+        <Heading sub="Permits and camping rules">{permitsTitle}</Heading>
+        {permits.map(r => <div className="fauna-order" key={r.en}>
+            <Heading sub={r.en}>{r.ar}</Heading>
+            <Paragraph>{r.body}</Paragraph>
+            <Refs items={r.refs} />
+        </div>)}
+        <Callout title="عن المصادر" tone="warning">{permitsNote}</Callout>
     </Group>;
 }
 
@@ -1074,6 +1081,7 @@ const baseIndex: Hit[] = [
     ...curGroups.flatMap(g => g.rows.map(r => ({ sec: 'العملات', to: '/currencies', title: r.ar, sub: r.cur, text: r.cur + ' ' + r.code + ' ' + (r.note ?? ''), ref: curSources[1].href }))),
     ...pegs.map(p => ({ sec: 'العملات', to: '/currencies', title: p.title, sub: 'ربط ثابت', text: p.body, ref: p.refs[0].href })),
     ...trails.map(t => ({ sec: 'رحلات المشي والتخييم', to: '/trekking', title: t.ar, sub: t.where, text: t.body, ref: t.ref })),
+    ...permits.map(r => ({ sec: 'رحلات المشي والتخييم', to: '/trekking', title: r.ar, sub: r.en, text: r.body, ref: r.refs[0].href })),
     ...rains.map(r => ({ sec: 'تقويم المواسم', to: '/seasons', title: r.ar, sub: r.months, text: r.body, ref: rainsRefs[0].href })),
     ...huntSeasons.map(h => ({ sec: 'تقويم المواسم', to: '/seasons', title: h.ar + ' - موسم الصيد', sub: h.season, text: h.body, ref: h.refs[0].href })),
     ...consCards.map(c => ({ sec: 'المنتجات الأكثر استهلاكًا', to: '/consumption', title: c.title, sub: c.year, text: c.metric + ' ' + c.body, ref: c.ref.href })),
