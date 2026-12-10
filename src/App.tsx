@@ -261,7 +261,7 @@ function CountryCredit({ iso }: { iso: string }) {
 }
 function CountryGallery() {
     const order = Object.keys(regionInfo);
-    return <Group label="54 دولة وإقليم" heading="صور الدول">
+    return <Group label={`${countries.filter(c => countryPhotos[c.iso]).length} دولة وإقليم`} heading="صور الدول">
         <Paragraph>صورة واحدة لكل دولة، من معلم أو منظر أو مدينة تعرّف بها، وكلها بترخيص حر (CC أو ملكية عامة) مع اسم المصور. اختيار الصورة تمثيلي لا يلخص البلد. وصف كل صورة من كتابتنا.</Paragraph>
         {order.map(r => <div key={r} className="fauna-order">
             <Heading sub={countries.filter(c => c.reg === r && countryPhotos[c.iso]).length + " دولة"}>{regionInfo[r].ar}</Heading>
@@ -281,7 +281,7 @@ function MapView() {
     const inRegion = (c: { reg: string }) => region === 'all' || c.reg === region;
     const regAnimals = animals.filter(a => region !== 'all' && a.codes.toUpperCase().includes(region));
     const x = (lon: number) => (lon + 20) * 10, y = (lat: number) => (38 - lat) * 10;
-    return <Group label="54 دولة وجزيرة مدغشقر" heading="خريطة أفريقيا">
+    return <Group label={`${countries.length} دولة وجزيرة مدغشقر`} heading="خريطة أفريقيا">
         <Paragraph>اضغط على أي دولة لترى عاصمتها وإحداثياتها وحدودها. اختر منطقة لتظهر الحيوانات التي تعيش فيها. التقسيم الإقليمي هنا حسب تقسيم الأمم المتحدة الجغرافي مع إفراد مدغشقر، والحدود من بيانات Natural Earth.</Paragraph>
         <div className="fauna-filter" role="group" aria-label="المنطقة">
             <button type="button" className="fauna-chip" aria-pressed={region === 'all'} onClick={() => { setRegion('all'); setIso(null); }}>كل القارة</button>
@@ -601,7 +601,7 @@ function SafetyPage() {
 }
 
 function CurrenciesPage() {
-    return <Group label="54 دولة برموز ISO 4217" heading="العملات الأفريقية">
+    return <Group label={`${curGroups.reduce((n, g) => n + g.rows.length, 0)} دولة برموز ISO 4217`} heading="العملات الأفريقية">
         <Paragraph>{curIntro}</Paragraph>
         <Callout title="أسعار الصرف" tone="warning">{curNote}</Callout>
         {curGroups.map(g => <div className="fauna-order" key={g.label}>
@@ -773,7 +773,7 @@ function EconomyPage() {
         <Callout title="منهجية الأرقام" tone="warning">{econNote}</Callout>
         <Heading sub="Sub-Saharan Africa aggregate">بيانات أفريقيا جنوب الصحراء</Heading>
         <EconStatCard e={econSSA} />
-        <Heading sub="Top 15 by population (World Bank, 2024)">أكبر 15 دولة سكانًا (ترتيب 2024، البنك الدولي)</Heading>
+        <Heading sub={`Top ${econCountries.length} by population (World Bank, 2024)`}>{`أكبر ${econCountries.length} دولة سكانًا (ترتيب 2024، البنك الدولي)`}</Heading>
         {econCountries.map(e => <EconStatCard key={e.en} e={e} />)}
         <Heading sub="External debt stocks (World Bank IDS, 2025)">ديون الدول: رصيد الدين الخارجي الكلي (2025، البنك الدولي)</Heading>
         <Paragraph>{debtIntro}</Paragraph>
@@ -810,12 +810,12 @@ function EduCompCard({ e }: { e: import('./education').EduComp }) {
 }
 
 function EducationPage() {
-    return <Group label="68.7٪ من البالغين يجيدون القراءة جنوب الصحراء" heading="التعليم">
+    return <Group label={`${eduSSA.lit.value}٪ من البالغين يجيدون القراءة جنوب الصحراء`} heading="التعليم">
         <Paragraph>{eduIntro}</Paragraph>
         <Callout title="منهجية الأرقام" tone="warning">{eduNote}</Callout>
         <Heading sub="Sub-Saharan Africa aggregate">بيانات أفريقيا جنوب الصحراء</Heading>
         <EduStatCard e={eduSSA} />
-        <Heading sub="Top 15 by population (World Bank, 2024)">أكبر 15 دولة سكانًا (ترتيب 2024، البنك الدولي)</Heading>
+        <Heading sub={`Top ${eduCountries.length} by population (World Bank, 2024)`}>{`أكبر ${eduCountries.length} دولة سكانًا (ترتيب 2024، البنك الدولي)`}</Heading>
         {eduCountries.map(e => <EduStatCard key={e.en} e={e} />)}
         <Heading sub="Reading the numbers">قراءة في الأرقام</Heading>
         <Heading sub="Gross completion ratios (UIS via World Bank)">معدلات الإتمام الإجمالية: الابتدائية والثانوية بمرحلتيها والتخرج الجامعي</Heading>

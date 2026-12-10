@@ -1107,7 +1107,7 @@ const raw:Omit<Animal,'photo'>[]=[
 "cites": "",
 "n": 44,
 "g": "invertebrates",
-"ar": "ذبابة تسي تسي",
+"ar": "ذبابة تسي تسي (الجنس Glossina)",
 "en": "Tsetse fly",
 "lat": "Glossina",
 "codes": "WCES",
