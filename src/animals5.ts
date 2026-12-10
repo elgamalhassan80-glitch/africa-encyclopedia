@@ -229,7 +229,7 @@ const raw:Animal2[]=[
 },{
  "n": 360,
  "g": "invertebrates",
- "ar": "ذبابة التسي تسي (Glossina morsitans)",
+ "ar": "ذبابة التسي تسي (بطاقة النوع)",
  "en": "Tsetse fly",
  "lat": "Glossina morsitans",
  "codes": "WCES",
