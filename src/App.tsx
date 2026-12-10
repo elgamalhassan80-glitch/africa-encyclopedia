@@ -857,7 +857,7 @@ function MedicinePage() {
     return <Group label="استخدام تقليدي ودليل علمي وتنبيهات سلامة" heading="الطب التقليدي">
         <Paragraph>{medIntro}</Paragraph>
         <Callout title="ليست نصيحة طبية" tone="warning">{medNote}</Callout>
-        <Heading sub="Medicinal plants: tradition vs evidence">نباتات طبية بارزة</Heading>
+        <Heading sub="Medicinal plants: tradition vs evidence">{`نباتات طبية بارزة (${meds.length} نبتة)`}</Heading>
         {meds.map(e => <div className="fauna-order" key={e.ar}>
             <Heading sub={e.lat}>{e.ar}</Heading>
             <Paragraph><strong>الاستخدام التقليدي: </strong>{e.trad}</Paragraph>
