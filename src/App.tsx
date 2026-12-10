@@ -605,7 +605,7 @@ function SafetyPage() {
         <Heading sub="Road safety">السلامة على الطرق</Heading>
         {roadSafety.map(d => <div className="fauna-order" key={d.title}>
             <Heading sub="">{d.title}</Heading>
-            <Paragraph><strong>العلامات: </strong>{d.signs}</Paragraph>
+            <Paragraph><strong>الخطر: </strong>{d.signs}</Paragraph>
             <Paragraph><strong>التصرف: </strong>{d.act}</Paragraph>
         </div>)}
         <Paragraph>{roadSafetyNote}</Paragraph>
