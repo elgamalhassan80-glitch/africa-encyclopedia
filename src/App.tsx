@@ -36,7 +36,7 @@ import { AgeGate, useChildMode, isRouteAllowed } from './agegate';
 import { LangVoices } from './langvoicesui';
 import { langIntro, langNote, langFamilies, langMajor, langRows, langSources, langOfficial, langOfficialNote } from './languages';
 import { issuesIntro, issuesNote, issueCards } from './issues';
-import { safetyIntro, safetyNote, snakeScale, snakeDo, snakeDont, snakeRefs, scorpion, scorpionRefs, mammalBites, mammalRefs, heat, heatNote, heatCdc, heatCdcRefs, heatRefs, diarrhoea, diarrhoeaNote, diarrhoeaRefs, kit, kitRefs } from './safety';
+import { safetyIntro, safetyNote, snakeScale, snakeDo, snakeDont, snakeRefs, scorpion, scorpionRefs, mammalBites, mammalRefs, heat, heatNote, heatCdc, heatCdcRefs, heatRefs, diarrhoea, diarrhoeaNote, diarrhoeaRefs, kit, kitRefs, drowning, drowningNote, drowningRefs, roadSafety, roadSafetyNote, roadSafetyRefs } from './safety';
 import { curIntro, curNote, curGroups, pegs, curSources } from './currencies';
 import { trekIntro, trekNote, water, waterRefs, navigate, navigateRefs, camp, campRefs, eatNote, trails, trailsNote, altitude, altitudeRefs, permitsTitle, permits, permitsNote } from './trek';
 import { visaIntro, visaNote, visaCountries } from './visas';
@@ -594,6 +594,22 @@ function SafetyPage() {
         </div>)}
         <Paragraph>{diarrhoeaNote}</Paragraph>
         <Refs items={diarrhoeaRefs} />
+        <Heading sub="Drowning and water rescue">الغرق والإنقاذ من الماء</Heading>
+        {drowning.map(d => <div className="fauna-order" key={d.title}>
+            <Heading sub="">{d.title}</Heading>
+            <Paragraph><strong>العلامات: </strong>{d.signs}</Paragraph>
+            <Paragraph><strong>التصرف: </strong>{d.act}</Paragraph>
+        </div>)}
+        <Paragraph>{drowningNote}</Paragraph>
+        <Refs items={drowningRefs} />
+        <Heading sub="Road safety">السلامة على الطرق</Heading>
+        {roadSafety.map(d => <div className="fauna-order" key={d.title}>
+            <Heading sub="">{d.title}</Heading>
+            <Paragraph><strong>العلامات: </strong>{d.signs}</Paragraph>
+            <Paragraph><strong>التصرف: </strong>{d.act}</Paragraph>
+        </div>)}
+        <Paragraph>{roadSafetyNote}</Paragraph>
+        <Refs items={roadSafetyRefs} />
         <Heading sub="First aid kit">شنطة الإسعاف الميدانية</Heading>
         <ul className="fauna-sp">{kit.map((p, i) => <li key={i}>{p}</li>)}</ul>
         <Refs items={kitRefs} />
