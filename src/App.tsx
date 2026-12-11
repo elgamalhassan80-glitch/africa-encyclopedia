@@ -411,6 +411,7 @@ function Hunting() {
         {H.firearmRules.map(r => <div className="fauna-order" key={r.en}>
             <Heading sub={r.en}>{r.ar}</Heading>
             <Paragraph>{r.body}</Paragraph>
+            {r.phone && <Paragraph>هاتف مكتب المتنزه: <bdi dir="ltr">{r.phone}</bdi></Paragraph>}
             <Refs items={r.refs} />
         </div>)}
         <Callout title="عن المصادر" tone="warning">{H.firearmNote}</Callout>
