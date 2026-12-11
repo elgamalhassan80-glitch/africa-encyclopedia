@@ -659,7 +659,7 @@ function TrekPage() {
         {trails.map(t => <div className="fauna-order" key={t.ar}>
             <Heading sub={t.where}>{t.ar}</Heading>
             <Paragraph>{t.body}</Paragraph>
-            <p className="fauna-refs"><TextLink href={t.ref}>المرجع (ويكيبيديا)</TextLink></p>
+            <p className="fauna-refs"><TextLink href={t.ref}>{t.refLabel || 'المرجع (ويكيبيديا)'}</TextLink></p>
             {t.refs && t.refs.length > 0 && <p className="fauna-refs">{t.refs.map((r, i) => <React.Fragment key={i}>{i > 0 ? ' · ' : ''}<TextLink href={r.href}>{r.label}</TextLink></React.Fragment>)}</p>}
         </div>)}
         <Paragraph>{trailsNote}</Paragraph>
