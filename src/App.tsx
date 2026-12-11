@@ -758,7 +758,7 @@ function CostsPage() {
         {generalCosts.map(c => <div className="fauna-order" key={c.en}>
             <Heading sub={c.when ? `${c.en} · ${c.when}` : c.en}>{c.ar}</Heading>
             <Paragraph>{c.body}</Paragraph>
-            <Refs items={[{ label: c.refLabel || c.en, href: c.ref }]} />
+            <Refs items={[{ label: c.refLabel || c.en, href: c.ref }, ...(c.refs || [])]} />
         </div>)}
         <Callout title="عن هذه الأرقام" tone="warning">{generalCostsNote}</Callout>
         <Refs items={costRefs} />
