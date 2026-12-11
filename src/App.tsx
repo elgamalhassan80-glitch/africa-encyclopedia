@@ -668,6 +668,7 @@ function TrekPage() {
             <Heading sub={r.en}>{r.ar}</Heading>
             <Paragraph>{r.body}</Paragraph>
             {r.phone && <Paragraph>هاتف مكتب المتنزه: <bdi dir="ltr">{r.phone}</bdi></Paragraph>}
+            {r.statusNote && <Callout title="حالة الرسوم" tone="warning">{r.statusNote}{r.statusLink && <> <NavLink to={r.statusLink.to}>{r.statusLink.label}</NavLink></>}</Callout>}
             <Refs items={r.refs} />
         </div>)}
         <Callout title="عن المصادر" tone="warning">{permitsNote}</Callout>
