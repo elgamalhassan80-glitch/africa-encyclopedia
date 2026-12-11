@@ -41,7 +41,7 @@ import { curIntro, curNote, curGroups, pegs, curSources } from './currencies';
 import { trekIntro, trekNote, water, waterRefs, navigate, navigateRefs, camp, campRefs, eatNote, trails, trailsNote, altitude, altitudeRefs, permitsTitle, permits, permitsNote } from './trek';
 import { visaIntro, visaNote, visaCountries } from './visas';
 import { citesTitle, citesPoints, citesRefs } from './citesexport';
-import { costIntro, costNote, kenya, kenyaNote, kenyaCamp, kenyaCampNote, kenyaAct, kenyaActNote, kenyaStatus, zambia, zambiaNote, uganda, ugandaNote, southAfrica, southAfricaNote, namibia, namibiaNote, tanzania, tanzaniaNote, zimbabwe, zimbabweNote, rwandaNote, rwandaPark, rwandaParkNote, costRefs, akagera, akageraNote } from './costs';
+import { costIntro, costNote, kenya, kenyaNote, kenyaCamp, kenyaCampNote, kenyaAct, kenyaActNote, kenyaStatus, zambia, zambiaNote, uganda, ugandaNote, southAfrica, southAfricaNote, namibia, namibiaNote, tanzania, tanzaniaNote, zimbabwe, zimbabweNote, rwandaNote, rwandaPark, rwandaParkNote, costRefs, akagera, akageraNote, generalCosts, generalCostsNote } from './costs';
 import { airIntro, airRows } from './airports';
 import { seasonsIntro, seasonsNote, rains, rainsRefs, huntSeasons, huntSeasonsNote, monthMap, monthMapNote } from './seasons';
 import { climateIntro, climateNote, climateCards } from './climate';
@@ -754,6 +754,13 @@ function CostsPage() {
         <Heading sub="Akagera National Park 2026 (USD per person)">رواندا: حديقة أكاجيرا 2026</Heading>
         {tbl(akagera, ['مواطن أفريقي خارج شرق أفريقيا', 'زائر دولي'])}
         <Paragraph>{akageraNote}</Paragraph>
+        <Heading sub="General travel costs: museums, fuel, rail (Kenya)">تكاليف عامة: متاحف ووقود وقطار</Heading>
+        {generalCosts.map(c => <div className="fauna-order" key={c.en}>
+            <Heading sub={c.when ? `${c.en} · ${c.when}` : c.en}>{c.ar}</Heading>
+            <Paragraph>{c.body}</Paragraph>
+            <Refs items={[{ label: c.refLabel || c.en, href: c.ref }]} />
+        </div>)}
+        <Callout title="عن هذه الأرقام" tone="warning">{generalCostsNote}</Callout>
         <Refs items={costRefs} />
     </Group>;
 }
