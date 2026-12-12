@@ -462,15 +462,16 @@ export const visaCountries: { ar: string; en: string; entry: string[]; security:
 }, {
   ar: 'مدغشقر', en: 'Madagascar',
   entry: [
-    'تأشيرة الدخول والإقامة الواحدة تُمنح من التمثيلات الدبلوماسية والقنصلية أو من مطار الوصول، بحسب دليل المعلومات العملية لوزارة السياحة والصناعة التقليدية: الطلب ممكن إما عند الوصول إلى المطار وإما عبر الإنترنت على موقع «eVisamada»، ويُسلَّم عبر الموقع تصريح هبوط خلال 72 ساعة، ودفع رسوم التأشيرة يجري حاليًا في المطار مع توجيه من قدّم الطلب إلكترونيًا إلى شبابيك مخصصة عند الوصول.',
+    'تأشيرة الدخول والإقامة الواحدة تُمنح من التمثيلات الدبلوماسية والقنصلية أو من مطار الوصول، بحسب دليل المعلومات العملية لوزارة السياحة والصناعة التقليدية، وقرأته في نسخة أرشيف الإنترنت بتاريخ 18 يونيو 2026 لأن الموقع يرفض الفتح المباشر: الطلب ممكن إما عند الوصول إلى المطار وإما عبر الإنترنت على موقع «eVisamada»، ويُسلَّم عبر الموقع تصريح هبوط خلال 72 ساعة، ودفع رسوم التأشيرة يجري حاليًا في المطار مع توجيه من قدّم الطلب إلكترونيًا إلى شبابيك مخصصة عند الوصول.',
     'نطاقان في اللعب، فلا أسمّي أيًا منهما مكان التقديم: صفحة الوزارة تحيل إلى evisamada-mg.com، وصفحة ذلك الموقع تقول إن evisamada.gov.mg هو الموقع الرسمي الوحيد لتقديم الطلب، وعند فتح evisamada.gov.mg ظهر فهرس مجلد بلا محتوى. لذلك يجب تأكيد نقطة التقديم الفعلية قبل إدخال بيانات الجواز أو تفاصيل الدفع على أي منهما.',
     'الطلب، بحسب صفحة البوابة، يحتاج جوازًا ساريًا وبطاقة دفع وبريدًا إلكترونيًا وهاتفًا. وجدول الرسوم فيها يعرض شرطات بدل المبالغ لأربع مدد (1-15 و16-30 و31-60 و61-90 يومًا) بالدولار واليورو، والوزارة تحيل إلى الموقع بدل نشر الجدول، فلم أقرأ رقمًا ولم أذكره.',
-    'نشرت الوزارة في 15 مايو 2026 بيانًا بعنوان «Note visa à partir de juin 2026» لم أستطع فتح نصه، فيُتحقق منه قبل السفر.',
+    'الوزارة نشرت في قائمة بياناتها الرسمية بيانًا بتاريخ 15 مايو 2026 بعنوان «Note visa à partir de juin 2026»: وجود البيان وعنوانه من قائمة الموقع نفسه، أما نصه فلم أقرأه لأن الموقع يرفض الفتح ولا يظهر نصه في البحث، فلا يُفهم منه تغيير مؤكد في القواعد، ويُتحقق منه قبل السفر.',
     'لم أتحقق من أهلية الجواز المصري للتأشيرة الإلكترونية ولا من إمكانية التأشيرة عند الوصول، فتُسأل السفارة أو البوابة قبل الحجز.',
   ],
   security: ['لم أراجع تحذيرات السفر لمدغشقر بعد.'],
   refs: [
-    { label: 'Ministère du Tourisme et de l’Artisanat: informations pratiques, visa d’entrée et de séjour (routes, 72-hour arrival authorisation, payment at the airport)', href: 'https://www.mta.gov.mg/informations-pratiques/' },
+    { label: 'Ministère du Tourisme et de l’Artisanat: informations pratiques, visa d’entrée et de séjour (Internet Archive snapshot of 18 June 2026; the live page refuses requests)', href: 'https://web.archive.org/web/20260618105452/https://www.mta.gov.mg/informations-pratiques/' },
+    { label: 'Ministère du Tourisme et de l’Artisanat: informations pratiques (live URL)', href: 'https://www.mta.gov.mg/informations-pratiques/' },
     { label: 'eVisamada portal (page names evisamada.gov.mg as the only official site; fee table shows dashes)', href: 'https://evisamada-mg.com/en/home' },
   ],
 }];
