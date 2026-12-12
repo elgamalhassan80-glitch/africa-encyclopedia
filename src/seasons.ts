@@ -25,7 +25,7 @@ export const huntSeasons: { ar: string; en: string; season: string; body: string
     {
         ar: 'تنزانيا', en: 'Tanzania', season: '1 يوليو إلى 31 ديسمبر',
         body: 'الموسم معلن رسميًا في صفحة هيئة إدارة الحياة البرية (TAWA)، ويقع في الأشهر الجافة.',
-        refs: [{ label: 'TAWA: Hunting Tourism (official)', href: 'https://www.tawa.go.tz/hunting-tourism' }],
+        refs: [{ label: 'TAWA: Hunting Tourism (Internet Archive snapshot, 27 Sep 2026)', href: 'http://web.archive.org/web/20260927193038/https://www.tawa.go.tz/hunting-tourism' }],
     },
     {
         ar: 'ناميبيا', en: 'Namibia', season: '1 فبراير إلى 30 نوفمبر',

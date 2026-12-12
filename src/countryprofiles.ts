@@ -1504,7 +1504,7 @@ export const countryProfiles: Record<string, CountryProfile> = {
         },
         {
           "label": "الأمم المتحدة: قرار الجمعية العامة 390 (V) (2 ديسمبر 1950)",
-          "href": "https://documents.un.org/access.nsf/get?DS=A%2FRES%2F390%28V%29&Lang=E&OpenAgent="
+          "href": "https://undocs.org/A/RES/390(V)"
         },
         {
           "label": "الأمم المتحدة: الكتاب السنوي 1952",

@@ -664,7 +664,7 @@ export const atlasCountries: AtlasCountry[] = [
         known: "الغاز في حوض روفوما وسد كاهورا باسا؛ جزيرة موزمبيق وساحل المرجان.",
         politics: "شابو رئيس منذ 15 يناير 2025 بعد انتخابات أكتوبر 2024 المتنازع عليها واحتجاجات واسعة، والحكومة تواجه تمردًا إسلاميًا في كابو ديلغادو. رئيسة الوزراء ماريا بنفيندا ليفي.", military: "الإنفاق العسكري 1.9% من الناتج المحلي سنة 2025 (البنك الدولي)؛ وتمرد مسلح في الشمال.",
         borders: "حدود مع تنزانيا وملاوي وزامبيا وزيمبابوي وجنوب أفريقيا وإسواتيني.",
-        sources: [{ label: "MZNews (27 نوفمبر 2026)", href: "https://mznews.co.mz/en/governo-instaura-1-026-processos-disciplinares-no-ambito-do-combate-a-corrupcao/" }, { label: "Wikipedia: Maria Benvinda Levy", href: "https://en.wikipedia.org/wiki/Maria_Benvinda_Levy" }, { label: "Wikipedia: Mozambique", href: "https://en.wikipedia.org/wiki/Mozambique" }, { label: "البنك الدولي: الدخل القومي الإجمالي (طريقة أطلس)", href: "https://data.worldbank.org/indicator/NY.GNP.ATLS.CD" }],
+        sources: [{ label: "O Destaque: 1.026 processos disciplinares no balanço anticorrupção", href: "https://odestaque.co.mz/15-milhoes-oito-imoveis-e-10-viaturas-apreendidos-balanco-contra-a-corrupcao-segundo-levi/" }, { label: "Wikipedia: Maria Benvinda Levy", href: "https://en.wikipedia.org/wiki/Maria_Benvinda_Levy" }, { label: "Wikipedia: Mozambique", href: "https://en.wikipedia.org/wiki/Mozambique" }, { label: "البنك الدولي: الدخل القومي الإجمالي (طريقة أطلس)", href: "https://data.worldbank.org/indicator/NY.GNP.ATLS.CD" }],
     },
     {
         iso: 'CMR', ar: "الكاميرون", en: "Cameroon", region: 'C', status: 'member', flag: flagCMR,

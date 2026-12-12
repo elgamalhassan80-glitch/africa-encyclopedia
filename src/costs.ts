@@ -107,7 +107,7 @@ export const costRefs: Ref[] = [
   { label: 'Business Daily, 2 Oct 2025: High Court conservatory order freezing the new park fees', href: 'https://www.businessdailyafrica.com/bd/economy/kws-revenue-blow-as-court-halts-higher-park-entry-fees-6076512' },
   { label: 'National Assembly Hansard, 10 Mar 2026: petition on the KWS ticketing portal (a petition, not a ruling)', href: 'https://www.parliament.go.ke/sites/default/files/2026-03/The%20Hansard%20-%20Tuesday%2C%2010%20March%202026_0.pdf' },
   { label: 'KWS: single park entry payment portal', href: 'https://kwspay.ecitizen.go.ke/single-park-entry/' },
-  { label: 'Akagera Management Company: Akagera NP pricing list 2026 (official PDF)', href: 'https://visitakagera.org/wp-content/uploads/2026/01/Akagera-NP-Pricing-List-2026.pdf' },
+  { label: 'Akagera Management Company: Akagera NP pricing list 2026 (official PDF, Internet Archive snapshot 17 Mar 2026)', href: 'http://web.archive.org/web/20260317031200/https://visitakagera.org/wp-content/uploads/2026/01/Akagera-NP-Pricing-List-2026.pdf' },
   { label: 'Zambia Tourism: Park entry fees (2025)', href: 'https://www.zambiatourism.com/park-entry-fees/' },
   { label: 'ZimParks: De-Gazetted Tariff 2026 (official PDF)', href: 'https://www.zimparks.org.zw/media/2026/02/De-Gazetted-Tariff-2026.pdf' },
   { label: 'ZimParks: parks rates page', href: 'https://www.zimparks.org.zw/parks-rates/' },

@@ -51,7 +51,7 @@ export function HuntLegal() {
         </div>)}</div>
         <Caption>* الطرائد الأربع: الموسم 1 مايو إلى 31 أغسطس في المحمية أو المزرعة المسيّجة بسياج يمنع الحيوان، و1 يونيو إلى 31 يوليو في مزرعة بسياج كافٍ. الإشعار يضع إجماليات موسمية للشخص (ثلاث كبيرة، أو اثنتان كبيرتان وأربع صغيرة، أو واحدة كبيرة وثمان صغيرة، أو 12 صغيرة؛ وكودو واحد فقط) وهي أعداد حيوانات لا أنواع. الكبيرة: كودو وأوريكس؛ الصغيرة: سبرينغبوك ووارثوغ. موسم الطيور في الجدول بنص الإشعار، والحد المذكور لكل صياد في اليوم. كيف يتفاعل حد المزرعة المسيّجة في المادة 30 مع الإشعار غير محسوم هنا.</Caption>
         <ul className="fauna-sp">{namHunt.filter(r => r.note).map(r => <li key={r.en}><b dir="ltr">{r.en}:</b> {r.note}</li>)}</ul>
-        <p className="fauna-refs">{A(NAM_GN145, 'الإشعار الحكومي 145 لسنة 2026 (نسخة NamibLII)')} · {A('https://biodiversity.org.na/taxondisplay.php?nr=561', 'قاعدة التنوع الحيوي الناميبية: الفرنكولين نهر أورانج')}</p>
+        <p className="fauna-refs">{A(NAM_GN145, 'الإشعار الحكومي 145 لسنة 2026 (نسخة NamibLII)')} · {A('http://web.archive.org/web/20230805115907/https://www.biodiversity.org.na/taxondisplay.php?nr=561', 'قاعدة التنوع الحيوي الناميبية: الفرنكولين نهر أورانج (نسخة أرشيف 5 أغسطس 2023)')}</p>
 
         <Heading sub="Tunisia: small-game season 2026/27, for licence holders">تونس: موسم صيد الطرائد الصغيرة 2026/2027 لحاملي الرخص</Heading>
         <Paragraph>المصدر قرار وزير الفلاحة والموارد المائية والصيد البحري بتاريخ 8 سبتمبر 2026 (الرائد الرسمي عدد 91 بتاريخ 11 سبتمبر 2026)، وراجعت نص الجدول بصريًا في نسخة الوزارة العربية وفي النسخة الفرنسية على موقع JORT غير الحكومي. والموسم لـ2026/2027 فقط ويمكن إغلاقه مبكرًا بقرار وزاري (الفصل 1).</Paragraph>
@@ -76,7 +76,7 @@ export function HuntLegal() {
         <Paragraph>قانون الأسلحة النارية (الفصل 114 من قوانين كينيا): لا يجوز لأي شخص شراء سلاح أو ذخيرة أو حيازتها إلا بشهادة سلاح نارية سارية (المادة 4). تمنح الشهادة ضابط الترخيص إذا اقتنع بسبب وجيه للحيازة وأن صاحبها لا يشكل خطرًا على السلام العام، ولا تمنح لمن يُشتبه في أنه محظور أو غير مؤهل أو لا يحفظ السلاح حفظًا آمنًا (المادة 4أ). مدة الشهادة سنة واحدة قابلة للتجديد سنويًا (المادة 4أ/3).</Paragraph>
         <Paragraph>الإجراء كما تنشره دائرة الشرطة الوطنية: استمارة (Form 1) من مركز الشرطة المحلي تُعبأ في نسختين، تُرسل إحداهما إلى مكتب الترخيص المركزي في نيروبي والأخرى عبر قائد قسم الشرطة إلى لجنتي الأمن في المقاطعة والإقليم، ثم يقرر مفوض الشرطة. والتجديد سنوي مع استمارة وفحص.</Paragraph>
         <Paragraph>والطلبات الآن إلكترونية أيضًا عبر مجلس ترخيص الأسلحة النارية على بوابة eCitizen، ويشترط المجلس: بطاقة هوية أو جواز سفر، وشهادة حسن سلوك من إدارة التحقيقات الجنائية، وتقريرًا نفسيًا من مستشفى حكومي، وشهادة امتثال ضريبي، وكشف حساب بنكي لستة أشهر.</Paragraph>
-        <p className="fauna-refs">{A('https://www.kenyalaw.org/lex/actview.xql?actid=CAP.+114', 'قانون الأسلحة النارية، الفصل 114 (Kenya Law)')} · {A('https://nationalpolice.go.ke/faqs', 'الشرطة الوطنية الكينية: الأسئلة الشائعة')} · {A('https://firearms.ecitizen.go.ke/', 'مجلس ترخيص الأسلحة النارية (eCitizen)')}</p>
+        <p className="fauna-refs">{A('http://web.archive.org/web/20190621195847/http://kenyalaw.org:80/lex/actview.xql?actid=CAP.+114', 'قانون الأسلحة النارية، الفصل 114 (Kenya Law، نسخة أرشيف 21 يونيو 2019)')} · {A('https://nationalpolice.go.ke/faqs', 'الشرطة الوطنية الكينية: الأسئلة الشائعة')} · {A('https://firearms.ecitizen.go.ke/', 'مجلس ترخيص الأسلحة النارية (eCitizen)')}</p>
 
         <Heading sub="Tanzania: firearms permits, including for visiting hunters">تنزانيا: تصاريح الأسلحة، ومنها للزائر الصياد</Heading>
         <Callout title="ما هذا وما ليس هو" tone="warning">
@@ -125,7 +125,7 @@ export function HuntLegal() {
         <Callout title="ما لم يثبت في بوتسوانا" tone="warning">
             لم أقرأ جدول رسوم رخص الصيد ولا رسوم الطرائد في لوائح الصيد والترخيص، ولا لوائح مواسم 2026، فلم أذكر أرقامًا ولا تواريخ مواسم.
         </Callout>
-        <p className="fauna-refs">{A('https://elaws.gov.bw/PDF/Bulletin/1992Actpdf/WILDLIFE-CONSERVATION-AND-NATIONAL-PARKS-ACT-28-OF-1992.pdf', 'قانون حفظ الحياة البرية والمتنزهات الوطنية 28 لسنة 1992 (بوابة التشريع البوتسوانية)')} · {A('https://elaws.gov.bw/subsidiary-legislation/wildlife-conservation-and-national-parks-subsidiary-legislation/', 'اللوائح الفرعية (رخص الصيد)')}</p>
+        <p className="fauna-refs">{A('https://faolex.fao.org/docs/pdf/bot4728.pdf', 'قانون حفظ الحياة البرية والمتنزهات الوطنية 28 لسنة 1992 (نص القانون في قاعدة FAOLEX)')} · {A('https://elaws.gov.bw/subsidiary-legislation/wildlife-conservation-and-national-parks-subsidiary-legislation/', 'اللوائح الفرعية (رخص الصيد)')}</p>
 
         <Heading sub="Zambia: hunting licences and professional hunters">زامبيا: رخص الصيد والصياد المحترف</Heading>
         <Callout title="ما هذا وما ليس هو" tone="warning">

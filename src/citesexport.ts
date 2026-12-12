@@ -30,7 +30,7 @@ export const citesRefs: Ref[] = [
   { label: 'IUCN: Trade measures in CITES (Appendix I trophies)', href: 'https://cites.org/sites/default/files/common/prog/economics/iucn-trademeasuresinCITES.pdf' },
   { label: 'Namibia Trade Information Portal: hunting for trophies and export of trophies', href: 'https://namibiatradeportal.gov.na/trade-goods/measure-details/view_express_entity/1906' },
   { label: 'Namibia MEFT: application to import or export wild animals or plants', href: 'https://www.meft.gov.na/files/downloads/APPLICATION%20TO%20IMPORT%20OR%20EXPORT%20WILD%20ANIMALS%20OR%20PLANTS%20OR%20THEIR%20PARTS,%20DERIVATIVES%20AND%20PRODUCTS.pdf' },
-  { label: 'TAWA: safari hunting in Tanzania', href: 'https://www.tawa.go.tz/storage/app/uploads/public/64f/451/cbd/64f451cbd00e0958119682.pdf' },
+  { label: 'TAWA: safari hunting in Tanzania (Internet Archive snapshot, 26 Jul 2025)', href: 'http://web.archive.org/web/20250726025128/https://www.tawa.go.tz/storage/app/uploads/public/64f/451/cbd/64f451cbd00e0958119682.pdf' },
   { label: 'Mozambique country profile (accession 23 Jun 1981)', href: 'https://cites.org/eng/parties/country-profiles/mz' },
   { label: 'Zambia country profile (accession 22 Feb 1981)', href: 'https://cites.org/eng/parties/country-profiles/zm' },
   { label: 'Zimbabwe country profile (accession 17 Aug 1981)', href: 'https://cites.org/eng/parties/country-profiles/zw' },

@@ -216,7 +216,7 @@ export const visaCountries: { ar: string; en: string; entry: string[]; security:
   refs: [
     { label: 'Boletim Oficial n.º 14, II Série (23 Jan 2026): Despacho 244/GMAI/2026 and the 91-country list', href: 'https://boe.incv.cv/Bulletins/DownloadAct?id=89461' },
     { label: 'EASE: pre-registration platform for travellers to Cape Verde', href: 'https://ease.gov.cv/' },
-    { label: 'gov.cv: Taxa de Segurança Aeroportuária (TSA)', href: 'https://www.gov.cv/en/pedir-tsa' },
+    { label: 'Embaixada de Cabo Verde nos EUA: taxas de visto e TSA (PDF oficial)', href: 'https://www.embcv-usa.gov.cv/images/doc/Info_pedidos_vistos_pt.pdf' },
     { label: 'AAI (civil aviation): what is traveller pre-registration', href: 'https://www.aai.gov.cv/cat-faq/82-o-que-e-o-pre-registo-de-viajantes' },
   ],
 }, {
@@ -310,7 +310,7 @@ export const visaCountries: { ar: string; en: string; entry: string[]; security:
     { label: 'Ambassade de Djibouti au Caire: section consulaire, version arabe (documents, horaires, processing)', href: 'http://djibembaseg.com/%d8%a7%d9%84%d9%82%d8%b3%d9%85-%d8%a7%d9%84%d9%82%d9%86%d8%b5%d9%84%d9%8a/' },
     { label: 'Ambassade de Djibouti au Caire: section consulaire, version française', href: 'http://djibembaseg.com/fr/?page_id=93' },
     { label: 'MAECI Djibouti: missions diplomatiques (adresse, téléphones, ambassadeur en Égypte)', href: 'https://diplomatie.gouv.dj/consulats_ambassades_etranger' },
-    { label: 'Gouvernement de Djibouti: eVisa purposes and limits', href: 'https://www.egouv.dj/sousmenu/sousmenu_selected_article/162/12/1' },
+    { label: 'Gouvernement de Djibouti: eVisa purposes and limits (Internet Archive snapshot, 10 Jun 2026)', href: 'http://web.archive.org/web/20260610155726/https://www.egouv.dj/sousmenu/sousmenu_selected_article/162/12/1' },
     { label: 'Portail officiel de la demande eVisa', href: 'https://evisav2.gouv.dj/applicant-api/index.html' },
   ],
 }, {
