@@ -16,7 +16,7 @@ const raw: Omit<Animal2, 'photo'>[] = [
   "hab": "بيئات اصطناعية برية ومائية بحسب تصنيف موائل الاتحاد الدولي، أي ما يصنعه الإنسان ويعيش فيه",
   "size": "الذكور 60 إلى 130 غرامًا، والإناث 45 إلى 60 غرامًا (بحسب مقالة ويكيبيديا المرتبطة)",
   "diet": "قارت: نحو نصف غذائه خضار وفاكهة، مع فضلات طعام بشرية وقوارض وكتاكيت دواجن وأرانب وأسماك وحشرات",
-  "note": "تقييم الاتحاد الدولي 8 مايو 2015: غير مهدد، والاتجاه متزايد، والتقييم يحمل ملاحظة أنه يحتاج تحديثًا. غير مدرج في ملاحق CITES: تحققت من قائمة الملاحق السارية من 5 مارس 2026، والأنواع المذكورة من جنس Mustela فيها هي altaica وerminea ferghanae وkathiah وnigripes وsibirica فقط.",
+  "note": "رتبته التصنيفية محل خلاف، ولا أقدّمها كمسلّمة: ITIS يسجل Mustela nivalis subpalmata نويعًا (TSN 1086576) ويضع Mustela subpalmata مرادفًا له (TSN 726282 يحمل العبارة Valid Name: Mustela nivalis subpalmata)، وقاعدة بيانات تنوع الثدييات (MDD) تعالجه داخل Mustela nivalis، بينما نُشر تقييم الاتحاد الدولي باسم النوع المستقل Mustela subpalmata. فأثبت حالة الاتحاد كما نُشرت في تقييمه المؤرخ 8 مايو 2015: غير مهدد، والاتجاه متزايد، والتقييم يحمل ملاحظة أنه يحتاج تحديثًا. غير مدرج في ملاحق CITES: تحققت من قائمة الملاحق السارية من 5 مارس 2026، والأنواع المذكورة من جنس Mustela فيها هي altaica وerminea ferghanae وkathiah وnigripes وsibirica فقط.",
   "lic": "CC BY-SA 3.0", "artist": "Hatem Moushir", "file": "Mustela_subpalmata_at_Zamalek_by_Hatem_Moushir.jpg", "wiki": "Egyptian_weasel"},
  {"n": 493, "g": "mammals", "ar": "ثعلب روبل", "en": "Rüppell's fox", "lat": "Vulpes rueppellii", "codes": "NWE", "dg": 0, "iucn": "LC", "cites": "",
   "reg": "الصحراء الكبرى وشمال شرق أفريقيا والجزيرة العربية حتى إيران وباكستان، ومصر ضمن نطاقه (تقييم 2015)",
