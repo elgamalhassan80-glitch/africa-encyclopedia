@@ -157,6 +157,7 @@ import lemurSkelBuffon from './photos/anatomy/lemur-skeleton-buffon-1782.jpg';
 import xenSkullDorsal from './photos/anatomy/xenopus-skull-dorsal-gilchrist.jpg';
 import xenSkullVentral from './photos/anatomy/xenopus-skull-ventral-gilchrist.jpg';
 import xenSkullSide from './photos/anatomy/xenopus-skull-side-gilchrist.jpg';
+import nakedMoleRatSkull from './photos/anatomy/naked-mole-rat-skull-cox-faulkes.jpg';
 
 export type AnatLabel = { x: number; y: number; ar: string; la: string; tx?: number; ty?: number };
 export type AnatFigure = { img: string; cap: string; credit: string; lic: string; src: string; labels?: AnatLabel[] };
@@ -1753,12 +1754,18 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
   },
   'Heterocephalus glaber': {
     status: {
-      skeleton: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة هيكل كامل موسومة حرة الترخيص ومؤكدة النوع للجرذ الخلد العاري'),
+      skeleton: S('partial', 'إعادة بناء ثلاثية الأبعاد من تصوير مقطعي دقيق للجمجمة والفك السفلي مع العضلات الماضغة، بمسطرة 5 مم في وصف المصدر وتسميات مطبوعة للعضلات؛ الجمجمة فقط بلا هيكل كامل'),
       internal: S('partial', 'عضلات المضغ في الرأس فقط (إعادة بناء ثلاثية الأبعاد من التصوير المقطعي الدقيق، Cox & Faulkes 2014)؛ ليست تشريحاً داخلياً كاملاً'),
       external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
       tracks: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة أثر حرة الترخيص ومؤكدة النوع'),
     },
     figures: [
+      {
+        img: nakedMoleRatSkull,
+        cap: 'جمجمة الجرذ الخلد العاري (Heterocephalus glaber) وفكها السفلي في منظر جانبي أيمن، إعادة بناء ثلاثية الأبعاد من تصوير مقطعي دقيق، والعضلات الماضغة ملونة فوق العظم: t = الصدغي، dm = المبضعي العميق، sm = المبضعي السطحي، iozm = الوجني الفكي تحت الحجاج. الشكل 1 من Cox وFaulkes (2014) في PeerJ، والمصدر يذكر مسطرة 5 مم في وصف الشكل. رسم حاسوبي لا صورة فوتوغرافية، والجمجمة والفك فقط بلا هيكل ما بعد الجمجمة.',
+        credit: 'Cox PG وFaulkes CG (2014), PeerJ 2:e448, Fig. 1', lic: 'CC BY 4.0',
+        src: 'https://peerj.com/articles/448/',
+      },
       {
         img: nakedMoleratMuscles,
         cap: 'عضلات المضغ في الجمجمة والفك السفلي، منظر جانبي أيمن لإعادة بناء ثلاثية الأبعاد، الجرذ الخلد العاري Heterocephalus glaber (الشكل 1، Cox & Faulkes 2014). الرموز كما في المصدر: t العضلة الصدغية (Temporalis)، dm العضلة الماضغة العميقة (Deep masseter)، sm العضلة الماضغة السطحية (Superficial masseter)، iozm العضلة الوجنية الفكية السفلية تحت الحجاجية (Infraorbital zygomaticomandibularis). مقياس الرسم 5 مم. عضلات المضغ فقط.',
