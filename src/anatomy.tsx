@@ -149,6 +149,9 @@ import blackRatSkullO from './photos/anatomy/black-rat-skull-osborn.png';
 import brownRatSkullO from './photos/anatomy/brown-rat-skull-osborn.png';
 import redFoxSkullO from './photos/anatomy/red-fox-skull-osborn.png';
 import saharanPolecatSkullO from './photos/anatomy/saharan-polecat-skull-osborn.png';
+import cheetahSkelBlainville from './photos/anatomy/cheetah-skeleton-blainville.jpg';
+import hyaenaSkelBlainville from './photos/anatomy/striped-hyaena-skeleton-blainville.jpg';
+import porcupineSkelPander from './photos/anatomy/crested-porcupine-skeleton-pander.jpg';
 
 export type AnatLabel = { x: number; y: number; ar: string; la: string; tx?: number; ty?: number };
 export type AnatFigure = { img: string; cap: string; credit: string; lic: string; src: string; labels?: AnatLabel[] };
@@ -383,12 +386,18 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
   },
   'Hyaena hyaena': {
     status: {
-      skeleton: S('partial', 'جمجمة كاملة من أربعة أوجه من مرجع علمي، بلا هيكل عظمي كامل موسوم'),
+      skeleton: S('ok', 'هيكل كامل واحد (نقش بلانفيل الجانبي) بلا مقياس مرسوم، وجمجمة من أربعة أوجه بمقياس 2 سم'),
       internal: S('pending', 'لم أجد لوحة أحشاء مطابقة للنوع'),
       external: S('partial', 'وصف الشكل الخارجي من مصادر الصور والمراجع العامة'),
       tracks: S('pending', 'لم أقرأ وصفًا منشورًا موثوقًا لأثر قدمه'),
     },
     figures: [
+      {
+        img: hyaenaSkelBlainville,
+        cap: 'هيكل ضبع مخطط (Hyaena hyaena) كامل من منظر جانبي، نقش من كتاب بلانفيل نفسه (باريس، بين 1839 و1864). نقش قديم لا صورة فوتوغرافية، ولا مقياس مرسوم على اللوحة ولا عنوان مطبوع عليها، ووصف الملف على كومنز يسميها هيكل ضبع مخطط.',
+        credit: 'Henri-Marie Ducrotay de Blainville', lic: 'ملك عام',
+        src: 'https://commons.wikimedia.org/wiki/File:Description_iconographique_compar%C3%A9e_du_squelette_et_du_syst%C3%A8me_dentaire_des_mammif%C3%A8res_r%C3%A9cents_et_fossiles_(Hyaena_hyaena).jpg',
+      },
       {
         img: hyaenaSkullO,
         cap: 'جمجمة الضبع المخطط (Hyaena hyaena) من أربعة أوجه مع الفك السفلي ومقياس 2 سم، من المرجع المصري نفسه (1980)',
@@ -1224,12 +1233,18 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
   },
   'Acinonyx jubatus': {
     status: {
-      skeleton: S('partial', 'صورة هيكل واحد كامل (منظر جانبي) لعينة معروضة بمتحف التشريح البيطري (FMVZ USP، ساو باولو) وتسمّي الصورة النوع؛ لم نضف بعد صور عظام منفردة'),
+      skeleton: S('ok', 'هيكلان كاملان: صورة فوتوغرافية لعينة متحف بمسطرة 50 سم، ونقش بلانفيل الجانبي بلا مقياس مرسوم'),
       internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي حرة الترخيص موسومة لهذا النوع'),
       external: S('pending', 'لم نضف صورة تشريح خارجي موسومة بعد'),
       tracks: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة أثر حرة الترخيص ومؤكدة النوع'),
     },
     figures: [
+      {
+        img: cheetahSkelBlainville,
+        cap: 'هيكل فهد صياد (Acinonyx jubatus) كامل من منظر جانبي، نقش من كتاب بلانفيل «Description iconographique comparée du squelette et du système dentaire des mammifères récents et fossiles» (باريس، بين 1839 و1864). نقش قديم لا صورة فوتوغرافية، ولا مقياس مرسوم على اللوحة ولا عنوان مطبوع عليها، ووصف الملف على كومنز يسميها هيكل فهد.',
+        credit: 'Henri-Marie Ducrotay de Blainville', lic: 'ملك عام',
+        src: 'https://commons.wikimedia.org/wiki/File:Description_iconographique_compar%C3%A9e_du_squelette_et_du_syst%C3%A8me_dentaire_des_mammif%C3%A8res_r%C3%A9cents_et_fossiles_(Acinonyx_jubatus).jpg',
+      },
       {
         img: cheetahSkeleton,
         cap: 'هيكل فهد صياد (Acinonyx jubatus) محضّر بتقنية نقع العظام (bone maceration، بحسب وصف الصورة) ومعروض في متحف التشريح البيطري، جامعة ساو باولو (FMVZ USP). النقاط المرقمة موضحة في القائمة أسفل الصورة. الصورة الأصلية من المتحف بلا أي تسميات؛ الأرقام والأسماء إضافة تحريرية على مناطق ظاهرة بوضوح فقط، أُسندت إلى مخطط هيكل مصنّف لقط منزلي (Felis catus، مرجع مقارن عام وليس للفهد) وفق المرجع في الروابط، ولم تُوضع تسميات لعظام الأطراف الفردية لأنها لم تُتحقق. مسطرة القياس 50 سم من الصورة الأصلية.',
@@ -1743,12 +1758,18 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
 
   'Hystrix cristata': {
     status: {
-      skeleton: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة هيكل كامل موسومة حرة الترخيص ومؤكدة النوع للنيص المتوج'),
+      skeleton: S('ok', 'هيكل كامل واحد (نقش Pander الجانبي داخل حدود الجسم المظللة) بلا مقياس مرسوم'),
       internal: S('partial', 'الدماغ والرأس فقط (تصوير بالرنين المغناطيسي لرأس النيص المتوج، Morales-Bordon وآخرون 2023)؛ ليست تشريحاً داخلياً كاملاً'),
       external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
       tracks: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة أثر حرة الترخيص ومؤكدة النوع'),
     },
     figures: [
+      {
+        img: porcupineSkelPander,
+        cap: 'هيكل نيص متوج (Hystrix cristata) كامل من منظر جانبي، مرسوم داخل حدود الجسم المظللة، من كتاب Pander وd\'Alton «Die vergleichende Osteologie» (1821). نقش قديم لا صورة فوتوغرافية، ولا مقياس مرسوم على اللوحة، ووصف الملف على كومنز يسميها هيكل نيص متوج.',
+        credit: 'Christian Heinrich Pander وEduard Joseph d\'Alton', lic: 'ملك عام',
+        src: 'https://commons.wikimedia.org/wiki/File:Die_vergleichende_Osteologie_%281821%29_Hystrix_cristata.jpg',
+      },
       {
         img: porcupineMRI,
         cap: 'صورة رنين مغناطيسي (T2W) سهمية (A) وجانب سهمية (B) لرأس النيص المتوج Hystrix cristata، الشكل 8 من Morales-Bordon وآخرين (2023). الرموز كما طُبعت في المصدر، وقائمة اختصاراتها الكاملة في الورقة. العينات: جثث نيص بالغة من حديقة حيوان (جزر الكناري). الدماغ والرأس فقط.',
