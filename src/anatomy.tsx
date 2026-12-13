@@ -137,6 +137,13 @@ import gazLeptoHorns from './photos/anatomy/gazella-leptoceros-horns-osborn.png'
 import egWeaselSkull from './photos/anatomy/egyptian-weasel-skull-osborn.png';
 import ruppFoxSkull from './photos/anatomy/ruppells-fox-skull-osborn.png';
 
+import wolfSkullO from './photos/anatomy/egyptian-wolf-skull-osborn.png';
+import fennecSkullO from './photos/anatomy/fennec-skull-osborn.png';
+import genetSkullO from './photos/anatomy/common-genet-skull-osborn.png';
+import hyaenaSkullO from './photos/anatomy/striped-hyaena-skull-osborn.png';
+import caracalSkullO from './photos/anatomy/caracal-skull-osborn.png';
+import jungleCatSkullO from './photos/anatomy/jungle-cat-skull-osborn.png';
+
 export type AnatLabel = { x: number; y: number; ar: string; la: string; tx?: number; ty?: number };
 export type AnatFigure = { img: string; cap: string; credit: string; lic: string; src: string; labels?: AnatLabel[] };
 export type AnatState = 'ok' | 'partial' | 'pending';
@@ -152,6 +159,150 @@ const L = (x: number, y: number, ar: string, la: string, tx?: number, ty?: numbe
 const S = (state: AnatState, note: string): AnatStatusItem => ({ state, note });
 
 export const anatomy: Record<string, SpeciesAnatomy> = {
+  'Canis lupaster': {
+    status: {
+      skeleton: S('partial', 'جمجمة كاملة من أربعة أوجه من مرجع علمي، بلا هيكل عظمي كامل موسوم'),
+      internal: S('pending', 'لم أجد لوحة أحشاء مطابقة للنوع'),
+      external: S('partial', 'وصف الشكل الخارجي من مصادر الصور والمراجع العامة'),
+      tracks: S('pending', 'لم أقرأ وصفًا منشورًا موثوقًا لأثر قدمه'),
+    },
+    figures: [
+      {
+        img: wolfSkullO,
+        cap: 'جمجمة الذئب المصري (Canis lupaster) من أربعة أوجه مع الفك السفلي ومقياس 2 سم، من كتاب «الثدييات البرية المعاصرة في مصر (وسيناء)» (1980)',
+        credit: 'Dale J. Osborn وIbrahim Helmy', lic: 'ملك عام',
+        src: 'https://commons.wikimedia.org/wiki/File:The_contemporary_land_mammals_of_Egypt_(including_Sinai)_(1980)_Fig._110.png',
+      },
+    ],
+    signs: [
+      'العلامة المؤكدة في المرجع هي شكل الجمجمة وأسنانها، وهي الطريق للتفريق بينه وبين الكلب المستأنس في القياسات العظمية.',
+      'لم أقرأ وصفًا منشورًا موثوقًا لأثر قدمه في مصر، فلا أنسب إليه أثرًا.',
+    ],
+    refs: [
+      { label: 'Osborn & Helmy 1980, The contemporary land mammals of Egypt (including Sinai): skull figure', href: 'https://commons.wikimedia.org/wiki/File:The_contemporary_land_mammals_of_Egypt_(including_Sinai)_(1980)_Fig._110.png' },
+      { label: 'الكتاب كاملًا على أرشيف الإنترنت', href: 'https://archive.org/details/contemporaryland05osbo' },
+    ],
+  },
+  'Vulpes zerda': {
+    status: {
+      skeleton: S('partial', 'جمجمة كاملة من أربعة أوجه من مرجع علمي، بلا هيكل عظمي كامل موسوم'),
+      internal: S('pending', 'لم أجد لوحة أحشاء مطابقة للنوع'),
+      external: S('partial', 'وصف الشكل الخارجي من مصادر الصور والمراجع العامة'),
+      tracks: S('pending', 'لم أقرأ وصفًا منشورًا موثوقًا لأثر قدمه'),
+    },
+    figures: [
+      {
+        img: fennecSkullO,
+        cap: 'جمجمة الفنك (Vulpes zerda) من أربعة أوجه مع الفك السفلي ومقياس 2 سم، من المرجع المصري نفسه (1980)',
+        credit: 'Dale J. Osborn وIbrahim Helmy', lic: 'ملك عام',
+        src: 'https://commons.wikimedia.org/wiki/File:The_contemporary_land_mammals_of_Egypt_(including_Sinai)_(1980)_Fig._120.png',
+      },
+    ],
+    signs: [
+      'الجمجمة صغيرة والعينان واسعتان في الحيوان الحيّ، وهذه الصفات ظاهرة في الشكل الخارجي لا في العظم وحده.',
+      'لم أقرأ وصفًا منشورًا موثوقًا لأثر قدمه، فلا أنسب إليه أثرًا.',
+    ],
+    refs: [
+      { label: 'Osborn & Helmy 1980, The contemporary land mammals of Egypt (including Sinai): skull figure', href: 'https://commons.wikimedia.org/wiki/File:The_contemporary_land_mammals_of_Egypt_(including_Sinai)_(1980)_Fig._120.png' },
+      { label: 'الكتاب كاملًا على أرشيف الإنترنت', href: 'https://archive.org/details/contemporaryland05osbo' },
+    ],
+  },
+  'Genetta genetta': {
+    status: {
+      skeleton: S('partial', 'جمجمة كاملة من أربعة أوجه من مرجع علمي، بلا هيكل عظمي كامل موسوم'),
+      internal: S('pending', 'لم أجد لوحة أحشاء مطابقة للنوع'),
+      external: S('partial', 'وصف الشكل الخارجي من مصادر الصور والمراجع العامة'),
+      tracks: S('pending', 'لم أقرأ وصفًا منشورًا موثوقًا لأثر قدمه'),
+    },
+    figures: [
+      {
+        img: genetSkullO,
+        cap: 'جمجمة الزريقة الشائعة (Genetta genetta) من أربعة أوجه مع الفك السفلي ومقياس 2 سم، من المرجع المصري نفسه (1980)',
+        credit: 'Dale J. Osborn وIbrahim Helmy', lic: 'ملك عام',
+        src: 'https://commons.wikimedia.org/wiki/File:The_contemporary_land_mammals_of_Egypt_(including_Sinai)_(1980)_Fig._126.png',
+      },
+    ],
+    signs: [
+      'أسنانها الحادة وعددها الظاهر في الشكل هما ما يميزها عظميًا عن ابن عرس والنمس في المرجع نفسه.',
+      'لم أقرأ وصفًا منشورًا موثوقًا لأثر قدمها، فلا أنسب إليها أثرًا.',
+    ],
+    refs: [
+      { label: 'Osborn & Helmy 1980, The contemporary land mammals of Egypt (including Sinai): skull figure', href: 'https://commons.wikimedia.org/wiki/File:The_contemporary_land_mammals_of_Egypt_(including_Sinai)_(1980)_Fig._126.png' },
+      { label: 'الكتاب كاملًا على أرشيف الإنترنت', href: 'https://archive.org/details/contemporaryland05osbo' },
+    ],
+  },
+  'Hyaena hyaena': {
+    status: {
+      skeleton: S('partial', 'جمجمة كاملة من أربعة أوجه من مرجع علمي، بلا هيكل عظمي كامل موسوم'),
+      internal: S('pending', 'لم أجد لوحة أحشاء مطابقة للنوع'),
+      external: S('partial', 'وصف الشكل الخارجي من مصادر الصور والمراجع العامة'),
+      tracks: S('pending', 'لم أقرأ وصفًا منشورًا موثوقًا لأثر قدمه'),
+    },
+    figures: [
+      {
+        img: hyaenaSkullO,
+        cap: 'جمجمة الضبع المخطط (Hyaena hyaena) من أربعة أوجه مع الفك السفلي ومقياس 2 سم، من المرجع المصري نفسه (1980)',
+        credit: 'Dale J. Osborn وIbrahim Helmy', lic: 'ملك عام',
+        src: 'https://commons.wikimedia.org/wiki/File:The_contemporary_land_mammals_of_Egypt_(including_Sinai)_(1980)_Fig._132.png',
+      },
+    ],
+    signs: [
+      'الفك قوي والأضراس الخلفية كبيرة، وهي صفة الضباع في المرجع نفسه.',
+      'لم أقرأ وصفًا منشورًا موثوقًا لأثر قدمه ولا لعلاماته في البرية، فلا أنسب إليه أثرًا.',
+    ],
+    refs: [
+      { label: 'Osborn & Helmy 1980, The contemporary land mammals of Egypt (including Sinai): skull figure', href: 'https://commons.wikimedia.org/wiki/File:The_contemporary_land_mammals_of_Egypt_(including_Sinai)_(1980)_Fig._132.png' },
+      { label: 'الكتاب كاملًا على أرشيف الإنترنت', href: 'https://archive.org/details/contemporaryland05osbo' },
+    ],
+  },
+  'Caracal caracal': {
+    status: {
+      skeleton: S('partial', 'جمجمة كاملة من أربعة أوجه من مرجع علمي، بلا هيكل عظمي كامل موسوم'),
+      internal: S('pending', 'لم أجد لوحة أحشاء مطابقة للنوع'),
+      external: S('partial', 'وصف الشكل الخارجي من مصادر الصور والمراجع العامة'),
+      tracks: S('pending', 'لم أقرأ وصفًا منشورًا موثوقًا لأثر قدمه'),
+    },
+    figures: [
+      {
+        img: caracalSkullO,
+        cap: 'جمجمة عناق الأرض (Caracal caracal) من أربعة أوجه مع الفك السفلي ومقياس 1 سم، من المرجع المصري نفسه (1980)',
+        credit: 'Dale J. Osborn وIbrahim Helmy', lic: 'ملك عام',
+        src: 'https://commons.wikimedia.org/wiki/File:The_contemporary_land_mammals_of_Egypt_(including_Sinai)_(1980)_Fig._138.png',
+      },
+    ],
+    signs: [
+      'الجمجمة قصيرة وعالية نسبيًا، وهي من صفات السنوريات الصغيرة في المرجع نفسه.',
+      'لم أقرأ وصفًا منشورًا موثوقًا لأثر قدمه، فلا أنسب إليه أثرًا.',
+    ],
+    refs: [
+      { label: 'Osborn & Helmy 1980, The contemporary land mammals of Egypt (including Sinai): skull figure', href: 'https://commons.wikimedia.org/wiki/File:The_contemporary_land_mammals_of_Egypt_(including_Sinai)_(1980)_Fig._138.png' },
+      { label: 'الكتاب كاملًا على أرشيف الإنترنت', href: 'https://archive.org/details/contemporaryland05osbo' },
+    ],
+  },
+  'Felis chaus': {
+    status: {
+      skeleton: S('partial', 'جمجمة كاملة من أربعة أوجه من مرجع علمي، بلا هيكل عظمي كامل موسوم'),
+      internal: S('pending', 'لم أجد لوحة أحشاء مطابقة للنوع'),
+      external: S('partial', 'وصف الشكل الخارجي من مصادر الصور والمراجع العامة'),
+      tracks: S('pending', 'لم أقرأ وصفًا منشورًا موثوقًا لأثر قدمه'),
+    },
+    figures: [
+      {
+        img: jungleCatSkullO,
+        cap: 'جمجمة قط الأدغال (Felis chaus) من أربعة أوجه مع الفك السفلي ومقياس 2 سم، من المرجع المصري نفسه (1980)',
+        credit: 'Dale J. Osborn وIbrahim Helmy', lic: 'ملك عام',
+        src: 'https://commons.wikimedia.org/wiki/File:The_contemporary_land_mammals_of_Egypt_(including_Sinai)_(1980)_Fig._134.png',
+      },
+    ],
+    signs: [
+      'حجم الجمجمة أكبر من جمجمة القط البري في المرجع نفسه، وهذا ما يعتمد عليه التفريق العظمي بينهما.',
+      'لم أقرأ وصفًا منشورًا موثوقًا لأثر قدمه، فلا أنسب إليه أثرًا.',
+    ],
+    refs: [
+      { label: 'Osborn & Helmy 1980, The contemporary land mammals of Egypt (including Sinai): skull figure', href: 'https://commons.wikimedia.org/wiki/File:The_contemporary_land_mammals_of_Egypt_(including_Sinai)_(1980)_Fig._134.png' },
+      { label: 'الكتاب كاملًا على أرشيف الإنترنت', href: 'https://archive.org/details/contemporaryland05osbo' },
+    ],
+  },
   'Gazella leptoceros': {
     status: {
       skeleton: S('partial', 'جمجمة فقط من مرجع علمي، بلا هيكل كامل موسوم'),
