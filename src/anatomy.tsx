@@ -145,6 +145,10 @@ import caracalSkullO from './photos/anatomy/caracal-skull-osborn.png';
 import jungleCatSkullO from './photos/anatomy/jungle-cat-skull-osborn.png';
 import sandCatSkullO from './photos/anatomy/sand-cat-skull-osborn.png';
 import dorcasSkullO from './photos/anatomy/dorcas-skull-osborn.png';
+import blackRatSkullO from './photos/anatomy/black-rat-skull-osborn.png';
+import brownRatSkullO from './photos/anatomy/brown-rat-skull-osborn.png';
+import redFoxSkullO from './photos/anatomy/red-fox-skull-osborn.png';
+import saharanPolecatSkullO from './photos/anatomy/saharan-polecat-skull-osborn.png';
 
 export type AnatLabel = { x: number; y: number; ar: string; la: string; tx?: number; ty?: number };
 export type AnatFigure = { img: string; cap: string; credit: string; lic: string; src: string; labels?: AnatLabel[] };
@@ -161,6 +165,102 @@ const L = (x: number, y: number, ar: string, la: string, tx?: number, ty?: numbe
 const S = (state: AnatState, note: string): AnatStatusItem => ({ state, note });
 
 export const anatomy: Record<string, SpeciesAnatomy> = {
+  'Rattus rattus': {
+    status: {
+      skeleton: S('partial', 'جمجمة كاملة من أربعة أوجه من مرجع علمي، بلا هيكل عظمي كامل موسوم'),
+      internal: S('pending', 'لم أجد لوحة أحشاء مطابقة للنوع'),
+      external: S('partial', 'وصف الشكل الخارجي من مصادر الصور والمراجع العامة'),
+      tracks: S('pending', 'لم أقرأ وصفًا منشورًا موثوقًا لأثر قدمه'),
+    },
+    figures: [
+      {
+        img: blackRatSkullO,
+        cap: 'جمجمة الجرذ الأسود (Rattus rattus) من أربعة أوجه مع الفك السفلي ومقياس 1 سم، واللوحة تحمل عنوانها المطبوع «Fig. 84. Skull of Rattus rattus»، وهي رسم علمي بالحبر لا صورة فوتوغرافية، من كتاب «الثدييات البرية المعاصرة في مصر (وسيناء)» (1980)',
+        credit: 'Dale J. Osborn وIbrahim Helmy', lic: 'ملك عام',
+        src: 'https://commons.wikimedia.org/wiki/File:The_contemporary_land_mammals_of_Egypt_(including_Sinai)_(1980)_Fig._84.png',
+      },
+    ],
+    signs: [
+      'الجمجمة صغيرة نحيلة والخطم مدبب، وهي صفات الجرذ الأسود في المرجع نفسه مقارنةً بالجرذ البني.',
+      'لم أقرأ وصفًا منشورًا موثوقًا لأثره، فلا أنسب إليه أثرًا.',
+    ],
+    refs: [
+      { label: 'Osborn & Helmy 1980, The contemporary land mammals of Egypt (including Sinai): skull figure', href: 'https://commons.wikimedia.org/wiki/File:The_contemporary_land_mammals_of_Egypt_(including_Sinai)_(1980)_Fig._84.png' },
+      { label: 'الكتاب كاملًا على أرشيف الإنترنت', href: 'https://archive.org/details/contemporaryland05osbo' },
+    ],
+  },
+  'Rattus norvegicus': {
+    status: {
+      skeleton: S('partial', 'جمجمة كاملة من أربعة أوجه من مرجع علمي، بلا هيكل عظمي كامل موسوم'),
+      internal: S('pending', 'لم أجد لوحة أحشاء مطابقة للنوع'),
+      external: S('partial', 'وصف الشكل الخارجي من مصادر الصور والمراجع العامة'),
+      tracks: S('pending', 'لم أقرأ وصفًا منشورًا موثوقًا لأثر قدمه'),
+    },
+    figures: [
+      {
+        img: brownRatSkullO,
+        cap: 'جمجمة الجرذ البني (Rattus norvegicus) من أربعة أوجه مع الفك السفلي ومقياس 1 سم، واللوحة تحمل عنوانها المطبوع «Fig. 85. Skull of Rattus norvegicus»، وهي رسم علمي بالحبر لا صورة فوتوغرافية، من المرجع المصري نفسه (1980)',
+        credit: 'Dale J. Osborn وIbrahim Helmy', lic: 'ملك عام',
+        src: 'https://commons.wikimedia.org/wiki/File:The_contemporary_land_mammals_of_Egypt_(including_Sinai)_(1980)_Fig._85.png',
+      },
+    ],
+    signs: [
+      'الجمجمة أكبر وأعرض من جمجمة الجرذ الأسود في المرجع نفسه، وهذا ما يعتمد عليه التفريق العظمي بينهما.',
+      'لم أقرأ وصفًا منشورًا موثوقًا لأثره، فلا أنسب إليه أثرًا.',
+    ],
+    refs: [
+      { label: 'Osborn & Helmy 1980, The contemporary land mammals of Egypt (including Sinai): skull figure', href: 'https://commons.wikimedia.org/wiki/File:The_contemporary_land_mammals_of_Egypt_(including_Sinai)_(1980)_Fig._85.png' },
+      { label: 'الكتاب كاملًا على أرشيف الإنترنت', href: 'https://archive.org/details/contemporaryland05osbo' },
+    ],
+  },
+  'Vulpes vulpes': {
+    status: {
+      skeleton: S('partial', 'جمجمة كاملة من أربعة أوجه من مرجع علمي، بلا هيكل عظمي كامل موسوم'),
+      internal: S('pending', 'لم أجد لوحة أحشاء مطابقة للنوع'),
+      external: S('partial', 'وصف الشكل الخارجي من مصادر الصور والمراجع العامة'),
+      tracks: S('pending', 'لم أقرأ وصفًا منشورًا موثوقًا لأثر قدمه'),
+    },
+    figures: [
+      {
+        img: redFoxSkullO,
+        cap: 'جمجمة الثعلب الأحمر المصري (Vulpes vulpes) من أربعة أوجه مع الفك السفلي ومقياس 2 سم، وهي رسم علمي بالحبر لا صورة فوتوغرافية، من المرجع المصري نفسه (1980)، ووصف الملف يسميها ثعلبًا أحمر مصريًا',
+        credit: 'Dale J. Osborn وIbrahim Helmy', lic: 'ملك عام',
+        src: 'https://commons.wikimedia.org/wiki/File:The_contemporary_land_mammals_of_Egypt_(including_Sinai)_(1980)_Fig._114.png',
+      },
+    ],
+    signs: [
+      'الجمجمة أطول وأكبر من جمجمة ثعلب روبل والثعلب الفنك في المرجع نفسه، والخطم أطول.',
+      'لم أقرأ وصفًا منشورًا موثوقًا لأثره، فلا أنسب إليه أثرًا.',
+    ],
+    refs: [
+      { label: 'Osborn & Helmy 1980, The contemporary land mammals of Egypt (including Sinai): skull figure', href: 'https://commons.wikimedia.org/wiki/File:The_contemporary_land_mammals_of_Egypt_(including_Sinai)_(1980)_Fig._114.png' },
+      { label: 'الكتاب كاملًا على أرشيف الإنترنت', href: 'https://archive.org/details/contemporaryland05osbo' },
+    ],
+  },
+  'Ictonyx libycus': {
+    status: {
+      skeleton: S('partial', 'جمجمة كاملة من أربعة أوجه من مرجع علمي، بلا هيكل عظمي كامل موسوم'),
+      internal: S('pending', 'لم أجد لوحة أحشاء مطابقة للنوع'),
+      external: S('partial', 'وصف الشكل الخارجي من مصادر الصور والمراجع العامة'),
+      tracks: S('pending', 'لم أقرأ وصفًا منشورًا موثوقًا لأثر قدمه'),
+    },
+    figures: [
+      {
+        img: saharanPolecatSkullO,
+        cap: 'جمجمة فأر الخيل المخطط الصحراوي (Ictonyx libycus، واسمه في المرجع Poecilictis libyca) من أربعة أوجه مع الفك السفلي ومقياس 1 سم، وهي رسم علمي بالحبر لا صورة فوتوغرافية، من المرجع المصري نفسه (1980)',
+        credit: 'Dale J. Osborn وIbrahim Helmy', lic: 'ملك عام',
+        src: 'https://commons.wikimedia.org/wiki/File:The_contemporary_land_mammals_of_Egypt_(including_Sinai)_(1980)_Fig._123.png',
+      },
+    ],
+    signs: [
+      'الجمجمة صغيرة والخطم قصير، وهي صفات النوع في المرجع نفسه.',
+      'لم أقرأ وصفًا منشورًا موثوقًا لأثره، فلا أنسب إليه أثرًا.',
+    ],
+    refs: [
+      { label: 'Osborn & Helmy 1980, The contemporary land mammals of Egypt (including Sinai): skull figure', href: 'https://commons.wikimedia.org/wiki/File:The_contemporary_land_mammals_of_Egypt_(including_Sinai)_(1980)_Fig._123.png' },
+      { label: 'الكتاب كاملًا على أرشيف الإنترنت', href: 'https://archive.org/details/contemporaryland05osbo' },
+    ],
+  },
   'Felis margarita': {
     status: {
       skeleton: S('partial', 'جمجمة كاملة من أربعة أوجه من مرجع علمي، بلا هيكل عظمي كامل موسوم'),
