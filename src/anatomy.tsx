@@ -223,7 +223,7 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
     figures: [
       {
         img: redFoxSkullO,
-        cap: 'جمجمة الثعلب الأحمر المصري (Vulpes vulpes) من أربعة أوجه مع الفك السفلي ومقياس 2 سم، وهي رسم علمي بالحبر لا صورة فوتوغرافية، من المرجع المصري نفسه (1980)، ووصف الملف يسميها ثعلبًا أحمر مصريًا',
+        cap: 'جمجمة الثعلب الأحمر المصري، وهو عند المرجع السلالة Vulpes vulpes aegyptiaca (Sonnini, 1816) المعتمدة لمصر، من أربعة أوجه مع الفك السفلي ومقياس 2 سم، وهي رسم علمي بالحبر لا صورة فوتوغرافية، من المرجع المصري نفسه (1980). اللوحة لا تحمل عنوانًا مطبوعًا، وقائمة لوحات المرجع تسميها «Skull of Vulpes vulpes aegyptiaca»',
         credit: 'Dale J. Osborn وIbrahim Helmy', lic: 'ملك عام',
         src: 'https://commons.wikimedia.org/wiki/File:The_contemporary_land_mammals_of_Egypt_(including_Sinai)_(1980)_Fig._114.png',
       },
