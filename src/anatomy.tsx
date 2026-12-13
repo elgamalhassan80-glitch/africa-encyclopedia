@@ -154,6 +154,9 @@ import hyaenaSkelBlainville from './photos/anatomy/striped-hyaena-skeleton-blain
 import porcupineSkelPander from './photos/anatomy/crested-porcupine-skeleton-pander.jpg';
 import zebraSkelBlainville from './photos/anatomy/plains-zebra-skeleton-blainville.jpg';
 import lemurSkelBuffon from './photos/anatomy/lemur-skeleton-buffon-1782.jpg';
+import xenSkullDorsal from './photos/anatomy/xenopus-skull-dorsal-gilchrist.jpg';
+import xenSkullVentral from './photos/anatomy/xenopus-skull-ventral-gilchrist.jpg';
+import xenSkullSide from './photos/anatomy/xenopus-skull-side-gilchrist.jpg';
 
 export type AnatLabel = { x: number; y: number; ar: string; la: string; tx?: number; ty?: number };
 export type AnatFigure = { img: string; cap: string; credit: string; lic: string; src: string; labels?: AnatLabel[] };
@@ -1942,12 +1945,30 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
   },
   'Xenopus laevis': {
     status: {
-      skeleton: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة هيكل عظمي موسومة حرة الترخيص ومؤكدة النوع'),
+      skeleton: S('partial', 'ثلاث لوحات جمجمة موسومة (ظهري وبطني وجانبي) من مرجع تشريحي قديم، والجمجمة فقط بلا هيكل كامل؛ بلا مقياس مرسوم'),
       internal: S('partial', 'ثلاثة رسوم توضيحية لتشريح بطني للضفدع المخلبي الأفريقي (الجهاز الهضمي والدوري، والجهاز البولي التناسلي الأنثوي والذكري) بلا تسميات من المصدر؛ لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص'),
       external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
       tracks: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة أثر حرة الترخيص ومؤكدة النوع'),
     },
     figures: [
+      {
+        img: xenSkullDorsal,
+        cap: 'Fig. 15: منظر ظهري لجمجمة الضفدع المخلبي (Xenopus laevis) إلى جانب جمجمة الضفدع الشائع. نقش خطي من كتاب Gilchrist وvon Bonde «Dissection of the Platana and the Frog» (نسخة مشروع غوتنبرغ، كتاب 48981)، واللوحة مقارنة: الضفدع المخلبي على اليسار والضفدع الشائع على اليمين. الرسم بلا مقياس مرسوم، والتسميات مطبوعة على اللوحة.',
+        credit: 'J. D. F. Gilchrist وCecil von Bonde', lic: 'ملك عام',
+        src: 'https://www.gutenberg.org/files/48981/48981-h/48981-h.htm',
+      },
+      {
+        img: xenSkullVentral,
+        cap: 'Fig. 16: منظر بطني لجمجمة الضفدع المخلبي (Xenopus laevis) إلى جانب جمجمة الضفدع الشائع. نقش خطي من كتاب Gilchrist وvon Bonde «Dissection of the Platana and the Frog» (نسخة مشروع غوتنبرغ، كتاب 48981)، واللوحة مقارنة: الضفدع المخلبي على اليسار والضفدع الشائع على اليمين. الرسم بلا مقياس مرسوم، والتسميات مطبوعة على اللوحة.',
+        credit: 'J. D. F. Gilchrist وCecil von Bonde', lic: 'ملك عام',
+        src: 'https://www.gutenberg.org/files/48981/48981-h/48981-h.htm',
+      },
+      {
+        img: xenSkullSide,
+        cap: 'Fig. 17: منظر جانبي لجمجمة الضفدع المخلبي (Xenopus laevis) مع الفك السفلي، إلى جانب الضفدع الشائع. نقش خطي من كتاب Gilchrist وvon Bonde «Dissection of the Platana and the Frog» (نسخة مشروع غوتنبرغ، كتاب 48981)، واللوحة مقارنة: الضفدع المخلبي على اليسار والضفدع الشائع على اليمين. الرسم بلا مقياس مرسوم، والتسميات مطبوعة على اللوحة.',
+        credit: 'J. D. F. Gilchrist وCecil von Bonde', lic: 'ملك عام',
+        src: 'https://www.gutenberg.org/files/48981/48981-h/48981-h.htm',
+      },
       {
         img: xenopusDigestive,
         cap: 'الضفدع المخلبي الأفريقي Xenopus laevis بعد التشريح: الجهاز الدوري والهضمي (عنوان المصدر). رسم توضيحي بلا أي تسميات من المصدر ولم نضف عليه تسميات. منظر بطني لضفدع مشرَّح. رسم واحد فقط.',
