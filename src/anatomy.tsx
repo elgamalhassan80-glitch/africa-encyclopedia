@@ -2443,8 +2443,8 @@ export function AnatomyCoverage() {
   const part = entries.filter(([, v]) => v.status.skeleton.state === 'partial');
   const pend = entries.filter(([, v]) => v.status.skeleton.state === 'pending');
   return (
-    <div className="anat-cov" style={{ border: '1px solid #c9b98f', borderRadius: 10, padding: '14px 16px', margin: '0 0 18px', background: '#fbf8ef' }}>
-      <h3 style={{ marginTop: 0 }}>تغطية صور الهيكل العظمي في هذا القسم</h3>
+    <div className="anat-cov" style={{ border: '1px solid #c9b98f', borderRadius: 10, padding: '14px 16px', margin: '0 0 18px', background: '#fbf8ef', color: '#1b241c' }}>
+      <h3 style={{ marginTop: 0, color: '#1b241c' }}>تغطية صور الهيكل العظمي في هذا القسم</h3>
       <p>
         <b>{entries.length}</b> مدخلًا في قسم الهيكل والتشريح: <b>{ok.length}</b> بهيكل عظمي كامل، و<b>{part.length}</b> بلوحة جمجمة أو جزء من الهيكل فقط، و<b>{pend.length}</b> بلا صورة عظمية حتى الآن. والعدد مدخلات لا أنواع، والبطاقة الواحدة قد تحمل أكثر من صورة.
       </p>
