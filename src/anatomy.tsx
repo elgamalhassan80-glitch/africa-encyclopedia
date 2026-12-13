@@ -153,6 +153,7 @@ import cheetahSkelBlainville from './photos/anatomy/cheetah-skeleton-blainville.
 import hyaenaSkelBlainville from './photos/anatomy/striped-hyaena-skeleton-blainville.jpg';
 import porcupineSkelPander from './photos/anatomy/crested-porcupine-skeleton-pander.jpg';
 import zebraSkelBlainville from './photos/anatomy/plains-zebra-skeleton-blainville.jpg';
+import lemurSkelBuffon from './photos/anatomy/lemur-skeleton-buffon-1782.jpg';
 
 export type AnatLabel = { x: number; y: number; ar: string; la: string; tx?: number; ty?: number };
 export type AnatFigure = { img: string; cap: string; credit: string; lic: string; src: string; labels?: AnatLabel[] };
@@ -1640,12 +1641,18 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
   },
   'Lemur catta': {
     status: {
-      skeleton: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة هيكل موسومة حرة الترخيص ومؤكدة النوع'),
+      skeleton: S('ok', 'هيكل كامل واحد (نقش بوفون 1782) بلا تسميات مطبوعة على العظام وبلا مقياس مرسوم؛ تعريف النوع من فهرس المجموعة لا من عنوان اللوحة المطبوع'),
       internal: S('partial', 'البنية تحت اللسان (Sublingua) فقط، تشريح عياني ومجهري (Pastor وآخرون 2025)؛ ليست صورة تشريح عامة للحيوان'),
       external: S('pending', 'لم نضف صورة تشريح خارجي موسومة بعد'),
       tracks: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة أثر حرة الترخيص ومؤكدة النوع'),
     },
     figures: [
+      {
+        img: lemurSkelBuffon,
+        cap: 'هيكل ليمور ذي ذيل حلقي (Lemur catta) كامل من منظر جانبي، نقش يدوي التلوين من كتاب بوفون ودوبانتون «التاريخ الطبيعي» (المجلد الثالث عشر، اللوحة السادسة والثلاثون، 1782)، رسم جاك دي سيف ونقش C. F. Fritzsch. عنوان اللوحة المطبوع «Squelette du Mococo» وهو اسم فرنسي قديم، وتعريف النوع مأخوذ من فهرس مجموعة Iconographia Zoologica بجامعة أمستردام (الاسم اللاتيني القديم والحديث Lemur catta، والاسم الهولندي Ringstaartmaki) ومن ملاحظة بخط اليد على الورقة نفسها. نقش قديم لا صورة فوتوغرافية، والعظام بلا تسميات مطبوعة، ولا مقياس مرسوم على اللوحة.',
+        credit: 'Jacques de Sève (رسم) وC. F. Fritzsch (نقش)، 1782', lic: 'ملك عام',
+        src: 'https://commons.wikimedia.org/wiki/File:Lemur_catta_-_skelet_-_1782_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ19700041.tif',
+      },
       {
         img: lemurSubVentral,
         cap: 'السطح البطني للبنية تحت اللسان (Sublingua) في عدة عينات من الليمور ذي الذيل الحلقي (Lemur catta)، الشكل 5 من Pastor وآخرون (2025، Animals). الصور (a-e) من عينات و(a′-e′) تكبيراً لها، و(f, g) صورتان بالمجهر الإلكتروني الماسح لطرف هذه البنية عند أنثى وذكر، و(f′, g′) رسمان للمؤلفين يلخصان فرق الجنسين في الطرف. المطبوع في الصورة من المؤلفين هو اسم النوع وجنس العينة (female أو male) ومقاييس الرسم فقط، ولا توجد أسماء أعضاء. نطاق الصورة: بنية صغيرة تحت اللسان وليست تشريحاً عاماً للحيوان. العينات من حيوانات حديقة نفقت لأسباب طبيعية بحسب المؤلفين.',
