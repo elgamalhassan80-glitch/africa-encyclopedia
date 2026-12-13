@@ -152,6 +152,7 @@ import saharanPolecatSkullO from './photos/anatomy/saharan-polecat-skull-osborn.
 import cheetahSkelBlainville from './photos/anatomy/cheetah-skeleton-blainville.jpg';
 import hyaenaSkelBlainville from './photos/anatomy/striped-hyaena-skeleton-blainville.jpg';
 import porcupineSkelPander from './photos/anatomy/crested-porcupine-skeleton-pander.jpg';
+import zebraSkelBlainville from './photos/anatomy/plains-zebra-skeleton-blainville.jpg';
 
 export type AnatLabel = { x: number; y: number; ar: string; la: string; tx?: number; ty?: number };
 export type AnatFigure = { img: string; cap: string; credit: string; lic: string; src: string; labels?: AnatLabel[] };
@@ -1715,12 +1716,18 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
 
   'Equus quagga': {
     status: {
-      skeleton: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة هيكل موسومة حرة الترخيص ومؤكدة النوع للحمار الوحشي السهلي'),
+      skeleton: S('ok', 'هيكل كامل واحد، لكنه لنموذج السلالة Equus quagga burchellii (نقش بلانفيل الجانبي) بلا مقياس مرسوم؛ لا هيكل موسوم على مستوى النوع كله'),
       internal: S('partial', 'الجيب الأنفي (Nasal diverticulum) فقط في سلالة Grant’s zebra (Equus quagga boehmi) من حديقة حيوان (Jang وAhn 2026)؛ ليست تشريحاً عاماً'),
       external: S('partial', 'منطقة المنخر فقط في الصورة نفسها؛ ليست صورة خارجية كاملة'),
       tracks: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة أثر حرة الترخيص ومؤكدة النوع'),
     },
     figures: [
+      {
+        img: zebraSkelBlainville,
+        cap: 'هيكل حمار وحشي سهلي (Equus quagga) كامل من منظر جانبي، واللوحة تخص السلالة Equus quagga burchellii (حمار وحشي برشل) كما يسميها المصدر، من كتاب بلانفيل «Description iconographique comparée du squelette et du système dentaire des mammifères récents et fossiles» (باريس، بين 1839 و1864). نقش قديم لا صورة فوتوغرافية، ولا مقياس مرسوم على اللوحة ولا عنوان مطبوع عليها، ووصف الملف على كومنز يسميها هيكل حمار وحشي برشل.',
+        credit: 'Henri-Marie Ducrotay de Blainville', lic: 'ملك عام',
+        src: 'https://commons.wikimedia.org/wiki/File:Description_iconographique_compar%C3%A9e_du_squelette_et_du_syst%C3%A8me_dentaire_des_mammif%C3%A8res_r%C3%A9cents_et_fossiles_%28Equus_quagga_burchellii%29.jpg',
+      },
       {
         img: zebraND,
         cap: 'الجيب الأنفي (Nasal diverticulum، ND) في حمار وحشي من سلالة Grant’s zebra، وهي السلالة Equus quagga boehmi من النوع Equus quagga (الحمار الوحشي السهلي)، الشكل 1 من Jang وAhn (2026، Journal of Veterinary Science)؛ الجثث من حديقة حيوان في بوسان بكوريا الجنوبية بحسب المؤلفين. (A) الشكل الخارجي للجانب الأيسر بعد الحقن بالسيليكون، (B) السطح الداخلي بعد إزالة قالب السيليكون، (C) و(D) منظران جانبي وإنسي لقالب السيليكون، (E) مواقع القياس، (F) الأجزاء المستخدمة لقياس الحجم. الرموز من المؤلفين: السهم الأصفر زاوية الثلمة الأنفية القاطعة، السهم الأسود الثنية المتموجة، رأس السهم الأبيض الفتحة الأنفية الدمعية، NV الدهليز الأنفي، NDCr الجزء الجمجمي من الجيب، NDCdv الجزء الذيلي البطني، Cr جمجمي، Cd ذيلي، D ظهري، V بطني، والمقياس 5 سم. الصورة تغطي الجيب الأنفي فقط، وهي لسلالة فرعية من النوع وليست لأي نوع آخر من الحمير الوحشية.',
@@ -1962,7 +1969,7 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
   },
   'Herpestes ichneumon': {
     status: {
-      skeleton: S('partial', 'رسم هيكل عظمي كامل بلا تسميات من المصدر (بلانفيل، بين 1839 و1864)؛ لم نعثر في بحثنا حتى الآن على رسم هيكل موسوم حر الترخيص'),
+      skeleton: S('ok', 'هيكل كامل واحد (نقش بلانفيل الجانبي، بين 1839 و1864) بلا تسميات من المصدر وبلا مقياس مرسوم'),
       internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
       external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
       tracks: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة أثر حرة الترخيص ومؤكدة النوع'),
@@ -2184,7 +2191,7 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
   },
   'Otocyon megalotis': {
     status: {
-      skeleton: S('partial', 'رسم هيكل عظمي كامل وجمجمة بلا تسميات؛ لم نعثر في بحثنا حتى الآن على رسم هيكل موسوم حر الترخيص'),
+      skeleton: S('ok', 'هيكل كامل واحد (نقش بلانفيل الجانبي، بين 1839 و1864) بلا تسميات من المصدر وبلا مقياس مرسوم، وجمجمة بلا تسميات'),
       internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
       external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
       tracks: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة أثر حرة الترخيص ومؤكدة النوع'),
