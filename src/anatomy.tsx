@@ -132,6 +132,11 @@ import anatImgW44x1 from './photos/anatomy/aye-aye-skeleton-amnh.jpg';
 import anatImgW44x2 from './photos/anatomy/secretarybird-skeleton-darmstadt.jpg';
 import anatImgW44x3 from './photos/anatomy/secretarybird-skeleton-eyton-plate.jpg';
 
+import gazLeptoSkull from './photos/anatomy/gazella-leptoceros-skull-osborn.png';
+import gazLeptoHorns from './photos/anatomy/gazella-leptoceros-horns-osborn.png';
+import egWeaselSkull from './photos/anatomy/egyptian-weasel-skull-osborn.png';
+import ruppFoxSkull from './photos/anatomy/ruppells-fox-skull-osborn.png';
+
 export type AnatLabel = { x: number; y: number; ar: string; la: string; tx?: number; ty?: number };
 export type AnatFigure = { img: string; cap: string; credit: string; lic: string; src: string; labels?: AnatLabel[] };
 export type AnatState = 'ok' | 'partial' | 'pending';
@@ -147,6 +152,86 @@ const L = (x: number, y: number, ar: string, la: string, tx?: number, ty?: numbe
 const S = (state: AnatState, note: string): AnatStatusItem => ({ state, note });
 
 export const anatomy: Record<string, SpeciesAnatomy> = {
+  'Gazella leptoceros': {
+    status: {
+      skeleton: S('partial', 'جمجمة فقط من مرجع علمي، بلا هيكل كامل موسوم'),
+      internal: S('pending', 'لم أجد لوحة أحشاء مطابقة للنوع'),
+      external: S('partial', 'الشكل العام والقرون من الشكل 157 في المرجع نفسه'),
+      tracks: S('pending', 'لم أجد وصفًا موثوقًا لأثر قدمه'),
+    },
+    figures: [
+      {
+        img: gazLeptoSkull,
+        cap: 'جمجمة الغزال نحيل القرون (Gazella leptoceros) من الجانب، من كتاب «الثدييات البرية المعاصرة في مصر (وسيناء)» (1980)',
+        credit: 'Dale J. Osborn وIbrahim Helmy', lic: 'ملك عام',
+        src: 'https://commons.wikimedia.org/wiki/File:The_contemporary_land_mammals_of_Egypt_(including_Sinai)_(1980)_Fig._154.png',
+      },
+      {
+        img: gazLeptoHorns,
+        cap: 'قرون الغزال نحيل القرون (أسفل) مقارنة بقرون غزال الدوركاس (أعلى)، الشكل 157 من المرجع نفسه',
+        credit: 'Dale J. Osborn وIbrahim Helmy', lic: 'ملك عام',
+        src: 'https://commons.wikimedia.org/wiki/File:The_contemporary_land_mammals_of_Egypt_(including_Sinai)_(1980)_Fig._157.png',
+      },
+    ],
+    signs: [
+      'العلامة الميدانية الموثقة في المرجع هي شكل القرن ومقارنته بغزال الدوركاس: القرون أنحف وأكثر استقامة، وهذا هو أصل اسمه.',
+      'لم أوثّق وصفًا لأثر قدمه ولا لعلامات أخرى في البرية، فلا أنسب إليه أثرًا لم أقرأه.',
+    ],
+    refs: [
+      { label: 'Osborn & Helmy 1980, The contemporary land mammals of Egypt (including Sinai): skull figure', href: 'https://commons.wikimedia.org/wiki/File:The_contemporary_land_mammals_of_Egypt_(including_Sinai)_(1980)_Fig._154.png' },
+      { label: 'Osborn & Helmy 1980: horns of rhim and dorcas gazelle', href: 'https://commons.wikimedia.org/wiki/File:The_contemporary_land_mammals_of_Egypt_(including_Sinai)_(1980)_Fig._157.png' },
+      { label: 'IUCN Red List: Gazella leptoceros (EN, assessed 2016)', href: 'https://www.iucnredlist.org/species/8972/50186909' },
+    ],
+  },
+  'Mustela subpalmata': {
+    status: {
+      skeleton: S('partial', 'جمجمة فقط من مرجع علمي، بلا هيكل كامل موسوم'),
+      internal: S('pending', 'لم أجد لوحة أحشاء مطابقة للنوع'),
+      external: S('partial', 'صور حية من القاهرة متاحة، بلا لوحة تشريح خارجي'),
+      tracks: S('pending', 'لا دراسة آثار منشورة عثرت عليها'),
+    },
+    figures: [
+      {
+        img: egWeaselSkull,
+        cap: 'جمجمة ابن عرس مصري (Mustela subpalmata) من الجانب، من كتاب «الثدييات البرية المعاصرة في مصر (وسيناء)» (1980)',
+        credit: 'Dale J. Osborn وIbrahim Helmy', lic: 'ملك عام',
+        src: 'https://commons.wikimedia.org/wiki/File:The_contemporary_land_mammals_of_Egypt_(including_Sinai)_(1980)_Fig._124.png',
+      },
+    ],
+    signs: [
+      'لا أثر بري موثق أنسبه إليه: ظهوره في القاهرة بين الناس موثق بالصور لا بدراسة آثار.',
+      'حجمه الصغير جدًا (عشرات الغرامات) يميزه عن أي لاحم مصري آخر في المدن، بحسب القياسات المنشورة في مقالة ويكيبيديا.',
+    ],
+    refs: [
+      { label: 'Osborn & Helmy 1980: skull of Egyptian weasel', href: 'https://commons.wikimedia.org/wiki/File:The_contemporary_land_mammals_of_Egypt_(including_Sinai)_(1980)_Fig._124.png' },
+      { label: 'IUCN Red List: Mustela subpalmata (LC, assessed 2015)', href: 'https://www.iucnredlist.org/species/41660/65993325' },
+    ],
+  },
+  'Vulpes rueppellii': {
+    status: {
+      skeleton: S('partial', 'جمجمة فقط من مرجع علمي، بلا هيكل كامل موسوم'),
+      internal: S('pending', 'لم أجد لوحة أحشاء مطابقة للنوع'),
+      external: S('partial', 'وصف الشكل والفرو من مقالة ويكيبيديا وصور ميدانية'),
+      tracks: S('pending', 'لم أجد وصفًا موثوقًا لأثر قدمه'),
+    },
+    figures: [
+      {
+        img: ruppFoxSkull,
+        cap: 'جمجمة ثعلب روبل (Vulpes rueppellii) من الجانب، من كتاب «الثدييات البرية المعاصرة في مصر (وسيناء)» (1980)',
+        credit: 'Dale J. Osborn وIbrahim Helmy', lic: 'ملك عام',
+        src: 'https://commons.wikimedia.org/wiki/File:The_contemporary_land_mammals_of_Egypt_(including_Sinai)_(1980)_Fig._117.png',
+      },
+    ],
+    signs: [
+      'باطن قدميه مغطى بالفرو بالكامل حتى الوسائد، وهو تكيف مع حرارة الرمل، بحسب مقالة ويكيبيديا المرتبطة.',
+      'لتفريقه عن الثعلب الأحمر تنشر مقالة ويكيبيديا مقارنة بين الجمجتين، وفي المرجع المصري شكل 112 يجمع جمجمة الثعلب الأحمر وثعلب روبل.',
+      'لم أوثّق وصفًا لأثر قدمه في الرمل، فلا أنسب إليه أثرًا لم أقرأه.',
+    ],
+    refs: [
+      { label: 'Osborn & Helmy 1980: skull of Rüppell\'s fox', href: 'https://commons.wikimedia.org/wiki/File:The_contemporary_land_mammals_of_Egypt_(including_Sinai)_(1980)_Fig._117.png' },
+      { label: 'IUCN Red List: Vulpes rueppellii (LC, assessed 2015)', href: 'https://www.iucnredlist.org/species/23053/46197483' },
+    ],
+  },
   'Panthera leo': {
     status: {
       skeleton: S('ok', 'هيكل كامل موسوم أدناه'),
