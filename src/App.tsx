@@ -233,7 +233,7 @@ function Gallery() {
     const [q, setQ] = React.useState('');
     const qq = q.trim().toLowerCase();
     const list = animals.filter(a => (g === 'all' || a.g === g) && (!qq || [a.ar, a.en, a.lat, a.hab, a.reg, a.note, a.diet].join(' ').toLowerCase().includes(qq)));
-    return <Group label={loaded ? `${animals.length} بطاقة: ${animals.filter(x => !OVERVIEW_LATS.has(x.lat)).length} بطاقة تحمل اسمًا علميًا مميزًا (ليست عدد أنواع مقبولة، والعدد مؤقت) + ${animals.filter(x => OVERVIEW_LATS.has(x.lat)).length} بطاقة نظرة عامة` : 'جارٍ تحميل البطاقات…'} heading="بطاقات تعريف الحيوانات">
+    return <Group label={loaded ? `${animals.length} بطاقة: ${animals.filter(x => !OVERVIEW_LATS.has(x.lat)).length} بطاقة تحمل اسمًا علميًا مميزًا (ليست عدد أنواع مقبولة، والعدد مؤقت) + ${animals.filter(x => OVERVIEW_LATS.has(x.lat)).length} بطاقة نظرة عامة، والرقم على كل بطاقة معرّف داخلي ثابت وليس عدد البطاقات` : 'جارٍ تحميل البطاقات…'} heading="بطاقات تعريف الحيوانات">
         <Paragraph>بطاقة لكل حيوان: صورة، الاسم بالعربية والإنجليزية واللاتينية، درجة الخطر على الإنسان، مناطق الانتشار، البيئة، الحجم، الغذاء، ومرجع علمي. في البطاقات التي لا تحمل سطر «مصادر هذه البطاقة» حالة IUCN وملحق CITES منقولة من صندوق المعلومات في ويكيبيديا وقد تتأخر عن آخر تحديث رسمي، وغيابها يعني أن المرجع لم يذكرها. أما البطاقات التي تحمل ذلك السطر فقد قُرئت حالتها على المصدر الرسمي. الدفعات التالية تضيف أنواعًا أخرى.</Paragraph>
         <input className="fauna-search" type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="ابحث باسم الحيوان أو بيئته أو الاسم الإنجليزي أو اللاتيني" aria-label="بحث في الحيوانات" />
         <div className="fauna-filter" role="group" aria-label="تصفية حسب المجموعة">
