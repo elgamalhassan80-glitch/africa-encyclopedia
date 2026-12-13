@@ -143,6 +143,8 @@ import genetSkullO from './photos/anatomy/common-genet-skull-osborn.png';
 import hyaenaSkullO from './photos/anatomy/striped-hyaena-skull-osborn.png';
 import caracalSkullO from './photos/anatomy/caracal-skull-osborn.png';
 import jungleCatSkullO from './photos/anatomy/jungle-cat-skull-osborn.png';
+import sandCatSkullO from './photos/anatomy/sand-cat-skull-osborn.png';
+import dorcasSkullO from './photos/anatomy/dorcas-skull-osborn.png';
 
 export type AnatLabel = { x: number; y: number; ar: string; la: string; tx?: number; ty?: number };
 export type AnatFigure = { img: string; cap: string; credit: string; lic: string; src: string; labels?: AnatLabel[] };
@@ -159,6 +161,54 @@ const L = (x: number, y: number, ar: string, la: string, tx?: number, ty?: numbe
 const S = (state: AnatState, note: string): AnatStatusItem => ({ state, note });
 
 export const anatomy: Record<string, SpeciesAnatomy> = {
+  'Felis margarita': {
+    status: {
+      skeleton: S('partial', 'جمجمة كاملة من أربعة أوجه من مرجع علمي، بلا هيكل عظمي كامل موسوم'),
+      internal: S('pending', 'لم أجد لوحة أحشاء مطابقة للنوع'),
+      external: S('partial', 'وصف الشكل الخارجي من مصادر الصور والمراجع العامة'),
+      tracks: S('pending', 'لم أقرأ وصفًا منشورًا موثوقًا لأثر قدمه'),
+    },
+    figures: [
+      {
+        img: sandCatSkullO,
+        cap: 'جمجمة قط الرمال (Felis margarita) من أربعة أوجه مع الفك السفلي ومقياس 2 سم، من كتاب «الثدييات البرية المعاصرة في مصر (وسيناء)» (1980)',
+        credit: 'Dale J. Osborn وIbrahim Helmy', lic: 'ملك عام',
+        src: 'https://commons.wikimedia.org/wiki/File:The_contemporary_land_mammals_of_Egypt_(including_Sinai)_(1980)_Fig._136.png',
+      },
+    ],
+    signs: [
+      'الجمجمة صغيرة ومفلطحة نسبيًا، وهي صفة قط الرمال في المرجع نفسه.',
+      'لم أقرأ وصفًا منشورًا موثوقًا لأثر قدمه، فلا أنسب إليه أثرًا.',
+    ],
+    refs: [
+      { label: 'Osborn & Helmy 1980, The contemporary land mammals of Egypt (including Sinai): skull figure', href: 'https://commons.wikimedia.org/wiki/File:The_contemporary_land_mammals_of_Egypt_(including_Sinai)_(1980)_Fig._136.png' },
+      { label: 'الكتاب كاملًا على أرشيف الإنترنت', href: 'https://archive.org/details/contemporaryland05osbo' },
+    ],
+  },
+  'Gazella dorcas': {
+    status: {
+      skeleton: S('partial', 'جمجمة كاملة من أربعة أوجه من مرجع علمي، بلا هيكل عظمي كامل موسوم'),
+      internal: S('pending', 'لم أجد لوحة أحشاء مطابقة للنوع'),
+      external: S('partial', 'وصف الشكل الخارجي من مصادر الصور والمراجع العامة'),
+      tracks: S('pending', 'لم أقرأ وصفًا منشورًا موثوقًا لأثر قدمه'),
+    },
+    figures: [
+      {
+        img: dorcasSkullO,
+        cap: 'جمجمة غزال الدوركاس (Gazella dorcas) مع القرون والفك السفلي ومنظر أمامي ومقياس 5 سم، واللوحة تحمل عنوانها المطبوع «Fig. 161. Skull of Gazella dorcas»، من المرجع المصري نفسه (1980)',
+        credit: 'Dale J. Osborn وIbrahim Helmy', lic: 'ملك عام',
+        src: 'https://commons.wikimedia.org/wiki/File:The_contemporary_land_mammals_of_Egypt_(including_Sinai)_(1980)_Fig._161.png',
+      },
+    ],
+    signs: [
+      'القرون في اللوحة ملساء قليلة الحلقات منحنية للخلف، وهذا ما يميزها في المرجع نفسه عن قرون الغزال نحيل القرون المضلعة.',
+      'لم أقرأ وصفًا منشورًا موثوقًا لأثر قدمه، فلا أنسب إليه أثرًا.',
+    ],
+    refs: [
+      { label: 'Osborn & Helmy 1980, The contemporary land mammals of Egypt (including Sinai): skull figure', href: 'https://commons.wikimedia.org/wiki/File:The_contemporary_land_mammals_of_Egypt_(including_Sinai)_(1980)_Fig._161.png' },
+      { label: 'الكتاب كاملًا على أرشيف الإنترنت', href: 'https://archive.org/details/contemporaryland05osbo' },
+    ],
+  },
   'Canis lupaster': {
     status: {
       skeleton: S('partial', 'جمجمة كاملة من أربعة أوجه من مرجع علمي، بلا هيكل عظمي كامل موسوم'),
