@@ -178,7 +178,7 @@ const L = (x: number, y: number, ar: string, la: string, tx?: number, ty?: numbe
 const S = (state: AnatState, note: string): AnatStatusItem => ({ state, note });
 
 export const anatomy: Record<string, SpeciesAnatomy> = {
-  'Giraffa camelopardalis': {
+  'Giraffa': {
     status: {
       skeleton: S('ok', 'هيكل عظمي كامل واحد من منظر جانبي في نقش يعود إلى 1785، وعليه شريط تدريج مرسوم في هامش اللوحة كما يذكر سجل المتحف، ولا تسميات مطبوعة على العظام'),
       internal: S('pending', 'لم أجد لوحة أحشاء مطابقة للنوع'),
@@ -188,7 +188,7 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
     figures: [
       {
         img: giraffeSkeletonGout,
-        cap: 'هيكل زرافة (Giraffa camelopardalis) كامل من منظر جانبي، نقش جيرار Gout موقّع ومؤرخ 1785 أسفل الإطار، من مجموعة متحف ريكس في أمستردام (رقم RP-T-1914-17-151). نقش قديم لا صورة فوتوغرافية، ولا تسميات مطبوعة على العظام، وفي هامش اللوحة الأيمن والأيسر شريط تدريج مرسوم يذكره سجل المتحف مع تعليق هولندي مطبوع أسفل الصورة. وعنوان الملف يسمي النوع باسمه القديم Camelopardalis giraffa.',
+        cap: 'هيكل زرافة (Giraffa camelopardalis) كامل من منظر جانبي، نقش جيرار Gout موقّع ومؤرخ 1785 أسفل الإطار، من مجموعة متحف ريكس في أمستردام (رقم RP-T-1914-17-151). نقش قديم لا صورة فوتوغرافية، ولا تسميات مطبوعة على العظام، وفي هامش اللوحة الأيمن والأيسر شريط تدريج مرسوم يذكره سجل المتحف مع تعليق هولندي مطبوع أسفل الصورة. وعنوان الملف يسمي النوع باسمه القديم Camelopardalis giraffa، وبطاقة الحيوان في القسم تحمل اسم الجنس Giraffa لا اسم النوع الكامل، وهذا القسم معلَّق على اسم الجنس نفسه كما في البطاقة.',
         credit: 'J.F. Gout (نقش)', lic: 'CC0',
         src: 'https://commons.wikimedia.org/wiki/File:Giraffa_camelopardalis_(Giraf)_skelet,_RP-T-1914-17-151.jpg',
       },
