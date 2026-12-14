@@ -6,8 +6,11 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "prebuild": "node scripts/check-photos.mjs && node scripts/check-film.mjs",
-    "check:cards": "node scripts/check-photos.mjs"
+    "prebuild": "node scripts/check-photos.mjs && node scripts/check-film.mjs && node scripts/check-anatomy.mjs",
+    "check:cards": "node scripts/check-photos.mjs",
+    "check:anatomy": "node scripts/check-anatomy.mjs",
+    "check:render": "node scripts/check-render.mjs",
+    "publish": "npm run build && node scripts/check-render.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",
