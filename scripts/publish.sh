@@ -6,4 +6,5 @@ cd "$(git rev-parse --show-toplevel)"
 npm run build
 node scripts/check-anatomy.mjs
 node scripts/check-render.mjs
-GIT_ASKPASS=${GIT_ASKPASS:-/tmp/ap.sh} git push origin main
+# the sandbox injects core.hooksPath=/dev/null via GIT_CONFIG_PARAMETERS, which would skip the pre-push hook
+env -u GIT_CONFIG_PARAMETERS GIT_ASKPASS=${GIT_ASKPASS:-/tmp/ap.sh} git push origin main
