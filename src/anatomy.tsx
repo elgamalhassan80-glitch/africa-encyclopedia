@@ -2,6 +2,9 @@ import React from 'react';
 import type { Animal } from './animals';
 
 import lionSkeleton from './photos/anatomy/lion-skeleton.jpg';
+import giraffeSkeletonGout from './photos/anatomy/giraffe-skeleton-gout.jpg';
+import hartebeestSkeletonBuffon from './photos/anatomy/hartebeest-skeleton-buffon.jpg';
+import dorcasSkeletonBuffon from './photos/anatomy/dorcas-skeleton-buffon.jpg';
 import lionPlateSkeleton from './photos/anatomy/lion-plate-skeleton.jpg';
 import lionPlateMuscles from './photos/anatomy/lion-plate-muscles.jpg';
 import lionPlateHead from './photos/anatomy/lion-plate-head.jpg';
@@ -175,6 +178,44 @@ const L = (x: number, y: number, ar: string, la: string, tx?: number, ty?: numbe
 const S = (state: AnatState, note: string): AnatStatusItem => ({ state, note });
 
 export const anatomy: Record<string, SpeciesAnatomy> = {
+  'Giraffa camelopardalis': {
+    status: {
+      skeleton: S('ok', 'هيكل عظمي كامل واحد من منظر جانبي في نقش يعود إلى 1785، وعليه شريط تدريج مرسوم في هامش اللوحة كما يذكر سجل المتحف، ولا تسميات مطبوعة على العظام'),
+      internal: S('pending', 'لم أجد لوحة أحشاء مطابقة للنوع'),
+      external: S('partial', 'وصف الشكل الخارجي من مصادر الصور والمراجع العامة'),
+      tracks: S('pending', 'لم أقرأ وصفًا منشورًا موثوقًا لأثر قدمه'),
+    },
+    figures: [
+      {
+        img: giraffeSkeletonGout,
+        cap: 'هيكل زرافة (Giraffa camelopardalis) كامل من منظر جانبي، نقش جيرار Gout موقّع ومؤرخ 1785 أسفل الإطار، من مجموعة متحف ريكس في أمستردام (رقم RP-T-1914-17-151). نقش قديم لا صورة فوتوغرافية، ولا تسميات مطبوعة على العظام، وفي هامش اللوحة الأيمن والأيسر شريط تدريج مرسوم يذكره سجل المتحف مع تعليق هولندي مطبوع أسفل الصورة. وعنوان الملف يسمي النوع باسمه القديم Camelopardalis giraffa.',
+        credit: 'J.F. Gout (نقش)', lic: 'CC0',
+        src: 'https://commons.wikimedia.org/wiki/File:Giraffa_camelopardalis_(Giraf)_skelet,_RP-T-1914-17-151.jpg',
+      },
+    ],
+    refs: [
+      { label: 'لوحة الهيكل في متحف ريكس (RP-T-1914-17-151)', href: 'https://commons.wikimedia.org/wiki/File:Giraffa_camelopardalis_(Giraf)_skelet,_RP-T-1914-17-151.jpg' },
+    ],
+  },
+  'Alcelaphus buselaphus': {
+    status: {
+      skeleton: S('ok', 'هيكل عظمي كامل واحد من منظر جانبي في لوحة بوفون (المجلد الثاني عشر، اللوحة التاسعة والثلاثون)، بلا تسميات مطبوعة على العظام وبلا مقياس مرسوم'),
+      internal: S('pending', 'لم أجد لوحة أحشاء مطابقة للنوع'),
+      external: S('partial', 'وصف الشكل الخارجي من مصادر الصور والمراجع العامة'),
+      tracks: S('pending', 'لم أقرأ وصفًا منشورًا موثوقًا لأثر قدمه'),
+    },
+    figures: [
+      {
+        img: hartebeestSkeletonBuffon,
+        cap: 'هيكل ثيتل (Alcelaphus buselaphus) كامل من منظر جانبي على قاعدة، واللوحة تحمل عنوانها المطبوع «Squelette de Bubale» ولا تسمي النوع علميًا؛ والتعريف به مأخوذ من تعليق مخطوط أسفل الورقة «Antilope Bubalis Pall.» ومن سجل المكتبة الذي يصفها «Antilope bubalis - skelet»، ومن كتاب بوفون «Histoire naturelle» المجلد الثاني عشر اللوحة التاسعة والثلاثون. لوحة ملونة باليد لا صورة فوتوغرافية، ولا تسميات مطبوعة على العظام ولا مقياس مرسوم.',
+        credit: 'Georges-Louis Leclerc, comte de Buffon', lic: 'ملك عام',
+        src: 'https://commons.wikimedia.org/wiki/File:Antilope_bubalis_-_skelet_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ21400127.tif',
+      },
+    ],
+    refs: [
+      { label: 'اللوحة في مجموعة Iconographia Zoologica، جامعة أمستردام', href: 'https://commons.wikimedia.org/wiki/File:Antilope_bubalis_-_skelet_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ21400127.tif' },
+    ],
+  },
   'Rattus rattus': {
     status: {
       skeleton: S('partial', 'جمجمة كاملة من أربعة أوجه من مرجع علمي، بلا هيكل عظمي كامل موسوم'),
@@ -297,7 +338,7 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
   },
   'Gazella dorcas': {
     status: {
-      skeleton: S('partial', 'جمجمة كاملة من أربعة أوجه من مرجع علمي، بلا هيكل عظمي كامل موسوم'),
+      skeleton: S('ok', 'هيكل عظمي كامل واحد من منظر جانبي في لوحة بوفون (المجلد الثاني عشر، اللوحة السابعة والعشرون)، بلا تسميات مطبوعة على العظام وبلا مقياس مرسوم، وعنوانها المطبوع «Squelette de la Gazelle» لا يسمي النوع'),
       internal: S('pending', 'لم أجد لوحة أحشاء مطابقة للنوع'),
       external: S('partial', 'وصف الشكل الخارجي من مصادر الصور والمراجع العامة'),
       tracks: S('pending', 'لم أقرأ وصفًا منشورًا موثوقًا لأثر قدمه'),
@@ -308,6 +349,12 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
         cap: 'جمجمة غزال الدوركاس (Gazella dorcas) مع القرون والفك السفلي ومنظر أمامي ومقياس 5 سم، واللوحة تحمل عنوانها المطبوع «Fig. 161. Skull of Gazella dorcas»، من المرجع المصري نفسه (1980)',
         credit: 'Dale J. Osborn وIbrahim Helmy', lic: 'ملك عام',
         src: 'https://commons.wikimedia.org/wiki/File:The_contemporary_land_mammals_of_Egypt_(including_Sinai)_(1980)_Fig._161.png',
+      },
+      {
+        img: dorcasSkeletonBuffon,
+        cap: 'هيكل غزال الدوركاس (Gazella dorcas) كامل من منظر جانبي على قاعدة، من كتاب بوفون «Histoire naturelle» المجلد الثاني عشر اللوحة السابعة والعشرون، وعنوانها المطبوع «Squelette de la Gazelle» لا يسمي النوع؛ والتعريف به مأخوذ من تعليق مخطوط أسفل الورقة «Antilope Dorcas Pall.» ومن سجل المكتبة الذي يصفها «Antilope dorcas - skelet». لوحة ملونة باليد لا صورة فوتوغرافية، ولا تسميات مطبوعة على العظام ولا مقياس مرسوم.',
+        credit: 'Georges-Louis Leclerc, comte de Buffon', lic: 'ملك عام',
+        src: 'https://commons.wikimedia.org/wiki/File:Antilope_dorcas_-_skelet_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ21400071.tif',
       },
     ],
     signs: [
@@ -2456,7 +2503,7 @@ export function AnatomyCoverage() {
         <b>{entries.length}</b> مدخلًا في قسم الهيكل والتشريح: <b>{ok.length}</b> بهيكل عظمي كامل، و<b>{part.length}</b> بلوحة جمجمة أو جزء من الهيكل فقط، و<b>{pend.length}</b> بلا صورة عظمية حتى الآن. والعدد مدخلات لا أنواع، والبطاقة الواحدة قد تحمل أكثر من صورة.
       </p>
       <ul>
-        <li><b>هيكل عظمي كامل:</b> الأسد، والنمر، والفهد الصياد، والضبع المخطط، وثعلب الخفافيش، والنمس المصري، وفيل السافانا، ووحيد القرن الأبيض، ووحيد القرن الأسود، والجاموس الأفريقي، وفرس النهر، والحمار الوحشي السهلي، والنيص المتوج، والليمور ذو الذيل الحلقي، وتمساح النيل، والنعام الشائع.</li>
+        <li><b>هيكل عظمي كامل:</b> الأسد، والنمر، والفهد الصياد، والضبع المخطط، وثعلب الخفافيش، والنمس المصري، وفيل السافانا، ووحيد القرن الأبيض، ووحيد القرن الأسود، والجاموس الأفريقي، وفرس النهر، والحمار الوحشي السهلي، والنيص المتوج، والليمور ذو الذيل الحلقي، وتمساح النيل، والنعام الشائع، والزرافة، والثيتل، وغزال الدوركاس.</li>
         <li><b>جمجمة أو جزء من الهيكل فقط:</b> بقية اللواحم، والظباء والقرنيات، والرئيسيات عدا الليمور (ومنها البابون الزيتوني، بجمجمتين من متحف التاريخ الطبيعي بلندن)، والثدييات الصغيرة (الجرذان والجرذ الخلد العاري)، والثأر، والوبر الصخري، وأكل النمل، وعجل البحر الأفريقي، والسمكة المجوفة (السيلاكانث)، والأصلة الأفريقية، والضفدع المخلبي، وفيل الغابة، وحمار وحشي غريفي، والطيور عدا النعام الشائع.</li>
         <li><b>بلا صورة عظمية:</b> لا شيء الآن؛ كل مدخل في هذا القسم يحمل صورة عظمية واحدة على الأقل.</li>
       </ul>
