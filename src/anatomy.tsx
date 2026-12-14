@@ -193,6 +193,9 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
         src: 'https://commons.wikimedia.org/wiki/File:Giraffa_camelopardalis_(Giraf)_skelet,_RP-T-1914-17-151.jpg',
       },
     ],
+    signs: [
+      'لم أقرأ وصفًا منشورًا موثوقًا لأثر قدم الزرافة، فلا أنسب إليها أثرًا في هذه النسخة.',
+    ],
     refs: [
       { label: 'لوحة الهيكل في متحف ريكس (RP-T-1914-17-151)', href: 'https://commons.wikimedia.org/wiki/File:Giraffa_camelopardalis_(Giraf)_skelet,_RP-T-1914-17-151.jpg' },
     ],
@@ -211,6 +214,9 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
         credit: 'Georges-Louis Leclerc, comte de Buffon', lic: 'ملك عام',
         src: 'https://commons.wikimedia.org/wiki/File:Antilope_bubalis_-_skelet_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ21400127.tif',
       },
+    ],
+    signs: [
+      'لم أقرأ وصفًا منشورًا موثوقًا لأثر قدم الثيتل، فلا أنسب إليه أثرًا في هذه النسخة.',
     ],
     refs: [
       { label: 'اللوحة في مجموعة Iconographia Zoologica، جامعة أمستردام', href: 'https://commons.wikimedia.org/wiki/File:Antilope_bubalis_-_skelet_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ21400127.tif' },
