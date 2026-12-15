@@ -16,7 +16,27 @@ for (const f of cardFiles) {
   for (const m of s.matchAll(/"lat":\s*"([^"]+)"/g)) lats.add(m[1]);
 }
 const orphans = keys.filter(k => !lats.has(k));
+const dupes = keys.filter((k, i) => keys.indexOf(k) !== i);
+// a repeated key inside one object literal is not an error in JS: the later entry
+// silently wins and the earlier one never renders (this happened on 2026-12-15).
+const segs = block.split(/^  '([^']+)': \{/gm);
+const missing = [];
+for (let i = 1; i < segs.length; i += 2) {
+  const name = segs[i], body = segs[i + 1] || '';
+  const lacks = ['status', 'figures', 'signs', 'refs'].filter(f => !new RegExp('\\b' + f + ':').test(body));
+  if (lacks.length) missing.push(name + ' (missing ' + lacks.join(', ') + ')');
+}
 console.log(`anatomy entries: ${keys.length}; cards: ${lats.size}`);
+if (dupes.length) {
+  console.error('FAIL: duplicate anatomy keys. The later entry silently wins, so the earlier one never renders:');
+  for (const d of [...new Set(dupes)]) console.error('  - ' + d);
+  process.exit(1);
+}
+if (missing.length) {
+  console.error('FAIL: these anatomy entries lack one of status/figures/signs/refs:');
+  for (const m of missing) console.error('  - ' + m);
+  process.exit(1);
+}
 if (orphans.length) {
   console.error('FAIL: these anatomy keys match no card lat field, so their sections never render:');
   for (const o of orphans) console.error('  - ' + o);
