@@ -6,6 +6,7 @@ import bitisSkeleton from './photos/anatomy/bitis-gabonica-skeleton.jpg';
 import dugongSkeleton1895 from './photos/anatomy/dugong-skeleton-1895.jpg';
 import dugongSkeletonMuseum from './photos/anatomy/dugong-skeleton-goteborg.jpg';
 import chacmaSkeleton1911 from './photos/anatomy/chacma-skeleton-1911.jpg';
+import chameleonSkeletonDumeril from './photos/anatomy/chameleon-skeleton-dumeril.jpg';
 import giraffeSkeletonGout from './photos/anatomy/giraffe-skeleton-gout.jpg';
 import hartebeestSkeletonBuffon from './photos/anatomy/hartebeest-skeleton-buffon.jpg';
 import dorcasSkeletonBuffon from './photos/anatomy/dorcas-skeleton-buffon.jpg';
@@ -182,6 +183,26 @@ const L = (x: number, y: number, ar: string, la: string, tx?: number, ty?: numbe
 const S = (state: AnatState, note: string): AnatStatusItem => ({ state, note });
 
 export const anatomy: Record<string, SpeciesAnatomy> = {
+  'Chamaeleo chamaeleon': {
+    status: {
+      skeleton: S('ok', 'هيكل عظمي كامل في رسم جانبي واحد ملوّن من القرن التاسع عشر، بلا تسميات مطبوعة على العظام وبلا مقياس مرسوم'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نقرأ وصفًا منشورًا موثوقًا لأثره، فلا ننسب إليه أثرًا في هذه النسخة'),
+    },
+    figures: [
+      {
+        img: chameleonSkeletonDumeril,
+        cap: 'هيكل عظمي كامل للحرباء الشائعة في منظر جانبي، نقش يدوي ملوّن من «Erpétologie générale, ou, Histoire naturelle complète des reptiles» لـ Duméril وBibron (باريس، 1834-1854). الصورة نفسها لا تحمل اسمًا مطبوعًا ولا تسميات على العظام ولا مقياسًا مرسومًا؛ والتسمية بالنوع من سجل الصورة في الطبعة الرقمية للكتاب، لا من نص مطبوع داخل اللوحة. ويظهر فيها: خوذة عالية في مؤخرة الجمجمة، وعمود فقري بأسنة عصبية مرتفعة، وأضلاع، وأطراف بأصابع طويلة ذات مخالب، وذيل طويل ملتف إلى حلزون. وهي نقش لا صورة فوتوغرافية.',
+        credit: 'Duméril & Bibron، Erpétologie générale (1834-1854)', lic: 'ملك عام',
+        src: 'https://commons.wikimedia.org/wiki/File:Erp%C3%A9tologie_g%C3%A9n%C3%A9rale,_ou,_Histoire_naturelle_compl%C3%A8te_des_reptiles_(Chamaeleo_chamaeleon_skeleton).jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'اللوحة على ويكيميديا كومنز (ملك عام)', href: 'https://commons.wikimedia.org/wiki/File:Erp%C3%A9tologie_g%C3%A9n%C3%A9rale,_ou,_Histoire_naturelle_compl%C3%A8te_des_reptiles_(Chamaeleo_chamaeleon_skeleton).jpg' },
+    ],
+  },
   'Papio ursinus': {
     status: {
       skeleton: S('ok', 'هيكل عظمي كامل في رسم جانبي واحد من 1911، بلا تسميات مطبوعة على العظام وبلا مقياس مرسوم، والأصل 723×545 بكسل فالتفاصيل الصغيرة لا تُقرأ عند التكبير'),
@@ -2582,7 +2603,7 @@ export function AnatomyCoverage() {
         <b>{entries.length}</b> مدخلًا في قسم الهيكل والتشريح: <b>{ok.length}</b> بهيكل عظمي كامل، و<b>{part.length}</b> بلوحة جمجمة أو جزء من الهيكل فقط، و<b>{pend.length}</b> بلا صورة عظمية حتى الآن. والعدد مدخلات لا أنواع، والبطاقة الواحدة قد تحمل أكثر من صورة.
       </p>
       <ul>
-        <li><b>هيكل عظمي كامل:</b> الأسد، والنمر، والفهد الصياد، والضبع المخطط، وثعلب الخفافيش، والنمس المصري، وفيل السافانا، ووحيد القرن الأبيض، ووحيد القرن الأسود، والجاموس الأفريقي، وفرس النهر، والحمار الوحشي السهلي، والنيص المتوج، والليمور ذو الذيل الحلقي، وتمساح النيل، والنعام الشائع، والزرافة، والثيتل، وغزال الدوركاس، وأفعى الغابون، والأطوم، والرباح الشاسما.</li>
+        <li><b>هيكل عظمي كامل:</b> الأسد، والنمر، والفهد الصياد، والضبع المخطط، وثعلب الخفافيش، والنمس المصري، وفيل السافانا، ووحيد القرن الأبيض، ووحيد القرن الأسود، والجاموس الأفريقي، وفرس النهر، والحمار الوحشي السهلي، والنيص المتوج، والليمور ذو الذيل الحلقي، وتمساح النيل، والنعام الشائع، والزرافة، والثيتل، وغزال الدوركاس، وأفعى الغابون، والأطوم، والرباح الشاسما، والحرباء الشائعة.</li>
         <li><b>جمجمة أو جزء من الهيكل فقط:</b> بقية اللواحم، والظباء والقرنيات، والرئيسيات عدا الليمور (ومنها البابون الزيتوني، بجمجمتين من متحف التاريخ الطبيعي بلندن)، والثدييات الصغيرة (الجرذان والجرذ الخلد العاري)، والثأر، والوبر الصخري، وأكل النمل، وعجل البحر الأفريقي، والسمكة المجوفة (السيلاكانث)، والأصلة الأفريقية، والضفدع المخلبي، وفيل الغابة، وحمار وحشي غريفي، والطيور عدا النعام الشائع.</li>
         <li><b>بلا صورة عظمية:</b> لا شيء الآن؛ كل مدخل في هذا القسم يحمل صورة عظمية واحدة على الأقل.</li>
       </ul>
