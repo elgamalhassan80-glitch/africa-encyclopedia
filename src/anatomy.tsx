@@ -5,6 +5,7 @@ import lionSkeleton from './photos/anatomy/lion-skeleton.jpg';
 import bitisSkeleton from './photos/anatomy/bitis-gabonica-skeleton.jpg';
 import dugongSkeleton1895 from './photos/anatomy/dugong-skeleton-1895.jpg';
 import dugongSkeletonMuseum from './photos/anatomy/dugong-skeleton-goteborg.jpg';
+import chacmaSkeleton1911 from './photos/anatomy/chacma-skeleton-1911.jpg';
 import giraffeSkeletonGout from './photos/anatomy/giraffe-skeleton-gout.jpg';
 import hartebeestSkeletonBuffon from './photos/anatomy/hartebeest-skeleton-buffon.jpg';
 import dorcasSkeletonBuffon from './photos/anatomy/dorcas-skeleton-buffon.jpg';
@@ -181,6 +182,27 @@ const L = (x: number, y: number, ar: string, la: string, tx?: number, ty?: numbe
 const S = (state: AnatState, note: string): AnatStatusItem => ({ state, note });
 
 export const anatomy: Record<string, SpeciesAnatomy> = {
+  'Papio ursinus': {
+    status: {
+      skeleton: S('ok', 'هيكل عظمي كامل في رسم جانبي واحد من 1911، بلا تسميات مطبوعة على العظام وبلا مقياس مرسوم، والأصل 723×545 بكسل فالتفاصيل الصغيرة لا تُقرأ عند التكبير'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نقرأ وصفًا منشورًا موثوقًا لأثره، فلا ننسب إليه أثرًا في هذه النسخة'),
+    },
+    figures: [
+      {
+        img: chacmaSkeleton1911,
+        cap: 'هيكل عظمي كامل للرباح الشاسما في منظر جانبي، رسم بالحبر من مقالة «Primates» في موسوعة بريتانيكا (الطبعة 11، 1911، المجلد 22، ص 325، الشكل 2). الصورة نفسها لا تحمل عنوانًا مطبوعًا، والتسمية من عنوان الشكل المطبوع في الكتاب كما نقله سجل الملف: «Skeleton of Chacma Baboon (Papio porcarius), showing the great relative length of the facial part of the Skull»؛ و«Papio porcarius» اسم قديم يسرده GBIF مرادفًا، والاسم المستخدم في البطاقة Papio ursinus. ويظهر في الرسم ما يصفه العنوان: الجزء الوجهي من الجمجمة طويل نسبيًا، مع ناب بارز، وعمود فقري ينتهي بذيل طويل، وأضلاع، وأطراف أمامية وخلفية بأصابع طويلة. ولا تسميات على العظام ولا مقياس مرسوم، ودقة الأصل 723×545 بكسل فقط.',
+        credit: 'موسوعة بريتانيكا، الطبعة 11 (1911)', lic: 'ملك عام',
+        src: 'https://commons.wikimedia.org/wiki/File:EB1911_Primates_-_Skeleton_of_Chacma_Baboon.jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'لوحة 1911 على ويكيميديا كومنز (ملك عام)', href: 'https://commons.wikimedia.org/wiki/File:EB1911_Primates_-_Skeleton_of_Chacma_Baboon.jpg' },
+      { label: 'GBIF: Papio porcarius مرادف', href: 'https://www.gbif.org/species/8650485' },
+    ],
+  },
   'Dugong dugon': {
     status: {
       skeleton: S('ok', 'هيكل عظمي كامل في رسم جانبي واحد من 1895 بلا تسميات مطبوعة على العظام وبلا مقياس مرسوم، ومعه صورة متحفية لجزء من هيكل محضّر تحمل بطاقة المتحف نفسها'),
@@ -2560,7 +2582,7 @@ export function AnatomyCoverage() {
         <b>{entries.length}</b> مدخلًا في قسم الهيكل والتشريح: <b>{ok.length}</b> بهيكل عظمي كامل، و<b>{part.length}</b> بلوحة جمجمة أو جزء من الهيكل فقط، و<b>{pend.length}</b> بلا صورة عظمية حتى الآن. والعدد مدخلات لا أنواع، والبطاقة الواحدة قد تحمل أكثر من صورة.
       </p>
       <ul>
-        <li><b>هيكل عظمي كامل:</b> الأسد، والنمر، والفهد الصياد، والضبع المخطط، وثعلب الخفافيش، والنمس المصري، وفيل السافانا، ووحيد القرن الأبيض، ووحيد القرن الأسود، والجاموس الأفريقي، وفرس النهر، والحمار الوحشي السهلي، والنيص المتوج، والليمور ذو الذيل الحلقي، وتمساح النيل، والنعام الشائع، والزرافة، والثيتل، وغزال الدوركاس، وأفعى الغابون، والأطوم.</li>
+        <li><b>هيكل عظمي كامل:</b> الأسد، والنمر، والفهد الصياد، والضبع المخطط، وثعلب الخفافيش، والنمس المصري، وفيل السافانا، ووحيد القرن الأبيض، ووحيد القرن الأسود، والجاموس الأفريقي، وفرس النهر، والحمار الوحشي السهلي، والنيص المتوج، والليمور ذو الذيل الحلقي، وتمساح النيل، والنعام الشائع، والزرافة، والثيتل، وغزال الدوركاس، وأفعى الغابون، والأطوم، والرباح الشاسما.</li>
         <li><b>جمجمة أو جزء من الهيكل فقط:</b> بقية اللواحم، والظباء والقرنيات، والرئيسيات عدا الليمور (ومنها البابون الزيتوني، بجمجمتين من متحف التاريخ الطبيعي بلندن)، والثدييات الصغيرة (الجرذان والجرذ الخلد العاري)، والثأر، والوبر الصخري، وأكل النمل، وعجل البحر الأفريقي، والسمكة المجوفة (السيلاكانث)، والأصلة الأفريقية، والضفدع المخلبي، وفيل الغابة، وحمار وحشي غريفي، والطيور عدا النعام الشائع.</li>
         <li><b>بلا صورة عظمية:</b> لا شيء الآن؛ كل مدخل في هذا القسم يحمل صورة عظمية واحدة على الأقل.</li>
       </ul>
