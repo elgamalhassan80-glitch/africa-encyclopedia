@@ -3,6 +3,8 @@ import type { Animal } from './animals';
 
 import lionSkeleton from './photos/anatomy/lion-skeleton.jpg';
 import bitisSkeleton from './photos/anatomy/bitis-gabonica-skeleton.jpg';
+import dugongSkeleton1895 from './photos/anatomy/dugong-skeleton-1895.jpg';
+import dugongSkeletonMuseum from './photos/anatomy/dugong-skeleton-goteborg.jpg';
 import giraffeSkeletonGout from './photos/anatomy/giraffe-skeleton-gout.jpg';
 import hartebeestSkeletonBuffon from './photos/anatomy/hartebeest-skeleton-buffon.jpg';
 import dorcasSkeletonBuffon from './photos/anatomy/dorcas-skeleton-buffon.jpg';
@@ -179,6 +181,33 @@ const L = (x: number, y: number, ar: string, la: string, tx?: number, ty?: numbe
 const S = (state: AnatState, note: string): AnatStatusItem => ({ state, note });
 
 export const anatomy: Record<string, SpeciesAnatomy> = {
+  'Dugong dugon': {
+    status: {
+      skeleton: S('ok', 'هيكل عظمي كامل في رسم جانبي واحد من 1895 بلا تسميات مطبوعة على العظام وبلا مقياس مرسوم، ومعه صورة متحفية لجزء من هيكل محضّر تحمل بطاقة المتحف نفسها'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نقرأ وصفًا منشورًا موثوقًا لأثر تغذيته على أعشاب البحر، فلا ننسب إليه أثرًا في هذه النسخة'),
+    },
+    figures: [
+      {
+        img: dugongSkeleton1895,
+        cap: 'هيكل عظمي كامل للأطوم في منظر جانبي، رسم بالحبر من كتاب «Traité de zoologie médicale et agricole» لـ L. J. A. Railliet (باريس 1895، ص 1101)، والتسمية من عنوان الشكل في الكتاب كما نقله ملف المصدر. الرسم بلا تسميات مطبوعة على العظام وبلا مقياس مرسوم، ودقته محدودة: الأصل 841×287 بكسل، فالتفاصيل الصغيرة لا تُقرأ عند التكبير. ويظهر فيه ما يميز الأطوم: جمجمة بخطم منحدر، وعمود فقري يمتد إلى ذيل طويل، وأضلاع، وطرف أمامي واحد على كل جانب، ولا أطراف خلفية.',
+        credit: 'L. J. A. Railliet (1895)', lic: 'ملك عام',
+        src: 'https://commons.wikimedia.org/wiki/File:Skeleton_of_Dugong_dugon(Raillet).jpg',
+      },
+      {
+        img: dugongSkeletonMuseum,
+        cap: 'جزء من هيكل أطوم محضّر معلَّق في متحف التاريخ الطبيعي في غوتنبرغ (Göteborgs Naturhistoriska Museum): الجمجمة والرقبة والقفص الصدري والطرف الأمامي، وبقية الجسم خارج الإطار. وبطاقة المتحف ظاهرة في الصورة وتقرأ «Dugong. Halicore dugong Erxleb.» مع مياه شرق آسيا ورقم 1907-1145، أي أن المتحف يسجّلها بالاسم القديم Halicore dugong ويقول إنها اشتُريت من J. Umlauff سنة 1907. الصورة بلا مقياس وبلا تسميات مطبوعة على العظام، والتسمية هنا من بطاقة المتحف نفسها لا من المصوّر. وهي صورة فوتوغرافية لعينة حقيقية لا رسم.',
+        credit: 'Gunnar Creutz (2015)', lic: 'CC BY-SA 4.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Dugong_dugon_(skeleton)_at_G%C3%B6teborgs_Naturhistoriska_Museum_7976.jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'رسم الهيكل 1895 على ويكيميديا كومنز (ملك عام)', href: 'https://commons.wikimedia.org/wiki/File:Skeleton_of_Dugong_dugon(Raillet).jpg' },
+      { label: 'صورة عينة متحف غوتنبرغ على كومنز (CC BY-SA 4.0)', href: 'https://commons.wikimedia.org/wiki/File:Dugong_dugon_(skeleton)_at_G%C3%B6teborgs_Naturhistoriska_Museum_7976.jpg' },
+    ],
+  },
   'Bitis gabonica': {
     status: {
       skeleton: S('ok', 'هيكل عظمي كامل محضّر لثعبان واحد، منظر واحد من الجانب، بلا تسميات مطبوعة على العظام وبلا مقياس مرسوم في الصورة'),
@@ -2531,7 +2560,7 @@ export function AnatomyCoverage() {
         <b>{entries.length}</b> مدخلًا في قسم الهيكل والتشريح: <b>{ok.length}</b> بهيكل عظمي كامل، و<b>{part.length}</b> بلوحة جمجمة أو جزء من الهيكل فقط، و<b>{pend.length}</b> بلا صورة عظمية حتى الآن. والعدد مدخلات لا أنواع، والبطاقة الواحدة قد تحمل أكثر من صورة.
       </p>
       <ul>
-        <li><b>هيكل عظمي كامل:</b> الأسد، والنمر، والفهد الصياد، والضبع المخطط، وثعلب الخفافيش، والنمس المصري، وفيل السافانا، ووحيد القرن الأبيض، ووحيد القرن الأسود، والجاموس الأفريقي، وفرس النهر، والحمار الوحشي السهلي، والنيص المتوج، والليمور ذو الذيل الحلقي، وتمساح النيل، والنعام الشائع، والزرافة، والثيتل، وغزال الدوركاس، وأفعى الغابون.</li>
+        <li><b>هيكل عظمي كامل:</b> الأسد، والنمر، والفهد الصياد، والضبع المخطط، وثعلب الخفافيش، والنمس المصري، وفيل السافانا، ووحيد القرن الأبيض، ووحيد القرن الأسود، والجاموس الأفريقي، وفرس النهر، والحمار الوحشي السهلي، والنيص المتوج، والليمور ذو الذيل الحلقي، وتمساح النيل، والنعام الشائع، والزرافة، والثيتل، وغزال الدوركاس، وأفعى الغابون، والأطوم.</li>
         <li><b>جمجمة أو جزء من الهيكل فقط:</b> بقية اللواحم، والظباء والقرنيات، والرئيسيات عدا الليمور (ومنها البابون الزيتوني، بجمجمتين من متحف التاريخ الطبيعي بلندن)، والثدييات الصغيرة (الجرذان والجرذ الخلد العاري)، والثأر، والوبر الصخري، وأكل النمل، وعجل البحر الأفريقي، والسمكة المجوفة (السيلاكانث)، والأصلة الأفريقية، والضفدع المخلبي، وفيل الغابة، وحمار وحشي غريفي، والطيور عدا النعام الشائع.</li>
         <li><b>بلا صورة عظمية:</b> لا شيء الآن؛ كل مدخل في هذا القسم يحمل صورة عظمية واحدة على الأقل.</li>
       </ul>
