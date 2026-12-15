@@ -555,7 +555,7 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
   },
   'Mustela subpalmata': {
     status: {
-      skeleton: S('partial', 'جمجمة فقط من مرجع علمي، بلا هيكل كامل موسوم'),
+      skeleton: S('partial', 'جمجمة كاملة من ثلاثة أوجه من مرجع علمي (جانبي وظهري وبطني) مع الفك السفلي مرسومًا منفصلًا، وعليها مقياس مرسوم مقداره 1 سم، ولا تسميات مطبوعة على العظام، بلا هيكل كامل موسوم'),
       internal: S('pending', 'لم أجد لوحة أحشاء مطابقة للنوع'),
       external: S('partial', 'صور حية من القاهرة متاحة، بلا لوحة تشريح خارجي'),
       tracks: S('pending', 'لا دراسة آثار منشورة عثرت عليها'),
@@ -563,7 +563,7 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
     figures: [
       {
         img: egWeaselSkull,
-        cap: 'جمجمة ابن عرس مصري (Mustela subpalmata) من الجانب، من كتاب «الثدييات البرية المعاصرة في مصر (وسيناء)» (1980)',
+        cap: 'جمجمة ابن عرس مصري في ثلاثة أوجه: جانبي، وظهري، وبطني، مع الفك السفلي مرسومًا منفصلًا، وعليها مقياس مرسوم مقداره 1 سم، ولا تسميات مطبوعة على العظام. من كتاب «الثدييات البرية المعاصرة في مصر (وسيناء)» (1980)، وقائمة لوحات المرجع تسميها «Skull of Mustela nivalis subpalmata»، بينما تحمل بطاقتنا الاسم المستقل Mustela subpalmata. وهي رسم علمي بالحبر لا صورة فوتوغرافية.',
         credit: 'Dale J. Osborn وIbrahim Helmy', lic: 'ملك عام',
         src: 'https://commons.wikimedia.org/wiki/File:The_contemporary_land_mammals_of_Egypt_(including_Sinai)_(1980)_Fig._124.png',
       },
