@@ -3,6 +3,7 @@ import type { Animal } from './animals';
 
 import lionSkeleton from './photos/anatomy/lion-skeleton.jpg';
 import giraffeSkeletonGout from './photos/anatomy/giraffe-skeleton-gout.jpg';
+import vulpesSkullOsborn from './photos/anatomy/vulpes-skull-osborn.jpg';
 import hartebeestSkeletonBuffon from './photos/anatomy/hartebeest-skeleton-buffon.jpg';
 import dorcasSkeletonBuffon from './photos/anatomy/dorcas-skeleton-buffon.jpg';
 import lionPlateSkeleton from './photos/anatomy/lion-plate-skeleton.jpg';
@@ -178,6 +179,29 @@ const L = (x: number, y: number, ar: string, la: string, tx?: number, ty?: numbe
 const S = (state: AnatState, note: string): AnatStatusItem => ({ state, note });
 
 export const anatomy: Record<string, SpeciesAnatomy> = {
+  'Vulpes vulpes': {
+    status: {
+      skeleton: S('partial', 'جمجمة كاملة من ثلاثة أوجه، جانبي مع الفك السفلي وظهري وبطني، وعليها مقياس مرسوم مقداره 2 سم، ولا تسميات مطبوعة على العظام، ولا هيكل عظمي كامل'),
+      internal: S('pending', 'لم أجد لوحة أحشاء مطابقة للنوع'),
+      external: S('partial', 'وصف الشكل الخارجي من مصادر الصور والمراجع العامة'),
+      tracks: S('pending', 'لم أقرأ وصفًا منشورًا موثوقًا لأثر قدمه'),
+    },
+    figures: [
+      {
+        img: vulpesSkullOsborn,
+        cap: 'جمجمة ثعلب أحمر من نويع مصر (Vulpes vulpes aegyptiaca) في ثلاثة أوجه: جانبي مع الفك السفلي، وظهري، وبطني، وعليها مقياس مرسوم مقداره 2 سم. واللوحة تحمل عنوانها المطبوع «Fig. 114. Skull of Vulpes vulpes aegyptiaca»، من كتاب Osborn وHelmy «The contemporary land mammals of Egypt (including Sinai)» الصادر 1980. رسم لا صورة فوتوغرافية، ولا تسميات مطبوعة على العظام. والنويع مذكور لأن اللوحة تخصه، لا لأن النوع كله محصور فيه.',
+        credit: 'Dale J. Osborn وIbrahim Helmy', lic: 'ملك عام',
+        src: 'https://commons.wikimedia.org/wiki/File:The_contemporary_land_mammals_of_Egypt_(including_Sinai)_(1980)_Fig._114.png',
+      },
+    ],
+    signs: [
+      'لم أقرأ وصفًا منشورًا موثوقًا لأثر قدمه، فلا أنسب إليه أثرًا في هذه النسخة.',
+    ],
+    refs: [
+      { label: 'اللوحة على كومنز (Fig. 114)', href: 'https://commons.wikimedia.org/wiki/File:The_contemporary_land_mammals_of_Egypt_(including_Sinai)_(1980)_Fig._114.png' },
+      { label: 'الكتاب كاملًا على أرشيف الإنترنت', href: 'https://archive.org/details/contemporaryland05osbo' },
+    ],
+  },
   'Giraffa': {
     status: {
       skeleton: S('ok', 'هيكل عظمي كامل واحد من منظر جانبي في نقش يعود إلى 1785، وعليه شريط تدريج مرسوم في هامش اللوحة كما يذكر سجل المتحف، ولا تسميات مطبوعة على العظام'),
