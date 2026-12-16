@@ -1,10 +1,12 @@
 #!/bin/sh
-# The only supported way to publish: build, check the build renders, check anatomy keys, then push.
-# The pre-push hook runs the same two checks, so a plain `git push` is blocked too.
+# Publishing is two invocations so neither step can be killed mid-sequence by a command time limit.
+#   1. sh scripts/verify.sh        build + both checks, writes the verify marker
+#   2. git add -A && git commit    commit the verified build
+#   3. sh scripts/push.sh          pushes only if the tree is clean and the marker is newer than docs/
 set -e
 cd "$(git rev-parse --show-toplevel)"
-npm run build
-node scripts/check-anatomy.mjs
-node scripts/check-render.mjs
-# the sandbox injects core.hooksPath=/dev/null via GIT_CONFIG_PARAMETERS, which would skip the pre-push hook
-env -u GIT_CONFIG_PARAMETERS GIT_ASKPASS=${GIT_ASKPASS:-/tmp/ap.sh} git push origin main
+echo "publish is two steps now:" >&2
+echo "  1. sh scripts/verify.sh" >&2
+echo "  2. git add -A && git commit -m '...'" >&2
+echo "  3. sh scripts/push.sh" >&2
+exit 1
