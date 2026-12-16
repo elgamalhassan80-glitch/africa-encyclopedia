@@ -172,6 +172,8 @@ import frogGoliathSkeleton from './photos/anatomy/frog-goliath-skeleton.jpg';
 import capeRatelSkeletonMnhn from './photos/anatomy/cape-ratel-skeleton-mnhn.jpg';
 import shoebillSkullNaturalis from './photos/anatomy/shoebill-skull-naturalis.jpg';
 import parrotSkeletonMeyer from './photos/anatomy/parrot-skeleton-meyer.jpg';
+import craneSkullMeyer from './photos/anatomy/crane-skull-meyer.jpg';
+import springhareSkeletonOsteology from './photos/anatomy/springhare-skeleton-osteology.jpg';
 
 export type AnatLabel = { x: number; y: number; ar: string; la: string; tx?: number; ty?: number };
 export type AnatFigure = { img: string; cap: string; credit: string; lic: string; src: string; labels?: AnatLabel[] };
@@ -188,6 +190,48 @@ const L = (x: number, y: number, ar: string, la: string, tx?: number, ty?: numbe
 const S = (state: AnatState, note: string): AnatStatusItem => ({ state, note });
 
 export const anatomy: Record<string, SpeciesAnatomy> = {
+  'Balearica pavonina': {
+    status: {
+      skeleton: S('partial', 'لوحة مطبوعة من القرن التاسع عشر لجمجمة وفك سفلي في أربعة أوجه، لا هيكل كامل، واسم النوع مطبوع أسفل اللوحة، وبلا تسميات على العظام وبلا مقياس مرسوم'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نقرأ وصفًا منشورًا موثوقًا لأثره، فلا ننسب إليه أثرًا في هذه النسخة'),
+    },
+    figures: [
+      {
+        img: craneSkullMeyer,
+        cap: 'جمجمة الكركي الأسود المتوّج وفكها السفلي في أربعة أوجه، لوحة مطبوعة من «Abbildungen von Vogel-Skeletten» لـ A. B. Meyer (بين 1879 و1888). والاسم مطبوع أسفل اللوحة: «Balearica pavonina (L.). Schädel.» أي «جمجمة»، وعنوان العمل أعلى اليسار ورقم اللوحة «Tafel CXI» أعلى اليمين، فالتسمية من اللوحة نفسها. واللوحة تعرض الشكل 1 من الجانب و1a للفك السفلي وحده، و2 من الأعلى و2a للفك من الأعلى، و3 من الأسفل و3a للفك من الأسفل، و4 منظر خلفي للقحف؛ وأرقام الأشكال مطبوعة تحت كل شكل. ويظهر فيها: منقار طويل مدبَّب، وتجويف عين واسع، وقحف مستدير، وفرعا فك سفلي طويلان رفيعان يلتقيان في مقدمة الفك. وهذه صورة الجمجمة وحدها لا هيكل كامل، والبطاقة تقول ذلك. ولا تسميات مطبوعة على العظام ولا مقياس مرسوم، واللوحة مطبوعة لا صورة فوتوغرافية.',
+        credit: 'A. B. Meyer، Abbildungen von Vogel-Skeletten (1879-1888)',
+        lic: 'ملك عام',
+        src: 'https://commons.wikimedia.org/wiki/File:Abbildungen_von_Vogel-Skeletten_(Tafel_CXI)_(6981823719).jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'اللوحة على ويكيميديا كومنز (ملك عام)', href: 'https://commons.wikimedia.org/wiki/File:Abbildungen_von_Vogel-Skeletten_(Tafel_CXI)_(6981823719).jpg' },
+    ],
+  },
+  'Pedetes capensis': {
+    status: {
+      skeleton: S('ok', 'هيكل عظمي كامل محضَّر ومعلَّق في ديوراما عرض، وبطاقة المتحف المطبوعة في الصورة تحمل الاسم الشائع والاسم العلمي، وبلا مقياس مرسوم'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نقرأ وصفًا منشورًا موثوقًا لأثره، فلا ننسب إليه أثرًا في هذه النسخة'),
+    },
+    figures: [
+      {
+        img: springhareSkeletonOsteology,
+        cap: 'هيكل عظمي كامل لأرنب الربيع محضَّر ومعلَّق في وضع قفز داخل ديوراما في متحف «SKELETONS: Museum of Osteology» بحسب بطاقة المتحف الظاهرة في الصورة. والبطاقة المطبوعة تقرأ «Springhare — Pedetes capensis» وتحتها نص تعريفي قصير، فالتسمية من بطاقة المتحف نفسها لا من اسم الملف، والبطاقة مقروءة عند حجم الصورة المنشورة. ويظهر في الهيكل: جمجمة بقواطع أمامية كبيرة، وعمود فقري يمتد إلى ذيل طويل، وأضلاع، وحوض، وطرفان خلفيان طويلان قويان، وطرفان أماميان قصيران. ويظهر حوله نبات صناعي وصخور، وفي أسفل الإطار جزء من جماجم معروضة في القسم نفسه وليست من هذه العينة. ولا مقياس في الصورة.',
+        credit: 'SkeletonsRCool (2023)',
+        lic: 'CC BY-SA 4.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Springhare_Skeleton.jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'ملف الصورة على ويكيميديا كومنز (CC BY-SA 4.0)', href: 'https://commons.wikimedia.org/wiki/File:Springhare_Skeleton.jpg' },
+    ],
+  },
   'Psittacus erithacus': {
     status: {
       skeleton: S('ok', 'هيكل عظمي كامل في لوحة مطبوعة من القرن التاسع عشر، واسم النوع مطبوع أسفل اللوحة، وبلا تسميات مطبوعة على العظام وبلا مقياس مرسوم'),
