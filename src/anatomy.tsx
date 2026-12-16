@@ -169,6 +169,7 @@ import xenSkullSide from './photos/anatomy/xenopus-skull-side-gilchrist.jpg';
 import nakedMoleRatSkull from './photos/anatomy/naked-mole-rat-skull-cox-faulkes.jpg';
 import papioSkullsNHM from './photos/anatomy/papio-skulls-nhm-denes.jpg';
 import frogGoliathSkeleton from './photos/anatomy/frog-goliath-skeleton.jpg';
+import capeRatelSkeletonMnhn from './photos/anatomy/cape-ratel-skeleton-mnhn.jpg';
 
 export type AnatLabel = { x: number; y: number; ar: string; la: string; tx?: number; ty?: number };
 export type AnatFigure = { img: string; cap: string; credit: string; lic: string; src: string; labels?: AnatLabel[] };
@@ -185,6 +186,27 @@ const L = (x: number, y: number, ar: string, la: string, tx?: number, ty?: numbe
 const S = (state: AnatState, note: string): AnatStatusItem => ({ state, note });
 
 export const anatomy: Record<string, SpeciesAnatomy> = {
+  'Mellivora capensis': {
+    status: {
+      skeleton: S('ok', 'هيكل عظمي كامل لعينة محضَّرة معروضة في متحف التاريخ الطبيعي بباريس، وبطاقتها المطبوعة تحمل الاسم العلمي ورقم القيد، وبلا مقياس مرسوم'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نقرأ وصفًا منشورًا موثوقًا لأثره، فلا ننسب إليه أثرًا في هذه النسخة'),
+    },
+    figures: [
+      {
+        img: capeRatelSkeletonMnhn,
+        cap: 'هيكل عظمي كامل لغرير العسل (الراتل) في منظر جانبي، محضَّر ومعلَّق في خزانة عرض بقاعة التشريح المقارن في متحف التاريخ الطبيعي بباريس. وبطاقة المتحف المطبوعة ظاهرة أسفل الصورة وتقرأ «MUSÉUM D\u2019HISTOIRE NATURELLE — ANATOMIE COMPARÉE — Ratel du Cap — Mellivora capensis Desmarest — A-3.413»، فالتسمية ورقم القيد من بطاقة المتحف نفسها لا من اسم الملف. والبطاقة تطبع اسم النوع منسوبًا إلى Desmarest، بينما المرجع الشائع اليوم ينسبه إلى Schreber (1776)، وهذه ملاحظة على صيغة البطاقة لا على العينة. ويظهر في الهيكل: جمجمة مستطيلة بفك سفلي قوي وأنياب بارزة، وعمود فقري بأضلاع، ولوح كتف، وطرفان أماميان، وحوض، وطرفان خلفيان، وفقرات ذيل. ويظهر حامل معدني يدعم القفص الصدري والحوض، وانعكاسات زجاج الخزانة على الصورة، ولا مقياس فيها. وأسفل العينة صف من جماجم غرير الهند تحمل بطاقة منفصلة تقرأ «Ratel de l\u2019Inde»، وليست جزءًا من هذه العينة.',
+        credit: 'Mariomassone (2010)',
+        lic: 'ملك عام',
+        src: 'https://commons.wikimedia.org/wiki/File:Caperatelskeleton.jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'ملف الصورة على ويكيميديا كومنز (ملك عام)', href: 'https://commons.wikimedia.org/wiki/File:Caperatelskeleton.jpg' },
+    ],
+  },
   'Conraua goliath': {
     status: {
       skeleton: S('ok', 'هيكل عظمي كامل مجسَّم (نموذج) معلَّق أمام خلفية مرسومة في متحف، وبطاقة المتحف المطبوعة في الصورة تحمل الاسم العلمي وتنص على أنه مجسَّم، وبلا مقياس مرسوم'),
