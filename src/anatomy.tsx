@@ -174,6 +174,8 @@ import shoebillSkullNaturalis from './photos/anatomy/shoebill-skull-naturalis.jp
 import parrotSkeletonMeyer from './photos/anatomy/parrot-skeleton-meyer.jpg';
 import craneSkullMeyer from './photos/anatomy/crane-skull-meyer.jpg';
 import springhareSkeletonOsteology from './photos/anatomy/springhare-skeleton-osteology.jpg';
+import humpbackSkeletonFortJesus from './photos/anatomy/humpback-skeleton-fortjesus.jpg';
+import bottlenoseSkullSlovenia from './photos/anatomy/bottlenose-skull-slovenia.jpg';
 
 export type AnatLabel = { x: number; y: number; ar: string; la: string; tx?: number; ty?: number };
 export type AnatFigure = { img: string; cap: string; credit: string; lic: string; src: string; labels?: AnatLabel[] };
@@ -190,6 +192,48 @@ const L = (x: number, y: number, ar: string, la: string, tx?: number, ty?: numbe
 const S = (state: AnatState, note: string): AnatStatusItem => ({ state, note });
 
 export const anatomy: Record<string, SpeciesAnatomy> = {
+  'Megaptera novaeangliae': {
+    status: {
+      skeleton: S('ok', 'هيكل عظمي كامل مركَّب ومعروض تحت مظلّة في موقع تاريخي، ولوحة المتحف الوطنية في الصورة تحمل اسم الحيوان، وبلا مقياس مرسوم'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نقرأ وصفًا منشورًا موثوقًا لأثره، فلا ننسب إليه أثرًا في هذه النسخة'),
+    },
+    figures: [
+      {
+        img: humpbackSkeletonFortJesus,
+        cap: 'هيكل عظمي مركَّب لحوت أحدب معروض في العراء تحت مظلّة من صفيح خلف سياج شبكي، ويسمّي رافع الصورة الموقع حصن يسوع (Fort Jesus) في مومباسا. وإلى يمين الهيكل لوحة مطبوعة من «National Museums of Kenya» عنوانها «THE HUMPBACK WHALE»، تقول إن هذا ذكر صغير بطول 48 قدمًا (نحو 14.6 مترًا) جرفته المياه ميتًا إلى شاطئ خليج Ungwana في Kipini بمقاطعة نهر تانا نحو يونيو 1992، وإن عمره يُقدَّر بنحو 15 إلى 24 سنة، وإن جسمه سُحب تسع ساعات ثم شُرِّح وأُزيلت أنسجته اللينة قبل أن تُنقل عظامه لتُركَّب. واللوحة تعطي الاسم الشائع فقط ولا تطبع الاسم العلمي، والاسم العلمي في البطاقة هو الاسم المعتمد لهذا النوع. ويظهر في الصورة العمود الفقري والأضلاع والفكّان الطويلان من زاوية مائلة، ويحجب السقف وأعمدة المظلّة والسياج أجزاءً من الهيكل، ويظهر زوّار وشجرة في الإطار. ولا مقياس مرسوم في الصورة، ونص اللوحة صغير فلا يُقرأ كاملًا عند حجم الصورة المنشورة، وإنما يُقرأ عنوانها وأسطرها الأولى.',
+        credit: 'Bahnfrend (2025)',
+        lic: 'CC BY-SA 4.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Megaptera_novaeangliae_skeleton_at_Fort_Jesus,_2025_(01).jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'ملف الصورة على ويكيميديا كومنز (CC BY-SA 4.0)', href: 'https://commons.wikimedia.org/wiki/File:Megaptera_novaeangliae_skeleton_at_Fort_Jesus,_2025_(01).jpg' },
+    ],
+  },
+  'Tursiops truncatus': {
+    status: {
+      skeleton: S('partial', 'جمجمة فقط في منظر من أعلى داخل خزانة زجاجية، لا هيكل كامل، وبطاقة المتحف في الصورة تسمّي الحيوان بالاسم الشائع السلوفيني وتذكر المتحف، وبلا مقياس مرسوم'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نقرأ وصفًا منشورًا موثوقًا لأثره، فلا ننسب إليه أثرًا في هذه النسخة'),
+    },
+    figures: [
+      {
+        img: bottlenoseSkullSlovenia,
+        cap: 'جمجمة دلفين قاروري الأنف في منظر من أعلى داخل خزانة عرض زجاجية، وأسفلها بطاقة مطبوعة تقرأ «Lobanja velike pliskavke / iz zbirke Prirodoslovnega muzeja» أي «جمجمة الدلفين الكبير / من مجموعة متحف التاريخ الطبيعي»، والبطاقة تعطي الاسم الشائع بالسلوفينية واسم المتحف ولا تطبع الاسم العلمي ولا تذكر المدينة، ويسمّي رافع الصورة المتحف في ليوبليانا. والاسم العلمي في البطاقة هو الاسم المعتمد لهذا النوع. وهذه الجمجمة وحدها لا هيكل كامل، والبطاقة تقول ذلك. ويظهر فيها: قحف عريض، وتجويفا العين على الجانبين، والمنقار الطويل الممتد إلى الأمام، وصفوف الأسنان في الفكّين، وفتحة الأنف أعلى القحف. ولا تسميات على العظام ولا مقياس، والصورة داخل خزانة فتنعكس عليها الإضاءة.',
+        credit: 'Eleassar (2013)',
+        lic: 'CC BY-SA 3.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Tursiops_truncatus_(skull)_(1).jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'ملف الصورة على ويكيميديا كومنز (CC BY-SA 3.0)', href: 'https://commons.wikimedia.org/wiki/File:Tursiops_truncatus_(skull)_(1).jpg' },
+    ],
+  },
   'Balearica pavonina': {
     status: {
       skeleton: S('partial', 'لوحة مطبوعة من القرن التاسع عشر لجمجمة وفك سفلي في أربعة أوجه، لا هيكل كامل، واسم النوع مطبوع أسفل اللوحة، وبلا تسميات على العظام وبلا مقياس مرسوم'),
