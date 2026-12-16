@@ -170,6 +170,7 @@ import nakedMoleRatSkull from './photos/anatomy/naked-mole-rat-skull-cox-faulkes
 import papioSkullsNHM from './photos/anatomy/papio-skulls-nhm-denes.jpg';
 import frogGoliathSkeleton from './photos/anatomy/frog-goliath-skeleton.jpg';
 import capeRatelSkeletonMnhn from './photos/anatomy/cape-ratel-skeleton-mnhn.jpg';
+import shoebillSkullNaturalis from './photos/anatomy/shoebill-skull-naturalis.jpg';
 
 export type AnatLabel = { x: number; y: number; ar: string; la: string; tx?: number; ty?: number };
 export type AnatFigure = { img: string; cap: string; credit: string; lic: string; src: string; labels?: AnatLabel[] };
@@ -186,6 +187,27 @@ const L = (x: number, y: number, ar: string, la: string, tx?: number, ty?: numbe
 const S = (state: AnatState, note: string): AnatStatusItem => ({ state, note });
 
 export const anatomy: Record<string, SpeciesAnatomy> = {
+  'Balaeniceps rex': {
+    status: {
+      skeleton: S('partial', 'الصورة جمجمة وفك سفلي فقط في منظر جانبي، لا هيكل كامل، وبلا مقياس مرسوم؛ ولا تسمية مطبوعة مقروءة في الصورة، والتسمية من سجل متحف Naturalis Biodiversity Center ورقم العينة فيه'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نقرأ وصفًا منشورًا موثوقًا لأثره، فلا ننسب إليه أثرًا في هذه النسخة'),
+    },
+    figures: [
+      {
+        img: shoebillSkullNaturalis,
+        cap: 'جمجمة أبو مركوب مع فكها السفلي في منظر جانبي على خلفية سوداء، من مجموعة متحف Naturalis Biodiversity Center في لايدن. وهذه صورة الجمجمة وحدها لا هيكل كامل، مع أن اسم الملف يصفها بأنها «skeleton (whole)»، والبطاقة تقول ذلك صراحة. ولا تحمل الصورة تسمية مطبوعة مقروءة، والتسمية تأتي من سجل المتحف ورقم العينة ZMA.AVES.26542 ومن وصف الملف، لا من نص مطبوع في الصورة. ويظهر فيها: منقار ضخم عميق بطرف معقوف نازل إلى أسفل، وغمد قرني داكن يغطي سطح المنقار العلوي، وفتحة أنفية شريطية طويلة على جانب المنقار، وصندوق قحف كبير بتجويف عين واسع، وقوس وجني وقاعدة فك، وفك سفلي كامل، وخيط ربط رفيع ملتف حول القحف من تركيب المتحف. ولا مقياس في الصورة.',
+        credit: 'Huub Veldhuijzen van Zanten / Naturalis Biodiversity Center',
+        lic: 'CC BY-SA 3.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Naturalis_Biodiversity_Center_-_ZMA.AVES.26542_-_Balaeniceps_rex_Gould,_1850_-_Balaenicipitidae_-_skeleton_(whole)_specimen.jpeg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'ملف الصورة على ويكيميديا كومنز (CC BY-SA 3.0)', href: 'https://commons.wikimedia.org/wiki/File:Naturalis_Biodiversity_Center_-_ZMA.AVES.26542_-_Balaeniceps_rex_Gould,_1850_-_Balaenicipitidae_-_skeleton_(whole)_specimen.jpeg' },
+    ],
+  },
   'Mellivora capensis': {
     status: {
       skeleton: S('ok', 'هيكل عظمي كامل لعينة محضَّرة معروضة في متحف التاريخ الطبيعي بباريس، وبطاقتها المطبوعة تحمل الاسم العلمي ورقم القيد، وبلا مقياس مرسوم'),
