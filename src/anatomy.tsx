@@ -168,6 +168,7 @@ import xenSkullVentral from './photos/anatomy/xenopus-skull-ventral-gilchrist.jp
 import xenSkullSide from './photos/anatomy/xenopus-skull-side-gilchrist.jpg';
 import nakedMoleRatSkull from './photos/anatomy/naked-mole-rat-skull-cox-faulkes.jpg';
 import papioSkullsNHM from './photos/anatomy/papio-skulls-nhm-denes.jpg';
+import frogGoliathSkeleton from './photos/anatomy/frog-goliath-skeleton.jpg';
 
 export type AnatLabel = { x: number; y: number; ar: string; la: string; tx?: number; ty?: number };
 export type AnatFigure = { img: string; cap: string; credit: string; lic: string; src: string; labels?: AnatLabel[] };
@@ -184,6 +185,28 @@ const L = (x: number, y: number, ar: string, la: string, tx?: number, ty?: numbe
 const S = (state: AnatState, note: string): AnatStatusItem => ({ state, note });
 
 export const anatomy: Record<string, SpeciesAnatomy> = {
+  'Conraua goliath': {
+    status: {
+      skeleton: S('ok', 'هيكل عظمي كامل مجسَّم (نموذج) معلَّق أمام خلفية مرسومة في متحف، وبطاقة المتحف المطبوعة في الصورة تحمل الاسم العلمي وتنص على أنه مجسَّم، وبلا مقياس مرسوم'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نقرأ وصفًا منشورًا موثوقًا لأثره، فلا ننسب إليه أثرًا في هذه النسخة'),
+    },
+    figures: [
+      {
+        img: frogGoliathSkeleton,
+        cap: 'هيكل عظمي كامل مجسَّم (نموذج) للضفدع جالوت، معلَّق أمام خلفية مرسومة في متحف التاريخ الطبيعي بجامعة أكسفورد بحسب سجل الملف. وبطاقة المتحف المطبوعة ظاهرة في أعلى الصورة وتقرأ «Conraua goliath (Boulenger, 1906) — Goliath Frog — model of skeleton»، فالتسمية من بطاقة المتحف نفسها لا من اسم الملف، والبطاقة تنص على أنه مجسَّم لا عينة محضَّرة، خلافًا لما يسميه به المقال المصدر. ويظهر فيه: جمجمة عريضة مسطّحة بفكّين عريضين مقوَّسين وتجويفَي عين واسعين، وعمود فقري بفقرات واضحة ونواتئ مستعرضة، ولوحان عظميان عريضان مسطّحان على جانبَي العمود، وطرف أمامي بعظم ساعد واحد ملتحم وأربعة أصابع حرة، وطرف خلفي بثلاثة مقاطع طويلة: عظم الفخذ، ثم قصبة وشظية ملتحمتان، ثم عظام كاحل مطوَّلة تشكّل مقطعًا إضافيًا، وأصابع طويلة. ولا مقياس في الصورة، ويظهر فيها حامل معدني ومسامير تثبيت خلف العمود الفقري. ويذكر المقال المصدر أن عضد هذه العينة مثقوب بثقبة، وأن هذه السمة لا تظهر باطراد في هذا النوع؛ ولم أتبيّن الثقبة في هذه الصورة.',
+        credit: 'Mike Taylor وآخرون (حقل المؤلف في سجل الملف: Taylor وWedel وNaish)',
+        lic: 'CC BY 3.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Goliath_frog_skeleton.jpeg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'ملف الصورة على ويكيميديا كومنز (CC BY 3.0)', href: 'https://commons.wikimedia.org/wiki/File:Goliath_frog_skeleton.jpeg' },
+      { label: 'المقال المصدر: Hyperossified megafrogs of the Oxford University Museum of Natural History (SVPOW، 2012)', href: 'http://svpow.com/2012/09/25/hyperossified-megafrogs-of-the-oxford-university-museum-of-natural-history/' },
+    ],
+  },
   'Terathopius ecaudatus': {
     status: {
       skeleton: S('ok', 'هيكل عظمي كامل لعينة محضّرة معلَّقة على غصن في متحف، وبطاقة المعرض ظاهرة في الصورة، بلا تسميات مطبوعة على العظام وبلا مقياس'),
