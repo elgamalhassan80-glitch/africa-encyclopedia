@@ -171,6 +171,7 @@ import papioSkullsNHM from './photos/anatomy/papio-skulls-nhm-denes.jpg';
 import frogGoliathSkeleton from './photos/anatomy/frog-goliath-skeleton.jpg';
 import capeRatelSkeletonMnhn from './photos/anatomy/cape-ratel-skeleton-mnhn.jpg';
 import shoebillSkullNaturalis from './photos/anatomy/shoebill-skull-naturalis.jpg';
+import parrotSkeletonMeyer from './photos/anatomy/parrot-skeleton-meyer.jpg';
 
 export type AnatLabel = { x: number; y: number; ar: string; la: string; tx?: number; ty?: number };
 export type AnatFigure = { img: string; cap: string; credit: string; lic: string; src: string; labels?: AnatLabel[] };
@@ -187,6 +188,27 @@ const L = (x: number, y: number, ar: string, la: string, tx?: number, ty?: numbe
 const S = (state: AnatState, note: string): AnatStatusItem => ({ state, note });
 
 export const anatomy: Record<string, SpeciesAnatomy> = {
+  'Psittacus erithacus': {
+    status: {
+      skeleton: S('ok', 'هيكل عظمي كامل في لوحة مطبوعة من القرن التاسع عشر، واسم النوع مطبوع أسفل اللوحة، وبلا تسميات مطبوعة على العظام وبلا مقياس مرسوم'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نقرأ وصفًا منشورًا موثوقًا لأثره، فلا ننسب إليه أثرًا في هذه النسخة'),
+    },
+    figures: [
+      {
+        img: parrotSkeletonMeyer,
+        cap: 'هيكل عظمي كامل للببغاء الرمادي الأفريقي، لوحة مطبوعة من «Abbildungen von Vogel-Skeletten» لـ A. B. Meyer (بين 1879 و1888). والاسم العلمي مطبوع أسفل اللوحة كما يلي: «Psittacus erithacus (L.)»، وعنوان العمل مطبوع أعلى اليسار ورقم اللوحة «Tafel LXV» أعلى اليمين، فالتسمية من اللوحة نفسها لا من اسم الملف. ويظهر فيها: جمجمة بمنقار كبير معقوف قوي وتجويف عين واسع، وفقرات عنقية منحنية، وترقوة على شكل حرف V، وقص بعارضة عظمية عريضة، وأضلاع، وحوض، وعظام الجناح بعضد وكعبرة وزند ومشط ينتهي بإصبع بمخلب، وطرف خلفي قوي بأصابع اثنتين إلى الأمام واثنتين إلى الخلف. واللوحة ترسم الجذع مركَّبًا والجناح الأيسر والساق اليسرى منفصلين إلى جانبه. ولا تسميات مطبوعة على العظام ولا مقياس مرسوم، وهي لوحة مطبوعة لا صورة فوتوغرافية.',
+        credit: 'A. B. Meyer، Abbildungen von Vogel-Skeletten (1879-1888)',
+        lic: 'ملك عام',
+        src: 'https://commons.wikimedia.org/wiki/File:Abbildungen_von_Vogel-Skeletten_(Tafel_LXV)_(6981809951).jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'اللوحة على ويكيميديا كومنز (ملك عام)', href: 'https://commons.wikimedia.org/wiki/File:Abbildungen_von_Vogel-Skeletten_(Tafel_LXV)_(6981809951).jpg' },
+    ],
+  },
   'Balaeniceps rex': {
     status: {
       skeleton: S('partial', 'الصورة جمجمة وفك سفلي فقط في منظر جانبي، لا هيكل كامل، وبلا مقياس مرسوم؛ ولا تسمية مطبوعة مقروءة في الصورة، والتسمية من سجل متحف Naturalis Biodiversity Center ورقم العينة فيه'),
