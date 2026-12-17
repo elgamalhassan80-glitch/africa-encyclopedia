@@ -122,6 +122,8 @@ import indriSkelBlainville from './photos/anatomy/indri-skeleton-blainville.jpg'
 import zebraSkullBlainville from './photos/anatomy/mountain-zebra-skull-blainville.jpg';
 import pangolinSkullBack from './photos/anatomy/pangolin-skull-wiesbaden-back.jpg';
 import pangolinSkullSide from './photos/anatomy/pangolin-skull-wiesbaden-side.jpg';
+import duikerSkullWiesbaden from './photos/anatomy/yellow-backed-duiker-skull-wiesbaden.jpg';
+import polecatSkullWiesbaden from './photos/anatomy/striped-polecat-skull-wiesbaden.jpg';
 import bonoboSkull1 from './photos/anatomy/bonobo-skull-replica-tervuren-1.jpg';
 import bonoboSkull2 from './photos/anatomy/bonobo-skull-replica-tervuren-2.jpg';
 import anatImg1 from './photos/anatomy/black-backed-jackal-skeleton-polyoutis.jpg';
@@ -198,6 +200,46 @@ const L = (x: number, y: number, ar: string, la: string, tx?: number, ty?: numbe
 const S = (state: AnatState, note: string): AnatStatusItem => ({ state, note });
 
 export const anatomy: Record<string, SpeciesAnatomy> = {
+  'Cephalophus silvicultor': {
+    status: {
+      skeleton: S('partial', 'الجمجمة فقط في منظر جانبي من تصوير متحف فيسبادن، لا هيكل كامل، وبلا بطاقة مطبوعة داخل الصورة وبلا مقياس مرسوم، والتسمية من سجل المتحف'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نقرأ وصفًا منشورًا موثوقًا لأثره، فلا ننسب إليه أثرًا في هذه النسخة'),
+    },
+    figures: [
+      {
+        img: duikerSkullWiesbaden,
+        cap: 'جمجمة ديكر أصفر الظهر في منظر جانبي، عينة من مجموعة متحف فيسبادن (Museum Wiesbaden) رقم MWNH 751، صوّرها كلاوس راسينجر وجيرهارد كاميرر للمتحف. ولا بطاقة مطبوعة داخل الصورة ولا مقياس مرسوم، فالتسمية هنا من سجل المتحف نفسه لا من كتابة في الإطار. ويظهر فيها: قرن واحد قصير أسود في مقدمة الرأس، وتجويف عيني واسع، وصفوف أضراس عالية التاج، وفك سفلي طويل بزاوية واضحة. والصورة لعينة متحفية محضّرة لا لحيوان حي، والأصل 4288 بكسل عرضًا و2848 بكسل ارتفاعًا، وهذه النسخة 1200 بكسل عرضًا.',
+        credit: 'Klaus Rassinger & Gerhard Cammerer, Museum Wiesbaden', lic: 'CC BY-SA 3.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Cephalophus_silvicultor_02_MWNH_751.jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'ملف الصورة على ويكيميديا كومنز (CC BY-SA 3.0)', href: 'https://commons.wikimedia.org/wiki/File:Cephalophus_silvicultor_02_MWNH_751.jpg' },
+    ],
+  },
+  'Ictonyx striatus': {
+    status: {
+      skeleton: S('partial', 'الجمجمة فقط في منظر جانبي من تصوير متحف فيسبادن، لا هيكل كامل، ومعها بطاقة ورقية قديمة بخط اليد مقطوعة الطرف فلا تُقرأ كاملة، ولا مقياس مرسوم'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نقرأ وصفًا منشورًا موثوقًا لأثره، فلا ننسب إليه أثرًا في هذه النسخة'),
+    },
+    figures: [
+      {
+        img: polecatSkullWiesbaden,
+        cap: 'جمجمة الظربان المخطط في منظر جانبي، عينة من مجموعة متحف فيسبادن (Museum Wiesbaden) رقم MWNH 120، صوّرها كلاوس راسينجر وجيرهارد كاميرر للمتحف. ويظهر فيها: أنياب أمامية بارزة، وأضراس حادة، وقحف صغير مستدير، وفك سفلي نحيل. وإلى يمين الجمجمة بطاقة ورقية قديمة مربوطة بخيط، مكتوبة بخط اليد، وطرفها الأيمن خارج الإطار، فلا تُقرأ كاملة ولا تصلح وحدها أساسًا للتسمية، والتسمية هنا من سجل المتحف. ولا مقياس مرسوم في الصورة. والصورة لعينة متحفية محضّرة لا لحيوان حي، والأصل 4288 بكسل عرضًا و2848 بكسل ارتفاعًا، وهذه النسخة 1200 بكسل عرضًا.',
+        credit: 'Klaus Rassinger & Gerhard Cammerer, Museum Wiesbaden', lic: 'CC BY-SA 3.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Ictonyx_striatus_02_MWNH_120.jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'ملف الصورة على ويكيميديا كومنز (CC BY-SA 3.0)', href: 'https://commons.wikimedia.org/wiki/File:Ictonyx_striatus_02_MWNH_120.jpg' },
+    ],
+  },
   'Smutsia temminckii': {
     status: {
       skeleton: S('partial', 'الجمجمة فقط في منظرين من تصوير متحف فيسبادن، لا هيكل كامل، وبلا بطاقة مطبوعة داخل الصورة وبلا مقياس مرسوم، والتسمية من سجل المتحف'),
