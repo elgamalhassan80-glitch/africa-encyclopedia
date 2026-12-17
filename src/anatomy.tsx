@@ -116,6 +116,8 @@ import xenopusFemale from './photos/anatomy/xenopus-laevis-dissection-female-dbc
 import xenopusMale from './photos/anatomy/xenopus-laevis-dissection-male-dbcls.jpg';
 
 import mongooseSkel from './photos/anatomy/egyptian-mongoose-skeleton-blainville.jpg';
+import civetSkelBlainville from './photos/anatomy/african-civet-skeleton-blainville.jpg';
+import aardwolfSkelBlainville from './photos/anatomy/aardwolf-skeleton-blainville.jpg';
 import bonoboSkull1 from './photos/anatomy/bonobo-skull-replica-tervuren-1.jpg';
 import bonoboSkull2 from './photos/anatomy/bonobo-skull-replica-tervuren-2.jpg';
 import anatImg1 from './photos/anatomy/black-backed-jackal-skeleton-polyoutis.jpg';
@@ -192,6 +194,46 @@ const L = (x: number, y: number, ar: string, la: string, tx?: number, ty?: numbe
 const S = (state: AnatState, note: string): AnatStatusItem => ({ state, note });
 
 export const anatomy: Record<string, SpeciesAnatomy> = {
+  'Civettictis civetta': {
+    status: {
+      skeleton: S('ok', 'هيكل عظمي كامل في رسم جانبي واحد من أطلس بلانفيل (1839-1864)، بلا تسميات مطبوعة على العظام وبلا مقياس مرسوم'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نقرأ وصفًا منشورًا موثوقًا لأثره، فلا ننسب إليه أثرًا في هذه النسخة'),
+    },
+    figures: [
+      {
+        img: civetSkelBlainville,
+        cap: 'هيكل عظمي كامل للزباد الأفريقي في منظر جانبي، رسم حجري (ليثوغراف) لهنري ماري دوكروتاي دو بلانفيل (Blainville) من كتابه «وصف مصوَّر مقارن لهيكل وأسنان الثدييات الحديثة والأحفورية»، بين 1839 و1864. والرسم مقتطع من اللوحة فليس فيه عنوان مطبوع، والتسمية هنا من عنوان اللوحة في الكتاب كما يسجّله ملف المصدر (وصف الملف: African civet skeleton)، لا من كتابة داخل الصورة. والرسم بلا تسميات على العظام ولا مقياس مرسوم، ولم نضف إليه شيئًا. ويظهر فيه ما يميز الزباد: جمجمة بخطم طويل، وذيل طويل بعدد كبير من الفقرات، وأضلاع دقيقة، وأطراف أمامية وخلفية بخمسة أصابع. والأصل 3168×1060 بكسل، وهذه النسخة 1920 بكسل عرضًا، فالتفاصيل الصغيرة تُقرأ عند التكبير.',
+        credit: 'H.-M. Ducrotay de Blainville (1839–1864)', lic: 'Public domain',
+        src: 'https://commons.wikimedia.org/wiki/File:Description_iconographique_compar%C3%A9e_du_squelette_et_du_syst%C3%A8me_dentaire_des_mammif%C3%A8res_r%C3%A9cents_et_fossiles_(Civettictis_civetta).jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'ملف الصورة على ويكيميديا كومنز (ملكية عامة)', href: 'https://commons.wikimedia.org/wiki/File:Description_iconographique_compar%C3%A9e_du_squelette_et_du_syst%C3%A8me_dentaire_des_mammif%C3%A8res_r%C3%A9cents_et_fossiles_(Civettictis_civetta).jpg' },
+    ],
+  },
+  'Proteles cristata': {
+    status: {
+      skeleton: S('ok', 'هيكل عظمي كامل في رسم جانبي واحد من أطلس بلانفيل (1839-1864)، بلا تسميات مطبوعة على العظام وبلا مقياس مرسوم'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نقرأ وصفًا منشورًا موثوقًا لأثره، فلا ننسب إليه أثرًا في هذه النسخة'),
+    },
+    figures: [
+      {
+        img: aardwolfSkelBlainville,
+        cap: 'هيكل عظمي كامل لذئب الأرض في منظر جانبي، رسم حجري (ليثوغراف) لهنري ماري دوكروتاي دو بلانفيل (Blainville) من كتابه «وصف مصوَّر مقارن لهيكل وأسنان الثدييات الحديثة والأحفورية»، بين 1839 و1864. والرسم مقتطع من اللوحة فليس فيه عنوان مطبوع، والتسمية هنا من عنوان اللوحة في الكتاب كما يسجّله ملف المصدر (وصف الملف: Aardwolf skeleton)، لا من كتابة داخل الصورة. والرسم بلا تسميات على العظام ولا مقياس مرسوم، ولم نضف إليه شيئًا. ويظهر فيه ما يميزه عن الضباع الكبيرة: جمجمة أقصر وأضخم نسبيًا وفكّان بأسنان صغيرة، وذيل طويل، وأطراف أمامية قوية. والأصل 2008×1260 بكسل، وهذه النسخة 1920 بكسل عرضًا، فالتفاصيل الصغيرة تُقرأ عند التكبير.',
+        credit: 'H.-M. Ducrotay de Blainville (1839–1864)', lic: 'Public domain',
+        src: 'https://commons.wikimedia.org/wiki/File:Description_iconographique_compar%C3%A9e_du_squelette_et_du_syst%C3%A8me_dentaire_des_mammif%C3%A8res_r%C3%A9cents_et_fossiles_(Proteles_cristata).jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'ملف الصورة على ويكيميديا كومنز (ملكية عامة)', href: 'https://commons.wikimedia.org/wiki/File:Description_iconographique_compar%C3%A9e_du_squelette_et_du_syst%C3%A8me_dentaire_des_mammif%C3%A8res_r%C3%A9cents_et_fossiles_(Proteles_cristata).jpg' },
+    ],
+  },
   'Megaptera novaeangliae': {
     status: {
       skeleton: S('ok', 'هيكل عظمي كامل مركَّب ومعروض تحت مظلّة في موقع تاريخي، ولوحة المتحف الوطنية في الصورة تحمل اسم الحيوان، وبلا مقياس مرسوم'),
