@@ -120,6 +120,8 @@ import civetSkelBlainville from './photos/anatomy/african-civet-skeleton-blainvi
 import aardwolfSkelBlainville from './photos/anatomy/aardwolf-skeleton-blainville.jpg';
 import indriSkelBlainville from './photos/anatomy/indri-skeleton-blainville.jpg';
 import zebraSkullBlainville from './photos/anatomy/mountain-zebra-skull-blainville.jpg';
+import pangolinSkullBack from './photos/anatomy/pangolin-skull-wiesbaden-back.jpg';
+import pangolinSkullSide from './photos/anatomy/pangolin-skull-wiesbaden-side.jpg';
 import bonoboSkull1 from './photos/anatomy/bonobo-skull-replica-tervuren-1.jpg';
 import bonoboSkull2 from './photos/anatomy/bonobo-skull-replica-tervuren-2.jpg';
 import anatImg1 from './photos/anatomy/black-backed-jackal-skeleton-polyoutis.jpg';
@@ -196,6 +198,33 @@ const L = (x: number, y: number, ar: string, la: string, tx?: number, ty?: numbe
 const S = (state: AnatState, note: string): AnatStatusItem => ({ state, note });
 
 export const anatomy: Record<string, SpeciesAnatomy> = {
+  'Smutsia temminckii': {
+    status: {
+      skeleton: S('partial', 'الجمجمة فقط في منظرين من تصوير متحف فيسبادن، لا هيكل كامل، وبلا بطاقة مطبوعة داخل الصورة وبلا مقياس مرسوم، والتسمية من سجل المتحف'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نقرأ وصفًا منشورًا موثوقًا لأثره، فلا ننسب إليه أثرًا في هذه النسخة'),
+    },
+    figures: [
+      {
+        img: pangolinSkullSide,
+        cap: 'جمجمة آكل النمل الحرشفي في منظر جانبي، عينة من مجموعة متحف فيسبادن (Museum Wiesbaden) رقم MWNH 719، صوّرها كلاوس راسينجر وجيرهارد كاميرر للمتحف سنة 2011. والاسم في سجل المتحف هو Manis temminckii، وهو الاسم القديم للنوع الذي تحمله هذه البطاقة اليوم Smutsia temminckii. ولا توجد بطاقة مطبوعة داخل الصورة ولا مقياس مرسوم، فالتسمية هنا من سجل المتحف نفسه لا من كتابة في الإطار. ويظهر فيها ما يميز النوع: خطم طويل مستدق، وانعدام الأسنان كما هو حال آكلات النمل الحرشفي، وقحف صغير، وقوس وجني بارز، وفك سفلي نحيل. والصورة لعينة متحفية محضّرة لا لحيوان حي، والأصل 4288 بكسل عرضًا و2848 بكسل ارتفاعًا، وهذه النسخة 1920 بكسل عرضًا.',
+        credit: 'Klaus Rassinger & Gerhard Cammerer, Museum Wiesbaden (2011)', lic: 'CC BY-SA 3.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Manis_temmincki_02_MWNH_719.JPG',
+      },
+      {
+        img: pangolinSkullBack,
+        cap: 'الجمجمة نفسها في منظر من الخلف، عينة من مجموعة متحف فيسبادن (Museum Wiesbaden) رقم MWNH 719، صوّرها كلاوس راسينجر وجيرهارد كاميرر للمتحف سنة 2011. والاسم في سجل المتحف هو Manis temminckii، وهو الاسم القديم للنوع الذي تحمله هذه البطاقة اليوم Smutsia temminckii. ولا توجد بطاقة مطبوعة داخل الصورة ولا مقياس مرسوم، فالتسمية هنا من سجل المتحف نفسه لا من كتابة في الإطار. ويظهر فيه القحف المستدير وفتحته الخلفية الكبيرة وما حولها من عظام القاعدة، وهي موضع اتصال العمود الفقري بالجمجمة. ولا مقياس في هذه الصورة أيضًا، فالنسبة بين الحجمين هنا غير مقيسة.',
+        credit: 'Klaus Rassinger & Gerhard Cammerer, Museum Wiesbaden (2011)', lic: 'CC BY-SA 3.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Manis_temmincki_01_MWNH_719.JPG',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'صورة الجمجمة، منظر جانبي، على ويكيميديا كومنز (CC BY-SA 3.0)', href: 'https://commons.wikimedia.org/wiki/File:Manis_temmincki_02_MWNH_719.JPG' },
+      { label: 'صورة الجمجمة، منظر خلفي، على ويكيميديا كومنز (CC BY-SA 3.0)', href: 'https://commons.wikimedia.org/wiki/File:Manis_temmincki_01_MWNH_719.JPG' },
+    ],
+  },
   'Indri indri': {
     status: {
       skeleton: S('ok', 'هيكل عظمي كامل في رسم جانبي واحد من أطلس بلانفيل (1839-1864)، بلا تسميات مطبوعة على العظام وبلا مقياس مرسوم، والأصل صغير الحجم (752 بكسل عرضًا)'),
