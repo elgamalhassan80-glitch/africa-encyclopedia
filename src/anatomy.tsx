@@ -133,6 +133,10 @@ import sunSquirrelSkullSide from './photos/anatomy/gambian-sun-squirrel-skull-wi
 import sunSquirrelSkullUnderside from './photos/anatomy/gambian-sun-squirrel-skull-wiesbaden-underside.jpg';
 import glossyIbisSkeletonCoimbra from './photos/anatomy/glossy-ibis-skeleton-coimbra.jpg';
 import klipspringerSkullAuckland from './photos/anatomy/klipspringer-skull-auckland.jpg';
+import kusimanseSkullSide from './photos/anatomy/kusimanse-skull-wiesbaden-side.jpg';
+import kusimanseSkullUnderside from './photos/anatomy/kusimanse-skull-wiesbaden-underside.jpg';
+import lesserJerboaSkeletonParis from './photos/anatomy/lesser-jerboa-skeleton-paris.jpg';
+import spermWhaleSkeletonSingapore from './photos/anatomy/sperm-whale-skeleton-singapore.jpg';
 import bonoboSkull1 from './photos/anatomy/bonobo-skull-replica-tervuren-1.jpg';
 import bonoboSkull2 from './photos/anatomy/bonobo-skull-replica-tervuren-2.jpg';
 import anatImg1 from './photos/anatomy/black-backed-jackal-skeleton-polyoutis.jpg';
@@ -361,6 +365,73 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
     signs: [],
     refs: [
       { label: 'صورة الجمجمة على ويكيميديا كومنز (CC BY 2.0)', href: 'https://commons.wikimedia.org/wiki/File:Oreotragus_oreotragus_(48724450273).jpg' },
+    ],
+  },
+  'Crossarchus obscurus': {
+    status: {
+      skeleton: S('partial', 'الجمجمة فقط في منظرين جانبي وسفلي من تصوير متحف فيسبادن، لا هيكل كامل، وبطاقة ورقية بخط اليد ملقاة بجوار العظم لا تُقرأ، والتسمية من سجل المتحف'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نقرأ وصفًا منشورًا موثوقًا لأثره، فلا ننسب إليه أثرًا في هذه النسخة'),
+    },
+    figures: [
+      {
+        img: kusimanseSkullSide,
+        cap: 'جمجمة الكوسيمانس الشائع في منظر جانبي، عينة من مجموعة متحف فيسبادن (Museum Wiesbaden) رقم MWNH 223، صوّرها كلاوس راسينجر وجيرهارد كاميرر للمتحف. ويظهر فيها: قحف مستدير، وخطم قصير مدبب، وقواطع وأنياب صغيرة، وتجويف عيني متوسط، وقوس وجني رفيع، وصفوف أضراس حادة، وفك سفلي نحيل. وإلى يمين العظم بطاقة ورقية قديمة مكتوبة بخط اليد ملقاة على السطح، أطرافها خارج عمق الميدان فلا تُقرأ، والتسمية هنا من سجل المتحف لا منها. ولا مقياس مرسوم في الصورة. والصورة لعينة متحفية محضّرة لا لحيوان حي، والأصل 4288 بكسل عرضًا و2848 بكسل ارتفاعًا، وهذه النسخة 1280 بكسل عرضًا.',
+        credit: 'Klaus Rassinger & Gerhard Cammerer, Museum Wiesbaden', lic: 'CC BY-SA 3.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Crossarchus_obscurus_02_MWNH_223.jpg',
+      },
+      {
+        img: kusimanseSkullUnderside,
+        cap: 'الجمجمة نفسها من أسفل (منظر حنكي)، عينة من مجموعة متحف فيسبادن (Museum Wiesbaden) رقم MWNH 223، صوّرها كلاوس راسينجر وجيرهارد كاميرر للمتحف. ويظهر فيها: الحنك، وصفوف الأضراس في الفك العلوي، وفتحات قاعدة القحف، ومؤخرة الفك السفلي. وخلفها بطاقة بيضاء مطبوعة بعلامات مسطرة دقيقة، وهي مقياس تصوير، لكن أرقامها غير مقروءة في هذه النسخة فلا نُعطي بها قياسًا. ولا تسمية مطبوعة على العظم، والتسمية من سجل المتحف. والصورة لعينة متحفية محضّرة، والأصل 4288 بكسل عرضًا و2848 بكسل ارتفاعًا، وهذه النسخة 1280 بكسل عرضًا.',
+        credit: 'Klaus Rassinger & Gerhard Cammerer, Museum Wiesbaden', lic: 'CC BY-SA 3.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Crossarchus_obscurus_03_MWNH_223.jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'صورة الجمجمة، منظر جانبي، على ويكيميديا كومنز (CC BY-SA 3.0)', href: 'https://commons.wikimedia.org/wiki/File:Crossarchus_obscurus_02_MWNH_223.jpg' },
+      { label: 'صورة الجمجمة، منظر سفلي، على ويكيميديا كومنز (CC BY-SA 3.0)', href: 'https://commons.wikimedia.org/wiki/File:Crossarchus_obscurus_03_MWNH_223.jpg' },
+    ],
+  },
+  'Jaculus jaculus': {
+    status: {
+      skeleton: S('partial', 'هيكل عظمي مركّب يظهر من مقدّمة الحيوان فقط والنصف الخلفي خارج الإطار، وبلا بطاقة مطبوعة داخل الصورة وبلا مقياس مرسوم، والتسمية من سجل مجموعة الجامعة'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نقرأ وصفًا منشورًا موثوقًا لأثره، فلا ننسب إليه أثرًا في هذه النسخة'),
+    },
+    figures: [
+      {
+        img: lesserJerboaSkeletonParis,
+        cap: 'هيكل عظمي مركّب لليربوع المصري الصغير من مقدّمته: الجمجمة والعنق والقفص الصدري والساق الأمامية، والنصف الخلفي من الحيوان خارج الإطار إلى اليمين. عينة من مجموعة علم الحيوان بجامعة بيير وماري كوري في باريس (Collection de Zoologie de l\'Université Pierre et Marie Curie)، صوّرها Thesupermat سنة 2016. ويظهر فيها: قحف كبير مستدير، وتجويف عيني واسع، وقواطع أمامية طويلة، وتضخّم واضح في عظام الأذن وهو ما يميّز اليربوع، وفقرات عنق قصيرة، وأضلاع دقيقة، وأصابع أمامية طويلة رفيعة. ولا توجد بطاقة مطبوعة داخل الإطار ولا مقياس مرسوم، فالتسمية هنا من سجل المجموعة الذي يذكر الاسم العلمي ونوع العينة (هيكل مركّب)، لا من كتابة في الصورة. والصورة لعينة محضّرة لا لحيوان حي، والأصل 5760 بكسل عرضًا و3840 بكسل ارتفاعًا، وهذه النسخة 1280 بكسل عرضًا.',
+        credit: 'Thesupermat', lic: 'CC BY-SA 4.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Paris_-_Universit%C3%A9_Pierre-et-Marie-Curie_-_Squelette_-_Jaculus_jaculus_-_2016_-_008.jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'صورة الهيكل على ويكيميديا كومنز (CC BY-SA 4.0)', href: 'https://commons.wikimedia.org/wiki/File:Paris_-_Universit%C3%A9_Pierre-et-Marie-Curie_-_Squelette_-_Jaculus_jaculus_-_2016_-_008.jpg' },
+    ],
+  },
+  'Physeter macrocephalus': {
+    status: {
+      skeleton: S('ok', 'هيكل عظمي كامل مركّب في متحف لي كونغ تشيان للتاريخ الطبيعي بسنغافورة، وعنوان البطاقة المطبوعة على القاعدة مقروء أما سطراها الصغيران فغير مقروءين، ولا مقياس مرسوم في الصورة'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نقرأ وصفًا منشورًا موثوقًا لأثره، فلا ننسب إليه أثرًا في هذه النسخة'),
+    },
+    figures: [
+      {
+        img: spermWhaleSkeletonSingapore,
+        cap: 'هيكل عظمي كامل مركّب لحوت العنبر معلّق فوق قاعدة عرض في قاعة متحف لي كونغ تشيان للتاريخ الطبيعي (Lee Kong Chian Natural History Museum) بسنغافورة، صوّره محين رياد. وعلى القاعدة بطاقة مطبوعة عنوانها الكبير «Skeleton of Sperm Whale» مقروء في الصورة، أما السطران الصغيران تحته فغير مقروءين في هذه النسخة، والاسم العلمي وتاريخ العينة مأخوذان من سجل المتحف المنشور مع الصورة: أنثى طولها 10.6 متر، وُجدت ميتة طافية قبالة جزيرة جورونغ في 10 يوليو 2015. ويظهر في الهيكل: قحف ضخم مقعّر من الأمام، وفك سفلي طويل بأسنان مخروطية، وأضلاع منحنية، وعظم كتف عريض، وسلسلة فقرات طويلة تمتد إلى الذيل. وإلى يمين الإطار زائر يلتقط صورة، وفي الخلفية خزائن عينات أخرى، فالصورة لقاعة متحف لا لعينة معزولة. ولا مقياس مرسوم في الصورة، فالنسبة هنا غير مقيسة. والصورة لعينة متحفية محضّرة لا لحوت حي، والأصل 4000 بكسل عرضًا و2667 بكسل ارتفاعًا، وهذه النسخة 1280 بكسل عرضًا.',
+        credit: 'Moheen Reeyad', lic: 'CC BY-SA 4.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Skeleton_of_Sperm_Whale_(Physeter_macrocephalus),_Lee_Kong_Chian_Natural_History_Museum_(105036).jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'صورة الهيكل على ويكيميديا كومنز (CC BY-SA 4.0)', href: 'https://commons.wikimedia.org/wiki/File:Skeleton_of_Sperm_Whale_(Physeter_macrocephalus),_Lee_Kong_Chian_Natural_History_Museum_(105036).jpg' },
     ],
   },
   'Cephalophus silvicultor': {
