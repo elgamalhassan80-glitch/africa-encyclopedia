@@ -124,6 +124,9 @@ import pangolinSkullBack from './photos/anatomy/pangolin-skull-wiesbaden-back.jp
 import pangolinSkullSide from './photos/anatomy/pangolin-skull-wiesbaden-side.jpg';
 import duikerSkullWiesbaden from './photos/anatomy/yellow-backed-duiker-skull-wiesbaden.jpg';
 import polecatSkullWiesbaden from './photos/anatomy/striped-polecat-skull-wiesbaden.jpg';
+import hedgehogSkullWiesbaden from './photos/anatomy/four-toed-hedgehog-skull-wiesbaden.jpg';
+import pouchedRatSkullWiesbaden from './photos/anatomy/gambian-pouched-rat-skull-wiesbaden.jpg';
+import capeHareSkullWiesbaden from './photos/anatomy/cape-hare-skull-wiesbaden.jpg';
 import bonoboSkull1 from './photos/anatomy/bonobo-skull-replica-tervuren-1.jpg';
 import bonoboSkull2 from './photos/anatomy/bonobo-skull-replica-tervuren-2.jpg';
 import anatImg1 from './photos/anatomy/black-backed-jackal-skeleton-polyoutis.jpg';
@@ -200,6 +203,66 @@ const L = (x: number, y: number, ar: string, la: string, tx?: number, ty?: numbe
 const S = (state: AnatState, note: string): AnatStatusItem => ({ state, note });
 
 export const anatomy: Record<string, SpeciesAnatomy> = {
+  'Atelerix albiventris': {
+    status: {
+      skeleton: S('partial', 'الجمجمة فقط في منظر شبه جانبي من تصوير متحف فيسبادن، لا هيكل كامل، ومعها بطاقة عند حدّ الإطار مقطوعة وغير واضحة، ولا مقياس مرسوم'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نقرأ وصفًا منشورًا موثوقًا لأثره، فلا ننسب إليه أثرًا في هذه النسخة'),
+    },
+    figures: [
+      {
+        img: hedgehogSkullWiesbaden,
+        cap: 'جمجمة القنفذ الأفريقي رباعي الأصابع في منظر شبه جانبي، عينة من مجموعة متحف فيسبادن (Museum Wiesbaden) رقم MWNH 316، صوّرها كلاوس راسينجر وجيرهارد كاميرر للمتحف. ويظهر فيها: خطم قصير، وأسنان مدببة كثيرة، وتجويف عيني واسع، وقوس وجني كامل، وفك سفلي متين. وإلى يسار الجمجمة طرف بطاقة تظهر خارج عمق الميدان ومقطوعة عند حدّ الإطار، فلا تُقرأ، والتسمية هنا من سجل المتحف لا منها. ولا مقياس مرسوم في الصورة. والصورة لعينة متحفية محضّرة لا لحيوان حي، والأصل 1841 بكسل عرضًا و1233 بكسل ارتفاعًا، وهذه النسخة 1200 بكسل عرضًا.',
+        credit: 'Klaus Rassinger & Gerhard Cammerer, Museum Wiesbaden', lic: 'CC BY-SA 3.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Atelerix_albiventris_02_MWNH_316.jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'ملف الصورة على ويكيميديا كومنز (CC BY-SA 3.0)', href: 'https://commons.wikimedia.org/wiki/File:Atelerix_albiventris_02_MWNH_316.jpg' },
+    ],
+  },
+  'Cricetomys gambianus': {
+    status: {
+      skeleton: S('partial', 'الجمجمة من أسفل والفك السفلي منفصلًا، لا هيكل كامل، وخلفهما بطاقة مسطرة مطبوعة للقياس لكن أرقامها غير مقروءة، والتسمية من سجل المتحف'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نقرأ وصفًا منشورًا موثوقًا لأثره، فلا ننسب إليه أثرًا في هذه النسخة'),
+    },
+    figures: [
+      {
+        img: pouchedRatSkullWiesbaden,
+        cap: 'جمجمة الجرذ الكيسي العملاق من أسفل (منظر حنكي) والفك السفلي منفصلًا إلى يمينها، عينة من مجموعة متحف فيسبادن (Museum Wiesbaden) رقم MWNH 266، صوّرها كلاوس راسينجر وجيرهارد كاميرر للمتحف. ويظهر فيها: صفوف الأضراس في الفك العلوي والسفلي، والحنك، وفتحات قاعدة القحف، ومقدمة القواطع. وخلف العظمتين بطاقة بيضاء مطبوعة بعلامات مسطرة دقيقة، وهي مقياس تصوير، لكن أرقامها غير مقروءة في هذه النسخة فلا نُعطي بها قياسًا. ولا تسمية مطبوعة على العظام، والتسمية من سجل المتحف. والصورة لعينة متحفية محضّرة، والأصل 4288 بكسل عرضًا و2848 بكسل ارتفاعًا، وهذه النسخة 1200 بكسل عرضًا.',
+        credit: 'Klaus Rassinger & Gerhard Cammerer, Museum Wiesbaden', lic: 'CC BY-SA 3.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Cricetomys_gambianus_02_MWNH_266.jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'ملف الصورة على ويكيميديا كومنز (CC BY-SA 3.0)', href: 'https://commons.wikimedia.org/wiki/File:Cricetomys_gambianus_02_MWNH_266.jpg' },
+    ],
+  },
+  'Lepus capensis': {
+    status: {
+      skeleton: S('partial', 'الجمجمة فقط في منظر جانبي من تصوير متحف فيسبادن، لا هيكل كامل، ومعها بطاقة مطبوعة صغيرة معظمها محجوب خلف الفك السفلي، ولا مقياس مرسوم'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نقرأ وصفًا منشورًا موثوقًا لأثره، فلا ننسب إليه أثرًا في هذه النسخة'),
+    },
+    figures: [
+      {
+        img: capeHareSkullWiesbaden,
+        cap: 'جمجمة القواع الصحراوي في منظر جانبي، عينة من مجموعة متحف فيسبادن (Museum Wiesbaden) رقم MWNH 674، صوّرها كلاوس راسينجر وجيرهارد كاميرر للمتحف. ويظهر فيها: قحف مستدير مرتفع، وتجويف عيني واسع، وقوس وجني رفيع، وقواطع أمامية، وصفوف أضراس عالية التاج، وفك سفلي طويل. وأسفل الفك بطاقة مطبوعة صغيرة يظهر طرفها الأبيض فقط، ومعظمها محجوب خلف العظم فلا تُقرأ، والتسمية هنا من سجل المتحف. ولا مقياس مرسوم في الصورة. والصورة لعينة متحفية محضّرة لا لحيوان حي، والأصل 4288 بكسل عرضًا و2848 بكسل ارتفاعًا، وهذه النسخة 1200 بكسل عرضًا.',
+        credit: 'Klaus Rassinger & Gerhard Cammerer, Museum Wiesbaden', lic: 'CC BY-SA 3.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Lepus_capensis_02_MWNH_674.jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'ملف الصورة على ويكيميديا كومنز (CC BY-SA 3.0)', href: 'https://commons.wikimedia.org/wiki/File:Lepus_capensis_02_MWNH_674.jpg' },
+    ],
+  },
   'Cephalophus silvicultor': {
     status: {
       skeleton: S('partial', 'الجمجمة فقط في منظر جانبي من تصوير متحف فيسبادن، لا هيكل كامل، وبلا بطاقة مطبوعة داخل الصورة وبلا مقياس مرسوم، والتسمية من سجل المتحف'),
