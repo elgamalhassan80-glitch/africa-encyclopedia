@@ -131,6 +131,8 @@ import redRiverHogSkullSide from './photos/anatomy/red-river-hog-skull-wiesbaden
 import redRiverHogSkullUnderside from './photos/anatomy/red-river-hog-skull-wiesbaden-underside.jpg';
 import sunSquirrelSkullSide from './photos/anatomy/gambian-sun-squirrel-skull-wiesbaden-side.jpg';
 import sunSquirrelSkullUnderside from './photos/anatomy/gambian-sun-squirrel-skull-wiesbaden-underside.jpg';
+import glossyIbisSkeletonCoimbra from './photos/anatomy/glossy-ibis-skeleton-coimbra.jpg';
+import klipspringerSkullAuckland from './photos/anatomy/klipspringer-skull-auckland.jpg';
 import bonoboSkull1 from './photos/anatomy/bonobo-skull-replica-tervuren-1.jpg';
 import bonoboSkull2 from './photos/anatomy/bonobo-skull-replica-tervuren-2.jpg';
 import anatImg1 from './photos/anatomy/black-backed-jackal-skeleton-polyoutis.jpg';
@@ -319,6 +321,46 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
     refs: [
       { label: 'صورة الجمجمة، منظر جانبي، على ويكيميديا كومنز (CC BY-SA 3.0)', href: 'https://commons.wikimedia.org/wiki/File:Potamochoerus_porcus_02_MWNH_737.JPG' },
       { label: 'صورة الجمجمة، منظر سفلي، على ويكيميديا كومنز (CC BY-SA 3.0)', href: 'https://commons.wikimedia.org/wiki/File:Potamochoerus_porcus_03_MWNH_737.JPG' },
+    ],
+  },
+  'Plegadis falcinellus': {
+    status: {
+      skeleton: S('ok', 'هيكل عظمي كامل مركّب في متحف العلوم بجامعة كويمبرا، وبطاقته المطبوعة تحمل الاسم العلمي ورقم العينة، ولا مقياس مرسوم في الصورة'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نقرأ وصفًا منشورًا موثوقًا لأثره، فلا ننسب إليه أثرًا في هذه النسخة'),
+    },
+    figures: [
+      {
+        img: glossyIbisSkeletonCoimbra,
+        cap: 'هيكل عظمي كامل مركّب لأبي منجل اللامع واقفًا على قاعدة خشبية سوداء، عينة من متحف العلوم بجامعة كويمبرا (Museu da Ciência da Universidade de Coimbra)، وعلى قاعدتها بطاقة مطبوعة تقرأ: Íbis-preta Glossy ibis، ثم Plegadis falcinellus (Linnaeus, 1766)، ثم Esqueleto Skeleton، ثم رقم العينة MCUC.ZOO.0004596. والبطاقة صغيرة في الصورة فلا تُقرأ عند حجم النشر، ونقلناها من الملف بالدقة الأصلية. ويظهر في الهيكل: منقار طويل منحنٍ إلى أسفل، وسلسلة فقرات رقبة طويلة، وعظم صدر بجرافه، وأضلاع، وعظم عضد رفيع، ورسغان طويلان، وأصابع منتشرة على القاعدة. وإلى يسار الإطار جزء من عينة أخرى مقطوعة عند الحد، وبطاقتها تسمّي طائرًا من جنس Numenius، فلا ننسبها إلى هذا النوع. ولا مقياس مرسوم في الصورة، فالحجم النسبي هنا غير مقيس. والصورة لعينة متحفية محضّرة لا لطائر حي، والأصل 3648 بكسل عرضًا و5472 بكسل ارتفاعًا، وهذه النسخة 1280 بكسل عرضًا.',
+        credit: 'Daderot', lic: 'CC0',
+        src: 'https://commons.wikimedia.org/wiki/File:Plegadis_falcinellus_skeleton_-_Museu_da_Ci%C3%AAncia_da_Universidade_de_Coimbra_-_University_of_Coimbra_-_Coimbra,_Portugal_-_DSC09213.jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'صورة الهيكل على ويكيميديا كومنز (CC0)', href: 'https://commons.wikimedia.org/wiki/File:Plegadis_falcinellus_skeleton_-_Museu_da_Ci%C3%AAncia_da_Universidade_de_Coimbra_-_University_of_Coimbra_-_Coimbra,_Portugal_-_DSC09213.jpg' },
+    ],
+  },
+  'Oreotragus oreotragus': {
+    status: {
+      skeleton: S('partial', 'الجمجمة فقط في منظر جانبي من تصوير متحف أوكلاند، لا هيكل كامل، وبلا بطاقة مطبوعة داخل الإطار وبلا مقياس مرسوم، والتسمية من سجل المتحف'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نقرأ وصفًا منشورًا موثوقًا لأثره، فلا ننسب إليه أثرًا في هذه النسخة'),
+    },
+    figures: [
+      {
+        img: klipspringerSkullAuckland,
+        cap: 'جمجمة الكلب الصخري في منظر جانبي على خلفية بيضاء، عينة من مجموعة متحف أوكلاند (Auckland Museum, Tāmaki Paenga Hira) برقم الجرد LM362، صوّرها المتحف ونشرها على ويكيميديا كومنز. ولا توجد بطاقة مطبوعة داخل الإطار ولا مقياس مرسوم، فالتسمية هنا من سجل المتحف نفسه الذي يذكر الاسم العلمي Oreotragus oreotragus ورقم الجرد، لا من كتابة في الصورة. ويظهر فيها: قحف مستدير صغير، وتجويف عيني واسع، وخطم قصير، وصفوف أضراس عالية التاج، وفك سفلي متين، وخيط ربط يمرّ حول العظم من بقايا التثبيت. ولا قرون في هذه العينة، إذ لا يظهر فوق القحف قرن ولا قاعدة قرن، فلا نُثبت لها قرنًا. والصورة لعينة متحفية محضّرة لا لحيوان حي، والأصل 8688 بكسل عرضًا و5792 بكسل ارتفاعًا، وهذه النسخة 1280 بكسل عرضًا.',
+        credit: 'Auckland Museum', lic: 'CC BY 2.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Oreotragus_oreotragus_(48724450273).jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'صورة الجمجمة على ويكيميديا كومنز (CC BY 2.0)', href: 'https://commons.wikimedia.org/wiki/File:Oreotragus_oreotragus_(48724450273).jpg' },
     ],
   },
   'Cephalophus silvicultor': {
