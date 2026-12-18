@@ -127,6 +127,10 @@ import polecatSkullWiesbaden from './photos/anatomy/striped-polecat-skull-wiesba
 import hedgehogSkullWiesbaden from './photos/anatomy/four-toed-hedgehog-skull-wiesbaden.jpg';
 import pouchedRatSkullWiesbaden from './photos/anatomy/gambian-pouched-rat-skull-wiesbaden.jpg';
 import capeHareSkullWiesbaden from './photos/anatomy/cape-hare-skull-wiesbaden.jpg';
+import redRiverHogSkullSide from './photos/anatomy/red-river-hog-skull-wiesbaden-side.jpg';
+import redRiverHogSkullUnderside from './photos/anatomy/red-river-hog-skull-wiesbaden-underside.jpg';
+import sunSquirrelSkullSide from './photos/anatomy/gambian-sun-squirrel-skull-wiesbaden-side.jpg';
+import sunSquirrelSkullUnderside from './photos/anatomy/gambian-sun-squirrel-skull-wiesbaden-underside.jpg';
 import bonoboSkull1 from './photos/anatomy/bonobo-skull-replica-tervuren-1.jpg';
 import bonoboSkull2 from './photos/anatomy/bonobo-skull-replica-tervuren-2.jpg';
 import anatImg1 from './photos/anatomy/black-backed-jackal-skeleton-polyoutis.jpg';
@@ -261,6 +265,60 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
     signs: [],
     refs: [
       { label: 'ملف الصورة على ويكيميديا كومنز (CC BY-SA 3.0)', href: 'https://commons.wikimedia.org/wiki/File:Lepus_capensis_02_MWNH_674.jpg' },
+    ],
+  },
+  'Heliosciurus gambianus': {
+    status: {
+      skeleton: S('partial', 'الجمجمة فقط في منظرين جانبي وسفلي من تصوير متحف فيسبادن، لا هيكل كامل، وخلفها بطاقة مسطرة بلا أرقام مقروءة، ولا مقياس مرسوم على العظم، والتسمية من سجل المتحف'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نقرأ وصفًا منشورًا موثوقًا لأثره، فلا ننسب إليه أثرًا في هذه النسخة'),
+    },
+    figures: [
+      {
+        img: sunSquirrelSkullSide,
+        cap: 'جمجمة سنجاب الشمس الغامبي في منظر جانبي، عينة من مجموعة متحف فيسبادن (Museum Wiesbaden) رقم MWNH 275، صوّرها كلاوس راسينجر وجيرهارد كاميرر للمتحف. ويظهر فيها: قحف مستدير، وخطم قصير، وقواطع أمامية منحنية، وتجويف عيني واسع نسبيًا، وقوس وجني رفيع، وفك سفلي نحيل، وهي سمات جمجمة القوارض. ولا توجد بطاقة مطبوعة على العظم ولا مقياس مرسوم في هذه الصورة، فالتسمية هنا من سجل المتحف نفسه لا من كتابة في الإطار. والصورة لعينة متحفية محضّرة لا لحيوان حي، والأصل 4288 بكسل عرضًا و2848 بكسل ارتفاعًا، وهذه النسخة 1280 بكسل عرضًا.',
+        credit: 'Klaus Rassinger & Gerhard Cammerer, Museum Wiesbaden', lic: 'CC BY-SA 3.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Heliosciurus_gambianus_02_MWNH_275.jpg',
+      },
+      {
+        img: sunSquirrelSkullUnderside,
+        cap: 'الجمجمة نفسها من أسفل (منظر حنكي) والفك السفلي منفصلًا إلى يمينها، عينة من مجموعة متحف فيسبادن (Museum Wiesbaden) رقم MWNH 275، صوّرها كلاوس راسينجر وجيرهارد كاميرر للمتحف. ويظهر فيها: الحنك، وصفوف الأضراس في الفك العلوي، وفتحات قاعدة القحف، ومؤخرة الفك السفلي. وخلف العظمتين بطاقة بيضاء مسطرة بعلامات دقيقة، وهي مقياس تصوير، لكن أرقامها لا تُقرأ في هذه النسخة، وعليها كتابة يدوية معظمها محجوب خلف الجمجمة، فلا نعتمد عليها في التسمية ولا نُعطي بها قياسًا. والتسمية من سجل المتحف. والصورة لعينة متحفية محضّرة، والأصل 4288 بكسل عرضًا و2848 بكسل ارتفاعًا، وهذه النسخة 1280 بكسل عرضًا.',
+        credit: 'Klaus Rassinger & Gerhard Cammerer, Museum Wiesbaden', lic: 'CC BY-SA 3.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Heliosciurus_gambianus_03_MWNH_275.jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'صورة الجمجمة، منظر جانبي، على ويكيميديا كومنز (CC BY-SA 3.0)', href: 'https://commons.wikimedia.org/wiki/File:Heliosciurus_gambianus_02_MWNH_275.jpg' },
+      { label: 'صورة الجمجمة، منظر سفلي، على ويكيميديا كومنز (CC BY-SA 3.0)', href: 'https://commons.wikimedia.org/wiki/File:Heliosciurus_gambianus_03_MWNH_275.jpg' },
+    ],
+  },
+  'Potamochoerus porcus': {
+    status: {
+      skeleton: S('partial', 'الجمجمة فقط في منظرين جانبي وسفلي من تصوير متحف فيسبادن، لا هيكل كامل، وبلا بطاقة مطبوعة داخل الصورة وبلا مقياس مرسوم، والتسمية من سجل المتحف'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نقرأ وصفًا منشورًا موثوقًا لأثره، فلا ننسب إليه أثرًا في هذه النسخة'),
+    },
+    figures: [
+      {
+        img: redRiverHogSkullSide,
+        cap: 'جمجمة الخنزير النهري الأحمر في منظر جانبي، عينة من مجموعة متحف فيسبادن (Museum Wiesbaden) رقم MWNH 737، صوّرها كلاوس راسينجر وجيرهارد كاميرر للمتحف. ويظهر فيها: خطم طويل، وأنياب علوية وسفلية بارزة تنحني إلى أعلى، وتجويف عيني صغير نسبيًا، وقوس وجني متين، وصفوف أضراس عالية التاج، وفك سفلي طويل. ولا توجد بطاقة مطبوعة داخل الإطار ولا مقياس مرسوم، فالتسمية هنا من سجل المتحف نفسه لا من كتابة في الصورة. والصورة لعينة متحفية محضّرة لا لحيوان حي، والأصل 4288 بكسل عرضًا و2848 بكسل ارتفاعًا، وهذه النسخة 1280 بكسل عرضًا.',
+        credit: 'Klaus Rassinger & Gerhard Cammerer, Museum Wiesbaden', lic: 'CC BY-SA 3.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Potamochoerus_porcus_02_MWNH_737.JPG',
+      },
+      {
+        img: redRiverHogSkullUnderside,
+        cap: 'الجمجمة نفسها من أسفل (منظر حنكي) والفك السفلي في موضعه، عينة من مجموعة متحف فيسبادن (Museum Wiesbaden) رقم MWNH 737، صوّرها كلاوس راسينجر وجيرهارد كاميرر للمتحف. ويظهر فيها: الحنك، وصفوف الأضراس في الفكين، والقواطع الأمامية، وفتحات قاعدة القحف، ومؤخرة الفك السفلي بعظمها السميك. ولا بطاقة مطبوعة ولا مقياس مرسوم في هذه الصورة أيضًا، والتسمية من سجل المتحف. والصورة لعينة متحفية محضّرة، والأصل 4288 بكسل عرضًا و2848 بكسل ارتفاعًا، وهذه النسخة 1280 بكسل عرضًا.',
+        credit: 'Klaus Rassinger & Gerhard Cammerer, Museum Wiesbaden', lic: 'CC BY-SA 3.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Potamochoerus_porcus_03_MWNH_737.JPG',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'صورة الجمجمة، منظر جانبي، على ويكيميديا كومنز (CC BY-SA 3.0)', href: 'https://commons.wikimedia.org/wiki/File:Potamochoerus_porcus_02_MWNH_737.JPG' },
+      { label: 'صورة الجمجمة، منظر سفلي، على ويكيميديا كومنز (CC BY-SA 3.0)', href: 'https://commons.wikimedia.org/wiki/File:Potamochoerus_porcus_03_MWNH_737.JPG' },
     ],
   },
   'Cephalophus silvicultor': {
