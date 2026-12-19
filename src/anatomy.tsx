@@ -137,6 +137,9 @@ import kusimanseSkullSide from './photos/anatomy/kusimanse-skull-wiesbaden-side.
 import kusimanseSkullUnderside from './photos/anatomy/kusimanse-skull-wiesbaden-underside.jpg';
 import lesserJerboaSkeletonParis from './photos/anatomy/lesser-jerboa-skeleton-paris.jpg';
 import spermWhaleSkeletonSingapore from './photos/anatomy/sperm-whale-skeleton-singapore.jpg';
+import longTailedPangolinSkeleton from './photos/anatomy/long-tailed-pangolin-skeleton-cambridge.jpg';
+import dibatagSkullPzsl from './photos/anatomy/dibatag-skull-pzsl-1891.jpg';
+import hyraxSkullGray from './photos/anatomy/hyrax-skull-gray-1873.png';
 import bonoboSkull1 from './photos/anatomy/bonobo-skull-replica-tervuren-1.jpg';
 import bonoboSkull2 from './photos/anatomy/bonobo-skull-replica-tervuren-2.jpg';
 import anatImg1 from './photos/anatomy/black-backed-jackal-skeleton-polyoutis.jpg';
@@ -432,6 +435,66 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
     signs: [],
     refs: [
       { label: 'صورة الهيكل على ويكيميديا كومنز (CC BY-SA 4.0)', href: 'https://commons.wikimedia.org/wiki/File:Skeleton_of_Sperm_Whale_(Physeter_macrocephalus),_Lee_Kong_Chian_Natural_History_Museum_(105036).jpg' },
+    ],
+  },
+  'Phataginus tetradactyla': {
+    status: {
+      skeleton: S('ok', 'هيكل عظمي كامل مركّب في متحف علم الحيوان بجامعة كامبريدج، وبطاقة العرض المطبوعة تحمل الاسم العلمي، ولا مقياس مرسوم في الصورة'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نقرأ وصفًا منشورًا موثوقًا لأثره، فلا ننسب إليه أثرًا في هذه النسخة'),
+    },
+    figures: [
+      {
+        img: longTailedPangolinSkeleton,
+        cap: 'هيكل عظمي كامل مركّب لآكل النمل الحرشفي طويل الذيل في قاعة متحف علم الحيوان بجامعة كامبريدج (University Museum of Zoology, Cambridge)، صوّرته إيموكي دينيش سنة 2018. وأمام العينة لوحة مطبوعة كبيرة تقرأ «Pangolins: Pholiodta» بالتهجئة المطبوعة نفسها، وإلى يمينها بطاقة نوع مطبوعة يظهر عليها الاسم العلمي Phataginus tetradactyla، وكلتاهما صغيرة في الصورة فلا تُقرآن عند حجم النشر، ونقلناهما من الملف بالدقة الأصلية. ويظهر في الهيكل: ذيل طويل جدًا بعدد فقرات كبير، وقفص صدري مضغوط، وأطراف أمامية بمخالب قوية، وجمجمة صغيرة مستطيلة بلا أسنان ظاهرة. وفي أعلى يسار الإطار جزء من عينة أخرى في القاعة، وبطاقتها تسمّي حيوان الفوسا، فلا ننسبها إلى هذا النوع. ولا مقياس مرسوم في الصورة. والصورة لعينة متحفية محضّرة لا لحيوان حي، والأصل 4488 بكسل عرضًا و2992 بكسل ارتفاعًا، وهذه النسخة 1280 بكسل عرضًا.',
+        credit: 'Emőke Dénes', lic: 'CC BY-SA 4.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Em_-_Phataginus_tetradactyla_-_1.jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'صورة الهيكل على ويكيميديا كومنز (CC BY-SA 4.0)', href: 'https://commons.wikimedia.org/wiki/File:Em_-_Phataginus_tetradactyla_-_1.jpg' },
+    ],
+  },
+  'Ammodorcas clarkei': {
+    status: {
+      skeleton: S('partial', 'الجمجمة فقط في رسم مطبوع بمنظرين من لوحة 1891، لا هيكل كامل، والملف مقصوص على الرسم فلا تسمية مطبوعة داخل الصورة، والتسمية من عنوان اللوحة في المجلة'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نقرأ وصفًا منشورًا موثوقًا لأثره، فلا ننسب إليه أثرًا في هذه النسخة'),
+    },
+    figures: [
+      {
+        img: dibatagSkullPzsl,
+        cap: 'رسم لجمجمة الديباتاغ في منظرين: أحدهما جانبي والآخر من أعلى، بقلم جوزيف سميت، من لوحة في Proceedings of the Zoological Society of London لسنة 1891. ويظهر فيها: قرنان طويلان منحنيان إلى الخلف وعليهما تضليع واضح، وتجويف عيني كبير، وخطم طويل، وصفوف أضراس، وفك سفلي طويل، مع رسم من أعلى يبيّن القحف والخطم واتجاه القرنين. والملف مقصوص على الرسم نفسه، فلا تسمية مطبوعة ولا رقم لوحة داخل الصورة، والتسمية هنا من عنوان اللوحة في المجلة كما هو مسجّل في سجل الملف، ولم يُضف إلى الرسم شيء. والرسم بلا مقياس، والأصل 874 بكسل عرضًا و1272 بكسل ارتفاعًا فقط، فالتفصيل يضعف عند التكبير.',
+        credit: 'Joseph Smit, Proceedings of the Zoological Society of London 1891', lic: 'Public domain',
+        src: 'https://commons.wikimedia.org/wiki/File:Ammodorcas_clarkei_skull_1891.jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'الرسم على ويكيميديا كومنز (ملكية عامة)', href: 'https://commons.wikimedia.org/wiki/File:Ammodorcas_clarkei_skull_1891.jpg' },
+    ],
+  },
+  'Heterohyrax brucei': {
+    status: {
+      skeleton: S('partial', 'الجمجمة فقط في رسم مطبوع من لوحة في فهرس المتحف البريطاني 1873، لا هيكل كامل، والملف مقصوص على الرسم فلا تسمية مطبوعة داخل الصورة، والتسمية من فهرس المتحف'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نقرأ وصفًا منشورًا موثوقًا لأثره، فلا ننسب إليه أثرًا في هذه النسخة'),
+    },
+    figures: [
+      {
+        img: hyraxSkullGray,
+        cap: 'رسم لجمجمة الوبر أصفر البقعة في منظر جانبي، بقلم جورج فورد وكارل غريسباخ، من اللوحة رقم 10 في Hand-list of the edentate, thick-skinned and ruminant mammals in the British Museum (لندن، 1873)، وهو فهرس المتحف البريطاني نفسه. ويظهر فيها: قحف مستدير، وتجويف عيني واسع، وقوس وجني متين، وقواطع علوية، وصفوف أضراس، وفك سفلي عميق. والملف مقصوص على الرسم، فلا تسمية مطبوعة ولا رقم لوحة داخل الصورة، والتسمية هنا من فهرس المتحف كما هو مسجّل في سجل الملف، ولم يُضف إلى الرسم شيء. والرسم بلا مقياس، والأصل 2391 بكسل عرضًا و1746 بكسل ارتفاعًا، وهذه النسخة 1280 بكسل عرضًا.',
+        credit: 'George Ford & Carl Griesbach, British Museum hand-list 1873', lic: 'Public domain',
+        src: 'https://commons.wikimedia.org/wiki/File:Skull_of_Heterohyrax_brucei_1873.png',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'الرسم على ويكيميديا كومنز (ملكية عامة)', href: 'https://commons.wikimedia.org/wiki/File:Skull_of_Heterohyrax_brucei_1873.png' },
     ],
   },
   'Cephalophus silvicultor': {
