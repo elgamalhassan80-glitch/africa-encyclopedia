@@ -206,6 +206,10 @@ import oceanSunfishSkeletonVienna from './photos/anatomy/ocean-sunfish-skeleton-
 import greenTurtleSkullAuckland from './photos/anatomy/green-turtle-skull-auckland.jpg';
 import colobusGuerezaSkullRuppell from './photos/anatomy/colobus-guereza-skull-ruppell-1835.png';
 import clawlessOtterSkullWiesbaden from './photos/anatomy/clawless-otter-skull-wiesbaden.jpg';
+import drillSkullWiesbaden from './photos/anatomy/drill-skull-wiesbaden.jpg';
+import gorillaSkullMuseeL from './photos/anatomy/gorilla-skull-musee-l.jpg';
+import blackFootedCatSkullPzsl from './photos/anatomy/black-footed-cat-skull-pzsl-1907.jpg';
+import loggerheadSkullCedarKey from './photos/anatomy/loggerhead-skull-cedar-key.jpg';
 
 export type AnatLabel = { x: number; y: number; ar: string; la: string; tx?: number; ty?: number };
 export type AnatFigure = { img: string; cap: string; credit: string; lic: string; src: string; labels?: AnatLabel[] };
@@ -3296,6 +3300,86 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
     signs: [],
     refs: [
       { label: 'صورة الجمجمة على ويكيميديا كومنز (CC BY-SA 3.0)', href: 'https://commons.wikimedia.org/wiki/File:Aonyx_capensis_01_MWNH_322.jpg' },
+    ],
+  },
+  'Mandrillus leucophaeus': {
+    status: {
+      skeleton: S('partial', 'الجمجمة فقط في منظر جانبي من تصوير متحف فيسبادن، بلا بطاقة مطبوعة داخل الصورة وبلا مقياس مرسوم، والتسمية من سجل المتحف'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نقرأ وصفًا منشورًا موثوقًا لأثره، فلا ننسب إليه أثرًا في هذه النسخة'),
+    },
+    figures: [
+      {
+        img: drillSkullWiesbaden,
+        cap: 'جمجمة الدريل في منظر جانبي، من مجموعة متحف فيسبادن (Museum Wiesbaden) برقم MWNH 297، صوّرها كلاوس راسينجر وجيرهارد كاميرر للمتحف. ولا توجد بطاقة مطبوعة داخل الصورة ولا مقياس مرسوم، فالتسمية هنا من سجل المتحف نفسه لا من كتابة في الإطار. ويظهر فيها: قحف مستدير عريض، وحافة عظمية بارزة فوق محجري العينين، وخطم طويل متين، وأنياب علوية وسفلية كبيرة، وفك سفلي قوي، وصفّا أسنان كاملين. والصورة لجمجمة محضّرة لا لحيوان حي، والأصل 4288 بكسل عرضًا و2848 بكسل ارتفاعًا، وهذه النسخة 1280 بكسل عرضًا.',
+        credit: 'Klaus Rassinger & Gerhard Cammerer, Museum Wiesbaden', lic: 'CC BY-SA 3.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Mandrillus_leucophaeus_01_MWNH_297.jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'صورة الجمجمة على ويكيميديا كومنز (CC BY-SA 3.0)', href: 'https://commons.wikimedia.org/wiki/File:Mandrillus_leucophaeus_01_MWNH_297.jpg' },
+    ],
+  },
+  'Gorilla beringei': {
+    status: {
+      skeleton: S('partial', 'الجمجمة فقط في منظر شبه جانبي داخل قاعة متحف جامعة لوڤان، وفي الإطار لوحة رقم العرض 15 ورقم العينة 153 مكتوب على العظم، ولا بطاقة نوع مطبوعة، والتسمية من سجل المتحف'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نقرأ وصفًا منشورًا موثوقًا لأثره، فلا ننسب إليه أثرًا في هذه النسخة'),
+    },
+    figures: [
+      {
+        img: gorillaSkullMuseeL,
+        cap: 'جمجمة غوريلا شرقية في منظر شبه جانبي داخل قاعة متحف جامعة لوڤان (Musée L) في لوفان-لا-نوف ببلجيكا. وأمامها لوحة عرض مطبوعة تحمل الرقم 15، وعلى عظم القحف رقم العينة 153 مكتوبًا بالحبر مع ZLY 153. ولا توجد بطاقة نوع مطبوعة في الإطار، فالتسمية هنا من سجل المتحف المنشور مع الصورة، وهو يسمّي العينة غوريلا غراوري (Gorilla beringei graueri): ذكرًا بالغًا وزنه 124.5 كيلوغرامًا، من أوتو في الكونغو البلجيكي؛ وغراوري سلالة من الغوريلا الشرقية لا نوعًا مستقلًا. ويظهر في الجمجمة: عرف سهمي مرتفع في أعلى القحف، وحافة عظمية بارزة فوق المحجرين، ووجه طويل، وأنياب كبيرة، وفك سفلي متين. وخلف الجمجمة قطعة متحفية حلزونية كبيرة تبدو قوقعة أمونيت متحجّرة، وليست جزءًا من العينة. ولا مقياس مرسوم في الصورة. والصورة لجمجمة محضّرة لا لغوريلا حية، والأصل 4231 بكسل عرضًا و3051 بكسل ارتفاعًا، وهذه النسخة 1280 بكسل عرضًا.',
+        credit: 'Trougnouf', lic: 'CC BY 4.0',
+        src: 'https://commons.wikimedia.org/wiki/File:NIND_MuseeL-skull-C500D_ISO100.jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'صورة الجمجمة على ويكيميديا كومنز (CC BY 4.0)', href: 'https://commons.wikimedia.org/wiki/File:NIND_MuseeL-skull-C500D_ISO100.jpg' },
+    ],
+  },
+  'Felis nigripes': {
+    status: {
+      skeleton: S('partial', 'الجمجمة فقط في ثلاثة أوجه مع الفك السفلي مرسومًا وحده، من لوحة مطبوعة في وقائع جمعية علم الحيوان بلندن سنة 1907، وعنوانها المطبوع يسمّي النوع، ولا مقياس مرسوم'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نقرأ وصفًا منشورًا موثوقًا لأثره، فلا ننسب إليه أثرًا في هذه النسخة'),
+    },
+    figures: [
+      {
+        img: blackFootedCatSkullPzsl,
+        cap: 'جمجمة القط أسود الأقدام من ثلاثة أوجه: جانبي وعلوي وسفلي، ومعها الفك السفلي مرسومًا وحده في الوسط، وهي «Text-fig. 176» في مقال ر. إ. بوكوك عن بعض القطط الأفريقية، في وقائع جمعية علم الحيوان بلندن (Proceedings of the Zoological Society of London) سنة 1907، صفحة 670. والعنوان المطبوع تحت الأشكال يقرأ: Skull of Felis nigripes — Lateral, dorsal, and ventral views، وهو مقروء عند حجم النشر، فالتسمية هنا من اللوحة المطبوعة نفسها لا من وصف ناقل، والأشكال في الصفحة بلا توقيع رسّام. ولا مقياس مرسوم معها. ويظهر في الجمجمة: قحف مستدير صغير، ومحجران واسعان، وانتفاخان عظميان كبيران أسفل القحف هما جرابا السمع، ويصف النص المطبوع في الصفحة نفسها كِبَرهما، وأنياب قوية بالنسبة إلى حجم الجمجمة. وهذه صورة رسم مطبوع لا صورة فوتوغرافية ولا حيوان حي، والأصل 2063 بكسل عرضًا و3201 بكسل ارتفاعًا، وهذه النسخة 1200 بكسل عرضًا، وقصصناها على الأشكال والعنوان المطبوع.',
+        credit: 'R. I. Pocock, Proceedings of the Zoological Society of London (1907)', lic: 'Public domain',
+        src: 'https://commons.wikimedia.org/wiki/File:PZSL1907Page670.png',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'صفحة اللوحة على ويكيميديا كومنز (ملكية عامة)', href: 'https://commons.wikimedia.org/wiki/File:PZSL1907Page670.png' },
+    ],
+  },
+  'Caretta caretta': {
+    status: {
+      skeleton: S('partial', 'الجمجمة فقط في منظر أمامي على رف عرض في متحف تاريخي، وبطاقة العرض المطبوعة تقرأ Loggerhead Turtle Skull وهي مقروءة عند حجم النشر، ولا مقياس مرسوم'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نقرأ وصفًا منشورًا موثوقًا لأثره، فلا ننسب إليه أثرًا في هذه النسخة'),
+    },
+    figures: [
+      {
+        img: loggerheadSkullCedarKey,
+        cap: 'جمجمة لجأة مكتلة الرأس في منظر أمامي على رف عرض في متحف سيدار كي التاريخي (Cedar Key Historical Museum) في فلوريدا. وأمامها بطاقة مطبوعة تقرأ: Loggerhead Turtle Skull، وتحتها: Donated by Danny Beckham، أي أهداها داني بيكهام، والبطاقة مقروءة عند حجم النشر. والبطاقة تحمل الاسم الشائع بالإنجليزية وحده ولا تحمل الاسم العلمي، فالتسمية هنا من بطاقة المتحف المطبوعة، والاسم العلمي Caretta caretta هو مقابل ذلك الاسم الشائع. ويظهر في الجمجمة: قحف كبير مستدير، ومحجران جانبيان واسعان، وفتحة أنف واسعة في الوسط، ومنقار قرني بلا أسنان، وفك سفلي عريض. والجمجمة على الرف بين معروضات أخرى، ويظهر في أعلى الإطار جزء من معروض إسفنجي ليس جزءًا من العينة. ولا مقياس مرسوم في الصورة، فالحجم النسبي هنا غير مقيس. والصورة لجمجمة محضّرة لا لسلحفاة حية، والأصل 2340 بكسل عرضًا و4160 بكسل ارتفاعًا، وهذه النسخة 1280 بكسل عرضًا، وقصصناها على الجمجمة وبطاقتها.',
+        credit: 'MatthewHoobin', lic: 'CC BY-SA 4.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Loggerhead_turtle_skull_in_Cedar_Key_Historical_Museum_in_Cedar_Key,_Florida,_US,_on_23_January_2021_(01).jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'صورة الجمجمة على ويكيميديا كومنز (CC BY-SA 4.0)', href: 'https://commons.wikimedia.org/wiki/File:Loggerhead_turtle_skull_in_Cedar_Key_Historical_Museum_in_Cedar_Key,_Florida,_US,_on_23_January_2021_(01).jpg' },
     ],
   },
 };
