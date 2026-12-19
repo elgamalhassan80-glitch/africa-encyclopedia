@@ -203,6 +203,9 @@ import bottlenoseSkullSlovenia from './photos/anatomy/bottlenose-skull-slovenia.
 import penguinSkeletonOsteology from './photos/anatomy/african-penguin-skeleton-osteology.jpg';
 import blueDuikerSkeletonOsteology from './photos/anatomy/blue-duiker-skeleton-osteology.jpg';
 import oceanSunfishSkeletonVienna from './photos/anatomy/ocean-sunfish-skeleton-vienna.jpg';
+import greenTurtleSkullAuckland from './photos/anatomy/green-turtle-skull-auckland.jpg';
+import colobusGuerezaSkullRuppell from './photos/anatomy/colobus-guereza-skull-ruppell-1835.png';
+import clawlessOtterSkullWiesbaden from './photos/anatomy/clawless-otter-skull-wiesbaden.jpg';
 
 export type AnatLabel = { x: number; y: number; ar: string; la: string; tx?: number; ty?: number };
 export type AnatFigure = { img: string; cap: string; credit: string; lic: string; src: string; labels?: AnatLabel[] };
@@ -3233,6 +3236,66 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
     signs: [],
     refs: [
       { label: 'صورة الهيكل على ويكيميديا كومنز (CC BY 3.0)', href: 'https://commons.wikimedia.org/wiki/File:Mola_mola-Skelett,_Naturhistorisches_Museum_Wien.jpg' },
+    ],
+  },
+  'Chelonia mydas': {
+    status: {
+      skeleton: S('partial', 'الجمجمة فقط في منظر جانبي، وفي الإطار مسطرة سنتيمترات ولوحة رقم القيد 3050، ولا بطاقة نوع مطبوعة، والتسمية من سجل متحف أوكلاند'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نقرأ وصفًا منشورًا موثوقًا لأثره، فلا ننسب إليه أثرًا في هذه النسخة'),
+    },
+    figures: [
+      {
+        img: greenTurtleSkullAuckland,
+        cap: 'جمجمة سلحفاة البحر الخضراء في متحف أوكلاند (Auckland Museum) برقم المجموعة LH3050، صوّرها المتحف نفسه. والجمجمة في منظر جانبي على خلفية بيضاء، وأمامها مسطرة معدنية مطبوعة بالسنتيمترات وعلى حافتها لوحة أرقام كبيرة تقرأ 3050، أي رقم القيد نفسه. والمسطرة في مقدمة الصورة والجمجمة خلفها، فلا نأخذ منها قياسًا. ولا توجد بطاقة نوع مطبوعة في الإطار، فالاسم العلمي هنا من سجل المتحف المنشور مع الصورة. ويظهر في الجمجمة: قحف مستدير كبير، ومحجر عيني واسع، ومنقار قرني بلا أسنان، وفك سفلي صلب، وهو ما يميز السلاحف من غيرها. والصورة لجمجمة محضّرة لا لسلحفاة حية، والأصل 4200 بكسل عرضًا و2810 بكسل ارتفاعًا، وهذه النسخة 1280 بكسل عرضًا.',
+        credit: 'Auckland Museum', lic: 'CC BY 4.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Chelonia_mydas_(AM_LH3050-1).jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'صورة الجمجمة على ويكيميديا كومنز (CC BY 4.0)', href: 'https://commons.wikimedia.org/wiki/File:Chelonia_mydas_(AM_LH3050-1).jpg' },
+    ],
+  },
+  'Colobus guereza': {
+    status: {
+      skeleton: S('partial', 'الجمجمة فقط في رسمين أسفل لوحة 1835، والتسمية مطبوعة تحت الرسمين «Colobus guereza (Rüppell)»، ولا مقياس مرسوم'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نقرأ وصفًا منشورًا موثوقًا لأثره، فلا ننسب إليه أثرًا في هذه النسخة'),
+    },
+    figures: [
+      {
+        img: colobusGuerezaSkullRuppell,
+        cap: 'رسم لجمجمة الغويرزا المغطّاة في منظرين، أحدهما جانبي مع الفك السفلي والآخر من الخلف، على لوحة لإدوارد روبل من كتابه «Neue Wirbelthiere zu der Fauna von Abyssinien gehörig» أي «الفقاريات الجديدة التي تنتمي إلى حيوانات الحبشة»، سنة 1835. والتسمية مطبوعة تحت الرسمين وتقرأ «Colobus guereza (Rüppell)»، وهي مقروءة عند الدقة الأصلية. ويعلو الرسمين في اللوحة صورة الحيوان كاملًا، وهي ليست هيكلًا ولا تدخل في هذا القسم. واللوحة بلا مقياس مرسوم، والأصل 691 بكسل عرضًا و903 بكسل ارتفاعًا فقط، فالتفصيل يضعف عند التكبير.',
+        credit: 'Eduard Rüppell (1835)', lic: 'Public domain',
+        src: 'https://commons.wikimedia.org/wiki/File:Neue_Wirbelthiere_zu_der_Fauna_von_Abyssinien_geh%C3%B6rig_(1835)_Colobus_guereza.png',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'اللوحة على ويكيميديا كومنز (ملكية عامة)', href: 'https://commons.wikimedia.org/wiki/File:Neue_Wirbelthiere_zu_der_Fauna_von_Abyssinien_geh%C3%B6rig_(1835)_Colobus_guereza.png' },
+    ],
+  },
+  'Aonyx capensis': {
+    status: {
+      skeleton: S('partial', 'الجمجمة فقط في منظر جانبي من تصوير متحف فيسبادن، بلا بطاقة مطبوعة داخل الصورة وبلا مقياس مرسوم، والتسمية من سجل المتحف'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نقرأ وصفًا منشورًا موثوقًا لأثره، فلا ننسب إليه أثرًا في هذه النسخة'),
+    },
+    figures: [
+      {
+        img: clawlessOtterSkullWiesbaden,
+        cap: 'جمجمة ثعلب الماء الأفريقي في منظر جانبي، من مجموعة متحف فيسبادن (Museum Wiesbaden) رقم MWNH 322، صوّرها كلاوس راسينجر وجيرهارد كاميرر للمتحف سنة 2011. ولا توجد بطاقة مطبوعة داخل الصورة ولا مقياس مرسوم، فالتسمية هنا من سجل المتحف نفسه لا من كتابة في الإطار. ويظهر فيها: قحف طويل منخفض، وقوس وجني قوي، وأنياب كبيرة، وأضراس عريضة، وفك سفلي متين. والصورة لجمجمة محضّرة لا لحيوان حي، والأصل 4288 بكسل عرضًا و2848 بكسل ارتفاعًا، وهذه النسخة 1280 بكسل عرضًا.',
+        credit: 'Klaus Rassinger & Gerhard Cammerer, Museum Wiesbaden (2011)', lic: 'CC BY-SA 3.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Aonyx_capensis_01_MWNH_322.jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'صورة الجمجمة على ويكيميديا كومنز (CC BY-SA 3.0)', href: 'https://commons.wikimedia.org/wiki/File:Aonyx_capensis_01_MWNH_322.jpg' },
     ],
   },
 };
