@@ -200,6 +200,9 @@ import craneSkullMeyer from './photos/anatomy/crane-skull-meyer.jpg';
 import springhareSkeletonOsteology from './photos/anatomy/springhare-skeleton-osteology.jpg';
 import humpbackSkeletonFortJesus from './photos/anatomy/humpback-skeleton-fortjesus.jpg';
 import bottlenoseSkullSlovenia from './photos/anatomy/bottlenose-skull-slovenia.jpg';
+import penguinSkeletonOsteology from './photos/anatomy/african-penguin-skeleton-osteology.jpg';
+import blueDuikerSkeletonOsteology from './photos/anatomy/blue-duiker-skeleton-osteology.jpg';
+import oceanSunfishSkeletonVienna from './photos/anatomy/ocean-sunfish-skeleton-vienna.jpg';
 
 export type AnatLabel = { x: number; y: number; ar: string; la: string; tx?: number; ty?: number };
 export type AnatFigure = { img: string; cap: string; credit: string; lic: string; src: string; labels?: AnatLabel[] };
@@ -3170,6 +3173,66 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
     refs: [
       { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Secretarybird' },
       { label: 'ملف الصورة على ويكيميديا كومنز (CC0)', href: 'https://commons.wikimedia.org/wiki/File:Sagittarius_serpentarius_skeleton_-_Hessisches_Landesmuseum_Darmstadt_-_Darmstadt%2C_Germany_-_DSC00044.jpg' },
+    ],
+  },
+  'Spheniscus demersus': {
+    status: {
+      skeleton: S('ok', 'هيكل عظمي كامل مركّب في متحف علم العظام في أوكلاهوما، وبطاقة مطبوعة أمام العينة تحمل اسمها الشائع، وسطرها الثاني بالاسم العلمي غير واضح في الصورة، ولا مقياس مرسوم'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نقرأ وصفًا منشورًا موثوقًا لأثره، فلا ننسب إليه أثرًا في هذه النسخة'),
+    },
+    figures: [
+      {
+        img: penguinSkeletonOsteology,
+        cap: 'هيكل عظمي كامل مركّب للبطريق الأفريقي في متحف علم العظام (Museum of Osteology) في أوكلاهوما، صوّره كريس دودز سنة 2012. وأمام العينة بطاقة مطبوعة تقرأ «African Penguin»، وتحتها سطر أصغر بالحرف اللاتيني هو موضع الاسم العلمي، لكنه ضبابي في الصورة نفسها فلم نقرأه، والاسم العلمي Spheniscus demersus هنا من سجل المتحف المنشور مع الصورة. ويظهر في الهيكل: جمجمة بمنقار طويل معقوف إلى الأسفل، وفقرة رقبة طويلة، وعظم قصّ عريض مسطح، وأرجل قصيرة بأصابع متصلة، وذيل قصير. وفي أعلى الإطار ساقان لعينة أخرى كبيرة في القاعة، وعلى يمينه عينة ثالثة ببطاقة مطبوعة، ولا ننسب أيًّا منهما إلى هذا النوع. ولا مقياس مرسوم في الصورة. والصورة لعينة متحفية محضّرة لا لطائر حي، والأصل 2592 بكسل عرضًا و3888 بكسل ارتفاعًا، وهذه النسخة 1280 بكسل عرضًا.',
+        credit: 'Chris Dodds', lic: 'CC BY-SA 2.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Spheniscus_demersus_-_skeleton.jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'صورة الهيكل على ويكيميديا كومنز (CC BY-SA 2.0)', href: 'https://commons.wikimedia.org/wiki/File:Spheniscus_demersus_-_skeleton.jpg' },
+    ],
+  },
+  'Philantomba monticola': {
+    status: {
+      skeleton: S('ok', 'هيكل عظمي كامل مركّب في متحف علم العظام في أوكلاهوما، وبطاقة مطبوعة تحمل اسمها الشائع، وسطرها الثاني مقطوع بحد الإطار، ولا مقياس مرسوم'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نقرأ وصفًا منشورًا موثوقًا لأثره، فلا ننسب إليه أثرًا في هذه النسخة'),
+    },
+    figures: [
+      {
+        img: blueDuikerSkeletonOsteology,
+        cap: 'هيكل عظمي كامل مركّب للديكر الأزرق في متحف علم العظام (Museum of Osteology) في أوكلاهوما، صوّره Polyoutis سنة 2014. وأمام العينة بطاقة مطبوعة تقرأ «Blue Duiker» فقط، وسطرها الثاني الذي يحمل الاسم العلمي مقطوع بحدّ الإطار السفلي فلا يظهر، فالاسم العلمي هنا من سجل المتحف المنشور مع الصورة، والاسم في السجل Cephalophus monticola وهو الاسم الذي تحمله هذه البطاقة اليوم Philantomba monticola. ويظهر في الهيكل: جمجمة صغيرة بقرنين قصيرين مستقيمين، وعنق قصير، وقفص صدري عميق، وأرجل خلفية أطول من الأمامية، وحوافر ضيقة. وفي يمين الإطار هيكل أكبر لعينة أخرى بطاقتها المطبوعة تقرأ «Yellow-backed Duiker»، وهي نوع آخر لا ننسبه إلى هذا النوع. ولا مقياس مرسوم في الصورة. والصورة لعينة متحفية محضّرة لا لحيوان حي، والأصل 5184 بكسل عرضًا و3456 بكسل ارتفاعًا، وهذه النسخة 1280 بكسل عرضًا.',
+        credit: 'Polyoutis', lic: 'CC BY-SA 4.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Blue_Duiker_skeleton.jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'صورة الهيكل على ويكيميديا كومنز (CC BY-SA 4.0)', href: 'https://commons.wikimedia.org/wiki/File:Blue_Duiker_skeleton.jpg' },
+    ],
+  },
+  'Mola mola': {
+    status: {
+      skeleton: S('ok', 'هيكل عظمي كامل مركّب في المتحف الطبيعي في فيينا، وبطاقة مطبوعة أمامه تسمّيه بالاسم الشائع الألماني Mondfisch بلا اسم علمي، ولا مقياس مرسوم'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نقرأ وصفًا منشورًا موثوقًا لأثره، فلا ننسب إليه أثرًا في هذه النسخة'),
+    },
+    figures: [
+      {
+        img: oceanSunfishSkeletonVienna,
+        cap: 'هيكل عظمي كامل مركّب لسمكة شمس المحيط في المتحف الطبيعي (Naturhistorisches Museum) في فيينا، صوّره ساندشتاين في ديسمبر 2009. وأمام العينة بطاقة مطبوعة رقمها 19 وعنوانها «Der Mondfisch des Intendanten»، أي «سمكة الشمس التي تخصّ مدير المتحف»، وفي نصّها أن فرانتس شتاينداخنر كان من سنة 1898 مديرًا (Intendant) للمتحف البلاطي الملكي للتاريخ الطبيعي، وأن المتحف يدين له بواحدة من أهم مجموعات الأسماك في العالم، وأن من بين ما دخل في عهده سمكة شمس أُخذت في البحر الأدرياتيكي سنة 1890. والبطاقة تسمّيها بالاسم الشائع الألماني Mondfisch فقط ولا تحمل اسمًا علميًا، والاسم العلمي Mola mola هنا من سجل المتحف المنشور مع الصورة. ويظهر في الهيكل: جسم مضغوط عالٍ، وزعنفة ظهرية مثلثة عالية تقابلها زعنفة بطنية مثلثة، وقفص صدري قصير، وجمجمة صغيرة بفم صغير، وزعنفة ذيلية مقطوعة (clavus) بأشعتها العظمية المشعّة في أسفل الصورة. والصورة لعينة متحفية محضّرة لا لسمكة حية، والأصل 3896 بكسل عرضًا و5833 بكسل ارتفاعًا، وهذه النسخة 1280 بكسل عرضًا.',
+        credit: 'Sandstein', lic: 'CC BY 3.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Mola_mola-Skelett,_Naturhistorisches_Museum_Wien.jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'صورة الهيكل على ويكيميديا كومنز (CC BY 3.0)', href: 'https://commons.wikimedia.org/wiki/File:Mola_mola-Skelett,_Naturhistorisches_Museum_Wien.jpg' },
     ],
   },
 };
