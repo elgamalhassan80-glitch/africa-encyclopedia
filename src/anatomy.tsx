@@ -217,6 +217,7 @@ import greatWhitePelicanSkeletonPisa from './photos/anatomy/great-white-pelican-
 import kirksDikDikSkull1890 from './photos/anatomy/kirks-dik-dik-skull-1890.jpg';
 import bushbuckSkull1894 from './photos/anatomy/bushbuck-skull-1894.jpg';
 import commonDuikerSkull1894 from './photos/anatomy/common-duiker-skull-1894.jpg';
+import blackFrontedDuikerSkull1894 from './photos/anatomy/black-fronted-duiker-skull-1894.jpg';
 
 export type AnatLabel = { x: number; y: number; ar: string; la: string; tx?: number; ty?: number };
 export type AnatFigure = { img: string; cap: string; credit: string; lic: string; src: string; labels?: AnatLabel[] };
@@ -3529,6 +3530,27 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
     signs: [],
     refs: [
       { label: 'كتاب الظباء، المجلد الأول، ص 207 (أرشيف الإنترنت، ملكية عامة)', href: 'https://archive.org/details/bookofantelopes21scla' },
+    ],
+  },
+  'Cephalophorus nigrifrons': {
+    status: {
+      skeleton: S('partial', 'الجمجمة فقط في منظر جانبي، من نقش مطبوع في كتاب الظباء المجلد الأول، وعنوانه المطبوع يسمّي النوع باسمه القديم، ولا مقياس مرسوم'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نقرأ وصفًا منشورًا موثوقًا لأثره، فلا ننسب إليه أثرًا في هذه النسخة'),
+    },
+    figures: [
+      {
+        img: blackFrontedDuikerSkull1894,
+        cap: 'جمجمة بفكها السفلي وقرنيها من منظر جانبي، في نقش مطبوع في كتاب الظباء لسكلاتر وتوماس، المجلد الأول، ص 150. والعنوان المطبوع تحت النقش يسمّي النوع: «Skull of Cephalophus nigrifrons. (P. Z. S. 1871, p. 598.)»، أي أن الرسم مأخوذ من وقائع جمعية علم الحيوان بلندن سنة 1871، ص 598، والاسم في المصدر Cephalophus nigrifrons. والاسم الحديث للحيوان نفسه Cephalophorus nigrifrons كما في عنوان هذه البطاقة، فالنقش يخص هذا النوع وليس نوعًا آخر، ولا يُصحَّح عنوان النقش بصمت. ويظهر فيه: قرنان قصيران مستقيمان تقريبًا، ومحجر عظمي كبير، وخط الأسنان في الفك العلوي والسفلي، وفك سفلي مرسوم مع الجمجمة. والرسم نقش حبري لا صورة فوتوغرافية، ولا مقياس مرسوم في الإطار.',
+        credit: 'Sclater & Thomas, The Book of Antelopes, vol. 1, p. 150, fig. 18 (after P. Z. S. 1871, p. 598)', lic: 'Public domain',
+        src: 'https://archive.org/details/bookofantelopes21scla',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'كتاب الظباء، المجلد الأول، ص 150 (أرشيف الإنترنت، ملكية عامة)', href: 'https://archive.org/details/bookofantelopes21scla' },
+      { label: 'Mammal Diversity Database: Cephalophorus nigrifrons', href: 'https://www.mammaldiversity.org/taxon/1006222/' },
     ],
   },
 };

@@ -22,6 +22,7 @@ import x9120 from './photos/abyssinian-ground-hornbill.jpg';
 import x9121 from './photos/crowned-hornbill.jpg';
 import x9122 from './photos/trumpeter-hornbill.jpg';
 import x9123 from './photos/silvery-cheeked-hornbill.jpg';
+import x9124 from './photos/black-fronted-duiker.jpg';
 
 const raw: Omit<Animal2, 'photo'>[] = [
  {"n": 491, "g": "mammals", "ar": "الغزال نحيل القرون", "en": "Slender-horned gazelle", "lat": "Gazella leptoceros", "codes": "N", "dg": 0, "iucn": "EN", "cites": "I",
@@ -185,8 +186,15 @@ const raw: Omit<Animal2, 'photo'>[] = [
   "diet": "قارت: فاكهة وحشرات وطيور صغيرة وقوارض وزواحف صغيرة وأم أربعة وأربعين (بحسب مقالة ويكيبيديا الإنجليزية)",
   "note": "تقييم الاتحاد الدولي مؤرخ 6 أغسطس 2018: غير مهدد، والاتجاه متناقص، وطول الجيل 19 سنة. مدرج في الملحق الثاني من CITES ضمن مدخل Bycanistes spp. (قائمة الملاحق السارية من 5 مارس 2026). الاسم العربي تحريري إذ لا مقالة عربية للنوع. الصورة لطائر في حديقة Sylvan Heights Waterfowl Park في كارولينا الشمالية، أي طائر في الأسر لا في البرية.",
   "lic": "CC BY-SA 3.0", "artist": "DickDaniels", "file": "Silvery-cheeked_Hornbill_RWD3.jpg", "wiki": "Silvery-cheeked_hornbill"},
+ {"n": 514, "g": "mammals", "ar": "ديكر أسود الجبهة", "en": "Black-fronted duiker", "lat": "Cephalophorus nigrifrons", "codes": "WCE", "dg": 0, "iucn": "LC", "cites": "", "arw": 1,
+  "reg": "وسط أفريقيا وغربها الأوسط: جمهرة معزولة في دلتا النيجر شرق نيجيريا، ثم من جنوب الكاميرون شرقًا إلى غرب كينيا وجنوبًا إلى شمال أنغولا (بحسب مقالة ويكيبيديا الإنجليزية)",
+  "hab": "غابات جبلية وسهلية وغابات مستنقعات، من قرب مستوى البحر إلى 3500 متر، ويُسجَّل كثيرًا في الأماكن الرطبة وحواف الأنهار والمستنقعات (بحسب مقالة ويكيبيديا الإنجليزية)",
+  "size": "الوزن 14 إلى 18 كجم، وارتفاع الكتف نحو 43 سم، والقرنان 4 إلى 12 سم (بحسب مقالة ويكيبيديا الإنجليزية)",
+  "diet": "قارت يعتمد على أوراق الشجيرات في الأساس ويأكل الثمار أيضًا (بحسب مقالة ويكيبيديا الإنجليزية)",
+  "note": "تقييم الاتحاد الدولي المذكور في المصدر مؤرخ 2016 (T4146A50183573): غير مهدد. يعيش في أزواج بمنطقة نافذة يدافع عنها ويعلّمها بإفرازات غدد الوجه، وله مسارات معتادة بين مواضع النوم والغذاء، وينشط نهارًا وليلًا. القرنان موجودان في الجنسين. الاسم العربي تحريري. لم أتحقق من إدراجه في ملاحق CITES في هذه النسخة. الاسم العلمي الحديث Cephalophorus nigrifrons، والاسم في مرجع التشريح القديم Cephalophus nigrifrons.",
+  "lic": "CC BY 4.0", "artist": "Eric Luth (Fores)", "file": "Cephalophus_nigrifrons.jpg", "wiki": "Black-fronted_duiker"},
 ];
-const photos: Record<number, string> = {491: x9101, 492: x9102, 493: x9103, 494: x9104, 495: x9105, 496: x9106, 497: x9107, 498: x9108, 499: x9109, 500: x9110, 501: x9111, 502: x9112, 503: x9113, 504: x9114, 505: x9115, 506: x9116, 507: x9117, 508: x9118, 509: x9119, 510: x9120, 511: x9121, 512: x9122, 513: x9123};
+const photos: Record<number, string> = {491: x9101, 492: x9102, 493: x9103, 494: x9104, 495: x9105, 496: x9106, 497: x9107, 498: x9108, 499: x9109, 500: x9110, 501: x9111, 502: x9112, 503: x9113, 504: x9114, 505: x9115, 506: x9116, 507: x9117, 508: x9118, 509: x9119, 510: x9120, 511: x9121, 512: x9122, 513: x9123, 514: x9124};
 export const animals11 = raw.map((o) => ({
   ...o, photo: photos[o.n], v: 1 as const, nodg: 1 as const,
   ...(o.n <= 493 ? { srcv: 3 as const } : {}),
