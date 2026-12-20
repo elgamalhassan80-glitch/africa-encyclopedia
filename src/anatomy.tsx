@@ -214,6 +214,7 @@ import taillessTenrecSkullDobson from './photos/anatomy/tailless-tenrec-skull-do
 import nileTilapiaSkeletonGrant from './photos/anatomy/nile-tilapia-skeleton-grant-museum.jpg';
 import speckledMousebirdSkeletonIbis from './photos/anatomy/speckled-mousebird-skeleton-ibis-1872.jpg';
 import greatWhitePelicanSkeletonPisa from './photos/anatomy/great-white-pelican-skeleton-pisa.jpg';
+import kirksDikDikSkull1890 from './photos/anatomy/kirks-dik-dik-skull-1890.jpg';
 
 export type AnatLabel = { x: number; y: number; ar: string; la: string; tx?: number; ty?: number };
 export type AnatFigure = { img: string; cap: string; credit: string; lic: string; src: string; labels?: AnatLabel[] };
@@ -3464,6 +3465,26 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
     signs: [],
     refs: [
       { label: 'صورة الهيكل على ويكيميديا كومنز (CC BY-SA 4.0)', href: 'https://commons.wikimedia.org/wiki/File:Pelecanus_onocrotalus_Natural_History_Museum_University_of_Pisa_AV_7153.jpg' },
+    ],
+  },
+  'Madoqua kirkii': {
+    status: {
+      skeleton: S('partial', 'الجمجمة فقط في منظرين جانبي وعلوي، من نقشين مطبوعين في كتاب الظباء لسكلاتر وتوماس، وعنوانهما المطبوع يسمّي النوع، ولا مقياس مرسوم'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نقرأ وصفًا منشورًا موثوقًا لأثره، فلا ننسب إليه أثرًا في هذه النسخة'),
+    },
+    figures: [
+      {
+        img: kirksDikDikSkull1890,
+        cap: 'جمجمة ديكديك كيرك في نقشين مطبوعين على ورقة واحدة: الأول منظر جانبي بالجمجمة مع الفك السفلي، والثاني منظر علوي للجمجمة وحدها. والعنوان المطبوع تحت كل نقش يسمّي النوع صراحة: «Skull of Madoqua kirki (side view)» و«Skull of Madoqua kirki (upper view)»، ويشير إلى أن الرسمين مأخوذان من وقائع جمعية علم الحيوان بلندن سنة 1880، الصفحتان 19 و20، وأن الكتاب استعملهما بإذن الجمعية والدكتور غونتر. ويظهر في المنظر الجانبي: قرنان حلقيان مضلعان فوق محجر عظمي واسع، وخط الأسنان في الفك العلوي والسفلي، وفك سفلي كامل مرسوم منفصلًا قليلًا عن الجمجمة، ومنطقة أنفية عظمية ممتدة إلى الأمام. والمنظر العلوي يُري العظم الأنفي الضيق الطويل والقرنين من أعلى. والرسم نقش حبري لا صورة فوتوغرافية، ولا مقياس مرسوم في الإطار، والاسم القديم في المصدر Madoqua kirki بحرف i واحد. والمصدر نسخة مصوّرة من كتاب الظباء المجلد الثاني في أرشيف الإنترنت.',
+        credit: 'Sclater & Thomas, The Book of Antelopes, vol. 2 (after P. Z. S. 1880, figs. 29 a, 29 b)', lic: 'Public domain',
+        src: 'https://archive.org/details/bookofantelopes22scla',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'كتاب الظباء، المجلد الثاني، ص 85 (أرشيف الإنترنت، ملكية عامة)', href: 'https://archive.org/details/bookofantelopes22scla' },
     ],
   },
 };
