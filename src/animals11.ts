@@ -23,6 +23,7 @@ import x9121 from './photos/crowned-hornbill.jpg';
 import x9122 from './photos/trumpeter-hornbill.jpg';
 import x9123 from './photos/silvery-cheeked-hornbill.jpg';
 import x9124 from './photos/black-fronted-duiker.jpg';
+import x9125 from './photos/red-flanked-duiker.jpg';
 
 const raw: Omit<Animal2, 'photo'>[] = [
  {"n": 491, "g": "mammals", "ar": "الغزال نحيل القرون", "en": "Slender-horned gazelle", "lat": "Gazella leptoceros", "codes": "N", "dg": 0, "iucn": "EN", "cites": "I",
@@ -193,8 +194,15 @@ const raw: Omit<Animal2, 'photo'>[] = [
   "diet": "قارت يعتمد على أوراق الشجيرات في الأساس ويأكل الثمار أيضًا (بحسب مقالة ويكيبيديا الإنجليزية)",
   "note": "تقييم الاتحاد الدولي المذكور في المصدر مؤرخ 2016 (T4146A50183573): غير مهدد. يعيش في أزواج بمنطقة نافذة يدافع عنها ويعلّمها بإفرازات غدد الوجه، وله مسارات معتادة بين مواضع النوم والغذاء، وينشط نهارًا وليلًا. القرنان موجودان في الجنسين. الاسم العربي تحريري. غير مدرج في ملاحق CITES السارية من 5 مارس 2026: قائمة البوفيدات فيها تسمّي Cephalophus brookei وdorsalis وjentinki وogilbyi وsilvicultor وzebra، وليس بينها nigrifrons. الاسم العلمي الحديث Cephalophorus nigrifrons، والاسم في مرجع التشريح القديم Cephalophus nigrifrons.",
   "lic": "CC BY 4.0", "artist": "Eric Luth (Fores)", "file": "Cephalophus_nigrifrons.jpg", "wiki": "Black-fronted_duiker"},
+ {"n": 515, "g": "mammals", "ar": "ديكر أحمر الجانبين", "en": "Red-flanked duiker", "lat": "Cephalophorus rufilatus", "codes": "WC", "dg": 0, "iucn": "LC", "cites": "", "arw": 1,
+  "reg": "غرب أفريقيا ووسطها: من السنغال وغامبيا في الغرب إلى السودان ووادي النيل في الشرق، وتقييم الاتحاد الدولي 2016 يعدّ جمهرة أوغندا ممكنة الانقراض",
+  "hab": "السافانا الحرجية المفتوحة وحواف الغابات، وأحواض الأنهار حيث عشب الفيل والشجيرات الكثيفة، من مستوى البحر إلى 1000 متر (تقييم الاتحاد الدولي 2016)",
+  "size": "طول الرأس والجسم 60 إلى 80 سم، والوزن 6 إلى 14 كجم، والقرنان حتى 9 سم في الذكور (بحسب Animal Diversity Web؛ ومقالة ويكيبيديا الإنجليزية تذكر وزنًا أعلى هو 12 إلى 14 كجم)",
+  "diet": "أوراق وثمار وأزهار وأغصان، يرعى في حدود متر من سطح الأرض، ويفضّل ثمار النخيل البري والدراق الأفريقي والتين، ويُعدّ ناقلًا مهمًا لبذورها (بحسب Animal Diversity Web)",
+  "note": "تقييم الاتحاد الدولي 2016 (T4149A50183959): غير مهدد، والتقييم نفسه يسجّل اتجاهًا تنازليًا في الأعداد. الاسم العلمي في التقييم Cephalophus rufilatus، وفي قاعدة بيانات الثدييات Cephalophorus rufilatus (Gray, 1846، والاسم الأصلي Cephalophus rufilatus)، فكل اسم يُنسب إلى مصدره ولا يُصحَّح بصمت. غير مدرج في ملاحق CITES السارية من 5 مارس 2026: قائمة البوفيدات فيها تسمّي Cephalophus brookei وdorsalis وjentinki وogilbyi وsilvicultor وzebra فقط. الحمل 223 إلى 245 يومًا، ومولود واحد في السنة، والفطام عند نحو 9 كجم. الصورة لحيوان في الأسر داخل حظيرة لا في البرية.",
+  "lic": "Public domain", "artist": "Yinan Chen", "file": "Gfp-red-flanked-duiker.jpg", "wiki": "Red-flanked_duiker"},
 ];
-const photos: Record<number, string> = {491: x9101, 492: x9102, 493: x9103, 494: x9104, 495: x9105, 496: x9106, 497: x9107, 498: x9108, 499: x9109, 500: x9110, 501: x9111, 502: x9112, 503: x9113, 504: x9114, 505: x9115, 506: x9116, 507: x9117, 508: x9118, 509: x9119, 510: x9120, 511: x9121, 512: x9122, 513: x9123, 514: x9124};
+const photos: Record<number, string> = {491: x9101, 492: x9102, 493: x9103, 494: x9104, 495: x9105, 496: x9106, 497: x9107, 498: x9108, 499: x9109, 500: x9110, 501: x9111, 502: x9112, 503: x9113, 504: x9114, 505: x9115, 506: x9116, 507: x9117, 508: x9118, 509: x9119, 510: x9120, 511: x9121, 512: x9122, 513: x9123, 514: x9124, 515: x9125};
 export const animals11 = raw.map((o) => ({
   ...o, photo: photos[o.n], v: 1 as const, nodg: 1 as const,
   ...(o.n <= 493 ? { srcv: 3 as const } : {}),
