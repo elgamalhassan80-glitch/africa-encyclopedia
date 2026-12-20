@@ -3498,7 +3498,7 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
     figures: [
       {
         img: bushbuckSkull1894,
-        cap: 'جمجمة ذكر بقرنيه من منظر جانبي، بلا فك سفلي، في نقش مطبوع في كتاب الظباء لسكلاتر وتوماس، المجلد الرابع، ص 126. والعنوان المطبوع تحت النقش يسمّي الشكل المنقوش: «Skull and horns of Cumming\'s Bushbuck. (Brit. Mus.)»، أي أن العينة من المتحف البريطاني. ويسمّي الكتاب هذا الشكل Tragelaphus roualeyni نسبة إلى جامنج، ويعرضه بوصفه ديكر الأدغال في شرق أفريقيا. وهنا مسألة تصنيف تُقال صراحة: قاعدة بيانات الثدييات (Mammal Diversity Database) تفصل ديكر الأدغال الجنوبي Tragelaphus sylvaticus عن الشمالي Tragelaphus scriptus، وتضع roualeyni تحت الجنوبي؛ فيما خلصت دراسة تكاملية في Zoological Journal of the Linnean Society سنة 2024 (بَيرد وزملاؤه) إلى أن الأمر نوع واحد هو Tragelaphus scriptus. وهذه البطاقة تتبع تصنيف النوع الواحد كما في عنوانها، وتذكر التصنيفين معًا بدل أن تختار أحدهما بصمت. وأثر ذلك أن العينة المنقوشة، وهي من شرق أفريقيا ومن المتحف البريطاني، تقع في التصنيف المنفصل ضمن ديكر الأدغال الجنوبي T. sylvaticus، فهي ليست صورة لديكر الأدغال الشمالي T. scriptus في ذلك التصنيف. ويظهر في النقش: قرن طويل حلقي الانحناء إلى الخلف، ومحجر عظمي واسع، وخط الأسنان في الفك العلوي، ودرزات عظم الوجنة. والرسم نقش حبري لا صورة فوتوغرافية، ولا مقياس مرسوم في الإطار.',
+        cap: 'جمجمة ذكر بقرنيه من منظر جانبي، بلا فك سفلي، في نقش مطبوع في كتاب الظباء لسكلاتر وتوماس، المجلد الرابع، ص 126. والعنوان المطبوع تحت النقش يسمّي الشكل المنقوش: «Skull and horns of Cumming\'s Bushbuck. (Brit. Mus.)»، أي أن العينة من المتحف البريطاني. ويسمّي الكتاب هذا الشكل Tragelaphus roualeyni نسبة إلى جامنج، ويعرضه بوصفه ديكر الأدغال في شرق أفريقيا. وهنا مسألة تصنيف تُقال صراحة: قاعدة بيانات الثدييات (Mammal Diversity Database) تفصل ديكر الأدغال الجنوبي Tragelaphus sylvaticus عن الشمالي Tragelaphus scriptus، وتضع roualeyni تحت الجنوبي؛ فيما خلصت دراسة تكاملية في Zoological Journal of the Linnean Society سنة 2023 (بَيرد وزملاؤه، ونُشرت في عدد فبراير 2024) إلى أن الأمر نوع واحد هو Tragelaphus scriptus. وهذه البطاقة تتبع تصنيف النوع الواحد كما في عنوانها، وتذكر التصنيفين معًا بدل أن تختار أحدهما بصمت. وأثر ذلك أن العينة المنقوشة، وهي من شرق أفريقيا ومن المتحف البريطاني، تقع في التصنيف المنفصل ضمن ديكر الأدغال الجنوبي T. sylvaticus، فهي ليست صورة لديكر الأدغال الشمالي T. scriptus في ذلك التصنيف. ويظهر في النقش: قرن طويل حلقي الانحناء إلى الخلف، ومحجر عظمي واسع، وخط الأسنان في الفك العلوي، ودرزات عظم الوجنة. والرسم نقش حبري لا صورة فوتوغرافية، ولا مقياس مرسوم في الإطار.',
         credit: 'Sclater & Thomas, The Book of Antelopes, vol. 4, p. 126, fig. 100', lic: 'Public domain',
         src: 'https://archive.org/details/bookofantelopes418942scla',
       },
@@ -3507,7 +3507,7 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
     refs: [
       { label: 'كتاب الظباء، المجلد الرابع، ص 126 (أرشيف الإنترنت، ملكية عامة)', href: 'https://archive.org/details/bookofantelopes418942scla' },
       { label: 'Mammal Diversity Database: ديكر الأدغال الجنوبي Tragelaphus sylvaticus', href: 'https://www.mammaldiversity.org/taxon/1006284/' },
-      { label: 'Baird وآخرون 2024، Zoological Journal of the Linnean Society: نوع واحد لديكر الأدغال', href: 'https://academic.oup.com/zoolinnean/article/200/2/532/7281963' },
+      { label: 'Baird وآخرون 2023، Zoological Journal of the Linnean Society: نوع واحد لديكر الأدغال', href: 'https://academic.oup.com/zoolinnean/article/200/2/532/7281963' },
     ],
   },
 };
