@@ -24,6 +24,7 @@ import x9122 from './photos/trumpeter-hornbill.jpg';
 import x9123 from './photos/silvery-cheeked-hornbill.jpg';
 import x9124 from './photos/black-fronted-duiker.jpg';
 import x9125 from './photos/red-flanked-duiker.jpg';
+import x9126 from './photos/maxwells-duiker.jpg';
 
 const raw: Omit<Animal2, 'photo'>[] = [
  {"n": 491, "g": "mammals", "ar": "الغزال نحيل القرون", "en": "Slender-horned gazelle", "lat": "Gazella leptoceros", "codes": "N", "dg": 0, "iucn": "EN", "cites": "I",
@@ -201,8 +202,15 @@ const raw: Omit<Animal2, 'photo'>[] = [
   "diet": "أوراق وثمار وأزهار وأغصان، يرعى في حدود متر من سطح الأرض، ويفضّل ثمار النخيل البري والدراق الأفريقي والتين، ويُعدّ ناقلًا مهمًا لبذورها (بحسب Animal Diversity Web)",
   "note": "تقييم الاتحاد الدولي 2016 (T4149A50183959): غير مهدد، والتقييم نفسه يسجّل اتجاهًا تنازليًا في الأعداد. الاسم العلمي في التقييم Cephalophus rufilatus، وفي قاعدة بيانات الثدييات Cephalophorus rufilatus (Gray, 1846، والاسم الأصلي Cephalophus rufilatus)، فكل اسم يُنسب إلى مصدره ولا يُصحَّح بصمت. غير مدرج في ملاحق CITES السارية من 5 مارس 2026: قائمة البوفيدات فيها تسمّي Cephalophus brookei وdorsalis وjentinki وogilbyi وsilvicultor وzebra فقط. الحمل 223 إلى 245 يومًا، ومولود واحد في السنة، والفطام عند نحو 9 كجم. الصورة لحيوان في الأسر داخل حظيرة لا في البرية.",
   "lic": "Public domain", "artist": "Yinan Chen", "file": "Gfp-red-flanked-duiker.jpg", "wiki": "Red-flanked_duiker"},
+ {"n": 516, "g": "mammals", "ar": "ديكر ماكسويل", "en": "Maxwell's duiker", "lat": "Philantomba maxwellii", "codes": "WC", "dg": 0, "iucn": "LC", "cites": "II", "arw": 1,
+  "reg": "غرب أفريقيا: من السنغال وغامبيا عبر ساحل العاج وغانا وغينيا وليبيريا إلى نيجيريا وتوغو، وتقييم الاتحاد الدولي 2016 يسرد بنين وبوركينا فاسو وغينيا بيساو وسيراليون أيضًا، حتى 1400 متر ارتفاعًا",
+  "hab": "الغابات المنخفضة الرطبة الدافئة وحواف الغابات والغابات الثانوية والشجيرات وأراضي الزراعة (تقييم الاتحاد الدولي 2016: غابات وشجيرات وأراضٍ صناعية أو برية)",
+  "size": "الوزن 5 إلى 7 كجم بحسب Animal Diversity Web، و8 إلى 10 كجم بحسب حساب هالتنورث المنقول في مقالة ويكيبيديا الإنجليزية مع ارتفاع كتف 35 إلى 38 سم، والقرنان 3.5 إلى 6 سم (المصدران مذكوران لاختلافهما)",
+  "diet": "أوراق النباتات الصغيرة والأعشاب والشجيرات في الأساس، مع ثمار موسمية (سُجّل 78 نوعًا من الثمار في دراسة)، وزهور ودرنات وفطريات بنسبة صغيرة، وينشط ليلًا في الأغلب (بحسب Animal Diversity Web)",
+  "note": "تقييم الاتحاد الدولي 2016 (T4142A50182944): غير مهدد، والتقييم نفسه يسجّل اتجاهًا تنازليًا. الاسم في التقييم Philantomba maxwellii، وهو جنس مستقل عن Cephalophus أقره غروب وغروفز، وبعض المؤلفين يبقيه في Cephalophus؛ والاسم في مرجع التشريح القديم Cephalophus maxwelli، ولا يُصحَّح عنوان النقش بصمت. مدرج في الملحق الثاني من ملاحق CITES السارية من 5 مارس 2026، وقد تحققت من الجدول الرسمي بنفسي (الصف يقع في عمود الملحق الثاني، ومعه Philantomba monticola). الأنواع الفرعية الثلاثة: danei وmaxwelli وliberiensis. الحمل نحو 8 أشهر ومولود واحد. الصورة لحيوان في البرية في محمية أنكاسا بغانا.",
+  "lic": "CC BY-SA 4.0", "artist": "Charles J. Sharp", "file": "Maxwell's duiker (Philantomba maxwellii maxwellii) Ankasa.jpg", "wiki": "Maxwell's_duiker"},
 ];
-const photos: Record<number, string> = {491: x9101, 492: x9102, 493: x9103, 494: x9104, 495: x9105, 496: x9106, 497: x9107, 498: x9108, 499: x9109, 500: x9110, 501: x9111, 502: x9112, 503: x9113, 504: x9114, 505: x9115, 506: x9116, 507: x9117, 508: x9118, 509: x9119, 510: x9120, 511: x9121, 512: x9122, 513: x9123, 514: x9124, 515: x9125};
+const photos: Record<number, string> = {491: x9101, 492: x9102, 493: x9103, 494: x9104, 495: x9105, 496: x9106, 497: x9107, 498: x9108, 499: x9109, 500: x9110, 501: x9111, 502: x9112, 503: x9113, 504: x9114, 505: x9115, 506: x9116, 507: x9117, 508: x9118, 509: x9119, 510: x9120, 511: x9121, 512: x9122, 513: x9123, 514: x9124, 515: x9125, 516: x9126};
 export const animals11 = raw.map((o) => ({
   ...o, photo: photos[o.n], v: 1 as const, nodg: 1 as const,
   ...(o.n <= 493 ? { srcv: 3 as const } : {}),

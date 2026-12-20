@@ -219,6 +219,7 @@ import bushbuckSkull1894 from './photos/anatomy/bushbuck-skull-1894.jpg';
 import commonDuikerSkull1894 from './photos/anatomy/common-duiker-skull-1894.jpg';
 import blackFrontedDuikerSkull1894 from './photos/anatomy/black-fronted-duiker-skull-1894.jpg';
 import redFlankedDuikerSkull1894 from './photos/anatomy/red-flanked-duiker-skull-1894.jpg';
+import maxwellsDuikerSkull1894 from './photos/anatomy/maxwells-duiker-skull-1894.jpg';
 
 export type AnatLabel = { x: number; y: number; ar: string; la: string; tx?: number; ty?: number };
 export type AnatFigure = { img: string; cap: string; credit: string; lic: string; src: string; labels?: AnatLabel[] };
@@ -3575,6 +3576,29 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
       { label: 'كتاب الظباء، المجلد الأول، ص 169 (أرشيف الإنترنت، ملكية عامة)', href: 'https://archive.org/details/bookofantelopes21scla' },
       { label: 'Mammal Diversity Database: Cephalophorus rufilatus', href: 'https://www.mammaldiversity.org/taxon/1006224/' },
       { label: 'IUCN Red List 2016: Cephalophus rufilatus', href: 'https://www.iucnredlist.org/species/4149/50183959' },
+    ],
+  },
+  'Philantomba maxwellii': {
+    status: {
+      skeleton: S('partial', 'الجمجمة فقط في منظر جانبي، من نقش مطبوع في كتاب الظباء المجلد الأول، وعنوانه المطبوع يسمّي النوع باسمه القديم، ولا مقياس مرسوم'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نقرأ وصفًا منشورًا موثوقًا لأثره، فلا ننسب إليه أثرًا في هذه النسخة'),
+    },
+    figures: [
+      {
+        img: maxwellsDuikerSkull1894,
+        cap: 'جمجمة بقرنيها وفكها السفلي من منظر جانبي، في نقش مطبوع في كتاب الظباء لسكلاتر وتوماس، المجلد الأول، ص 182، والشكل المطبوع فوقه رقمه «Fig. 20». والعنوان المطبوع تحت النقش يسمّي النوع: «Skull of Cephalophus maxwelli. (P. Z. S. 1871, p. 600.)»، أي أن الرسم مأخوذ من وقائع جمعية علم الحيوان بلندن سنة 1871، ص 600، والاسم في المصدر Cephalophus maxwelli. والاسم الحديث للحيوان نفسه Philantomba maxwellii كما في عنوان هذه البطاقة وكما في تقييم الاتحاد الدولي، فالنوع نُقل إلى جنس Philantomba وبعض المؤلفين يبقيه في Cephalophus، والنقش يخص هذا النوع وليس نوعًا آخر، ولا يُصحَّح عنوان النقش بصمت. ويظهر فيه: قرنان مضلعان في الأعلى، ومحجر عظمي كبير، وخط الأسنان في الفك العلوي والسفلي، وفك سفلي مرسوم مع الجمجمة. والرسم نقش حبري لا صورة فوتوغرافية، ولا مقياس مرسوم في الإطار.',
+        credit: 'Sclater & Thomas, The Book of Antelopes, vol. 1, p. 182, fig. 20 (after P. Z. S. 1871, p. 600)',
+        lic: 'Public domain',
+        src: 'https://archive.org/details/bookofantelopes21scla',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'كتاب الظباء، المجلد الأول، ص 182 (أرشيف الإنترنت، ملكية عامة)', href: 'https://archive.org/details/bookofantelopes21scla' },
+      { label: 'IUCN Red List 2016: Philantomba maxwellii', href: 'https://www.iucnredlist.org/species/4142/50182944' },
+      { label: 'Animal Diversity Web: Philantomba maxwellii', href: 'https://animaldiversity.org/accounts/Philantomba_maxwellii/' },
     ],
   },
 };
