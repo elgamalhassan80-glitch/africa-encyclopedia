@@ -215,6 +215,7 @@ import nileTilapiaSkeletonGrant from './photos/anatomy/nile-tilapia-skeleton-gra
 import speckledMousebirdSkeletonIbis from './photos/anatomy/speckled-mousebird-skeleton-ibis-1872.jpg';
 import greatWhitePelicanSkeletonPisa from './photos/anatomy/great-white-pelican-skeleton-pisa.jpg';
 import kirksDikDikSkull1890 from './photos/anatomy/kirks-dik-dik-skull-1890.jpg';
+import bushbuckSkull1894 from './photos/anatomy/bushbuck-skull-1894.jpg';
 
 export type AnatLabel = { x: number; y: number; ar: string; la: string; tx?: number; ty?: number };
 export type AnatFigure = { img: string; cap: string; credit: string; lic: string; src: string; labels?: AnatLabel[] };
@@ -3485,6 +3486,26 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
     signs: [],
     refs: [
       { label: 'كتاب الظباء، المجلد الثاني، ص 85 (أرشيف الإنترنت، ملكية عامة)', href: 'https://archive.org/details/bookofantelopes22scla' },
+    ],
+  },
+  'Tragelaphus scriptus': {
+    status: {
+      skeleton: S('partial', 'الجمجمة فقط في منظر جانبي، من نقش مطبوع في كتاب الظباء المجلد الرابع، وعنوانه المطبوع يسمّي الشكل الذي نُقش عنه، ولا مقياس مرسوم'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نقرأ وصفًا منشورًا موثوقًا لأثره، فلا ننسب إليه أثرًا في هذه النسخة'),
+    },
+    figures: [
+      {
+        img: bushbuckSkull1894,
+        cap: 'جمجمة ذكر بقرنيه من منظر جانبي، بلا فك سفلي، في نقش مطبوع في كتاب الظباء لسكلاتر وتوماس، المجلد الرابع، ص 126. والعنوان المطبوع تحت النقش يسمّي الشكل المنقوش: «Skull and horns of Cumming\'s Bushbuck. (Brit. Mus.)»، أي أن العينة من المتحف البريطاني. ويسمّي الكتاب هذا الشكل Tragelaphus roualeyni نسبة إلى جامنج، ويعرضه بوصفه ديكر الأدغال في شرق أفريقيا، وهو عند قوائم حديثة أحد أشكال ديكر الأدغال Tragelaphus scriptus أو قريب منه، فالتسمية هنا تتبع المصدر ولا تُصحَّح بصمت. ويظهر في النقش: قرن طويل حلقي الانحناء إلى الخلف، ومحجر عظمي واسع، وخط الأسنان في الفك العلوي، ودرزات عظم الوجنة. والرسم نقش حبري لا صورة فوتوغرافية، ولا مقياس مرسوم في الإطار.',
+        credit: 'Sclater & Thomas, The Book of Antelopes, vol. 4, p. 126, fig. 100', lic: 'Public domain',
+        src: 'https://archive.org/details/bookofantelopes418942scla',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'كتاب الظباء، المجلد الرابع، ص 126 (أرشيف الإنترنت، ملكية عامة)', href: 'https://archive.org/details/bookofantelopes418942scla' },
     ],
   },
 };
