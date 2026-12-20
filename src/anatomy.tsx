@@ -213,6 +213,7 @@ import loggerheadSkullCedarKey from './photos/anatomy/loggerhead-skull-cedar-key
 import taillessTenrecSkullDobson from './photos/anatomy/tailless-tenrec-skull-dobson-1883.jpg';
 import nileTilapiaSkeletonGrant from './photos/anatomy/nile-tilapia-skeleton-grant-museum.jpg';
 import speckledMousebirdSkeletonIbis from './photos/anatomy/speckled-mousebird-skeleton-ibis-1872.jpg';
+import greatWhitePelicanSkeletonPisa from './photos/anatomy/great-white-pelican-skeleton-pisa.jpg';
 
 export type AnatLabel = { x: number; y: number; ar: string; la: string; tx?: number; ty?: number };
 export type AnatFigure = { img: string; cap: string; credit: string; lic: string; src: string; labels?: AnatLabel[] };
@@ -3443,6 +3444,26 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
     signs: [],
     refs: [
       { label: 'صفحة اللوحة على ويكيميديا كومنز (ملكية عامة)', href: 'https://commons.wikimedia.org/wiki/File:Colius_striatus_leucotis_skeleton_1872.jpg' },
+    ],
+  },
+  'Pelecanus onocrotalus': {
+    status: {
+      skeleton: S('ok', 'هيكل عظمي كامل مركّب في متحف التاريخ الطبيعي بجامعة بيزا، بلا بطاقة مطبوعة داخل الصورة وبلا مقياس مرسوم، والتسمية من سجل المتحف'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نقرأ وصفًا منشورًا موثوقًا لأثره، فلا ننسب إليه أثرًا في هذه النسخة'),
+    },
+    figures: [
+      {
+        img: greatWhitePelicanSkeletonPisa,
+        cap: 'هيكل عظمي كامل مركّب للبجع الأبيض الكبير واقفًا على قاعدة خشبية سوداء، عينة من متحف التاريخ الطبيعي بجامعة بيزا (Museo di storia naturale dell\'Università di Pisa) برقم AV 7153، وصوّرها ستيفانو بوتسوولي بتكليف من المتحف. ولا توجد بطاقة مطبوعة داخل الصورة ولا مقياس مرسوم، فالتسمية هنا من سجل المتحف المنشور مع الصورة لا من كتابة في الإطار. ويظهر في الهيكل: منقار طويل عريض مستقيم مع فك سفلي رفيع، وسلسلة فقرات رقبة طويلة منحنية إلى الخلف، وقفص صدري مضغوط، وعظم صدر بجرافه الطويل، وعظم عضد قوي، وأطراف خلفية قصيرة بأصابع منتشرة على القاعدة. والصورة لهيكل محضّر معروض لا لطائر حي، والأصل 2832 بكسل عرضًا و4256 بكسل ارتفاعًا، وهذه النسخة 1280 بكسل عرضًا، وقصصناها على الهيكل فحذفنا الفراغ الأسود أعلى الصورة وأسفلها.',
+        credit: 'Stefano Puzzuoli, Museo di storia naturale dell\'Università di Pisa', lic: 'CC BY-SA 4.0',
+        src: 'https://commons.wikimedia.org/wiki/File:Pelecanus_onocrotalus_Natural_History_Museum_University_of_Pisa_AV_7153.jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'صورة الهيكل على ويكيميديا كومنز (CC BY-SA 4.0)', href: 'https://commons.wikimedia.org/wiki/File:Pelecanus_onocrotalus_Natural_History_Museum_University_of_Pisa_AV_7153.jpg' },
     ],
   },
 };
