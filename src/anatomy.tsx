@@ -216,6 +216,7 @@ import speckledMousebirdSkeletonIbis from './photos/anatomy/speckled-mousebird-s
 import greatWhitePelicanSkeletonPisa from './photos/anatomy/great-white-pelican-skeleton-pisa.jpg';
 import kirksDikDikSkull1890 from './photos/anatomy/kirks-dik-dik-skull-1890.jpg';
 import bushbuckSkull1894 from './photos/anatomy/bushbuck-skull-1894.jpg';
+import commonDuikerSkull1894 from './photos/anatomy/common-duiker-skull-1894.jpg';
 
 export type AnatLabel = { x: number; y: number; ar: string; la: string; tx?: number; ty?: number };
 export type AnatFigure = { img: string; cap: string; credit: string; lic: string; src: string; labels?: AnatLabel[] };
@@ -3508,6 +3509,26 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
       { label: 'كتاب الظباء، المجلد الرابع، ص 126 (أرشيف الإنترنت، ملكية عامة)', href: 'https://archive.org/details/bookofantelopes418942scla' },
       { label: 'Mammal Diversity Database: ديكر الأدغال الجنوبي Tragelaphus sylvaticus', href: 'https://www.mammaldiversity.org/taxon/1006284/' },
       { label: 'Baird وآخرون 2023، Zoological Journal of the Linnean Society: نوع واحد لديكر الأدغال', href: 'https://academic.oup.com/zoolinnean/article/200/2/532/7281963' },
+    ],
+  },
+  'Sylvicapra grimmia': {
+    status: {
+      skeleton: S('partial', 'الجمجمة فقط في منظر جانبي، من نقش مطبوع في كتاب الظباء المجلد الأول، وعنوانه المطبوع يسمّي النوع باسمه القديم، ولا مقياس مرسوم'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نقرأ وصفًا منشورًا موثوقًا لأثره، فلا ننسب إليه أثرًا في هذه النسخة'),
+    },
+    figures: [
+      {
+        img: commonDuikerSkull1894,
+        cap: 'جمجمة بقرنيها وفكها السفلي من منظر جانبي، في نقش مطبوع في كتاب الظباء لسكلاتر وتوماس، المجلد الأول، ص 207. والعنوان المطبوع تحت النقش يسمّي النوع: «Skull of Cephalophus grimmi. (P. Z. S. 1871, p. 591.)»، أي أن الرسم مأخوذ من وقائع جمعية علم الحيوان بلندن سنة 1871، ص 591، والاسم في المصدر Cephalophus grimmi. وهذا الاسم القديم هو الدويكر الشائع نفسه الذي تحمل هذه البطاقة اسمه الحديث Sylvicapra grimmia، فالتسمية القديمة لا تعني نوعًا آخر، ولا يُصحَّح عنوان النقش بصمت. ويظهر فيه: قرنان شبه مستقيمين مضلعان، ومحجر عظمي كبير، وشق تحت المحجر ممتد على جانب الوجه، وخط الأسنان كاملًا في الفك العلوي والسفلي، وفك سفلي مرسوم مع الجمجمة لا منفصلًا عنها. والرسم نقش حبري لا صورة فوتوغرافية، ولا مقياس مرسوم في الإطار.',
+        credit: 'Sclater & Thomas, The Book of Antelopes, vol. 1, p. 207, fig. 22 (after P. Z. S. 1871, p. 591)', lic: 'Public domain',
+        src: 'https://archive.org/details/bookofantelopes21scla',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'كتاب الظباء، المجلد الأول، ص 207 (أرشيف الإنترنت، ملكية عامة)', href: 'https://archive.org/details/bookofantelopes21scla' },
     ],
   },
 };
