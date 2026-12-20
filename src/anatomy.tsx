@@ -210,6 +210,9 @@ import drillSkullWiesbaden from './photos/anatomy/drill-skull-wiesbaden.jpg';
 import gorillaSkullMuseeL from './photos/anatomy/gorilla-skull-musee-l.jpg';
 import blackFootedCatSkullPzsl from './photos/anatomy/black-footed-cat-skull-pzsl-1907.jpg';
 import loggerheadSkullCedarKey from './photos/anatomy/loggerhead-skull-cedar-key.jpg';
+import taillessTenrecSkullDobson from './photos/anatomy/tailless-tenrec-skull-dobson-1883.jpg';
+import nileTilapiaSkeletonGrant from './photos/anatomy/nile-tilapia-skeleton-grant-museum.jpg';
+import speckledMousebirdSkeletonIbis from './photos/anatomy/speckled-mousebird-skeleton-ibis-1872.jpg';
 
 export type AnatLabel = { x: number; y: number; ar: string; la: string; tx?: number; ty?: number };
 export type AnatFigure = { img: string; cap: string; credit: string; lic: string; src: string; labels?: AnatLabel[] };
@@ -3380,6 +3383,66 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
     signs: [],
     refs: [
       { label: 'صورة الجمجمة على ويكيميديا كومنز (CC BY-SA 4.0)', href: 'https://commons.wikimedia.org/wiki/File:Loggerhead_turtle_skull_in_Cedar_Key_Historical_Museum_in_Cedar_Key,_Florida,_US,_on_23_January_2021_(01).jpg' },
+    ],
+  },
+  'Tenrec ecaudatus': {
+    status: {
+      skeleton: S('partial', 'الجمجمة فقط من ثلاثة أوجه مع الفك السفلي، من لوحة مطبوعة في كتاب دوبسون عن آكلات الحشرات سنة 1883، ولا عنوان مطبوع داخل الصورة ولا مقياس مرسوم'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نقرأ وصفًا منشورًا موثوقًا لأثره، فلا ننسب إليه أثرًا في هذه النسخة'),
+    },
+    figures: [
+      {
+        img: taillessTenrecSkullDobson,
+        cap: 'جمجمة التنريك عديم الذيل من ثلاثة أوجه: علوي، وجانبي، والفك السفلي وحده أسفلها، من لوحة رقم 8 في كتاب جورج إدوارد دوبسون «A Monograph of the Insectivora, systematic and anatomical»، الجزء الأول، لندن 1883، والرسم لإدوين ويلسون. واللوحة مقصوصة على الأشكال وحدها، فلا عنوان مطبوع داخل الصورة، والتسمية هنا من عنوان اللوحة المنشور كما هو مثبت في سجل الملف، لا من كتابة في الإطار. ولا مقياس مرسوم مع الأشكال. ويظهر في الجمجمة: قحف طويل ضيق، وحرشف قمي بارز، وخطم مدبب، وأنياب طويلة معقوفة إلى الخلف، وصفّ أسنان كامل، وفك سفلي نحيل بقمة عالية. وهذه صورة رسم مطبوع لا صورة فوتوغرافية ولا حيوان حي، والأصل 1787 بكسل عرضًا و1759 بكسل ارتفاعًا، وهذه النسخة 1280 بكسل عرضًا.',
+        credit: 'Edwin Wilson (drawing), G. E. Dobson, A Monograph of the Insectivora (1883)', lic: 'Public domain',
+        src: 'https://commons.wikimedia.org/wiki/File:Tenrec_ecaudatus_Dobson_1883.jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'صفحة اللوحة على ويكيميديا كومنز (ملكية عامة)', href: 'https://commons.wikimedia.org/wiki/File:Tenrec_ecaudatus_Dobson_1883.jpg' },
+    ],
+  },
+  'Oreochromis niloticus': {
+    status: {
+      skeleton: S('ok', 'هيكل عظمي كامل مركّب في متحف غرانت لعلم الحيوان بجامعة لندن، وبطاقة مكتوبة بخط اليد تحمل اسم المتحف ورقم العينة، واسم الجنس فيها محجوب بانعكاس على الزجاج، والتسمية من سجل المتحف'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نقرأ وصفًا منشورًا موثوقًا لأثره، فلا ننسب إليه أثرًا في هذه النسخة'),
+    },
+    figures: [
+      {
+        img: nileTilapiaSkeletonGrant,
+        cap: 'هيكل عظمي كامل مركّب لبلطي النيل داخل صندوق زجاجي في متحف غرانت لعلم الحيوان والتشريح المقارن (Grant Museum of Zoology) بجامعة لندن. وأسفل يسار الصندوق بطاقة مكتوبة بخط اليد تقرأ في سطرها الأول اسم المتحف، وفي سطرها الثاني اسم النوع، وفي طرفها رقم العينة V1282؛ والبطاقة صغيرة في الصورة ولا تُقرأ عند حجم النشر، فقرأناها من الملف بالدقة الأصلية، وهناك انعكاس على الزجاج يحجب أول اسم الجنس، والجزء المقروء ينتهي بالكلمة niloticus، فنأخذ اسم الجنس Oreochromis من سجل المتحف. ويظهر في الهيكل: جمجمة صغيرة أمامية، وسلسلة فقرات تمتد إلى الذيل، وأضلاع عصبية شوكية طويلة أعلى العمود وأسفله، وأشعة الزعنفة الذيلية، وزعنفتان بطنيتان أماميتان، وأشعة الزعنفة الشرجية. والصورة لهيكل محضّر في خزانة عرض لا لسمكة حية، وانعكاس المصوّر يظهر على الزجاج، والأصل 5472 بكسل عرضًا و3648 بكسل ارتفاعًا، وهذه النسخة 1280 بكسل عرضًا.',
+        credit: 'Daderot', lic: 'CC0',
+        src: 'https://commons.wikimedia.org/wiki/File:Oreochromis_niloticus_skeleton_-_Grant_Museum_of_Zoology_-_DSC00262.jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'صورة الهيكل على ويكيميديا كومنز (CC0)', href: 'https://commons.wikimedia.org/wiki/File:Oreochromis_niloticus_skeleton_-_Grant_Museum_of_Zoology_-_DSC00262.jpg' },
+    ],
+  },
+  'Colius striatus': {
+    status: {
+      skeleton: S('partial', 'عظام متناثرة لا هيكل مركّب: جمجمة من ثلاثة أوجه وأجزاء من الهيكل مرقّمة على لوحة مطبوعة سنة 1872، ولا عنوان مطبوع داخل الصورة ولا مقياس مرسوم'),
+      internal: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح داخلي موسومة حرة الترخيص ومؤكدة النوع'),
+      external: S('pending', 'لم نعثر في بحثنا حتى الآن على صورة تشريح خارجي موسومة حرة الترخيص'),
+      tracks: S('pending', 'لم نقرأ وصفًا منشورًا موثوقًا لأثره، فلا ننسب إليه أثرًا في هذه النسخة'),
+    },
+    figures: [
+      {
+        img: speckledMousebirdSkeletonIbis,
+        cap: 'لوحة تشريحية لطائر الفأر المخطط، وهي عظام متناثرة مرقّمة من 1 إلى 27 لا هيكل مركّب: الجمجمة من ثلاثة أوجه (أعلى اليسار، وأعلى اليمين، ومنظر جانبي)، وقصبة هوائية، وعظم صدر، وفقرات، وعظام أطراف، وأصابع. واللوحة من دورية «The Ibis»، السلسلة الثالثة، المجلد الثاني، سنة 1872، والرسم لفيليبر شارل بيرجو، واللوحة منشورة باسم النويع Colius leucotis وهو نويع من هذا النوع لا نوع مستقل. واللوحة مقصوصة على الأشكال، فلا عنوان مطبوع داخل الصورة، والتسمية هنا من عنوان اللوحة المنشور كما هو مثبت في سجل الملف. ولا مقياس مرسوم مع الأشكال. واللوحة رسم مطبوع لا صورة فوتوغرافية، والأصل 1875 بكسل عرضًا و2794 بكسل ارتفاعًا، وهذه النسخة 1280 بكسل عرضًا.',
+        credit: 'Philibert Charles Berjeau, The Ibis ser. 3 vol. 2 (1872)', lic: 'Public domain',
+        src: 'https://commons.wikimedia.org/wiki/File:Colius_striatus_leucotis_skeleton_1872.jpg',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'صفحة اللوحة على ويكيميديا كومنز (ملكية عامة)', href: 'https://commons.wikimedia.org/wiki/File:Colius_striatus_leucotis_skeleton_1872.jpg' },
     ],
   },
 };
