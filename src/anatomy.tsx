@@ -172,6 +172,7 @@ import lodersGazelleSkull1898 from './photos/anatomy/loders-gazelle-skull-1898.j
 import gerenukSkull1898 from './photos/anatomy/gerenuk-skull-1898.jpg';
 import topiSkull1898 from './photos/anatomy/topi-skull-1898.jpg';
 import oribiSkull1898 from './photos/anatomy/oribi-skull-1898.jpg';
+import waterbuckSkull1898 from './photos/anatomy/waterbuck-skull-1898.jpg';
 import egWeaselSkull from './photos/anatomy/egyptian-weasel-skull-osborn.png';
 import ruppFoxSkull from './photos/anatomy/ruppells-fox-skull-osborn.png';
 
@@ -1329,6 +1330,28 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
       { label: 'كتاب الظباء، المجلد الثالث، ص 148: غزال لودر (أرشيف الإنترنت، ملكية عامة)', href: 'https://archive.org/details/bookofantelopes318942scla' },
       { label: 'قاعدة بيانات الثدييات: Gazella leptoceros', href: 'https://www.mammaldiversity.org/taxon/1006151/' },
       { label: 'IUCN Red List: Gazella leptoceros (EN, assessed 2016)', href: 'https://www.iucnredlist.org/species/8972/50186909' },
+    ],
+  },
+  'Kobus ellipsiprymnus': {
+    status: {
+      skeleton: S('partial', 'جمجمة بقرنيها من منظر أمامي في نقش مطبوع، وهي عينة مُجهّزة على لوحة عرض (كتاب الظباء، المجلد الثاني، ص 110)، بلا هيكل كامل موسوم'),
+      internal: S('pending', 'لم أجد لوحة أحشاء مطابقة للنوع'),
+      external: S('pending', 'لم أضف صورة تشريح خارجي موسومة بعد'),
+      tracks: S('pending', 'لم أجد وصفًا موثوقًا لأثر قدمه'),
+    },
+    figures: [
+      {
+        img: waterbuckSkull1898,
+        cap: 'جمجمة بقرنيها من منظر أمامي، في نقش مطبوع في كتاب الظباء لسكلاتر وتوماس، المجلد الثاني، ص 110، والشكل المطبوع فوقه رقمه «Fig. 31». والعنوان المطبوع تحت النقش: «Skull and horns of Cobus crawshayi. (P. Z. S. 1893, p. 727.)»، أي أن الرسم مأخوذ من وقائع جمعية علم الحيوان بلندن سنة 1893، ص 727. والنقش يبيّن عينة مُجهّزة للعرض: الجمجمة بلا فك سفلي مثبّتة على لوحة، ويظهر ظلّ اللوحة خلف العظم وخطّ قاعدتها أسفله. ويسمّي الكتاب هذا الحيوان ظبي ماء كراوشاي، نسبة إلى جامعها، ويقول نص الصفحة نفسها إنه لا حلقة بيضاء على ردفه، بخلاف ظبي الماء الشائع. وعلى التصنيف الحالي: قاعدة بيانات الثدييات تسجّل «Cobus crawshayi P. L. Sclater, 1894» مرادفًا لنوع Kobus ellipsiprymnus (وكذلك Cobus defassa crawshayi Lydekker, 1908)؛ ويذكر تقييم الاتحاد الدولي لسنة 2016 (غير المهدد، تقييم 7 يناير 2016) أنه يعترف بنويعين فقط: defassa وellipsiprymnus. فالنقش يخصّ، بهذا المعيار، عينة من ظبي الماء Kobus ellipsiprymnus، وحالة النوع هي ما تحمله البطاقة. ويظهر في النقش: القرنان الطويلان الملتفان إلى الخلف ثم إلى الأعلى بحلقات مستعرضة كثيفة، والجمجمة بلا فك سفلي، ولوحة التثبيت خلفها. والرسم نقش حبري لا صورة فوتوغرافية، ولا مقياس مرسوم في الإطار، ولا يذكر النقش جنس العينة.',
+        credit: 'Sclater & Thomas, The Book of Antelopes, vol. 2, p. 110, fig. 31 (after P. Z. S. 1893, p. 727)', lic: 'ملك عام',
+        src: 'https://archive.org/details/bookofantelopes22scla',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'كتاب الظباء، المجلد الثاني، ص 110: ظبي ماء كراوشاي (أرشيف الإنترنت، ملكية عامة)', href: 'https://archive.org/details/bookofantelopes22scla' },
+      { label: 'قاعدة بيانات الثدييات: Kobus ellipsiprymnus', href: 'https://www.mammaldiversity.org/taxon/1006245/' },
+      { label: 'IUCN Red List: Kobus ellipsiprymnus (LC، تقييم 7 يناير 2016)', href: 'https://www.iucnredlist.org/species/11035/50189324' },
     ],
   },
   'Ourebia ourebi': {
