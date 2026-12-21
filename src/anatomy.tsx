@@ -220,6 +220,7 @@ import commonDuikerSkull1894 from './photos/anatomy/common-duiker-skull-1894.jpg
 import blackFrontedDuikerSkull1894 from './photos/anatomy/black-fronted-duiker-skull-1894.jpg';
 import redFlankedDuikerSkull1894 from './photos/anatomy/red-flanked-duiker-skull-1894.jpg';
 import maxwellsDuikerSkull1894 from './photos/anatomy/maxwells-duiker-skull-1894.jpg';
+import crownedDuikerSkull1894 from './photos/anatomy/crowned-duiker-skull-1894.jpg';
 
 export type AnatLabel = { x: number; y: number; ar: string; la: string; tx?: number; ty?: number };
 export type AnatFigure = { img: string; cap: string; credit: string; lic: string; src: string; labels?: AnatLabel[] };
@@ -3528,10 +3529,18 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
         credit: 'Sclater & Thomas, The Book of Antelopes, vol. 1, p. 207, fig. 22 (after P. Z. S. 1871, p. 591)', lic: 'Public domain',
         src: 'https://archive.org/details/bookofantelopes21scla',
       },
+      {
+        img: crownedDuikerSkull1894,
+        cap: 'جمجمة بفكها السفلي من منظر جانبي، في نقش مطبوع في كتاب الظباء لسكلاتر وتوماس، المجلد الأول، ص 196، والشكل المطبوع فوقه رقمه «Fig. 21». والعنوان المطبوع تحت النقش: «Skull of Cephalophus coronatus. (P. Z. S. 1871, p. 599.)»، أي أن الرسم مأخوذ من وقائع جمعية علم الحيوان بلندن سنة 1871، ص 599. وهذا الشكل يخص ما يسميه الكتاب الديكر المتوَّج (Crowned Duiker)، وقد أنشأه غراي سنة 1842 باسم Cephalophora coronata على عينات من غامبيا جمعها ويتفيلد جامع اللورد ديربي. والجمجمة في النقش لعينة صغيرة السن، ويقول نص الكتاب في الصفحة نفسها إن قرون البالغين وجماجمهم وأسنانهم لم تكن معروفة بعد، ويصف النوع بأنه غامض ويطلب عينات بالغة. ومكانته اليوم موضع خلاف: منظومة ITIS تحمل Sylvicapra coronata نوعًا قائمًا بذاته، بينما يسجّل سجل التسميات Cephalophora coronata على أنها Sylvicapra grimmia coronata، أي نويع من الديكر الشائع، وقاعدة بيانات الثدييات لا تسرد هذا الاسم أصلًا، ولا يقيّم الاتحاد الدولي لهذا الحيوان تقييمًا مستقلًا بل يقيّم Sylvicapra grimmia وحده. ولذلك لا نجعل لهذه الصورة حالة حفظ خاصة بها؛ وأقرب تقييم رسمي هو تقييم الديكر الشائع، لأن أكثر المراجع تضع هذا الحيوان داخل نوع الديكر الشائع لا نوعًا مستقلًا. ويظهر في النقش: قرنان قصيران، ومحجر عظمي كبير، وخط الأسنان في الفك العلوي والسفلي، وفك سفلي مرسوم مع الجمجمة. والرسم نقش حبري لا صورة فوتوغرافية، ولا مقياس مرسوم في الإطار.',
+        credit: 'Sclater & Thomas, The Book of Antelopes, vol. 1, p. 196, fig. 21 (after P. Z. S. 1871, p. 599)', lic: 'Public domain',
+        src: 'https://archive.org/details/bookofantelopes21scla',
+      },
     ],
     signs: [],
     refs: [
       { label: 'كتاب الظباء، المجلد الأول، ص 207 (أرشيف الإنترنت، ملكية عامة)', href: 'https://archive.org/details/bookofantelopes21scla' },
+      { label: 'كتاب الظباء، المجلد الأول، ص 196: الديكر المتوَّج (أرشيف الإنترنت، ملكية عامة)', href: 'https://archive.org/details/bookofantelopes21scla' },
+      { label: 'ITIS: Sylvicapra coronata (TSN 1277409)', href: 'https://itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=1277409' },
     ],
   },
   'Cephalophorus nigrifrons': {
