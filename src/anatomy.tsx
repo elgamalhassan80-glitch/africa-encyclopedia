@@ -168,6 +168,7 @@ import anatImgW44x3 from './photos/anatomy/secretarybird-skeleton-eyton-plate.jp
 
 import gazLeptoSkull from './photos/anatomy/gazella-leptoceros-skull-osborn.png';
 import gazLeptoHorns from './photos/anatomy/gazella-leptoceros-horns-osborn.png';
+import lodersGazelleSkull1898 from './photos/anatomy/loders-gazelle-skull-1898.jpg';
 import egWeaselSkull from './photos/anatomy/egyptian-weasel-skull-osborn.png';
 import ruppFoxSkull from './photos/anatomy/ruppells-fox-skull-osborn.png';
 
@@ -1308,6 +1309,12 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
         credit: 'Dale J. Osborn وIbrahim Helmy', lic: 'ملك عام',
         src: 'https://commons.wikimedia.org/wiki/File:The_contemporary_land_mammals_of_Egypt_(including_Sinai)_(1980)_Fig._157.png',
       },
+      {
+        img: lodersGazelleSkull1898,
+        cap: 'جمجمة بفكها السفلي وقرنها من منظر جانبي، في نقش مطبوع في كتاب الظباء لسكلاتر وتوماس، المجلد الثالث (طُبع في مايو 1898)، ص 148، والشكل المطبوع فوقه رقمه «Fig. 68». والعنوان المطبوع تحت النقش: «Skull of Gazella leptoceros loderi, ♂. (P. Z. S. 1894, p. 471.)»، أي أن الرسم مأخوذ من وقائع جمعية علم الحيوان بلندن سنة 1894، ص 471، وقد أهدته الجمعية للكتاب. ويسمّي الكتاب هذه العينة غزال لودر، وهو الشكل الجزائري التونسي؛ ويقول نص الصفحة نفسها إن تطابق الغزال المصري (leptoceros) مع الشكل الجزائري (loderi) «ربما ليس مؤكدًا بعد تمامًا»، وإنه يبقي الشكل الجزائري «مؤقتًا» نويعًا «حتى يتبيّن أن هذه الفروق متغيّرة». وعلى التصنيف الحالي: قاعدة بيانات الثدييات تسجّل الاسمين Gazella loderi (O. Thomas, 1894) وGazella leptoceros loderi (G. M. Allen, 1939) مرادفين لنوع Gazella leptoceros، وتضع «Loder’s Gazelle» ضمن أسمائه الشائعة؛ بينما يذكر تقييم الاتحاد الدولي لسنة 2016 أن نويعين وُصفا، النمطيّ من مصر وG. l. loderi من الجزائر وتونس، وأن الحدود بين الشكلين لم تُرسم بوضوح وأن تحليل الحمض النووي مطلوب للتحقق من صلاحيتهما. فالنقش يخصّ، بهذا المعيار، عينة من الغزال نحيل القرون Gazella leptoceros، ولا حالة حفظ مستقلة له؛ وحالة النوع هي المهدد بالانقراض EN بمعيار C2a(i) في تقييم 2016. ويظهر في النقش: الجمجمة كاملة بفكها السفلي وأسنان الفكين، وقرن واحد ظاهر في هذا المنظر الجانبي، طويل نحيل بحلقات مستعرضة على طوله، وهو أصل اسم النوع. والرسم نقش حبري لا صورة فوتوغرافية، ولا مقياس مرسوم في الإطار، والنقش يبيّن عينة ذكر (♂).',
+        credit: 'Sclater & Thomas, The Book of Antelopes, vol. 3, p. 148, fig. 68 (after P. Z. S. 1894, p. 471)', lic: 'ملك عام',
+        src: 'https://archive.org/details/bookofantelopes318942scla',
+      },
     ],
     signs: [
       'العلامة الميدانية الموثقة في المرجع هي شكل القرن ومقارنته بغزال الدوركاس: القرون أنحف وأكثر استقامة، وهذا هو أصل اسمه.',
@@ -1316,6 +1323,8 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
     refs: [
       { label: 'Osborn & Helmy 1980, The contemporary land mammals of Egypt (including Sinai): skull figure', href: 'https://commons.wikimedia.org/wiki/File:The_contemporary_land_mammals_of_Egypt_(including_Sinai)_(1980)_Fig._154.png' },
       { label: 'Osborn & Helmy 1980: horns of rhim and dorcas gazelle', href: 'https://commons.wikimedia.org/wiki/File:The_contemporary_land_mammals_of_Egypt_(including_Sinai)_(1980)_Fig._157.png' },
+      { label: 'كتاب الظباء، المجلد الثالث، ص 148: غزال لودر (أرشيف الإنترنت، ملكية عامة)', href: 'https://archive.org/details/bookofantelopes318942scla' },
+      { label: 'قاعدة بيانات الثدييات: Gazella leptoceros', href: 'https://www.mammaldiversity.org/taxon/1006151/' },
       { label: 'IUCN Red List: Gazella leptoceros (EN, assessed 2016)', href: 'https://www.iucnredlist.org/species/8972/50186909' },
     ],
   },
