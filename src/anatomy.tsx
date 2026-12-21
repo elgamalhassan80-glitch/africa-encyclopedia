@@ -66,6 +66,7 @@ import wildebeestSkeleton from './photos/anatomy/wildebeest-skeleton.jpg';
 
 import chimpanzeeSkeleton from './photos/anatomy/chimpanzee-skeleton.jpg';
 import elandSkeleton from './photos/anatomy/eland-skeleton.jpg';
+import elandSkull1895 from './photos/anatomy/eland-skull-1895.jpg';
 
 import zebraGrevySkeleton from './photos/anatomy/zebra-skeleton.jpg';
 import kuduSkeleton from './photos/anatomy/kudu-skeleton.jpg';
@@ -801,7 +802,7 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
     figures: [
       {
         img: capeRatelSkeletonMnhn,
-        cap: 'هيكل عظمي كامل لغرير العسل (الراتل) في منظر جانبي، محضَّر ومعلَّق في خزانة عرض بقاعة التشريح المقارن في متحف التاريخ الطبيعي بباريس. وبطاقة المتحف المطبوعة ظاهرة أسفل الصورة وتقرأ «MUSÉUM D\u2019HISTOIRE NATURELLE — ANATOMIE COMPARÉE — Ratel du Cap — Mellivora capensis Desmarest — A-3.413»، فالتسمية ورقم القيد من بطاقة المتحف نفسها لا من اسم الملف. والبطاقة تطبع اسم النوع منسوبًا إلى Desmarest، بينما المرجع الشائع اليوم ينسبه إلى Schreber (1776)، وهذه ملاحظة على صيغة البطاقة لا على العينة. ويظهر في الهيكل: جمجمة مستطيلة بفك سفلي قوي وأنياب بارزة، وعمود فقري بأضلاع، ولوح كتف، وطرفان أماميان، وحوض، وطرفان خلفيان، وفقرات ذيل. ويظهر حامل معدني يدعم القفص الصدري والحوض، وانعكاسات زجاج الخزانة على الصورة، ولا مقياس فيها. وأسفل العينة صف من جماجم غرير الهند تحمل بطاقة منفصلة تقرأ «Ratel de l\u2019Inde»، وليست جزءًا من هذه العينة.',
+        cap: 'هيكل عظمي كامل لغرير العسل (الراتل) في منظر جانبي، محضَّر ومعلَّق في خزانة عرض بقاعة التشريح المقارن في متحف التاريخ الطبيعي بباريس. وبطاقة المتحف المطبوعة ظاهرة أسفل الصورة وتقرأ «MUSÉUM D’HISTOIRE NATURELLE — ANATOMIE COMPARÉE — Ratel du Cap — Mellivora capensis Desmarest — A-3.413»، فالتسمية ورقم القيد من بطاقة المتحف نفسها لا من اسم الملف. والبطاقة تطبع اسم النوع منسوبًا إلى Desmarest، بينما المرجع الشائع اليوم ينسبه إلى Schreber (1776)، وهذه ملاحظة على صيغة البطاقة لا على العينة. ويظهر في الهيكل: جمجمة مستطيلة بفك سفلي قوي وأنياب بارزة، وعمود فقري بأضلاع، ولوح كتف، وطرفان أماميان، وحوض، وطرفان خلفيان، وفقرات ذيل. ويظهر حامل معدني يدعم القفص الصدري والحوض، وانعكاسات زجاج الخزانة على الصورة، ولا مقياس فيها. وأسفل العينة صف من جماجم غرير الهند تحمل بطاقة منفصلة تقرأ «Ratel de l’Inde»، وليست جزءًا من هذه العينة.',
         credit: 'Mariomassone (2010)',
         lic: 'ملك عام',
         src: 'https://commons.wikimedia.org/wiki/File:Caperatelskeleton.jpg',
@@ -2172,12 +2173,21 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
           L(95, 86.0, 'الفك السفلي', 'Mandibula', 76.9, 29.9),
         ],
       },
+      {
+        img: elandSkull1895,
+        cap: 'جمجمة بقرنيها من منظر أمامي، في نقش مطبوع في كتاب الظباء لسكلاتر وتوماس، المجلد الرابع (1894–1900)، ص 205، والشكل المطبوع فوقه رقمه «Fig. 116». والعنوان المطبوع تحت النقش: «Skull and horns of Livingstone’s Eland, ♂. (P. Z. S. 1895, p. 690.)»، أي أن الرسم مأخوذ من وقائع جمعية علم الحيوان بلندن سنة 1895، ص 690. ويسمّي الكتاب هذا الحيوان إيلاند ليفينغستون (Livingstone’s Eland)، وهو اسم أُطلق على ظباء الإيلاند شمال نهر الزامبيزي؛ وقد قال نص الكتاب في الصفحة نفسها صراحةً إنه «يبدو من المستحيل تمامًا» معاملة إيلاند ليفينغستون نوعًا مستقلًا، فوضع أكثر مراجع إيلاند شمال الزامبيزي تحت Taurotragus oryx livingstonii، أي نويع من الإيلاند الشائع. وعلى التصنيف الحالي: قاعدة بيانات الثدييات تسرد «Livingstone’s Eland» ضمن الأسماء الشائعة لنوع Tragelaphus oryx ولا تجعله نوعًا، والاتحاد الدولي لا يقيّم له تقييمًا مستقلًا بل يقيّم Tragelaphus oryx وحده، بينما قواعد بيانات قديمة (مثل قاعدة التنوع الحيوي الناميبية) ما زالت تسرده نويعًا باسم Taurotragus oryx livingstonii (Sclater, 1864). فالنقش يخصّ، بهذا المعيار، عينة من الإيلاند الشائع Tragelaphus oryx. ويظهر في النقش: الجمجمة كاملة بفكها العلوي وقاعدة القرنين، والقرنان الطويلان الملتفان حلزونيًا بغلافهما القرني، والدرزات واضحة على سطح الجمجمة. والرسم نقش حبري لا صورة فوتوغرافية، ولا مقياس مرسوم في الإطار، والنقش يبيّن عينة ذكر (♂).',
+        credit: 'Sclater & Thomas, The Book of Antelopes, vol. 4, p. 205, fig. 116 (after P. Z. S. 1895, p. 690)',
+        lic: 'Public domain',
+        src: 'https://archive.org/details/bookofantelopes418942scla',
+      },
     ],
     signs: [],
     refs: [
       { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Common_eland' },
       { label: 'صورة الهيكل (ويكيميديا كومنز)', href: 'https://commons.wikimedia.org/wiki/File:Eland_skeleton_at_MAV-USP.jpg' },
       { label: 'مرجع التسميات: هيكل البقرة المصنّف (Cutter 1875، ملك عام)', href: 'https://etc.usf.edu/clipart/50500/50510/50510_cow.htm' },
+      { label: 'كتاب الظباء، المجلد الرابع، ص 205: إيلاند ليفينغستون (أرشيف الإنترنت، ملكية عامة)', href: 'https://archive.org/details/bookofantelopes418942scla' },
+      { label: 'قاعدة بيانات الثدييات: Tragelaphus oryx', href: 'https://www.mammaldiversity.org/taxon/1006280/' },
       { label: 'الاسم المعتمد (IUCN)', href: 'https://www.iucnredlist.org/species/22055/115166135/pdf' },
     ],
   },
