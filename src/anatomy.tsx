@@ -169,6 +169,7 @@ import anatImgW44x3 from './photos/anatomy/secretarybird-skeleton-eyton-plate.jp
 import gazLeptoSkull from './photos/anatomy/gazella-leptoceros-skull-osborn.png';
 import gazLeptoHorns from './photos/anatomy/gazella-leptoceros-horns-osborn.png';
 import lodersGazelleSkull1898 from './photos/anatomy/loders-gazelle-skull-1898.jpg';
+import gerenukSkull1898 from './photos/anatomy/gerenuk-skull-1898.jpg';
 import egWeaselSkull from './photos/anatomy/egyptian-weasel-skull-osborn.png';
 import ruppFoxSkull from './photos/anatomy/ruppells-fox-skull-osborn.png';
 
@@ -1326,6 +1327,28 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
       { label: 'كتاب الظباء، المجلد الثالث، ص 148: غزال لودر (أرشيف الإنترنت، ملكية عامة)', href: 'https://archive.org/details/bookofantelopes318942scla' },
       { label: 'قاعدة بيانات الثدييات: Gazella leptoceros', href: 'https://www.mammaldiversity.org/taxon/1006151/' },
       { label: 'IUCN Red List: Gazella leptoceros (EN, assessed 2016)', href: 'https://www.iucnredlist.org/species/8972/50186909' },
+    ],
+  },
+  'Litocranius walleri': {
+    status: {
+      skeleton: S('partial', 'جمجمة كاملة بفكها السفلي من منظر جانبي في نقش مطبوع (بروك 1878 عبر كتاب الظباء 1898)، بلا هيكل كامل موسوم'),
+      internal: S('pending', 'لم أجد لوحة أحشاء مطابقة للنوع'),
+      external: S('pending', 'لم أضف صورة تشريح خارجي موسومة بعد'),
+      tracks: S('pending', 'لم أجد وصفًا موثوقًا لأثر قدمه'),
+    },
+    figures: [
+      {
+        img: gerenukSkull1898,
+        cap: 'جمجمة بفكها السفلي وقرنها من منظر جانبي، في نقش مطبوع في كتاب الظباء لسكلاتر وتوماس، المجلد الثالث (طُبع في مايو 1898)، ص 231، والشكل المطبوع فوقه رقمه «Fig. 85». والعنوان المطبوع تحت النقش: «Skull of the Gerenuk. (From Brooke, P. Z. S. 1878, pl. lvi.)»، أي أن الرسم مأخوذ من لوحة بروك في وقائع جمعية علم الحيوان بلندن، المجلد 1878، اللوحة 56. والتسمية المطبوعة في الكتاب إنجليزية فقط بلا اسم علمي، فالنوع يتحدد من فصل الجيرينوك نفسه الذي يقع فيه الشكل؛ وبروك نشر اسمه سنة 1878 في المجلد، وقاعدة بيانات الثدييات تؤرّخ نشر الوصف بأبريل 1879 (Gazella walleri Brooke, 1879، وقائع جمعية علم الحيوان 1878(4): 929-930)، والاسم المعتمد اليوم Litocranius walleri. ويظهر في النقش: الجمجمة كاملة بفكها السفلي وأسنان الفكين، وقرن واحد ظاهر في هذا المنظر الجانبي، طويل منحنٍ إلى الخلف بحلقات مستعرضة كثيفة في نصفه الأسفل، ومحجر عيني كبير بارز. والرسم نقش حبري لا صورة فوتوغرافية، ولا مقياس مرسوم في الإطار، ولا يذكر النقش جنس العينة.',
+        credit: 'Sclater & Thomas, The Book of Antelopes, vol. 3, p. 231, fig. 85 (after Brooke, P. Z. S. 1878, pl. lvi)', lic: 'ملك عام',
+        src: 'https://archive.org/details/bookofantelopes318942scla',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'كتاب الظباء، المجلد الثالث، ص 231: الجيرينوك (أرشيف الإنترنت، ملكية عامة)', href: 'https://archive.org/details/bookofantelopes318942scla' },
+      { label: 'قاعدة بيانات الثدييات: Litocranius walleri', href: 'https://www.mammaldiversity.org/taxon/1006155/' },
+      { label: 'IUCN Red List: Litocranius walleri (NT، تقييم 20 أبريل 2016)', href: 'https://www.iucnredlist.org/species/12142/50190292' },
     ],
   },
   'Mustela subpalmata': {
