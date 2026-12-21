@@ -171,6 +171,7 @@ import gazLeptoHorns from './photos/anatomy/gazella-leptoceros-horns-osborn.png'
 import lodersGazelleSkull1898 from './photos/anatomy/loders-gazelle-skull-1898.jpg';
 import gerenukSkull1898 from './photos/anatomy/gerenuk-skull-1898.jpg';
 import topiSkull1898 from './photos/anatomy/topi-skull-1898.jpg';
+import oribiSkull1898 from './photos/anatomy/oribi-skull-1898.jpg';
 import egWeaselSkull from './photos/anatomy/egyptian-weasel-skull-osborn.png';
 import ruppFoxSkull from './photos/anatomy/ruppells-fox-skull-osborn.png';
 
@@ -1328,6 +1329,28 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
       { label: 'كتاب الظباء، المجلد الثالث، ص 148: غزال لودر (أرشيف الإنترنت، ملكية عامة)', href: 'https://archive.org/details/bookofantelopes318942scla' },
       { label: 'قاعدة بيانات الثدييات: Gazella leptoceros', href: 'https://www.mammaldiversity.org/taxon/1006151/' },
       { label: 'IUCN Red List: Gazella leptoceros (EN, assessed 2016)', href: 'https://www.iucnredlist.org/species/8972/50186909' },
+    ],
+  },
+  'Ourebia ourebi': {
+    status: {
+      skeleton: S('partial', 'جمجمة من منظر أمامي بقرنيها في نقش مطبوع (كتاب الظباء، المجلد الثاني، ص 30)، بلا هيكل كامل موسوم'),
+      internal: S('pending', 'لم أجد لوحة أحشاء مطابقة للنوع'),
+      external: S('pending', 'لم أضف صورة تشريح خارجي موسومة بعد'),
+      tracks: S('pending', 'لم أجد وصفًا موثوقًا لأثر قدمه'),
+    },
+    figures: [
+      {
+        img: oribiSkull1898,
+        cap: 'جمجمة بقرنيها من منظر أمامي، في نقش مطبوع في كتاب الظباء لسكلاتر وتوماس، المجلد الثاني، ص 30، والشكل المطبوع فوقه رقمه «Fig. 24». والعنوان المطبوع تحت النقش: «Skull of Ourebia haggardi, ♂.» بلا سطر مصدر تحته، بخلاف أكثر أشكال الكتاب. ويقول نص الصفحة نفسها إن توماس أسّس على هذه العينات نوعًا جديدًا: ثلاث جماجم وصلت سنة 1887 من السيد ج. ج. هاغارد، وكان إذ ذاك نائب القنصل البريطاني في لامو، فسمّاه باسم جامعها، وهو «التاية» عند أهل السواحيلية هناك. وعلى التصنيف الحالي: قاعدة بيانات الثدييات تسجّل «Neotragus Haggardi O. Thomas, 1895» مرادفًا لنوع Ourebia ourebi؛ ويذكر تقييم الاتحاد الدولي لسنة 2016 (غير المهدد، تقييم 7 يناير 2016) أن أوريبي هاغارد (O. o. haggardi) نويع معزول جغرافيًا في ساحل كينيا وجنوب الصومال، ومتميّز بوضوح في الحجم واللون عن بقية الأوريبي. فالنقش يخصّ، بهذا المعيار، عينة من الأوريبي Ourebia ourebi، وحالة النوع هي ما تحمله البطاقة. ويظهر في النقش: الجمجمة من الأمام بلا فك سفلي، والقرنان الطويلان شبه المستقيمين بحلقات مستعرضة، والدرزات وسطح الوجه العظمي. والرسم نقش حبري لا صورة فوتوغرافية، ولا مقياس مرسوم في الإطار، والنقش يبيّن عينة ذكر (♂).',
+        credit: 'Sclater & Thomas, The Book of Antelopes, vol. 2, p. 30, fig. 24', lic: 'ملك عام',
+        src: 'https://archive.org/details/bookofantelopes22scla',
+      },
+    ],
+    signs: [],
+    refs: [
+      { label: 'كتاب الظباء، المجلد الثاني، ص 30: الأوريبي (أرشيف الإنترنت، ملكية عامة)', href: 'https://archive.org/details/bookofantelopes22scla' },
+      { label: 'قاعدة بيانات الثدييات: Ourebia ourebi', href: 'https://www.mammaldiversity.org/taxon/1006169/' },
+      { label: 'IUCN Red List: Ourebia ourebi (LC، تقييم 7 يناير 2016)', href: 'https://www.iucnredlist.org/species/15730/50192202' },
     ],
   },
   'Damaliscus lunatus jimela': {
