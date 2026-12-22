@@ -173,6 +173,7 @@ import gerenukSkull1898 from './photos/anatomy/gerenuk-skull-1898.jpg';
 import topiSkull1898 from './photos/anatomy/topi-skull-1898.jpg';
 import oribiSkull1898 from './photos/anatomy/oribi-skull-1898.jpg';
 import waterbuckSkull1898 from './photos/anatomy/waterbuck-skull-1898.jpg';
+import yellowBackedDuikerSkull1898 from './photos/anatomy/yellow-backed-duiker-skull-1898.jpg';
 import egWeaselSkull from './photos/anatomy/egyptian-weasel-skull-osborn.png';
 import ruppFoxSkull from './photos/anatomy/ruppells-fox-skull-osborn.png';
 
@@ -538,10 +539,18 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
         credit: 'Klaus Rassinger & Gerhard Cammerer, Museum Wiesbaden', lic: 'CC BY-SA 3.0',
         src: 'https://commons.wikimedia.org/wiki/File:Cephalophus_silvicultor_02_MWNH_751.jpg',
       },
+      {
+        img: yellowBackedDuikerSkull1898,
+        cap: 'جمجمة بفكها السفلي وقرنيها من منظر جانبي، في نقش مطبوع في كتاب الظباء لسكلاتر وتوماس، المجلد الأول، ص 128، والشكل المطبوع فوقه رقمه «Fig. 16». والعنوان المطبوع تحت النقش: «Skull of Cephalophus sylvicultrix, ad. (P. Z. S. 1865, p. 205.)»، أي أن الرسم مأخوذ من وقائع جمعية علم الحيوان بلندن سنة 1865، ص 205، والعينة بالغة (ad.). والكتاب يطبع اسم النوع «sylvicultrix» بخلاف الإملاء المعتمد اليوم «silvicultor»، وهو اختلاف إملائي لا انقسام تصنيفي: قاعدة بيانات الثدييات تحمل Cephalophus silvicultor (Afzelius, 1815)، والاسم الأصلي الذي وصفه به أفزيليوس هو Antilope silvicultrix، فالجنس نفسه والاسم نفسه بروايتين. ويظهر في النقش: الجمجمة كاملة بفكها السفلي وأسنان الفكين، والقرنان القصيران المنحنيان إلى الخلف، ومحجر العين الكبير، وعلى يمين النقش حرفا النقّاش «R.». والرسم نقش حبري لا صورة فوتوغرافية، ولا مقياس مرسوم في الإطار، ولا يذكر النقش جنس العينة.',
+        credit: 'Sclater & Thomas, The Book of Antelopes, vol. 1, p. 128, fig. 16 (after P. Z. S. 1865, p. 205)', lic: 'ملك عام',
+        src: 'https://archive.org/details/bookofantelopes21scla',
+      },
     ],
     signs: [],
     refs: [
       { label: 'ملف الصورة على ويكيميديا كومنز (CC BY-SA 3.0)', href: 'https://commons.wikimedia.org/wiki/File:Cephalophus_silvicultor_02_MWNH_751.jpg' },
+      { label: 'كتاب الظباء، المجلد الأول، ص 128: الديكر أصفر الظهر (أرشيف الإنترنت، ملكية عامة)', href: 'https://archive.org/details/bookofantelopes21scla' },
+      { label: 'قاعدة بيانات الثدييات: Cephalophus silvicultor', href: 'https://www.mammaldiversity.org/taxon/1006225/' },
     ],
   },
   'Ictonyx striatus': {
