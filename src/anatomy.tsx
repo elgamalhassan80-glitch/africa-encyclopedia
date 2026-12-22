@@ -10,6 +10,7 @@ import chameleonSkeletonDumeril from './photos/anatomy/chameleon-skeleton-dumeri
 import bateleurSkeleton from './photos/anatomy/bateleur-skeleton.jpg';
 import giraffeSkeletonGout from './photos/anatomy/giraffe-skeleton-gout.jpg';
 import hartebeestSkeletonBuffon from './photos/anatomy/hartebeest-skeleton-buffon.jpg';
+import hartebeestSkullSwayne from './photos/anatomy/swaynes-hartebeest-skull-1898.jpg';
 import dorcasSkeletonBuffon from './photos/anatomy/dorcas-skeleton-buffon.jpg';
 import lionPlateSkeleton from './photos/anatomy/lion-plate-skeleton.jpg';
 import lionPlateMuscles from './photos/anatomy/lion-plate-muscles.jpg';
@@ -994,12 +995,21 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
         credit: 'Georges-Louis Leclerc, comte de Buffon', lic: 'ملك عام',
         src: 'https://commons.wikimedia.org/wiki/File:Antilope_bubalis_-_skelet_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ21400127.tif',
       },
+      {
+        img: hartebeestSkullSwayne,
+        cap: 'جمجمة ثيتل سوين من منظر أمامي، والنوع في تسمية اللوحة «Bubalis swaynei»، والعنوان المطبوع تحت النقش: «Skull of Bubalis swaynei. (P. Z. S. 1892, p. 99.)»، أي أن الرسم مأخوذ من وقائع جمعية علم الحيوان بلندن سنة 1892، ص 99، وقاعدة بيانات الثدييات تسند وصف النوع إلى الصفحة 98 من المجلد نفسه، وهي الصفحة التي يبدأ فيها الوصف. ويظهر في النقش: الجمجمة من الأمام بلا فك سفلي، والقرنان قريبان عند القاعدة ثم ينحنيان إلى الجانبين ويرتفع طرفاهما، وحلقات كثيفة على القرنين، وخطم طويل ضيق، وتجويفا العينين على الجانبين، وأسنان الفك العلوي ظاهرة في أسفل النقش. ولا مقياس مرسوم في الإطار، والنقش حبري لا صورة فوتوغرافية، ولا يذكر جنس العينة. وأما التعريف: «Bubalis swaynei» هو ثيتل سوين، وقاعدة بيانات الثدييات (سجل 1006131) تعدّ swaynei داخل Alcelaphus buselaphus وتذكر أنه من الصور التي اعتبرها Groves وGrubb سنة 2011 أنواعًا مستقلة، فالنقش هنا يقع على جانب النوع الواحد لا على نوع منفصل؛ والاتحاد الدولي يقيّمه منفصلًا كتحت نوع Alcelaphus buselaphus ssp. swaynei مهددًا بالانقراض بمعيار B1ab(i,ii,iii,iv)+2ab(i,ii,iii,iv) في تقييم 17 ديسمبر 2016 نُشر سنة 2017 برقم e.T809A3145291، بنحو 600 إلى 800 فرد ناضج واتجاه متناقص، باقٍ في إثيوبيا ومنقرض في الصومال.',
+        credit: 'Sclater & Thomas, The Book of Antelopes, vol. 1, p. 24, fig. 3 (after P. Z. S. 1892, p. 99)', lic: 'ملك عام',
+        src: 'https://archive.org/details/bookofantelopes21scla',
+      },
     ],
     signs: [
       'لم أقرأ وصفًا منشورًا موثوقًا لأثر قدم الثيتل، فلا أنسب إليه أثرًا في هذه النسخة.',
     ],
     refs: [
       { label: 'اللوحة في مجموعة Iconographia Zoologica، جامعة أمستردام', href: 'https://commons.wikimedia.org/wiki/File:Antilope_bubalis_-_skelet_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ21400127.tif' },
+      { label: 'كتاب الظباء، المجلد الأول، ص 24: ثيتل سوين (أرشيف الإنترنت، ملكية عامة)', href: 'https://archive.org/details/bookofantelopes21scla' },
+      { label: 'قاعدة بيانات الثدييات: Alcelaphus buselaphus (وفيه swaynei)', href: 'https://www.mammaldiversity.org/taxon/1006131/' },
+      { label: 'تقييم الاتحاد الدولي لثيتل سوين: Alcelaphus buselaphus ssp. swaynei (2017)', href: 'https://www.iucnredlist.org/species/809/3145291' },
     ],
   },
   'Rattus rattus': {
