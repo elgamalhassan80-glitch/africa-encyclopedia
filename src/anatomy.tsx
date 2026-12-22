@@ -64,6 +64,7 @@ import crocodileExternal from './photos/anatomy/crocodile-external.jpg';
 
 import cheetahSkeleton from './photos/anatomy/cheetah-skeleton.jpg';
 import wildebeestSkeleton from './photos/anatomy/wildebeest-skeleton.jpg';
+import wildebeestSkullAlbojubatus from './photos/anatomy/white-bearded-wildebeest-skull-1898.jpg';
 
 import chimpanzeeSkeleton from './photos/anatomy/chimpanzee-skeleton.jpg';
 import elandSkeleton from './photos/anatomy/eland-skeleton.jpg';
@@ -2235,12 +2236,21 @@ export const anatomy: Record<string, SpeciesAnatomy> = {
           L(95, 86.0, 'الأضلاع', 'Costae', 64.3, 36.6),
         ],
       },
+      {
+        img: wildebeestSkullAlbojubatus,
+        cap: 'جمجمة الجنو أبيض اللحية من منظر أمامي، والاسم المطبوع تحت النقش: «Skull of Connochaetes albojubatus, ♂.» أي أنه ذكر (♂)، ولا تحمل اللوحة رقم صفحة مرجعية ولا مقياسًا مرسومًا، وهي نقش حبري لا صورة فوتوغرافية. ويظهر فيها: الجمجمة كاملة من الأمام بلا فك سفلي، والقرنان عريضان عند القاعدة ينحنيان إلى الجانبين ثم يرتفع طرفاهما، وخطم طويل ضيق، وأسنان الفك العلوي ظاهرة في أسفل النقش. وأما التعريف: «Connochaetes albojubatus» هو الجنو أبيض اللحية، وقاعدة بيانات الثدييات (سجل 1006134) تعدّ albojubatus داخل Connochaetes taurinus وتذكر أنه من الصور التي اعتبرها Groves وGrubb سنة 2011 أنواعًا مستقلة، فالنقش هنا يقع على جانب النوع الواحد لا على نوع منفصل؛ والاتحاد الدولي يقيّم النوع واحدًا (Connochaetes taurinus) غير مهدد بالانقراض في تقييم 7 يناير 2016 برقم e.T5229A163322525. ويذكر نص الصفحة نفسها أن توماس سنة 1892 أسس الاسم على رأس من مجموعة السيد F. J. Jackson، وأن المؤلفين يرون للشكل رتبة تحت نوع لا رتبة نوع، وهو ما استقر عليه التصنيف اليوم.',
+        credit: 'Sclater & Thomas, The Book of Antelopes, vol. 1, p. 106, fig. 14', lic: 'ملك عام',
+        src: 'https://archive.org/details/bookofantelopes21scla',
+      },
     ],
     signs: [],
     refs: [
       { label: 'المرجع العلمي (ويكيبيديا)', href: 'https://en.wikipedia.org/wiki/Blue_wildebeest' },
       { label: 'صورة الهيكل (ويكيميديا كومنز)', href: 'https://commons.wikimedia.org/wiki/File:Gnu_skeleton_at_MAV-USP.jpg' },
       { label: 'مرجع التسميات: هيكل البقرة المصنّف (Cutter 1875، ملك عام)', href: 'https://etc.usf.edu/clipart/50500/50510/50510_cow.htm' },
+      { label: 'كتاب الظباء، المجلد الأول، ص 106: الجنو أبيض اللحية (أرشيف الإنترنت، ملكية عامة)', href: 'https://archive.org/details/bookofantelopes21scla' },
+      { label: 'قاعدة بيانات الثدييات: Connochaetes taurinus (وفيه albojubatus)', href: 'https://www.mammaldiversity.org/taxon/1006134/' },
+      { label: 'تقييم الاتحاد الدولي: Connochaetes taurinus (2016)', href: 'https://www.iucnredlist.org/species/5229/163322525' },
     ],
   },
   'Pan troglodytes': {
