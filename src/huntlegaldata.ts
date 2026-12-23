@@ -79,7 +79,7 @@ export const namRows = [
   "extra": "Closed 1 May to 31 Oct each year, so open now (1 Nov to 30 Apr) subject to this text; no harvest in two named areas (reg 19(1): Danger Point-Douglas Point 15 nm; Diaz Point to RL3); berried or stripped lobster and short tails banned (reg 19(3)); permit needed",
   "ar": "كركند الصخور الكابي",
   "arLimit": "بحد أقصى 7 في اليوم و7 في الحيازة (المادة 8(4))؛ وألا يقل الدرع عن 65 مم (المادة 19(2)(ب))",
-  "arExtra": "مغلق من 1 مايو إلى 31 أكتوبر كل عام، فهو مفتوح الآن (1 نوفمبر إلى 30 أبريل) وفق هذا النص؛ ولا حصاد في منطقتين مسمّاتين (المادة 19(1): من دانجر بوينت إلى دوجلاس بوينت 15 ميلًا بحريًا؛ ومن دياز بوينت إلى RL3)؛ ويُحظر الكركند حامل البيض أو منزوع الدرع والذيل القصير (المادة 19(3))؛ ويلزم تصريح"
+  "arExtra": "مغلق من 1 مايو إلى 31 أكتوبر كل عام، فهو مفتوح الآن من 1 نوفمبر إلى 30 أبريل وفق هذا النص؛ ولا حصاد في منطقتين مسمّاتين وفق المادة 19(1): من دانجر بوينت إلى دوجلاس بوينت 15 ميلًا بحريًا، ومن دياز بوينت إلى RL3؛ ويُحظر الكركند حامل البيض أو منزوع الدرع والذيل القصير وفق المادة 19(3)؛ ويلزم تصريح"
  },
  {
   "en": "Aquatic plants (not brown seaweed)",
@@ -99,7 +99,7 @@ export const namRows = [
   "limit": "no permit; 2.5 kg dry or 10 kg wet per day",
   "extra": "own use only",
   "ar": "الأعشاب البحرية البنية",
-  "sciAr": "الجنسان Laminaria وEcklonia",
+  "sciAr": "جنس Laminaria وجنس Ecklonia",
   "arLimit": "بلا تصريح؛ 2.5 كجم جافًّا أو 10 كجم رطبًا في اليوم",
   "arExtra": "للاستعمال الشخصي فقط"
  },
@@ -165,7 +165,7 @@ export const namRows = [
   "limit": "no permit; 10 per day",
   "extra": "own use only",
   "ar": "الجمبري الطيني",
-  "sciAr": "أحد نوعي Upogebia africana أو U. capensis",
+  "sciAr": "أحد نوعي جنس Upogebia: النوع U. africana والنوع U. capensis",
   "arLimit": "بلا تصريح؛ 10 في اليوم",
   "arExtra": "للاستعمال الشخصي فقط"
  },
