@@ -46,10 +46,11 @@ export function HuntLegal() {
             <li>الإشعار الحكومي 324 لسنة 2026 (9 أكتوبر 2026) قرأته كاملًا، ويعدّل المادة 18 ويضيف 18أ إلى 18د (السلاحف البحرية والثدييات البحرية) ولا يغيّر الحدود أدناه.</li>
         </ul>
         <div className="hl-wrap" dir="ltr"><table className="hl-table">
-            <thead><tr><th>Entry</th><th>Scientific</th><th>Limit and size (regulation wording)</th></tr></thead>
-            <tbody>{namRows.map(r => <tr key={r.en}><td>{r.en}</td><td><i>{r.sci}</i></td><td>{r.limit}{r.extra ? '. ' + r.extra : ''}</td></tr>)}</tbody>
+            <colgroup><col style={{width:'30%'}} /><col style={{width:'16%'}} /><col style={{width:'54%'}} /></colgroup>
+            <thead><tr><th>Entry<div dir="rtl" style={{fontWeight:400,opacity:.85}}>البند</div></th><th>Scientific<div dir="rtl" style={{fontWeight:400,opacity:.85}}>الاسم العلمي</div></th><th>Limit and size (regulation wording)<div dir="rtl" style={{fontWeight:400,opacity:.85}}>الحد والحجم (بنص اللائحة)</div></th></tr></thead>
+            <tbody>{namRows.map(r => <tr key={r.en}><td>{r.en}<div dir="rtl" style={{opacity:.85,marginTop:4}}>{r.ar}</div></td><td><i>{r.sci}</i>{r.sciAr ? <div dir="rtl" style={{opacity:.85,marginTop:4}}>{r.sciAr}</div> : null}</td><td>{r.limit}{r.extra ? '. ' + r.extra : ''}<div dir="rtl" style={{opacity:.85,marginTop:4}}>وبالعربية: {r.arLimit}{r.arExtra ? '. ' + r.arExtra : ''} (النص الإنجليزي أعلاه هو نص اللائحة)</div></td></tr>)}</tbody>
         </table></div>
-        <Caption>الأعمدة منقولة بنصها الإنجليزي من اللائحة. أربعة من الصفوف مواد وليست حيوانات (نباتات مائية وأعشاب بحرية وأصداف)، وصفوف أخرى على مستوى الجنس أو الفصيلة أو الشعبة، فهي ليست أنواعًا ولا تُحتسب في عدد الأنواع. هذه ليست قائمة بما هو متاح للصيد.</Caption>
+        <Caption>الأعمدة منقولة بنصها الإنجليزي من اللائحة، والسطر العربي تحت كل خلية نقل مني لا نص اللائحة. ثلاثة من الصفوف مواد وليست حيوانات (نباتات مائية وأعشاب بحرية وأصداف)، وصفوف أخرى على مستوى الجنس أو الطائفة أو الشعبة، فهي ليست أنواعًا ولا تُحتسب في عدد الأنواع. هذه ليست قائمة بما هو متاح للصيد.</Caption>
         <Callout title="ما لم يثبت في ناميبيا" tone="warning">
             أهلية الزائر غير الناميبي غير مثبتة. جهة إصدار التصريح ورسمه غير مقروءين. إشعارات المحميات البحرية المعلنة لم أجدها، فلا يصح أي صف داخل محمية. المادة 18 (الأنواع المحمية) كما عُدّلت تذكر أنها تسري على حاملي رخص سفن الصيد، فلا يقول نصها وحده إنها تُلزم الصياد الترفيهي، وقد تُلزمه أحكام أخرى في القانون لم أقرأها. والصيد النهري يخضع لقانون آخر لم أغطّه. قرأت قانون الموارد البحرية بنسخة 24 سبتمبر 2015 فقط، ولم أتحقق من أي تعديل لاحق عليه. بيع المصيد الترفيهي أو المتاجرة به يُعامل في القانون على أنه صيد تجاري.
          والنصوص المنقولة بين علامتي تنصيص ترجمة عن الإنجليزية، والنص الإنجليزي هو المرجع.</Callout>
