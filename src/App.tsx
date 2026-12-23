@@ -81,6 +81,7 @@ import { EgyptAnthem } from './egypt_anthem';
 import { EgyptEras } from './egypt_eras';
 import { EgyptGovernorates } from './egypt_governorates';
 import { EgyptRulers, EgyptAncientRulersList } from './egypt_rulers';
+import { BidiIsolate } from './bidi';
 
 function Mixed({ text }: { text: string }) {
     return <>{text.split(/(\{[^}]+\})/).map((part, i) => part.startsWith('{') ? <bdi key={i} dir="ltr"><em>{part.slice(1, -1)}</em></bdi> : <React.Fragment key={i}>{part}</React.Fragment>)}</>;
@@ -1477,6 +1478,7 @@ export function App() {
         <HomeChrome />
         <SectionHeader />
         <TrackInAppNav />
+        <BidiIsolate />
         <HomeSelReset />
         <ScrollToTopOnRoute />
         <AgeGate><Routes>
