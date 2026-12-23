@@ -14,6 +14,11 @@ const arDate = (iso: string) => {
     if (!m) return iso;
     return `${Number(m[3])} ${AR_MONTHS[Number(m[2]) - 1]} ${m[1]}`;
 };
+const arRange = (from: string, to: string) => {
+    const a = arDate(from), b = arDate(to);
+    const ya = from.trim().slice(0, 4), yb = to.trim().slice(0, 4);
+    return ya === yb ? `${a.replace(' ' + ya, '')} – ${b}` : `${a} – ${b}`;
+};
 const A = (href: string, t: string) => <a href={href} target="_blank" rel="noreferrer">{t}</a>;
 
 export function HuntLegal() {
@@ -66,7 +71,7 @@ export function HuntLegal() {
         <Paragraph>المصدر قرار وزير الفلاحة والموارد المائية والصيد البحري بتاريخ 8 سبتمبر 2026 (الرائد الرسمي عدد 91 بتاريخ 11 سبتمبر 2026)، وراجعت نص الجدول بصريًا في نسخة الوزارة العربية وفي النسخة الفرنسية على موقع JORT غير الحكومي. والموسم لـ2026/2027 فقط ويمكن إغلاقه مبكرًا بقرار وزاري (الفصل 1).</Paragraph>
         <div className="hl-wrap"><table className="hl-table">
             <thead><tr><th>الطير</th><th>الموسم</th><th>الأيام</th><th>الحصة اليومية</th></tr></thead>
-            <tbody>{tunRows.map(r => <tr key={r.en}><td>{r.ar} <small dir="ltr">({r.en}, <i>{r.sci}</i>)</small></td><td>{arDate(r.open)} – {arDate(r.close)}</td><td>الأحد والعطل الرسمية</td><td>{r.bag.split(' ')[0]} في اليوم</td></tr>)}</tbody>
+            <tbody>{tunRows.map(r => <tr key={r.en}><td>{r.ar} <small dir="ltr">({r.en}, <i>{r.sci}</i>)</small></td><td>{arRange(r.open, r.close)}</td><td>الأحد والعطل الرسمية</td><td>{r.bag.split(' ')[0]} في اليوم</td></tr>)}</tbody>
         </table></div>
         <ul className="fauna-sp">
             <li>الرخصة: التونسيون والأجانب المقيمون المولودون في تونس رسم 30 دينارًا على الغابات الحكومية ومساهمة جمعية 60 دينارًا. الأجانب المقيمون مؤقتًا رسم 200 دينار ومساهمة 120 دينارًا.</li>
