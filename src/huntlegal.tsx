@@ -19,6 +19,14 @@ const arRange = (from: string, to: string) => {
     const ya = from.trim().slice(0, 4), yb = to.trim().slice(0, 4);
     return ya === yb ? `${a.replace(' ' + ya, '')} – ${b}` : `${a} – ${b}`;
 };
+const EN_MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const seasonAr = (t: string) => {
+    const m = /^(\d{1,2})\s+([A-Za-z]+)\s+to\s+(\d{1,2})\s+([A-Za-z]+)$/.exec(t.trim());
+    if (!m) return null;
+    const mi = (n: string) => EN_MONTHS.indexOf(n);
+    if (mi(m[2]) < 0 || mi(m[4]) < 0) return null;
+    return `${m[1]} ${AR_MONTHS[mi(m[2])]} – ${m[3]} ${AR_MONTHS[mi(m[4])]}`;
+};
 const A = (href: string, t: string) => <a href={href} target="_blank" rel="noreferrer">{t}</a>;
 
 export function HuntLegal() {
@@ -57,6 +65,7 @@ export function HuntLegal() {
         <div className="hl-rows" dir="rtl" style={{display:'grid',gap:'10px'}}>{namHunt.map(r => <div key={r.en} style={{border:'1px solid rgba(255,255,255,.18)',borderRadius:10,padding:'10px 12px',lineHeight:1.6,overflowWrap:'anywhere'}}>
             <div><bdi dir="ltr"><b>{r.en}</b> <i>({r.sci})</i></bdi></div>
             <div>موسم 2026: <bdi dir="ltr">{r.t === 'game' ? '1 May to 31 Aug*' : r.season}</bdi></div>
+            <div style={{opacity:.9}}>{r.t === 'game' ? 'وبالعربية: من 1 مايو إلى 31 أغسطس في المحمية أو المزرعة المسيّجة بسياج يمنع الحيوان، ومن 1 يونيو إلى 31 يوليو في مزرعة بسياج كافٍ (النص الإنجليزي أعلاه هو نص الإشعار)' : (seasonAr(r.season) ? 'وبالعربية: ' + seasonAr(r.season) + ' (النص الإنجليزي أعلاه هو نص الإشعار)' : null)}</div>
             {r.t === 'game' ? <div>الحد: إجماليات للموسم كله وليس لليوم*</div> : <div>الحد لكل صياد في اليوم: <bdi dir="ltr">{r.limit}</bdi></div>}
             <div style={{opacity:.85}}>{r.sci.startsWith('Pterocles') ? 'بالتاريخ المنشور فقط: في الإشعار المنشور تاريخ نهاية هذه النافذة هو 30 نوفمبر 2026، وهي تشمل تاريخ التحقق 29 نوفمبر 2026. الإتاحة الفعلية لأي شخص غير مثبتة' : 'بالتاريخ المنشور فقط: نافذة 2026 المنشورة انتهت قبل 29 نوفمبر 2026 (تاريخ التحقق)، ولا يثبت هذا شيئًا عن موسم لاحق. الإتاحة الفعلية لأي شخص غير مثبتة'}</div>
         </div>)}</div>
