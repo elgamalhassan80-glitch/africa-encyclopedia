@@ -143,7 +143,7 @@ export const namRows = [
   "limit": "no permit; 5 per day",
   "extra": "own use only",
   "ar": "الرخويات الأخرى (ما عدا بلح البحر والليمبت والبيريونكل والمحار الأبيض)",
-  "sciAr": "شعبة Mollusca، ومنها الأخطبوط والسبيدج والحبار",
+  "sciAr": "شعبة Mollusca وفيها الأخطبوط والسبيدج والحبار",
   "arLimit": "بلا تصريح؛ 5 في اليوم",
   "arExtra": "للاستعمال الشخصي فقط"
  },
@@ -165,7 +165,7 @@ export const namRows = [
   "limit": "no permit; 10 per day",
   "extra": "own use only",
   "ar": "الجمبري الطيني",
-  "sciAr": "أحد نوعي جنس Upogebia: النوع U. africana والنوع U. capensis",
+  "sciAr": "أحد نوعي جنس Upogebia وهما النوع U. africana والنوع U. capensis",
   "arLimit": "بلا تصريح؛ 10 في اليوم",
   "arExtra": "للاستعمال الشخصي فقط"
  },
