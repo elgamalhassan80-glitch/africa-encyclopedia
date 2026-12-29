@@ -69,6 +69,7 @@ import { calendars, calendarsIntro } from './calendars';
 import { SectionPhotos } from './sectionphotoview';
 import { ThematicMaps } from './thematicmaps';
 import { HuntLegal } from './huntlegal';
+import { MineralsPage } from './minerals';
 import { peoplesPhotos } from './peoplesphotos';
 import { civPhotos } from './civphotos';
 import { relPhotos } from './relphotos';
@@ -1228,6 +1229,7 @@ const sections: { to: string; label: string; end?: boolean }[] = [
     { to: '/beliefs', label: 'المعتقدات والطقوس' },
     { to: '/languages', label: 'اللغات' },
     { to: '/economy', label: 'الاقتصاد والعمل' },
+    { to: '/minerals', label: 'المعادن والتحول الأخضر' },
     { to: '/consumption', label: 'المنتجات الأكثر استهلاكًا' },
     { to: '/issues', label: 'قضايا قومية وإثنية' },
     { to: '/climate', label: 'المناخ الإقليمي' },
@@ -1523,6 +1525,7 @@ export function App() {
             <Route path="/beliefs" element={<BeliefsPage />} />
             <Route path="/languages" element={<LanguagesPage />} />
             <Route path="/economy" element={<EconomyPage />} />
+            <Route path="/minerals" element={<MineralsPage />} />
             <Route path="/consumption" element={<ConsumptionPage />} />
             <Route path="/issues" element={<IssuesPage />} />
             <Route path="/climate" element={<ClimatePage />} />

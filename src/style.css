@@ -361,6 +361,9 @@ h1, h2, h3 { scroll-margin-top: 64px; }
 .hl-table { table-layout: fixed; }
 .hl-table td, .hl-table th { overflow-wrap: anywhere; white-space: normal; }
 .fauna-hz { margin: 0 0 10px; font-size: 0.92em; }
+/* minerals: keep Arabic words whole in narrow columns */
+.hl-table--minerals td, .hl-table--minerals th { overflow-wrap: normal; hyphens: none; }
+
 
 /* === Settings: gear opens an ordered menu (YouTube-style) === */
 .settings-fab {
