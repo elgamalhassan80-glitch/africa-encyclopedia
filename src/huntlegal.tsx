@@ -65,7 +65,7 @@ const VISITOR: { ar: string; status: VisitorStatus; residenceNotABar?: boolean; 
     { ar: 'ليبريا', status: 'silent' },
     { ar: 'غامبيا', status: 'silent' },
     { ar: 'غينيا بيساو', status: 'namedCategory', named: { namedAs: 'الأجانب غير المقيمين', termText: 'وليس في القانون مدة محددة لها، بل يجعلها «زمنية ومكانية»، ويشترط أن يكون حاملها مرخصًا بالصيد في بلد جنسيته أو إقامته' } },
-    { ar: 'موريتانيا', status: 'namedCategory', named: { namedAs: 'الأجانب', termText: 'والرخصة متاحة لكل شخص موريتاني أو أجنبي، مقيمًا كان أو غير مقيم، ولغير المقيم شرط تقديم إذن إدخال مؤقت لأسلحة الصيد' } },
+    { ar: 'موريتانيا', status: 'namedCategory', residenceNotABar: true },
     { ar: 'كابو فيردي', status: 'noLicence' },
     { ar: 'ساو تومي وبرينسيبي', status: 'namedCategory', named: { namedAs: 'الأجانب غير المقيمين', fromDays: 15, toDays: 180 } },
     { ar: 'نيجيريا', status: 'namedCategory', named: { namedAs: 'الزائر', termText: 'ورخصة الزائر سارية سنة من تاريخ إصدارها، قابلة للتجديد شهرًا بشهر مقابل الرسم المقرر' } },
