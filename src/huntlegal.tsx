@@ -89,12 +89,14 @@ const touristClause = (ar: string, t: VisitorTerms) => {
     if (t.minAge) cond.push(`ألا يقل عمر السائح عن ${t.minAge} سنة`);
     if (t.registeredFirearms) cond.push('أن يحمل سلاحًا مصرّحًا به بانتظام');
     const condText = cond.length === 0 ? '' : cond.length === 1 ? `بشرط ${cond[0]}` : `بشرط ${cond[0]} و${cond[1]}`;
-    let term = t.termText ? `، ${t.termText}` : '';
+    let term = '';
     if (t.fromDays) {
         const span = t.toDays && t.toDays !== t.fromDays ? `من ${t.fromDays} إلى ${t.toDays} يومًا` : `${t.fromDays} يومًا`;
         const renew = t.renewals === 1 ? ' قابلة للتجديد مرة واحدة' : t.renewals === 2 ? ' قابلة للتجديد مرتين فقط' : t.renewals ? ` قابلة للتجديد ${t.renewals} مرات` : '';
         term = `، ورخصته ${span}${renew}`;
     }
+    // concatenate rather than overwrite: a record can carry both a duration and a condition, and both must reach the callout
+    if (t.termText) term += `، ${t.termText}`;
     const guide = t.guideOnly ? '، ولا يصيد غير المقيم إلا كعميل أو ضيف لدليل صيد أو لجمعية صيادين، وبموجب رخصة استيراد مؤقت للسلاح' : '';
     return `وفي ${ar} تذكر الرخصة «${t.namedAs}» صراحة${condText ? ' ' + condText : ''}${term}${guide}؛ `;
 };
