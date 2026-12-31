@@ -70,7 +70,7 @@ const VISITOR: { ar: string; status: VisitorStatus; residenceNotABar?: boolean; 
     { ar: 'ساو تومي وبرينسيبي', status: 'namedCategory', named: { namedAs: 'الأجانب غير المقيمين', fromDays: 15, toDays: 180 } },
     { ar: 'نيجيريا', status: 'namedCategory', named: { namedAs: 'الزائر', termText: 'ورخصة الزائر سارية سنة من تاريخ إصدارها، قابلة للتجديد شهرًا بشهر مقابل الرسم المقرر' } },
     { ar: 'الكونغو', status: 'namedCategory', named: { namedAs: 'الأجانب غير المقيمين', termText: 'ولهم وحدهم الفئة B من رخصة الصيد الرياضي، أما الفئة A فللوطنيين والأجانب المقيمين' } },
-    { ar: 'الغابون', status: 'namedCategory', named: { namedAs: 'السياح غير المقيمين', fromDays: 90, toDays: 90, termText: 'ولا تُستعمل رخصتهم إلا داخل مناطق الصيد المخصصة، ويُطلب منهم رسم إبادة تحدده قانون المالية' } },
+    { ar: 'الغابون', status: 'namedCategory', named: { namedAs: 'السياح غير المقيمين', termText: 'ورخصته ثلاثة أشهر من تاريخ التسليم، ولا تُستعمل رخصتهم إلا داخل مناطق الصيد المخصصة، ويُطلب منهم رسم إبادة تحدده قانون المالية' } },
     { ar: 'توغو', status: 'namedCategory', named: { namedAs: 'السياح', termText: 'ورخصة الصيد المتوسط للسياح 20 يومًا ورخصة الصيد الكبير شهرًا' } },
 ];
 const arList = (xs: string[]) => (xs.length <= 1 ? xs[0] || '' : xs.slice(0, -1).join('، ') + ' و' + xs[xs.length - 1]);
