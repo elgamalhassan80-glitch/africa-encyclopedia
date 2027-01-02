@@ -247,7 +247,7 @@ import p246 from './photos/achatina-achatina.jpg';
 import p247 from './photos/dung-beetle.jpg';
 import p248 from './photos/oecophylla-longinoda.jpg';
 import p249 from './photos/macrotermes-bellicosus.jpg';
-export type Animal={n:number;g:string;ar:string;en:string;lat:string;codes:string;dg:number;iucn:string;cites:string;reg:string;hab:string;size:string;diet:string;note:string;lic:string;artist:string;file:string;wiki:string;hunt?:{v:string;y:string;c:string};photo:string};
+export type Animal={n:number;g:string;ar:string;en:string;lat:string;codes:string;dg:number;iucn:string;cites:string;reg:string;hab:string;size:string;diet:string;note:string;lic:string;artist:string;file:string;wiki:string;hunt?:{v:string;y:string;c:string};legal?:{c:string;t:string;src:string}[];photo:string};
 const raw:Omit<Animal,'photo'>[]=[
 {
 "iucn": "EN",
@@ -607,6 +607,7 @@ const raw:Omit<Animal,'photo'>[]=[
 "ar": "الخنزير الثؤلولي",
 "en": "Common warthog",
 "lat": "Phacochoerus africanus",
+"legal": [{ "c": "ناميبيا", "t": "إشعار حكومي 145 لسنة 2026 (الجريدة الرسمية 8899، 30 أبريل 2026)، صادر بموجب أمر حماية الطبيعة 4 لسنة 1975؛ ويضعه ضمن «الطرائد الصغيرة». والإشعار يطبع Phacochoerus africanus بينما يطبع جدول الأمر التشريعي اسمًا آخر هو aethiopicus. وفي جدول الأمر التشريعي: 1 مايو – 31 أغسطس في المحمية أو المزرعة المسيّجة بسياج يمنع الحيوان، و1 يونيو – 31 يوليو في مزرعة بسياج كافٍ. وهذا مرجع للموسم المنشور وليس إذنًا بالصيد.", "src": "https://namiblii.org/en/akn/na/officialGazette/government-gazette/2026-04-30/8899/eng@2026-04-30/source.pdf" }],
 "codes": "WCES",
 "dg": 1,
 "reg": "جنوب الصحراء الكبرى",
@@ -1310,6 +1311,7 @@ const raw:Omit<Animal,'photo'>[]=[
 "ar": "الكودو الكبير",
 "en": "Greater kudu",
 "lat": "Tragelaphus strepsiceros",
+"legal": [{ "c": "ناميبيا", "t": "إشعار حكومي 145 لسنة 2026 (الجريدة الرسمية 8899، 30 أبريل 2026)، صادر بموجب أمر حماية الطبيعة 4 لسنة 1975؛ ويضعه الإشعار ضمن «الطرائد الكبيرة» ويقصر المسموح على كودو واحد في الموسم. وفي جدول الأمر التشريعي: 1 مايو – 31 أغسطس في المحمية أو المزرعة المسيّجة بسياج يمنع الحيوان، و1 يونيو – 31 يوليو في مزرعة بسياج كافٍ، والحصة الموسمية للشخص ثلاث كبيرة أو اثنتان كبيرتان وأربع صغيرة أو واحدة كبيرة وثمان صغيرة أو 12 صغيرة، وهي أعداد حيوانات لا أنواع. وهذا مرجع للموسم المنشور وليس إذنًا بالصيد.", "src": "https://namiblii.org/en/akn/na/officialGazette/government-gazette/2026-04-30/8899/eng@2026-04-30/source.pdf" }],
 "codes": "ES",
 "dg": 1,
 "reg": "شرق أفريقيا وجنوبها",
@@ -1352,6 +1354,7 @@ const raw:Omit<Animal,'photo'>[]=[
 "ar": "المها الأفريقي (جمزبوك)",
 "en": "Gemsbok",
 "lat": "Oryx gazella",
+"legal": [{ "c": "ناميبيا", "t": "إشعار حكومي 145 لسنة 2026 (الجريدة الرسمية 8899، 30 أبريل 2026)، صادر بموجب أمر حماية الطبيعة 4 لسنة 1975؛ ويضعه الإشعار ضمن «الطرائد الكبيرة» بلا حصة يومية، والحصة الموسمية للشخص ثلاث كبيرة أو ما يعادلها. وفي جدول الأمر التشريعي: 1 مايو – 31 أغسطس في المحمية أو المزرعة المسيّجة بسياج يمنع الحيوان، و1 يونيو – 31 يوليو في مزرعة بسياج كافٍ. وهذا مرجع للموسم المنشور وليس إذنًا بالصيد.", "src": "https://namiblii.org/en/akn/na/officialGazette/government-gazette/2026-04-30/8899/eng@2026-04-30/source.pdf" }],
 "codes": "S",
 "dg": 2,
 "reg": "بوتسوانا وناميبيا وجنوب أفريقيا وأجزاء من زيمبابوي",
@@ -1394,6 +1397,7 @@ const raw:Omit<Animal,'photo'>[]=[
 "ar": "الغزال القافز (سبرنغبوك)",
 "en": "Springbok",
 "lat": "Antidorcas marsupialis",
+"legal": [{ "c": "ناميبيا", "t": "إشعار حكومي 145 لسنة 2026 (الجريدة الرسمية 8899، 30 أبريل 2026)، صادر بموجب أمر حماية الطبيعة 4 لسنة 1975؛ ويضعه الإشعار ضمن «الطرائد الصغيرة»، ومنه يجوز 12 صغيرة في الموسم. وفي جدول الأمر التشريعي: 1 مايو – 31 أغسطس في المحمية أو المزرعة المسيّجة بسياج يمنع الحيوان، و1 يونيو – 31 يوليو في مزرعة بسياج كافٍ. وهذا مرجع للموسم المنشور وليس إذنًا بالصيد.", "src": "https://namiblii.org/en/akn/na/officialGazette/government-gazette/2026-04-30/8899/eng@2026-04-30/source.pdf" }],
 "codes": "S",
 "dg": 0,
 "reg": "جنوب غرب أفريقيا",
@@ -1936,6 +1940,7 @@ const raw:Omit<Animal,'photo'>[]=[
 "ar": "الدجاج الحبشي (الغينيا)",
 "en": "Helmeted guineafowl",
 "lat": "Numida meleagris",
+"legal": [{ "c": "ناميبيا", "t": "إشعار حكومي 145 لسنة 2026 (الجريدة الرسمية 8899، 30 أبريل 2026)، صادر بموجب أمر حماية الطبيعة 4 لسنة 1975؛ الموسم 1 يونيو – 30 سبتمبر، والحصة 10 في اليوم. وهذا مرجع للموسم المنشور وليس إذنًا بالصيد.", "src": "https://namiblii.org/en/akn/na/officialGazette/government-gazette/2026-04-30/8899/eng@2026-04-30/source.pdf" }],
 "codes": "WCES",
 "dg": 0,
 "reg": "أفريقيا جنوب الصحراء",
