@@ -20,6 +20,7 @@ import { countries } from './mapdata';
 import { AtlasPage } from './countryatlas';
 import { AtlasLibraryPage } from './atlaslibrarypage';
 import { FuturePage } from './futurepage';
+import { ChinaAfricaPage } from './chinaafricapage';
 import { ethnicGroups, ethnicNote } from './ethnic';
 import { peopleIntro, peopleRefs, peoples, civs, relIntro, rels, Entry } from './culture';
 import { BigFiveStrip, BgCredit, Hero, HeroStrip, IdentityStrip, Watermark } from './motifs';
@@ -1208,6 +1209,7 @@ const sections: { to: string; label: string; end?: boolean }[] = [
     { to: '/atlas', label: 'أطلس الدول' },
     { to: '/atlas-library', label: 'أطلس أفريقيا' },
     { to: '/future', label: 'مستقبل العلاقات' },
+    { to: '/china-africa', label: 'الصين وأفريقيا' },
     { to: '/peoples', label: 'الشعوب' },
     { to: '/civilizations', label: 'الحضارات' },
     { to: '/religions', label: 'الأديان' },
@@ -1495,6 +1497,7 @@ export function App() {
             <Route path="/atlas" element={<AtlasPage />} />
             <Route path="/atlas-library" element={<AtlasLibraryPage />} />
             <Route path="/future" element={<FuturePage />} />
+            <Route path="/china-africa" element={<ChinaAfricaPage />} />
             <Route path="/peoples" element={<Peoples />} />
             <Route path="/civilizations" element={<Civs />} />
             <Route path="/religions" element={<Religions />} />
