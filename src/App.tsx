@@ -68,7 +68,7 @@ import { conflictPhotos } from './conflictphotos';
 import { calendars, calendarsIntro } from './calendars';
 import { SectionPhotos } from './sectionphotoview';
 import { ThematicMaps } from './thematicmaps';
-import { HuntLegal } from './huntlegal';
+import { HuntLegal, STATUS_ROW_COUNT } from './huntlegal';
 import { MineralsPage } from './minerals';
 import { peoplesPhotos } from './peoplesphotos';
 import { civPhotos } from './civphotos';
@@ -266,7 +266,8 @@ function CountryCredit({ iso }: { iso: string }) {
 function CountryGallery() {
     const order = Object.keys(regionInfo);
     return <Group label={`${countries.filter(c => countryPhotos[c.iso]).length} دولة وإقليم`} heading="صور الدول">
-        <Paragraph>صورة واحدة لكل دولة، من معلم أو منظر أو مدينة تعرّف بها، وكلها بترخيص حر (CC أو ملكية عامة) مع اسم المصور. اختيار الصورة تمثيلي لا يلخص البلد. وصف كل صورة من كتابتنا.</Paragraph>
+        <Paragraph>صورة واحدة لكل دولة، من معلم أو منظر أو مدينة تعرّف بها، وكلها بترخيص حر (CC أو ملكية عامة) مع اسم المصور. اختيار الصورة تمثيلي لا يلخص البلد. وصف كل صورة من كتابتنا. والعدد في عنوان هذا القسم يعدّ الدول التي لها صورة هنا فقط، لا دول القارة ولا صفوف جدول الصيد.</Paragraph>
+        <Paragraph>جدول حالة الحظر في صفحة الصيد يغطي الدول الأعضاء في الأمم المتحدة في أفريقيا، وعددها {STATUS_ROW_COUNT} دولة. ولا صف فيه لأرض الصومال ولا للصحراء الغربية: وضعهما محل نزاع، فلم أضع لأحدهما صفًا مستقلًا ولم أضمه إلى صف دولة أخرى. وأقرب ما كتبته عنهما هو قسم الصومال وقسم المغرب في صفحة الصيد، وهما وصف لنصوص الصومال والمغرب، ولم أقرأ لأرض الصومال ولا للصحراء الغربية نصًا خاصًا بهما. فغيابهما من ذلك الجدول ليس حكمًا بأن الصيد فيهما محلّل أو محرّم.</Paragraph>
         {order.map(r => <div key={r} className="fauna-order">
             <Heading sub={countries.filter(c => c.reg === r && countryPhotos[c.iso]).length + " دولة"}>{regionInfo[r].ar}</Heading>
             <div className="cp-grid">{countries.filter(c => c.reg === r && countryPhotos[c.iso]).map(c => <figure className="cp-fig" key={c.iso}>
@@ -287,6 +288,7 @@ function MapView() {
     const x = (lon: number) => (lon + 20) * 10, y = (lat: number) => (38 - lat) * 10;
     return <Group label={`${countries.length} دولة وجزيرة مدغشقر`} heading="خريطة أفريقيا">
         <Paragraph>اضغط على أي دولة لترى عاصمتها وإحداثياتها وحدودها. اختر منطقة لتظهر الحيوانات التي تعيش فيها. التقسيم الإقليمي هنا حسب تقسيم الأمم المتحدة الجغرافي مع إفراد مدغشقر، والحدود من بيانات Natural Earth.</Paragraph>
+        <Paragraph>جدول حالة الحظر في صفحة الصيد يغطي الدول الأعضاء في الأمم المتحدة في أفريقيا، وعددها {STATUS_ROW_COUNT} دولة. ولا صف فيه لأرض الصومال ولا للصحراء الغربية: وضعهما محل نزاع، فلم أضع لأحدهما صفًا مستقلًا ولم أضمه إلى صف دولة أخرى. وأقرب ما كتبته عنهما هو قسم الصومال وقسم المغرب في صفحة الصيد، وهما وصف لنصوص الصومال والمغرب، ولم أقرأ لأرض الصومال ولا للصحراء الغربية نصًا خاصًا بهما. فغيابهما من ذلك الجدول ليس حكمًا بأن الصيد فيهما محلّل أو محرّم.</Paragraph>
         <div className="fauna-filter" role="group" aria-label="المنطقة">
             <button type="button" className="fauna-chip" aria-pressed={region === 'all'} onClick={() => { setRegion('all'); setIso(null); }}>كل القارة</button>
             {Object.entries(regionInfo).map(([k, v]) => <button type="button" key={k} className="fauna-chip" aria-pressed={region === k} onClick={() => { setRegion(k); setIso(null); }}><i className="fauna-swatch" style={{ background: v.color }} />{v.ar}</button>)}

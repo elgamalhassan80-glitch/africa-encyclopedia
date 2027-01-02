@@ -89,6 +89,8 @@ const VISITOR: { ar: string; status: VisitorStatus; residenceNotABar?: boolean; 
     { ar: 'إريتريا', status: 'noLicence' },
     { ar: 'توغو', status: 'namedCategory', named: { namedAs: 'السياح', termText: 'ورخصة الصيد المتوسط للسياح 20 يومًا ورخصة الصيد الكبير شهرًا' } },
 ];
+// The status table's row count, so the note about the two disputed entries cannot drift from the rows.
+export const STATUS_ROW_COUNT = VISITOR.length;
 const arList = (xs: string[]) => (xs.length <= 1 ? xs[0] || '' : xs.slice(0, -1).join('، ') + ' و' + xs[xs.length - 1]);
 const byStatus = (st: VisitorStatus) => arList(VISITOR.filter(v => v.status === st).map(v => v.ar));
 const residenceNotABar = () => arList(VISITOR.filter(v => v.residenceNotABar).map(v => v.ar));
