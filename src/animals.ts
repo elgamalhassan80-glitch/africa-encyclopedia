@@ -247,7 +247,7 @@ import p246 from './photos/achatina-achatina.jpg';
 import p247 from './photos/dung-beetle.jpg';
 import p248 from './photos/oecophylla-longinoda.jpg';
 import p249 from './photos/macrotermes-bellicosus.jpg';
-export type Animal={n:number;g:string;ar:string;en:string;lat:string;codes:string;dg:number;iucn:string;cites:string;reg:string;hab:string;size:string;diet:string;note:string;lic:string;artist:string;file:string;wiki:string;hunt?:{v:string;y:string;c:string};legal?:{c:string;t:string;src:string}[];photo:string};
+export type Animal={n:number;g:string;ar:string;en:string;lat:string;codes:string;dg:number;iucn:string;cites:string;reg:string;hab:string;size:string;diet:string;note:string;lic:string;artist:string;file:string;wiki:string;hunt?:{v:string;y:string;c:string};legal?:{c:string;t:string;src:string}[];picSpecies?:string;photo:string};
 const raw:Omit<Animal,'photo'>[]=[
 {
 "iucn": "EN",
@@ -5140,6 +5140,7 @@ const raw:Omit<Animal,'photo'>[]=[
 "lic": "CC BY-SA 3.0",
 "artist": "Axel Strauß",
 "file": "Scarabaeus_viettei_01.jpg",
+"picSpecies": "Scarabaeus viettei",
 "wiki": "Dung_beetle"
 },
 {

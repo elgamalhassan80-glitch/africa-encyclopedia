@@ -4,6 +4,7 @@
 set -e
 cd "$(git rev-parse --show-toplevel)"
 npm run build
+python3 scripts/check-photos.py
 node scripts/check-anatomy.mjs
 node scripts/check-render.mjs
 date -u +%Y-%m-%dT%H:%M:%SZ > .git/africa-verify-ok

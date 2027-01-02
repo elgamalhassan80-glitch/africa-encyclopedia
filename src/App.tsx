@@ -211,7 +211,7 @@ const wikiUrl = (w: string) => 'https://en.wikipedia.org/wiki/' + encodeURICompo
 function AnimalCard({ a }: { a: Animal }) {
     return <RecommendationCard number={a.n} title={a.ar} eyebrow={groups.find(x => x.id === a.g)?.label}
         photos={[{ src: a.photo, alt: `${a.ar}، ${a.en}`, fit: a.fit || 'cover', background: a.fit === 'contain' ? '#f5f1e6' : undefined }]}
-        photoCredit={`صورة: ${a.artist}، ${a.lic}${(a as { cap?: string }).cap ? ' · ' + (a as { cap?: string }).cap : ''}`}
+        photoCredit={`صورة: ${a.artist}، ${a.lic}${a.picSpecies ? ' · النوع المصوَّر: ' + a.picSpecies : ''}${(a as { cap?: string }).cap ? ' · ' + (a as { cap?: string }).cap : ''}`}
         links={[{ label: 'مصدر الصورة', href: (a as { src?: string }).src || ('https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(a.file.replace(/ /g, '_'))) }, { label: 'المرجع العلمي', href: wikiUrl(a.wiki) }, ...(a.hunt ? [{ label: 'فيديو صيد فعلي (سنة نشر الفيديو ' + a.hunt.y + ') — ' + a.hunt.c, href: 'https://www.youtube.com/watch?v=' + a.hunt.v }] : [])]}>
         <p className="fauna-lat"><bdi dir="ltr">{a.en}</bdi><br /><bdi dir="ltr" style={{ whiteSpace: 'nowrap' }}><em>{a.lat}</em></bdi></p>
         {OVERVIEW_LATS.has(a.lat) && <p className="fauna-hz"><b>بطاقة نظرة عامة: </b>هذه ليست نوعًا واحدًا، بل تعريف بمجموعة أعلى من النوع (جنس أو فصيلة أو رتبة أو دون فصيلة) كما يظهر في الاسم العلمي أعلاه، ولا تُقرأ كبطاقة نوع.</p>}
