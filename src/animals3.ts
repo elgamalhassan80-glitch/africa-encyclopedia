@@ -190,6 +190,7 @@ const raw: Animal2[] = [
   "ar": "اليمامة الضاحكة",
   "en": "Laughing dove",
   "lat": "Spilopelia senegalensis",
+"legal": [{ "c": "ناميبيا", "t": "إشعار حكومي 145 لسنة 2026 (الجريدة الرسمية 8899، 30 أبريل 2026)، صادر بموجب أمر حماية الطبيعة 4 لسنة 1975؛ الموسم 1 مايو – 31 أكتوبر، والحصة 10 في اليوم. والإشعار يطبعها Streptopelia senegalensis، والاسم المقبول في GBIF هو Spilopelia senegalensis. وهذا مرجع للموسم المنشور وليس إذنًا بالصيد.", "src": "https://namiblii.org/en/akn/na/officialGazette/government-gazette/2026-04-30/8899/eng@2026-04-30/source.pdf" }],
   "codes": "NWCES",
   "dg": 0,
   "reg": "أفريقيا والشرق الأوسط وجنوب آسيا",
