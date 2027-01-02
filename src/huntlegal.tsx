@@ -97,7 +97,7 @@ const plainNamed = () => arList(VISITOR.filter(v => v.status === 'namedCategory'
 const bannedClause = () => {
     const banned = VISITOR.filter(v => v.status === 'banned').map(v => v.ar);
     if (banned.length === 0) return 'ولا دولة في هذا الجدول تحظر الصيد حظرًا تامًا في نص القانون.';
-    return `والحظر التام موجود في ${arList(banned)} فقط من بين الدول المدرجة في هذا الجدول.`;
+    return `والصيد محظور بنص القانون أو القرار نفسه في ${arList(banned)}، وما في تلك النصوص من استثناء مذكور في صف الدولة نفسها.`;
 };
 const touristClause = (ar: string, t: VisitorTerms) => {
     const cond: string[] = [];
